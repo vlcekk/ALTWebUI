@@ -1,0 +1,25 @@
+# State maker
+
+Web application written in TypeScript allowing declaring and drawing finite state machines.
+
+Allows export of defined machines in json, simple text formats
+
+## Roadmap
+
+Winter semester |   Goal 
+---             |   ---
+Week  5         |   Skeleton app, find a svg/canvas library
+Week  6         |   Build editor layout
+Week  7         |   Implement element drawing 
+Week  8         |   Element interaction
+Week  9         |   UI and UX polish
+Week 10         |   Generic element output
+Week 11         |   Downloadable json, text output
+Week 12         |   Reserve
+Week 13         |   Reserve
+
+Result should be application which enables drawing simple finite state machines, enables naming states and transitions, manually positioning of elements and outputs finite machine declaration.
+
+## About
+
+Application is developed as a bachelor's project at the CTU FIT by Petr Svoboda
