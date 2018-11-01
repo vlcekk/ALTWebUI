@@ -9,9 +9,9 @@ Allows export of defined machines in json, simple text formats
 Winter semester |   Goal 
 ---             |   ---
 Week  5         |   Skeleton app, find a svg/canvas library
-Week  6         |   Build editor layout
-Week  7         |   Implement element drawing 
-Week  8         |   Element interaction
+Week  6         |   Build editor layout (design UI)
+Week  7         |   Implement element drawing (allow creating/deleting of state elements and positioning)
+Week  8         |   Element interaction (add transitions)
 Week  9         |   UI and UX polish
 Week 10         |   Generic element output
 Week 11         |   Downloadable json, text output
