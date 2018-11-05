@@ -4,6 +4,17 @@ Web application written in TypeScript allowing declaring and drawing finite stat
 
 Allows export of defined machines in json, simple text formats
 
+## Requirements
+
+-   node.js
+-   yarn
+
+## Scripts
+
+`yarn install` - install dependencies
+
+`yarn start` - run app in development mode
+
 ## Dependencies
 
 -   react
