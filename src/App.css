@@ -1,5 +1,7 @@
 .App {
+	height: 100%;
 	display: flex;
+	align-items: stretch;
 }
 
 .Toolbar {
@@ -10,7 +12,6 @@
 
 .Canvas {
 	flex-grow: 1;
-	height: 800px;
 	background-color: #eee;
 }
 
