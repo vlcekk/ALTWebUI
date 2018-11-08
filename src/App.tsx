@@ -5,9 +5,15 @@ class App extends React.Component {
 	public render() {
 		return (
 			<div className="App">
-				<header className="App-header">
-					<h1 className="App-title">Welcome to React</h1>
-				</header>
+				<div className="Toolbar">
+					<button className="Button">State</button>
+					<button className="Button">Transition</button>
+					<div className="Divider" />
+					<button className="Button">Import</button>
+					<button className="Button">Export</button>
+					<div className="Divider" />
+					<button className="Button">Show hint</button>
+				</div>
 				<svg className="Canvas" />
 			</div>
 		)

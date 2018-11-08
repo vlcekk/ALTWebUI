@@ -1,20 +1,29 @@
 .App {
-	text-align: center;
+	display: flex;
 }
 
-.App-header {
-	background-color: #222;
-	height: 64px;
-	padding: 20px;
-	color: white;
-}
-
-.App-title {
-	font-size: 1.5em;
+.Toolbar {
+	display: flex;
+	flex-direction: column;
+	padding: 16px;
 }
 
 .Canvas {
-	height: 400px;
-	width: 800px;
+	flex-grow: 1;
+	height: 800px;
 	background-color: #eee;
+}
+
+.Divider {
+	margin-bottom: 32px;
+}
+
+.Button {
+	width: 96px;
+	height: 96px;
+	margin-bottom: 16px;
+}
+
+.Button:last-child {
+	margin-bottom: 0;
 }
