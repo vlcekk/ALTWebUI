@@ -24,6 +24,10 @@
 	margin-bottom: 16px;
 }
 
+.Button:disabled {
+	background-color: blue;
+}
+
 .Button:last-child {
 	margin-bottom: 0;
 }

@@ -1,12 +1,17 @@
 import * as React from 'react'
+import { useState } from 'react'
 import './App.css'
 
 import ElementButton from './ElementButton'
 
-class App extends React.Component {
-	public render() {
-		return (
-			<div className="App">
+export const SelectContext = React.createContext(null)
+
+function App() {
+	const [selected] = useState(null)
+
+	return (
+		<div className="App">
+			<SelectContext.Provider value={selected}>
 				<div className="Toolbar">
 					<ElementButton label="State" />
 					<ElementButton label="Transition" />
@@ -16,10 +21,10 @@ class App extends React.Component {
 					<div className="Divider" />
 					<button className="Button">Show hint</button>
 				</div>
-				<svg className="Canvas" />
-			</div>
-		)
-	}
+			</SelectContext.Provider>
+			<svg className="Canvas" />
+		</div>
+	)
 }
 
 export default App
