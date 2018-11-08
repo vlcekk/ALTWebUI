@@ -22,7 +22,9 @@ function App() {
 					<button className="Button">Show hint</button>
 				</div>
 			</SelectContext.Provider>
-			<svg className="Canvas" />
+			<svg className="Canvas">
+				<circle id="c" r={50} cy={100} cx={100} fill="red" />
+			</svg>
 		</div>
 	)
 }
