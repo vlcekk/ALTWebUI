@@ -1,13 +1,15 @@
 import * as React from 'react'
 import './App.css'
 
+import ElementButton from './ElementButton'
+
 class App extends React.Component {
 	public render() {
 		return (
 			<div className="App">
 				<div className="Toolbar">
-					<button className="Button">State</button>
-					<button className="Button">Transition</button>
+					<ElementButton label="State" />
+					<ElementButton label="Transition" />
 					<div className="Divider" />
 					<button className="Button">Import</button>
 					<button className="Button">Export</button>
