@@ -32,3 +32,7 @@
 .Button:last-child {
 	margin-bottom: 0;
 }
+
+.State:hover {
+	cursor: pointer;
+}
