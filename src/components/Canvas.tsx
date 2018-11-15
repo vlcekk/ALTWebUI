@@ -73,6 +73,10 @@ function Canvas() {
 		}
 	}
 
+	function handleWheel(e: React.WheelEvent<SVGSVGElement>) {
+		canvasContext.handleSetScale(e.deltaY / 1000)
+	}
+
 	return (
 		<svg
 			id={id}
@@ -81,17 +85,19 @@ function Canvas() {
 			onMouseDown={handleMouseDown}
 			onClick={handleClick}
 			onContextMenu={handleContextMenu}
+			onWheel={handleWheel}
 		>
-			{toolbarContext.stateSelected &&
-				isIn && (
-					<State
-						key="state"
-						id="state"
-						initialPosition={canvasContext.position}
-						initialStatus="initial"
-					/>
-				)}
+			{/* <g transform={canvasContext.scale}> */}
+			{toolbarContext.stateSelected && isIn && (
+				<State
+					key="state"
+					id="state"
+					initialPosition={canvasContext.position}
+					initialStatus="initial"
+				/>
+			)}
 			{states}
+			{/* </g> */}
 		</svg>
 	)
 }

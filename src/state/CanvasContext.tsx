@@ -11,6 +11,8 @@ interface ICanvasContext {
 	selectState: (id?: string) => void
 	position: Position
 	setPosition: React.Dispatch<React.SetStateAction<Position>>
+	scale: string
+	handleSetScale: (amount: number) => void
 }
 
 export const CanvasContext = createContext<ICanvasContext | null>(null)
@@ -22,6 +24,9 @@ interface Provider {
 export default function ContextProvider({ children }: Provider) {
 	const [states, setStates] = useState<string[]>([])
 	const [position, setPosition] = useState<Position>({ x: 0, y: 0 })
+	const [offsetX, setOffsetX] = useState(0)
+	const [offsetY, setOffsetY] = useState(0)
+	const [zoom, setZoom] = useState(1)
 
 	function handleSelectStates(id: string) {
 		if (states.includes(id)) {
@@ -33,11 +38,22 @@ export default function ContextProvider({ children }: Provider) {
 		}
 	}
 
+	function handleSetScale(amount: number) {
+		const newZoom = zoom + amount
+		setOffsetX((offsetX * newZoom) / zoom)
+		setOffsetY((offsetY * newZoom) / zoom)
+		setZoom(newZoom)
+	}
+
+	const scale = `translate(${offsetX}, ${offsetY}) scale(${zoom})`
+
 	const context: ICanvasContext = {
 		selectedStates: states,
 		selectState: handleSelectStates,
 		position,
-		setPosition
+		setPosition,
+		scale,
+		handleSetScale
 	}
 
 	return (
