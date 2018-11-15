@@ -1,8 +1,10 @@
 import * as React from 'react'
-import { useState, useContext, useEffect } from 'react'
+import { useContext } from 'react'
 
 import { Position } from './Canvas'
 import { CanvasContext } from '../state/CanvasContext'
+import useCursor from '../state/useCursor'
+import useDrag from '../state/useDrag'
 
 type Status = 'initial' | 'idle' | 'drag'
 
@@ -13,38 +15,25 @@ interface Props {
 }
 
 function State(props: Props) {
-	const { id, initialPosition, initialStatus } = props
+	const { id, initialStatus, initialPosition } = props
 	const context = useContext(CanvasContext)!
-	const [position, setPosition] = useState(initialPosition)
-	const [status, setStatus] = useState(initialStatus)
+	const [isDragging, setDragging] = useDrag()
+	const cursorPosition = useCursor(isDragging, initialPosition)
+	const selected = context.selectedStates.includes(id)
 
-	useEffect(
-		() => {
-			setPosition(initialPosition)
-		},
-		[initialPosition]
-	)
-
-	const selected = status !== 'initial' && context.selectedStates.includes(id)
+	let position = cursorPosition
+	if (initialStatus === 'initial') {
+		position = initialPosition
+	}
 
 	function handleClick() {
-		if (status === 'idle') {
-			context.selectState(id)
-		}
+		if (initialStatus === 'initial') return
+		context.selectState(id)
 	}
 
 	function handleMouseDown(e: React.MouseEvent<SVGCircleElement>) {
-		setStatus('drag')
-	}
-
-	function handleMouseUp(e: React.MouseEvent<SVGCircleElement>) {
-		setStatus('idle')
-	}
-
-	function handleMouseMove() {
-		if (status === 'drag') {
-			setPosition(context.position)
-		}
+		if (initialStatus === 'initial') return
+		setDragging(true)
 	}
 
 	return (
@@ -59,8 +48,6 @@ function State(props: Props) {
 			strokeWidth={4}
 			onClick={handleClick}
 			onMouseDown={handleMouseDown}
-			onMouseUp={handleMouseUp}
-			onMouseMove={handleMouseMove}
 		/>
 	)
 }

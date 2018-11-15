@@ -4,6 +4,7 @@ import * as uuid from 'uuid'
 
 import { CanvasContext } from '../state/CanvasContext'
 import { ToolbarContext } from '../state/ToolbarContext'
+import useCursor from '../state/useCursor'
 import State from './State'
 
 export interface Position {
@@ -27,6 +28,7 @@ function Canvas() {
 	const canvasContext = useContext(CanvasContext)!
 	const [isIn, setIsIn] = useState(false)
 	const [states, setStates] = useState<any[]>([])
+	const cursorPosition = useCursor(toolbarContext.stateSelected)
 
 	function handleMove(e: React.MouseEvent<SVGSVGElement>) {
 		const rect = e.currentTarget.getBoundingClientRect()
@@ -49,17 +51,13 @@ function Canvas() {
 
 	function handleClick(e: React.MouseEvent<SVGSVGElement>) {
 		if (toolbarContext.stateSelected) {
-			const rect = e.currentTarget.getBoundingClientRect()
 			const stateId = uuid.v4()
 			setStates([
 				...states,
 				<State
 					key={stateId}
 					id={stateId}
-					initialPosition={{
-						x: e.clientX - rect.left,
-						y: e.clientY - rect.top
-					}}
+					initialPosition={cursorPosition}
 					initialStatus="idle"
 				/>
 			])
