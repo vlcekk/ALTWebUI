@@ -2,6 +2,7 @@ import * as React from 'react'
 import { useContext } from 'react'
 
 import ElementButton from './ElementButton'
+import Input from './Input'
 
 import { ToolbarContext } from '../state/ToolbarContext'
 
@@ -15,6 +16,7 @@ function Toolbar() {
 
 	return (
 		<div className="Toolbar" onMouseDown={handleMouseDown}>
+			{context.stateSelected && <Input />}
 			<ElementButton
 				label="State"
 				selected={context.stateSelected}

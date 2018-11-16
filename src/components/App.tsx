@@ -11,8 +11,8 @@ function App() {
 	return (
 		<ToolbarProvider>
 			<div className="App">
-				<Toolbar />
 				<CanvasProvider>
+					<Toolbar />
 					<Canvas />
 				</CanvasProvider>
 			</div>

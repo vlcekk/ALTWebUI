@@ -58,8 +58,10 @@ function Canvas() {
 					key={stateId}
 					id={stateId}
 					initialPosition={cursorPosition}
+					name={canvasContext.text || 'State'}
 				/>
 			])
+			canvasContext.setText('')
 		}
 	}
 
@@ -91,6 +93,7 @@ function Canvas() {
 					id="state"
 					initialPosition={canvasContext.position}
 					variant="disabled"
+					name={canvasContext.text || 'State'}
 				/>
 			)}
 			{states}

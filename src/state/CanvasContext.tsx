@@ -13,12 +13,14 @@ interface ICanvasContext {
 	setPosition: React.Dispatch<React.SetStateAction<Position>>
 	scale: string
 	handleSetScale: (amount: number) => void
+	text: string
+	setText: React.Dispatch<React.SetStateAction<string>>
 }
 
 export const CanvasContext = createContext<ICanvasContext | null>(null)
 
 interface Provider {
-	children: JSX.Element
+	children: JSX.Element[] | JSX.Element
 }
 
 export default function ContextProvider({ children }: Provider) {
@@ -27,6 +29,7 @@ export default function ContextProvider({ children }: Provider) {
 	const [offsetX, setOffsetX] = useState(0)
 	const [offsetY, setOffsetY] = useState(0)
 	const [zoom, setZoom] = useState(1)
+	const [text, setText] = useState('')
 
 	function handleSelectStates(id: string) {
 		if (states.includes(id)) {
@@ -53,7 +56,9 @@ export default function ContextProvider({ children }: Provider) {
 		position,
 		setPosition,
 		scale,
-		handleSetScale
+		handleSetScale,
+		text,
+		setText
 	}
 
 	return (
