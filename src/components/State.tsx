@@ -21,7 +21,7 @@ function State(props: Props) {
 	const context = useContext(CanvasContext)!
 	const [isDragging, setDragging] = useDrag()
 	const cursorPosition = useCursor(isDragging, initialPosition)
-	const selected = context.selectedStates.includes(id)
+	const selected = context.selectedStates === id
 
 	let position = cursorPosition
 	if (variant === 'disabled') {
@@ -45,7 +45,7 @@ function State(props: Props) {
 	}
 
 	return (
-		<g>
+		<g id={id + 'g'}>
 			<rect
 				id={id}
 				className="State"

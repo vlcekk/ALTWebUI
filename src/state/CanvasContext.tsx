@@ -7,7 +7,7 @@ interface Position {
 }
 
 interface ICanvasContext {
-	selectedStates: string[]
+	selectedStates: string
 	selectState: (id?: string) => void
 	position: Position
 	setPosition: React.Dispatch<React.SetStateAction<Position>>
@@ -24,7 +24,7 @@ interface Provider {
 }
 
 export default function ContextProvider({ children }: Provider) {
-	const [states, setStates] = useState<string[]>([])
+	const [selectedState, setSelectedState] = useState<string>('')
 	const [position, setPosition] = useState<Position>({ x: 0, y: 0 })
 	const [offsetX, setOffsetX] = useState(0)
 	const [offsetY, setOffsetY] = useState(0)
@@ -32,30 +32,23 @@ export default function ContextProvider({ children }: Provider) {
 	const [text, setText] = useState('')
 
 	useEffect(() => {
+		if (!selectedState) return
+
 		const handleDelete = (e: KeyboardEvent) => {
-			console.log(e)
 			if (e.key !== 'Delete') return
 
-			states.forEach(s => {
-				const el = document.getElementById(s)!
-				el.parentNode!.removeChild(el)
-			})
+			const el = document.getElementById(selectedState + 'g')!
+			el.parentNode!.removeChild(el)
 		}
 
-		document.addEventListener('keypress', handleDelete)
+		document.addEventListener('keydown', handleDelete)
 		return () => {
-			document.removeEventListener('keypress', handleDelete)
+			document.removeEventListener('keydown', handleDelete)
 		}
 	})
 
 	function handleSelectStates(id: string) {
-		if (states.includes(id)) {
-			setStates(states.filter(s => s !== id))
-		} else if (states.length < 2) {
-			setStates([...states, id])
-		} else {
-			setStates([states.pop()!, id])
-		}
+		setSelectedState(selectedState === id ? '' : id)
 	}
 
 	function handleSetScale(amount: number) {
@@ -68,7 +61,7 @@ export default function ContextProvider({ children }: Provider) {
 	const scale = `translate(${offsetX}, ${offsetY}) scale(${zoom})`
 
 	const context: ICanvasContext = {
-		selectedStates: states,
+		selectedStates: selectedState,
 		selectState: handleSelectStates,
 		position,
 		setPosition,
