@@ -10,7 +10,6 @@ function ElementButton(props: Props) {
 	function handleClick(e: React.MouseEvent<HTMLButtonElement>) {
 		e.stopPropagation()
 		props.onClick()
-		console.log(props.label + ' click')
 	}
 
 	function handleMouseDown(e: React.MouseEvent<HTMLButtonElement>) {

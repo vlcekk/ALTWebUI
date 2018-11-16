@@ -58,7 +58,6 @@ function Canvas() {
 					key={stateId}
 					id={stateId}
 					initialPosition={cursorPosition}
-					initialStatus="idle"
 				/>
 			])
 		}
@@ -91,7 +90,7 @@ function Canvas() {
 					key="state"
 					id="state"
 					initialPosition={canvasContext.position}
-					initialStatus="initial"
+					variant="disabled"
 				/>
 			)}
 			{states}

@@ -6,49 +6,65 @@ import { CanvasContext } from '../state/CanvasContext'
 import useCursor from '../state/useCursor'
 import useDrag from '../state/useDrag'
 
-type Status = 'initial' | 'idle' | 'drag'
+// type Status = 'placed' | 'selected' | 'created'
+type Variant = 'default' | 'disabled'
 
 interface Props {
 	id: string
 	initialPosition: Position
-	initialStatus: Status
+	name?: string
+	variant?: Variant
 }
 
 function State(props: Props) {
-	const { id, initialStatus, initialPosition } = props
+	const { id, initialPosition, name, variant } = props
 	const context = useContext(CanvasContext)!
 	const [isDragging, setDragging] = useDrag()
 	const cursorPosition = useCursor(isDragging, initialPosition)
 	const selected = context.selectedStates.includes(id)
 
 	let position = cursorPosition
-	if (initialStatus === 'initial') {
+	if (variant === 'disabled') {
 		position = initialPosition
 	}
 
 	function handleClick() {
-		if (initialStatus === 'initial') return
+		if (variant === 'disabled') return
 		context.selectState(id)
 	}
 
-	function handleMouseDown(e: React.MouseEvent<SVGCircleElement>) {
-		if (initialStatus === 'initial') return
+	function handleMouseDown(e: React.MouseEvent<SVGRectElement>) {
+		if (variant === 'disabled') return
 		setDragging(true)
 	}
 
 	return (
-		<circle
-			id={id}
-			className="State"
-			r={50}
-			cx={position.x}
-			cy={position.y}
-			fill="red"
-			stroke={selected ? 'yellow' : ''}
-			strokeWidth={4}
-			onClick={handleClick}
-			onMouseDown={handleMouseDown}
-		/>
+		<g>
+			<rect
+				id={id}
+				className="State"
+				width={100}
+				height={100}
+				x={position.x}
+				y={position.y}
+				rx={10}
+				ry={10}
+				fill="white"
+				stroke={selected ? 'blue' : '#aaa'}
+				strokeWidth={2}
+				onClick={handleClick}
+				onMouseDown={handleMouseDown}
+			/>
+			<text
+				fill="black"
+				fontFamily="Roboto"
+				x={position.x + 8}
+				y={position.y + 24}
+				fontSize={20}
+			>
+				{name}
+			</text>
+		</g>
 	)
 }
 
