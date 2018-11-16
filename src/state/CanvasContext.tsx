@@ -34,21 +34,34 @@ export default function ContextProvider({ children }: Provider) {
 	useEffect(() => {
 		if (!selectedState) return
 
-		const handleDelete = (e: KeyboardEvent) => {
-			if (e.key !== 'Delete') return
-
-			const el = document.getElementById(selectedState + 'g')!
-			el.parentNode!.removeChild(el)
+		const handleKey = (e: KeyboardEvent) => {
+			if (e.key === 'Delete') {
+				const el = document.getElementById(selectedState + 'g')!
+				el.parentNode!.removeChild(el)
+			} else if (e.key === 'Escape') {
+				handleSelectStates('')
+			}
 		}
 
-		document.addEventListener('keydown', handleDelete)
+		document.addEventListener('keydown', handleKey)
 		return () => {
-			document.removeEventListener('keydown', handleDelete)
+			document.removeEventListener('keydown', handleKey)
 		}
 	})
 
 	function handleSelectStates(id: string) {
-		setSelectedState(selectedState === id ? '' : id)
+		if (selectedState === id) {
+			setSelectedState('')
+			setText('')
+		} else {
+			setSelectedState(id)
+			const el = document.getElementById(id + 'text')
+			if (el) {
+				setText(el.innerHTML)
+			} else {
+				setText('')
+			}
+		}
 	}
 
 	function handleSetScale(amount: number) {

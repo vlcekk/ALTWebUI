@@ -8,6 +8,11 @@ function Input() {
 
 	function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
 		context.setText(e.currentTarget.value)
+
+		if (context.selectedStates) {
+			const el = document.getElementById(context.selectedStates + 'text')
+			el!.innerHTML = e.currentTarget.value
+		}
 	}
 
 	function handleClick(e: React.MouseEvent<HTMLInputElement>) {
