@@ -38,12 +38,18 @@ function State(props: Props) {
 		setDragging(true)
 	}
 
+	let width = 100
+	const ell = document.getElementById(id + 'text')
+	if (ell) {
+		width = ell.getBoundingClientRect().width + 20
+	}
+
 	return (
 		<g>
 			<rect
 				id={id}
 				className="State"
-				width={100}
+				width={width}
 				height={100}
 				x={position.x}
 				y={position.y}
@@ -56,6 +62,7 @@ function State(props: Props) {
 				onMouseDown={handleMouseDown}
 			/>
 			<text
+				id={id + 'text'}
 				fill="black"
 				fontFamily="Roboto"
 				x={position.x + 8}

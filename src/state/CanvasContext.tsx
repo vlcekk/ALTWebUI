@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { createContext, useState } from 'react'
+import { createContext, useState, useEffect } from 'react'
 
 interface Position {
 	x: number
@@ -30,6 +30,23 @@ export default function ContextProvider({ children }: Provider) {
 	const [offsetY, setOffsetY] = useState(0)
 	const [zoom, setZoom] = useState(1)
 	const [text, setText] = useState('')
+
+	useEffect(() => {
+		const handleDelete = (e: KeyboardEvent) => {
+			console.log(e)
+			if (e.key !== 'Delete') return
+
+			states.forEach(s => {
+				const el = document.getElementById(s)!
+				el.parentNode!.removeChild(el)
+			})
+		}
+
+		document.addEventListener('keypress', handleDelete)
+		return () => {
+			document.removeEventListener('keypress', handleDelete)
+		}
+	})
 
 	function handleSelectStates(id: string) {
 		if (states.includes(id)) {
