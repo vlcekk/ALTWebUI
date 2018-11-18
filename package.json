@@ -2,6 +2,7 @@
 	"name": "statemaker",
 	"version": "0.1.0",
 	"private": true,
+	"homepage" : "https://portgass.gitlab.io/statemaker",
 	"dependencies": {
 		"react": "^16.7.0-alpha.0",
 		"react-dom": "^16.7.0-alpha.0",
