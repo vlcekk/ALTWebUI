@@ -1,16 +1,15 @@
 import * as React from 'react'
-import { useContext } from 'react'
 
-import { CanvasContext } from '../state/CanvasContext'
+import useCanvas from '../hooks/useCanvas'
 
 function Input() {
-	const context = useContext(CanvasContext)!
+	const [state, dispatch] = useCanvas()
 
 	function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
-		context.setText(e.currentTarget.value)
+		dispatch({ type: 'setInput', value: e.currentTarget.value })
 
-		if (context.selectedStates) {
-			const el = document.getElementById(context.selectedStates + 'text')
+		if (state.selectedState) {
+			const el = document.getElementById(state.selectedState + 'text')
 			el!.innerHTML = e.currentTarget.value
 		}
 	}
@@ -24,7 +23,7 @@ function Input() {
 			<input
 				type="text"
 				onChange={handleChange}
-				value={context.text}
+				value={state.input}
 				onMouseDown={handleClick}
 				placeholder="State name..."
 			/>

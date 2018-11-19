@@ -1,10 +1,9 @@
 import * as React from 'react'
-import { useContext } from 'react'
 
 import { Position } from './Canvas'
-import { CanvasContext } from '../state/CanvasContext'
-import useCursor from '../state/useCursor'
-import useDrag from '../state/useDrag'
+import useCanvas from '../hooks/useCanvas'
+import useCursor from '../hooks/useCursor'
+import useDrag from '../hooks/useDrag'
 
 // type Status = 'placed' | 'selected' | 'created'
 type Variant = 'default' | 'disabled'
@@ -18,10 +17,10 @@ interface Props {
 
 function State(props: Props) {
 	const { id, initialPosition, name, variant } = props
-	const context = useContext(CanvasContext)!
+	const [state, dispatch] = useCanvas()
 	const [isDragging, setDragging] = useDrag()
 	const cursorPosition = useCursor(isDragging, initialPosition)
-	const selected = context.selectedStates === id
+	const selected = state.selectedState === id
 
 	let position = cursorPosition
 	if (variant === 'disabled') {
@@ -30,7 +29,7 @@ function State(props: Props) {
 
 	function handleClick() {
 		if (variant === 'disabled') return
-		context.selectState(id)
+		dispatch({ type: 'selectState', id })
 	}
 
 	function handleMouseDown(e: React.MouseEvent<SVGRectElement>) {

@@ -4,8 +4,8 @@ import './App.css'
 import Canvas from './Canvas'
 import Toolbar from './Toolbar'
 
-import CanvasProvider from '../state/CanvasContext'
-import ToolbarProvider from '../state/ToolbarContext'
+import { Provider as CanvasProvider } from '../hooks/useCanvas'
+import ToolbarProvider from '../hooks/ToolbarContext'
 
 function App() {
 	return (

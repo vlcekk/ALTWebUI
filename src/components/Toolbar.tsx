@@ -4,12 +4,12 @@ import { useContext } from 'react'
 import ElementButton from './ElementButton'
 import Input from './Input'
 
-import { CanvasContext } from '../state/CanvasContext'
-import { ToolbarContext } from '../state/ToolbarContext'
+import useCanvas from '../hooks/useCanvas'
+import { ToolbarContext } from '../hooks/ToolbarContext'
 
 function Toolbar() {
 	const context = useContext(ToolbarContext)!
-	const canvasContext = useContext(CanvasContext)!
+	const [state] = useCanvas()
 
 	function handleMouseDown(e: React.MouseEvent<HTMLDivElement>) {
 		context.handleStateSelectedToggle(false)
@@ -18,9 +18,7 @@ function Toolbar() {
 
 	return (
 		<div className="Toolbar" onMouseDown={handleMouseDown}>
-			{(context.stateSelected || canvasContext.selectedStates) && (
-				<Input />
-			)}
+			{(context.stateSelected || state.selectedState) && <Input />}
 			<ElementButton
 				label="State"
 				selected={context.stateSelected}

@@ -2,9 +2,9 @@ import * as React from 'react'
 import { useState, useContext } from 'react'
 import * as uuid from 'uuid'
 
-import { CanvasContext } from '../state/CanvasContext'
-import { ToolbarContext } from '../state/ToolbarContext'
-import useCursor from '../state/useCursor'
+import useCanvas from '../hooks/useCanvas'
+import { ToolbarContext } from '../hooks/ToolbarContext'
+import useCursor from '../hooks/useCursor'
 import State from './State'
 
 export interface Position {
@@ -25,10 +25,14 @@ function isInRect(position: Position, rect: ClientRect | DOMRect) {
 
 function Canvas() {
 	const toolbarContext = useContext(ToolbarContext)!
-	const canvasContext = useContext(CanvasContext)!
-	const [isIn, setIsIn] = useState(false)
+	const [state, dispatch] = useCanvas()
 	const [states, setStates] = useState<any[]>([])
 	const cursorPosition = useCursor(toolbarContext.stateSelected)
+	const [isIn, setIsIn] = useState(false)
+	const [currentPosition, setCurrentPosition] = useState<Position>({
+		x: 0,
+		y: 0
+	})
 
 	function handleMove(e: React.MouseEvent<SVGSVGElement>) {
 		const rect = e.currentTarget.getBoundingClientRect()
@@ -39,10 +43,7 @@ function Canvas() {
 
 		setIsIn(isInRect(position, rect))
 
-		canvasContext.setPosition({
-			x: position.x - rect.left,
-			y: position.y - rect.top
-		})
+		setCurrentPosition(cursorPosition)
 	}
 
 	function handleMouseDown(e: React.MouseEvent<SVGSVGElement>) {
@@ -58,10 +59,10 @@ function Canvas() {
 					key={stateId}
 					id={stateId}
 					initialPosition={cursorPosition}
-					name={canvasContext.text || 'State'}
+					name={state.input || 'State'}
 				/>
 			])
-			canvasContext.setText('')
+			dispatch({ type: 'setInput', value: '' })
 		}
 	}
 
@@ -73,15 +74,15 @@ function Canvas() {
 	}
 
 	function handleWheel(e: React.WheelEvent<SVGSVGElement>) {
-		canvasContext.handleSetScale(e.deltaY / 1000)
+		// canvasContext.handleSetScale(e.deltaY / 1000)
 	}
 
 	return (
 		<svg
 			id={id}
 			className="Canvas"
-			onMouseMove={handleMove}
 			onMouseDown={handleMouseDown}
+			onMouseMove={handleMove}
 			onClick={handleClick}
 			onContextMenu={handleContextMenu}
 			onWheel={handleWheel}
@@ -91,9 +92,9 @@ function Canvas() {
 				<State
 					key="state"
 					id="state"
-					initialPosition={canvasContext.position}
+					initialPosition={currentPosition}
 					variant="disabled"
-					name={canvasContext.text || 'State'}
+					name={state.input || 'State'}
 				/>
 			)}
 			{states}
