@@ -44,6 +44,13 @@ export const initialState: State = {
 	buildTransition: false
 }
 
+function deselectElements(): Partial<State> {
+	return {
+		selectedState: '',
+		selectedTransition: ''
+	}
+}
+
 function handleSelectState(state: State, action: SelectStateAction) {
 	const id = action.id
 	if (state.selectedState === id) {
@@ -67,13 +74,29 @@ function handleSelectState(state: State, action: SelectStateAction) {
 export function reducer(state: State, action: Action) {
 	switch (action.type) {
 		case 'toggleBuildState':
-			return { ...state, buildState: !state.buildState }
+			return {
+				...state,
+				buildState: !state.buildState,
+				...deselectElements()
+			}
 		case 'toggleBuildTransition':
-			return { ...state, buildTransition: !state.buildTransition }
+			return {
+				...state,
+				buildTransition: !state.buildTransition,
+				...deselectElements()
+			}
 		case 'setBuildState':
-			return { ...state, buildState: action.value }
+			return {
+				...state,
+				buildState: action.value,
+				...deselectElements()
+			}
 		case 'setBuildTransition':
-			return { ...state, buildTransition: action.value }
+			return {
+				...state,
+				buildTransition: action.value,
+				...deselectElements()
+			}
 		case 'selectState':
 			return handleSelectState(state, action)
 		case 'selectTransition':
