@@ -1,9 +1,8 @@
 import * as React from 'react'
-import { useState, useContext } from 'react'
+import { useState } from 'react'
 import * as uuid from 'uuid'
 
 import useCanvas from '../hooks/useCanvas'
-import { ToolbarContext } from '../hooks/ToolbarContext'
 import useCursor from '../hooks/useCursor'
 import State from './State'
 
@@ -24,10 +23,9 @@ function isInRect(position: Position, rect: ClientRect | DOMRect) {
 }
 
 function Canvas() {
-	const toolbarContext = useContext(ToolbarContext)!
 	const [state, dispatch] = useCanvas()
 	const [states, setStates] = useState<any[]>([])
-	const cursorPosition = useCursor(toolbarContext.stateSelected)
+	const cursorPosition = useCursor(state.buildState)
 	const [isIn, setIsIn] = useState(false)
 	const [currentPosition, setCurrentPosition] = useState<Position>({
 		x: 0,
@@ -51,7 +49,7 @@ function Canvas() {
 	}
 
 	function handleClick(e: React.MouseEvent<SVGSVGElement>) {
-		if (toolbarContext.stateSelected) {
+		if (state.buildState) {
 			const stateId = uuid.v4()
 			setStates([
 				...states,
@@ -68,8 +66,8 @@ function Canvas() {
 
 	function handleContextMenu(e: React.MouseEvent<SVGSVGElement>) {
 		e.preventDefault()
-		if (toolbarContext.stateSelected) {
-			toolbarContext.handleStateSelectedToggle(false)
+		if (state.buildState) {
+			dispatch({ type: 'setBuildState', value: false })
 		}
 	}
 
@@ -88,7 +86,7 @@ function Canvas() {
 			onWheel={handleWheel}
 		>
 			{/* <g transform={canvasContext.scale}> */}
-			{toolbarContext.stateSelected && isIn && (
+			{state.buildState && isIn && (
 				<State
 					key="state"
 					id="state"

@@ -10,6 +10,14 @@ export type Action =
 	| {
 			type: 'toggleBuildTransition'
 	  }
+	| {
+			type: 'setBuildState'
+			value: boolean
+	  }
+	| {
+			type: 'setBuildTransition'
+			value: boolean
+	  }
 	| SelectStateAction
 	| {
 			type: 'selectTransition'
@@ -62,6 +70,10 @@ export function reducer(state: State, action: Action) {
 			return { ...state, buildState: !state.buildState }
 		case 'toggleBuildTransition':
 			return { ...state, buildTransition: !state.buildTransition }
+		case 'setBuildState':
+			return { ...state, buildState: action.value }
+		case 'setBuildTransition':
+			return { ...state, buildTransition: action.value }
 		case 'selectState':
 			return handleSelectState(state, action)
 		case 'selectTransition':

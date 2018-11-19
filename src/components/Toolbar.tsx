@@ -1,33 +1,38 @@
 import * as React from 'react'
-import { useContext } from 'react'
 
 import ElementButton from './ElementButton'
 import Input from './Input'
 
 import useCanvas from '../hooks/useCanvas'
-import { ToolbarContext } from '../hooks/ToolbarContext'
 
 function Toolbar() {
-	const context = useContext(ToolbarContext)!
-	const [state] = useCanvas()
+	const [state, dispatch] = useCanvas()
 
 	function handleMouseDown(e: React.MouseEvent<HTMLDivElement>) {
-		context.handleStateSelectedToggle(false)
-		context.handleTransitionSelectedToggle(false)
+		dispatch({ type: 'setBuildState', value: false })
+		dispatch({ type: 'setBuildTransition', value: false })
+	}
+
+	function handleToggleState() {
+		dispatch({ type: 'toggleBuildState' })
+	}
+
+	function handleToggleTrainsition() {
+		dispatch({ type: 'toggleBuildTransition' })
 	}
 
 	return (
 		<div className="Toolbar" onMouseDown={handleMouseDown}>
-			{(context.stateSelected || state.selectedState) && <Input />}
+			{(state.buildState || state.selectedState) && <Input />}
 			<ElementButton
 				label="State"
-				selected={context.stateSelected}
-				onClick={context.handleStateSelectedToggle}
+				selected={state.buildState}
+				onClick={handleToggleState}
 			/>
 			<ElementButton
 				label="Transition"
-				selected={context.transitionSelected}
-				onClick={context.handleTransitionSelectedToggle}
+				selected={state.buildTransition}
+				onClick={handleToggleTrainsition}
 			/>
 			<div className="Divider" />
 			<button className="Button">Import</button>
