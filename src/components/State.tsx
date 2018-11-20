@@ -21,6 +21,7 @@ function State(props: Props) {
 	const [isDragging, setDragging] = useDrag()
 	const cursorPosition = useCursor(isDragging, initialPosition)
 	const selected = state.selectedState === id
+	const selectedAsTransition = state.buildTransitionStates.includes(id)
 
 	let position = cursorPosition
 	if (variant === 'disabled') {
@@ -29,7 +30,11 @@ function State(props: Props) {
 
 	function handleClick() {
 		if (variant === 'disabled') return
-		dispatch({ type: 'selectState', id })
+		if (state.buildTransition) {
+			dispatch({ type: 'setBuildTransitionState', id })
+		} else {
+			dispatch({ type: 'selectState', id })
+		}
 	}
 
 	function handleMouseDown(e: React.MouseEvent<SVGRectElement>) {
@@ -55,7 +60,9 @@ function State(props: Props) {
 				rx={10}
 				ry={10}
 				fill="white"
-				stroke={selected ? 'blue' : '#aaa'}
+				stroke={
+					selected ? 'blue' : selectedAsTransition ? 'green' : '#aaa'
+				}
 				strokeWidth={2}
 				onClick={handleClick}
 				onMouseDown={handleMouseDown}

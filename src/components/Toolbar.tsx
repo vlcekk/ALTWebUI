@@ -23,7 +23,7 @@ function Toolbar() {
 
 	return (
 		<div className="Toolbar" onMouseDown={handleMouseDown}>
-			{(state.buildState || state.selectedState) && <Input />}
+			<Input />
 			<ElementButton
 				label="State"
 				selected={state.buildState}

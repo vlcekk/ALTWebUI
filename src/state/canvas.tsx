@@ -3,6 +3,11 @@ interface SelectStateAction {
 	id: string
 }
 
+interface SetBuildTransitionAction {
+	type: 'setBuildTransitionState'
+	id: string
+}
+
 export type Action =
 	| {
 			type: 'toggleBuildState'
@@ -18,6 +23,7 @@ export type Action =
 			type: 'setBuildTransition'
 			value: boolean
 	  }
+	| SetBuildTransitionAction
 	| SelectStateAction
 	| {
 			type: 'selectTransition'
@@ -34,6 +40,7 @@ export interface State {
 	selectedTransition: string
 	buildState: boolean
 	buildTransition: boolean
+	buildTransitionStates: string[]
 }
 
 export const initialState: State = {
@@ -41,13 +48,41 @@ export const initialState: State = {
 	selectedState: '',
 	selectedTransition: '',
 	buildState: false,
-	buildTransition: false
+	buildTransition: false,
+	buildTransitionStates: []
 }
 
 function deselectElements(): Partial<State> {
 	return {
 		selectedState: '',
-		selectedTransition: ''
+		selectedTransition: '',
+		buildTransitionStates: []
+	}
+}
+
+function handleSetBuildTransitionState(
+	state: State,
+	action: SetBuildTransitionAction
+): State {
+	const { id } = action
+
+	if (state.buildTransitionStates.includes(id)) {
+		return {
+			...state,
+			buildTransitionStates: state.buildTransitionStates.filter(
+				s => s !== id
+			)
+		}
+	} else if (state.buildTransitionStates.length >= 2) {
+		return {
+			...state,
+			buildTransitionStates: [state.buildTransitionStates.pop()!, id]
+		}
+	} else {
+		return {
+			...state,
+			buildTransitionStates: [...state.buildTransitionStates, id]
+		}
 	}
 }
 
@@ -101,6 +136,8 @@ export function reducer(state: State, action: Action) {
 				buildTransition: action.value,
 				...deselectElements()
 			}
+		case 'setBuildTransitionState':
+			return handleSetBuildTransitionState(state, action)
 		case 'selectState':
 			return handleSelectState(state, action)
 		case 'selectTransition':

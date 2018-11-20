@@ -54,6 +54,11 @@
 	padding: 0;
 	font-family: 'Roboto';
 	font-size: 18px;
+	margin-right: 16px;
+}
+
+.Input input:last-child {
+	margin-right: 0;
 }
 
 .Input button {

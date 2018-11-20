@@ -5,6 +5,7 @@ import * as uuid from 'uuid'
 import useCanvas from '../hooks/useCanvas'
 import useCursor from '../hooks/useCursor'
 import State from './State'
+import Transition from './Transition'
 
 export interface Position {
 	x: number
@@ -68,12 +69,22 @@ function Canvas() {
 		e.preventDefault()
 		if (state.buildState) {
 			dispatch({ type: 'setBuildState', value: false })
+		} else if (state.buildTransition) {
+			dispatch({ type: 'setBuildTransition', value: false })
 		}
 	}
 
 	function handleWheel(e: React.WheelEvent<SVGSVGElement>) {
 		// canvasContext.handleSetScale(e.deltaY / 1000)
 	}
+
+	const el1 = document.getElementById(
+		state.buildTransitionStates[0]
+	) as SVGRectElement | null
+
+	const el2 = document.getElementById(
+		state.buildTransitionStates[1]
+	) as SVGRectElement | null
 
 	return (
 		<svg
@@ -86,6 +97,21 @@ function Canvas() {
 			onWheel={handleWheel}
 		>
 			{/* <g transform={canvasContext.scale}> */}
+			{state.buildTransition && state.buildTransitionStates.length === 2 && (
+				<Transition
+					id="transition"
+					startPosition={{
+						x: el1!.x.baseVal.value,
+						y: el1!.y.baseVal.value
+					}}
+					endPosition={{
+						x: el2!.x.baseVal.value,
+						y: el2!.y.baseVal.value
+					}}
+					variant="disabled"
+					name={state.input || 'Transition'}
+				/>
+			)}
 			{state.buildState && isIn && (
 				<State
 					key="state"

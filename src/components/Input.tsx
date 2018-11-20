@@ -5,6 +5,10 @@ import useCanvas from '../hooks/useCanvas'
 function Input() {
 	const [state, dispatch] = useCanvas()
 
+	if (!state.buildState && !state.buildTransition && !state.selectedState) {
+		return null
+	}
+
 	function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
 		dispatch({ type: 'setInput', value: e.currentTarget.value })
 
@@ -18,6 +22,15 @@ function Input() {
 		e.stopPropagation()
 	}
 
+	function handleButtonClick(e: React.MouseEvent<HTMLButtonElement>) {
+		e.stopPropagation()
+	}
+
+	let placeholder = 'State name...'
+	if (state.buildTransition) {
+		placeholder = 'Transition name...'
+	}
+
 	return (
 		<div className="Input">
 			<input
@@ -25,8 +38,11 @@ function Input() {
 				onChange={handleChange}
 				value={state.input}
 				onMouseDown={handleClick}
-				placeholder="State name..."
+				placeholder={placeholder}
 			/>
+			{state.buildTransition && (
+				<button onClick={handleButtonClick}>Confirm</button>
+			)}
 		</div>
 	)
 }
