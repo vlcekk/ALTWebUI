@@ -1,38 +1,63 @@
-interface SelectStateAction {
-	type: 'selectState'
+interface Action<T> {
+	type: T
+}
+
+export interface Position {
+	x: number
+	y: number
+}
+
+interface SetBuildStateAction extends Action<'setBuildState'> {
+	value: boolean
+}
+
+interface SetBuildTransitionAction extends Action<'setBuildTransition'> {
+	value: boolean
+}
+
+interface SetBuildTransitionStateAction
+	extends Action<'setBuildTransitionState'> {
 	id: string
 }
 
-interface SetBuildTransitionAction {
-	type: 'setBuildTransitionState'
+interface SelectStateAction extends Action<'selectState'> {
 	id: string
 }
 
-export type Action =
-	| {
-			type: 'toggleBuildState'
-	  }
-	| {
-			type: 'toggleBuildTransition'
-	  }
-	| {
-			type: 'setBuildState'
-			value: boolean
-	  }
-	| {
-			type: 'setBuildTransition'
-			value: boolean
-	  }
+interface SelectTransitionAction extends Action<'selectTransition'> {
+	id: string
+}
+
+interface SetInputAction extends Action<'setInput'> {
+	value: string
+}
+
+interface AddTransitionAction extends Action<'addTransition'> {
+	transition: ITransition
+}
+
+interface RemoveTransitionAction extends Action<'removeTransition'> {
+	id: string
+}
+
+interface ITransition {
+	id: string
+	name: string
+	startPosition: Position
+	endPosition: Position
+}
+
+export type CanvasAction =
+	| Action<'toggleBuildState'>
+	| Action<'toggleBuildTransition'>
+	| SetBuildStateAction
 	| SetBuildTransitionAction
+	| SetBuildTransitionStateAction
 	| SelectStateAction
-	| {
-			type: 'selectTransition'
-			id: string
-	  }
-	| {
-			type: 'setInput'
-			value: string
-	  }
+	| SelectTransitionAction
+	| SetInputAction
+	| AddTransitionAction
+	| RemoveTransitionAction
 
 export interface State {
 	input: string
@@ -41,6 +66,7 @@ export interface State {
 	buildState: boolean
 	buildTransition: boolean
 	buildTransitionStates: string[]
+	transitions: { [key: string]: ITransition }
 }
 
 export const initialState: State = {
@@ -49,20 +75,23 @@ export const initialState: State = {
 	selectedTransition: '',
 	buildState: false,
 	buildTransition: false,
-	buildTransitionStates: []
+	buildTransitionStates: [],
+	transitions: {}
 }
 
 function deselectElements(): Partial<State> {
 	return {
 		selectedState: '',
 		selectedTransition: '',
+		buildState: false,
+		buildTransition: false,
 		buildTransitionStates: []
 	}
 }
 
 function handleSetBuildTransitionState(
 	state: State,
-	action: SetBuildTransitionAction
+	action: SetBuildTransitionStateAction
 ): State {
 	const { id } = action
 
@@ -110,31 +139,31 @@ function handleSelectState(state: State, action: SelectStateAction) {
 	}
 }
 
-export function reducer(state: State, action: Action) {
+export function reducer(state: State, action: CanvasAction): State {
 	switch (action.type) {
 		case 'toggleBuildState':
 			return {
 				...state,
-				buildState: !state.buildState,
-				...deselectElements()
+				...deselectElements(),
+				buildState: !state.buildState
 			}
 		case 'toggleBuildTransition':
 			return {
 				...state,
-				buildTransition: !state.buildTransition,
-				...deselectElements()
+				...deselectElements(),
+				buildTransition: !state.buildTransition
 			}
 		case 'setBuildState':
 			return {
 				...state,
-				buildState: action.value,
-				...deselectElements()
+				...deselectElements(),
+				buildState: action.value
 			}
 		case 'setBuildTransition':
 			return {
 				...state,
-				buildTransition: action.value,
-				...deselectElements()
+				...deselectElements(),
+				buildTransition: action.value
 			}
 		case 'setBuildTransitionState':
 			return handleSetBuildTransitionState(state, action)
@@ -150,6 +179,21 @@ export function reducer(state: State, action: Action) {
 			return {
 				...state,
 				input: action.value
+			}
+		case 'addTransition':
+			return {
+				...state,
+				...deselectElements(),
+				transitions: {
+					...state.transitions,
+					[action.transition.id]: action.transition
+				}
+			}
+		case 'removeTransition':
+			const { [action.id]: value, ...transitions } = state.transitions
+			return {
+				...state,
+				transitions
 			}
 		default:
 			return state

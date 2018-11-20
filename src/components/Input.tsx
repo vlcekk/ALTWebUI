@@ -1,4 +1,5 @@
 import * as React from 'react'
+import * as uuid from 'uuid'
 
 import useCanvas from '../hooks/useCanvas'
 
@@ -22,8 +23,37 @@ function Input() {
 		e.stopPropagation()
 	}
 
+	function handleButtonDown(e: React.MouseEvent<HTMLButtonElement>) {
+		e.stopPropagation()
+	}
+
 	function handleButtonClick(e: React.MouseEvent<HTMLButtonElement>) {
 		e.stopPropagation()
+
+		const el1 = document.getElementById(
+			state.buildTransitionStates[0]
+		) as SVGRectElement | null
+
+		const el2 = document.getElementById(
+			state.buildTransitionStates[1]
+		) as SVGRectElement | null
+
+		const id = uuid.v4()
+		dispatch({
+			type: 'addTransition',
+			transition: {
+				id,
+				name: state.input || 'Transition',
+				startPosition: {
+					x: el1!.x.baseVal.value,
+					y: el1!.y.baseVal.value
+				},
+				endPosition: {
+					x: el2!.x.baseVal.value,
+					y: el2!.y.baseVal.value
+				}
+			}
+		})
 	}
 
 	let placeholder = 'State name...'
@@ -41,7 +71,12 @@ function Input() {
 				placeholder={placeholder}
 			/>
 			{state.buildTransition && (
-				<button onClick={handleButtonClick}>Confirm</button>
+				<button
+					onClick={handleButtonClick}
+					onMouseDown={handleButtonDown}
+				>
+					Confirm
+				</button>
 			)}
 		</div>
 	)

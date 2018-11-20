@@ -112,6 +112,15 @@ function Canvas() {
 					name={state.input || 'Transition'}
 				/>
 			)}
+			{Object.values(state.transitions).map(t => (
+				<Transition
+					key={t.id}
+					id={t.id}
+					name={t.name}
+					startPosition={t.startPosition}
+					endPosition={t.endPosition}
+				/>
+			))}
 			{state.buildState && isIn && (
 				<State
 					key="state"

@@ -1,14 +1,14 @@
 import * as React from 'react'
 const { createContext, useContext, useReducer, useEffect } = React
 
-import { Action, initialState, reducer, State } from '../state/canvas'
+import { CanvasAction, initialState, reducer, State } from '../state/canvas'
 
 const context = createContext([
 	initialState,
 	() => {
 		return
 	}
-] as [State, React.Dispatch<Action>])
+] as [State, React.Dispatch<CanvasAction>])
 
 export const Provider: React.ComponentType = ({ children }) => {
 	const [state, dispatch] = useReducer(reducer, initialState)
