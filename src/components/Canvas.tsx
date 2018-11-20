@@ -24,7 +24,7 @@ function isInRect(position: Position, rect: ClientRect | DOMRect) {
 
 function Canvas() {
 	const [state, dispatch] = useCanvas()
-	const [states, setStates] = useState<any[]>([])
+	const [states, setStates] = useState<JSX.Element[]>([])
 	const cursorPosition = useCursor(state.buildState)
 	const [isIn, setIsIn] = useState(false)
 	const [currentPosition, setCurrentPosition] = useState<Position>({

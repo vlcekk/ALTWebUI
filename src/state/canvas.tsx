@@ -52,6 +52,10 @@ function deselectElements(): Partial<State> {
 }
 
 function handleSelectState(state: State, action: SelectStateAction) {
+	if (state.buildState || state.buildTransition) {
+		return state
+	}
+
 	const id = action.id
 	if (state.selectedState === id) {
 		return {
