@@ -16,9 +16,11 @@ function ElementButton(props: Props) {
 		e.stopPropagation()
 	}
 
+	const selectedClassName = props.selected ? ' Button-selected' : ''
+
 	return (
 		<button
-			className="Button"
+			className={'Button' + selectedClassName}
 			onClick={handleClick}
 			onMouseDown={handleMouseDown}
 		>

@@ -29,8 +29,8 @@
 	font-size: 18px;
 }
 
-.Button:disabled {
-	background-color: blue;
+.Button-selected {
+	border-color: blue;
 }
 
 .Button:last-child {
