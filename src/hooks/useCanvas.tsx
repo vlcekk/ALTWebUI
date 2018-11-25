@@ -14,14 +14,34 @@ export const Provider: React.ComponentType = ({ children }) => {
 	const [state, dispatch] = useReducer(reducer, initialState)
 
 	useEffect(() => {
-		if (!state.selectedState) return
-
 		const handleKey = (e: KeyboardEvent) => {
 			if (e.key === 'Delete') {
-				const el = document.getElementById(state.selectedState + 'g')!
-				el.parentNode!.removeChild(el)
+				if (state.selectedState) {
+					const selected = state.selectedState
+					dispatch({ type: 'selectState', id: '' })
+					dispatch({ type: 'removeState', id: selected })
+				} else if (state.selectedTransition) {
+					const selected = state.selectedTransition
+					dispatch({ type: 'selectTransition', id: '' })
+					dispatch({
+						type: 'removeTransition',
+						id: selected
+					})
+				}
 			} else if (e.key === 'Escape') {
 				dispatch({ type: 'selectState', id: '' })
+				dispatch({ type: 'selectTransition', id: '' })
+			} else if (e.key === 'Enter') {
+				if (
+					state.buildTransition &&
+					state.buildTransitionStates.length === 2
+				) {
+					dispatch({ type: 'buildTransition' })
+				}
+			} else if (e.key === 's') {
+				dispatch({ type: 'toggleBuildState' })
+			} else if (e.key === 't') {
+				dispatch({ type: 'toggleBuildTransition' })
 			}
 		}
 

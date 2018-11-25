@@ -1,5 +1,4 @@
 import * as React from 'react'
-import * as uuid from 'uuid'
 
 import useCanvas from '../hooks/useCanvas'
 
@@ -36,15 +35,8 @@ function Input() {
 	function handleButtonClick(e: React.MouseEvent<HTMLButtonElement>) {
 		e.stopPropagation()
 
-		const id = uuid.v4()
 		dispatch({
-			type: 'addTransition',
-			transition: {
-				id,
-				name: state.input || 'Transition',
-				startState: state.buildTransitionStates[0],
-				endState: state.buildTransitionStates[1]
-			}
+			type: 'buildTransition'
 		})
 	}
 

@@ -1,3 +1,5 @@
+import * as uuid from 'uuid'
+
 import { Position } from '../interfaces/Position'
 import IState from '../interfaces/State'
 import ITransition from '../interfaces/Transition'
@@ -39,6 +41,10 @@ interface RemoveStateAction extends Action<'removeState'> {
 	id: string
 }
 
+interface BuildStateAction extends Action<'buildState'> {
+	position: Position
+}
+
 interface SetStatePositionAction extends Action<'setStatePosition'> {
 	id: string
 	position: Position
@@ -52,6 +58,8 @@ interface RemoveTransitionAction extends Action<'removeTransition'> {
 	id: string
 }
 
+interface BuildTransitionAction extends Action<'buildTransition'> {}
+
 export type CanvasAction =
 	| Action<'toggleBuildState'>
 	| Action<'toggleBuildTransition'>
@@ -63,9 +71,11 @@ export type CanvasAction =
 	| SetInputAction
 	| AddStateAction
 	| RemoveStateAction
+	| BuildStateAction
 	| SetStatePositionAction
 	| AddTransitionAction
 	| RemoveTransitionAction
+	| BuildTransitionAction
 
 export interface State {
 	input: string
@@ -243,7 +253,27 @@ export function reducer(state: State, action: CanvasAction): State {
 			const { [action.id]: value, ...states } = state.states
 			return {
 				...state,
-				states
+				states,
+				transitions: Object.values(state.transitions)
+					.filter(
+						t => ![t.startState, t.endState].includes(action.id)
+					)
+					.reduce((acc, cur) => ({ ...acc, [cur.id]: cur }), {})
+			}
+		}
+		case 'buildState': {
+			const id = uuid.v4()
+			return {
+				...state,
+				...deselectElements(),
+				states: {
+					...state.states,
+					[id]: {
+						id,
+						name: state.input || 'State',
+						position: action.position
+					}
+				}
 			}
 		}
 		case 'setStatePosition': {
@@ -275,6 +305,22 @@ export function reducer(state: State, action: CanvasAction): State {
 			return {
 				...state,
 				transitions
+			}
+		}
+		case 'buildTransition': {
+			const id = uuid.v4()
+			return {
+				...state,
+				...deselectElements(),
+				transitions: {
+					...state.transitions,
+					[id]: {
+						id,
+						name: state.input || 'Transition',
+						startState: state.buildTransitionStates[0],
+						endState: state.buildTransitionStates[1]
+					}
+				}
 			}
 		}
 		default:

@@ -1,6 +1,5 @@
 import * as React from 'react'
 import { useState } from 'react'
-import * as uuid from 'uuid'
 
 import useCanvas from '../hooks/useCanvas'
 import useCursor from '../hooks/useCursor'
@@ -46,14 +45,9 @@ function Canvas() {
 
 	function handleClick(e: React.MouseEvent<SVGSVGElement>) {
 		if (state.buildState) {
-			const stateId = uuid.v4()
 			dispatch({
-				type: 'addState',
-				state: {
-					id: stateId,
-					name: state.input || 'State',
-					position: cursorPosition
-				}
+				type: 'buildState',
+				position: cursorPosition
 			})
 			dispatch({ type: 'setInput', value: '' })
 		}
