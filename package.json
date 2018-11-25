@@ -2,9 +2,9 @@
 	"name": "statemaker",
 	"version": "0.1.0",
 	"private": true,
-	"homepage" : "https://portgass.gitlab.io/statemaker",
+	"homepage": "https://portgass.gitlab.io/statemaker",
 	"dependencies": {
-		"react": "^16.7.0-alpha.0",
+		"react": "^16.7.0-alpha.2",
 		"react-dom": "^16.7.0-alpha.0",
 		"react-scripts-ts": "3.1.0",
 		"uuid": "^3.3.2"
