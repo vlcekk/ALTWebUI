@@ -1,39 +1,46 @@
 import * as React from 'react'
+import { useEffect } from 'react'
 
-import { Position } from './Canvas'
 import useCanvas from '../hooks/useCanvas'
 import useCursor from '../hooks/useCursor'
 import useDrag from '../hooks/useDrag'
+import IState from '../interfaces/State'
 
 // type Status = 'placed' | 'selected' | 'created'
 type Variant = 'default' | 'disabled'
 
 interface Props {
-	id: string
-	initialPosition: Position
-	name?: string
+	data: IState
 	variant?: Variant
 }
 
 function State(props: Props) {
-	const { id, initialPosition, name, variant } = props
+	const { data, variant } = props
 	const [state, dispatch] = useCanvas()
 	const [isDragging, setDragging] = useDrag()
-	const cursorPosition = useCursor(isDragging, initialPosition)
-	const selected = state.selectedState === id
-	const selectedAsTransition = state.buildTransitionStates.includes(id)
+	const cursorPosition = useCursor(isDragging, data.position)
+	const selected = state.selectedState === data.id
+	const selectedAsTransition = state.buildTransitionStates.includes(data.id)
 
-	let position = cursorPosition
-	if (variant === 'disabled') {
-		position = initialPosition
-	}
+	useEffect(
+		() => {
+			if (isDragging) {
+				dispatch({
+					type: 'setStatePosition',
+					id: data.id,
+					position: cursorPosition
+				})
+			}
+		},
+		[isDragging, cursorPosition]
+	)
 
 	function handleClick() {
 		if (variant === 'disabled') return
 		if (state.buildTransition) {
-			dispatch({ type: 'setBuildTransitionState', id })
+			dispatch({ type: 'setBuildTransitionState', id: data.id })
 		} else {
-			dispatch({ type: 'selectState', id })
+			dispatch({ type: 'selectState', id: data.id })
 		}
 	}
 
@@ -43,20 +50,20 @@ function State(props: Props) {
 	}
 
 	let width = 100
-	const ell = document.getElementById(id + 'text')
+	const ell = document.getElementById(data.id + 'text')
 	if (ell) {
 		width = ell.getBoundingClientRect().width + 20
 	}
 
 	return (
-		<g id={id + 'g'}>
+		<g id={data.id + 'g'}>
 			<rect
-				id={id}
+				id={data.id}
 				className="State"
 				width={width}
 				height={100}
-				x={position.x}
-				y={position.y}
+				x={data.position.x}
+				y={data.position.y}
 				rx={10}
 				ry={10}
 				fill="white"
@@ -68,14 +75,14 @@ function State(props: Props) {
 				onMouseDown={handleMouseDown}
 			/>
 			<text
-				id={id + 'text'}
+				id={data.id + 'text'}
 				fill="black"
 				fontFamily="Roboto"
-				x={position.x + 8}
-				y={position.y + 24}
+				x={data.position.x + 8}
+				y={data.position.y + 24}
 				fontSize={20}
 			>
-				{name}
+				{data.name}
 			</text>
 		</g>
 	)

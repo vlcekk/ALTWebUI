@@ -1,31 +1,32 @@
 import * as React from 'react'
 
-import { Position } from './Canvas'
 import useCanvas from '../hooks/useCanvas'
+import { Position } from '../interfaces/Position'
+import ITransition from '../interfaces/Transition'
 
 // type Status = 'placed' | 'selected' | 'created'
 type Variant = 'default' | 'disabled'
 
 interface Props {
-	id: string
-	startPosition: Position
-	endPosition: Position
-	name?: string
+	data: ITransition
 	variant?: Variant
 }
 
 function Transition(props: Props) {
-	const { id, startPosition, endPosition, name, variant } = props
+	const { data, variant } = props
 	const [state, dispatch] = useCanvas()
 
 	function handleClick() {
 		if (variant === 'disabled') return
 		if (state.buildTransition) {
-			dispatch({ type: 'setBuildTransitionState', id })
+			dispatch({ type: 'setBuildTransitionState', id: data.id })
 		} else {
-			dispatch({ type: 'selectState', id })
+			dispatch({ type: 'selectState', id: data.id })
 		}
 	}
+
+	const startPosition = state.states[data.startState].position
+	const endPosition = state.states[data.endState].position
 
 	const path = `M ${startPosition.x} ${startPosition.y} L ${endPosition.x} ${
 		endPosition.y
@@ -36,9 +37,9 @@ function Transition(props: Props) {
 	}
 
 	return (
-		<g id={id + 'g'}>
+		<g id={data.id + 'g'}>
 			<path
-				id={id}
+				id={data.id}
 				className="Transition"
 				d={path}
 				fill="black"
@@ -47,14 +48,14 @@ function Transition(props: Props) {
 				onClick={handleClick}
 			/>
 			<text
-				id={id + 'text'}
+				id={data.id + 'text'}
 				fill="black"
 				fontFamily="Roboto"
 				x={position.x + 8}
 				y={position.y}
 				fontSize={20}
 			>
-				{name}
+				{data.name}
 			</text>
 		</g>
 	)

@@ -1,9 +1,5 @@
 import { useState, useEffect } from 'react'
-
-interface Position {
-	x: number
-	y: number
-}
+import { Position } from '../interfaces/Position'
 
 export default function useCursor(
 	trigger?: boolean,

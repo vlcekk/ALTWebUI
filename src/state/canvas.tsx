@@ -1,10 +1,9 @@
+import { Position } from '../interfaces/Position'
+import IState from '../interfaces/State'
+import ITransition from '../interfaces/Transition'
+
 interface Action<T> {
 	type: T
-}
-
-export interface Position {
-	x: number
-	y: number
 }
 
 interface SetBuildStateAction extends Action<'setBuildState'> {
@@ -32,19 +31,25 @@ interface SetInputAction extends Action<'setInput'> {
 	value: string
 }
 
+interface AddStateAction extends Action<'addState'> {
+	state: IState
+}
+
+interface RemoveStateAction extends Action<'removeState'> {
+	id: string
+}
+
+interface SetStatePositionAction extends Action<'setStatePosition'> {
+	id: string
+	position: Position
+}
+
 interface AddTransitionAction extends Action<'addTransition'> {
 	transition: ITransition
 }
 
 interface RemoveTransitionAction extends Action<'removeTransition'> {
 	id: string
-}
-
-interface ITransition {
-	id: string
-	name: string
-	startPosition: Position
-	endPosition: Position
 }
 
 export type CanvasAction =
@@ -56,6 +61,9 @@ export type CanvasAction =
 	| SelectStateAction
 	| SelectTransitionAction
 	| SetInputAction
+	| AddStateAction
+	| RemoveStateAction
+	| SetStatePositionAction
 	| AddTransitionAction
 	| RemoveTransitionAction
 
@@ -66,6 +74,7 @@ export interface State {
 	buildState: boolean
 	buildTransition: boolean
 	buildTransitionStates: string[]
+	states: { [key: string]: IState }
 	transitions: { [key: string]: ITransition }
 }
 
@@ -76,6 +85,7 @@ export const initialState: State = {
 	buildState: false,
 	buildTransition: false,
 	buildTransitionStates: [],
+	states: {},
 	transitions: {}
 }
 
@@ -180,6 +190,37 @@ export function reducer(state: State, action: CanvasAction): State {
 				...state,
 				input: action.value
 			}
+		case 'addState':
+			return {
+				...state,
+				...deselectElements(),
+				states: {
+					...state.states,
+					[action.state.id]: action.state
+				}
+			}
+		case 'removeState': {
+			const { [action.id]: value, ...states } = state.states
+			return {
+				...state,
+				states
+			}
+		}
+		case 'setStatePosition': {
+			const selectedState = state.states[action.id]
+			if (!selectedState) return state
+
+			return {
+				...state,
+				states: {
+					...state.states,
+					[action.id]: {
+						...selectedState,
+						position: action.position
+					}
+				}
+			}
+		}
 		case 'addTransition':
 			return {
 				...state,
@@ -189,12 +230,13 @@ export function reducer(state: State, action: CanvasAction): State {
 					[action.transition.id]: action.transition
 				}
 			}
-		case 'removeTransition':
+		case 'removeTransition': {
 			const { [action.id]: value, ...transitions } = state.transitions
 			return {
 				...state,
 				transitions
 			}
+		}
 		default:
 			return state
 	}

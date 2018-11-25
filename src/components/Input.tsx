@@ -30,28 +30,14 @@ function Input() {
 	function handleButtonClick(e: React.MouseEvent<HTMLButtonElement>) {
 		e.stopPropagation()
 
-		const el1 = document.getElementById(
-			state.buildTransitionStates[0]
-		) as SVGRectElement | null
-
-		const el2 = document.getElementById(
-			state.buildTransitionStates[1]
-		) as SVGRectElement | null
-
 		const id = uuid.v4()
 		dispatch({
 			type: 'addTransition',
 			transition: {
 				id,
 				name: state.input || 'Transition',
-				startPosition: {
-					x: el1!.x.baseVal.value,
-					y: el1!.y.baseVal.value
-				},
-				endPosition: {
-					x: el2!.x.baseVal.value,
-					y: el2!.y.baseVal.value
-				}
+				startState: state.buildTransitionStates[0],
+				endState: state.buildTransitionStates[1]
 			}
 		})
 	}

@@ -4,13 +4,9 @@ import * as uuid from 'uuid'
 
 import useCanvas from '../hooks/useCanvas'
 import useCursor from '../hooks/useCursor'
+import { Position } from '../interfaces/Position'
 import State from './State'
 import Transition from './Transition'
-
-export interface Position {
-	x: number
-	y: number
-}
 
 export const id = 'canvas'
 
@@ -25,7 +21,6 @@ function isInRect(position: Position, rect: ClientRect | DOMRect) {
 
 function Canvas() {
 	const [state, dispatch] = useCanvas()
-	const [states, setStates] = useState<JSX.Element[]>([])
 	const cursorPosition = useCursor(state.buildState)
 	const [isIn, setIsIn] = useState(false)
 	const [currentPosition, setCurrentPosition] = useState<Position>({
@@ -52,15 +47,14 @@ function Canvas() {
 	function handleClick(e: React.MouseEvent<SVGSVGElement>) {
 		if (state.buildState) {
 			const stateId = uuid.v4()
-			setStates([
-				...states,
-				<State
-					key={stateId}
-					id={stateId}
-					initialPosition={cursorPosition}
-					name={state.input || 'State'}
-				/>
-			])
+			dispatch({
+				type: 'addState',
+				state: {
+					id: stateId,
+					name: state.input || 'State',
+					position: cursorPosition
+				}
+			})
 			dispatch({ type: 'setInput', value: '' })
 		}
 	}
@@ -78,14 +72,6 @@ function Canvas() {
 		// canvasContext.handleSetScale(e.deltaY / 1000)
 	}
 
-	const el1 = document.getElementById(
-		state.buildTransitionStates[0]
-	) as SVGRectElement | null
-
-	const el2 = document.getElementById(
-		state.buildTransitionStates[1]
-	) as SVGRectElement | null
-
 	return (
 		<svg
 			id={id}
@@ -99,38 +85,32 @@ function Canvas() {
 			{/* <g transform={canvasContext.scale}> */}
 			{state.buildTransition && state.buildTransitionStates.length === 2 && (
 				<Transition
-					id="transition"
-					startPosition={{
-						x: el1!.x.baseVal.value,
-						y: el1!.y.baseVal.value
-					}}
-					endPosition={{
-						x: el2!.x.baseVal.value,
-						y: el2!.y.baseVal.value
+					data={{
+						id: 'transition',
+						name: state.input || 'Transition',
+						startState: state.buildTransitionStates[0],
+						endState: state.buildTransitionStates[1]
 					}}
 					variant="disabled"
-					name={state.input || 'Transition'}
 				/>
 			)}
 			{Object.values(state.transitions).map(t => (
-				<Transition
-					key={t.id}
-					id={t.id}
-					name={t.name}
-					startPosition={t.startPosition}
-					endPosition={t.endPosition}
-				/>
+				<Transition key={t.id} data={t} />
 			))}
 			{state.buildState && isIn && (
 				<State
 					key="state"
-					id="state"
-					initialPosition={currentPosition}
+					data={{
+						id: 'state',
+						name: state.input || 'State',
+						position: currentPosition
+					}}
 					variant="disabled"
-					name={state.input || 'State'}
 				/>
 			)}
-			{states}
+			{Object.values(state.states).map(s => (
+				<State key={s.id} data={s} />
+			))}
 			{/* </g> */}
 		</svg>
 	)
