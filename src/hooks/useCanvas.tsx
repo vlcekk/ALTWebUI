@@ -39,8 +39,22 @@ export const Provider: React.ComponentType = ({ children }) => {
 					dispatch({ type: 'buildTransition' })
 				}
 			} else if (e.key === 's') {
+				if (
+					state.selectedState ||
+					state.selectedTransition ||
+					state.buildState ||
+					state.buildTransition
+				)
+					return
 				dispatch({ type: 'toggleBuildState' })
 			} else if (e.key === 't') {
+				if (
+					state.selectedState ||
+					state.selectedTransition ||
+					state.buildState ||
+					state.buildTransition
+				)
+					return
 				dispatch({ type: 'toggleBuildTransition' })
 			}
 		}

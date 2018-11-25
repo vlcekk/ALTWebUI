@@ -21,6 +21,7 @@ function Input() {
 	}
 
 	function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
+		e.stopPropagation()
 		dispatch({ type: 'setInput', value: e.currentTarget.value })
 	}
 
