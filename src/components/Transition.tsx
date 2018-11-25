@@ -15,13 +15,14 @@ interface Props {
 function Transition(props: Props) {
 	const { data, variant } = props
 	const [state, dispatch] = useCanvas()
+	const selected = state.selectedTransition === data.id
 
 	function handleClick() {
 		if (variant === 'disabled') return
 		if (state.buildTransition) {
 			dispatch({ type: 'setBuildTransitionState', id: data.id })
 		} else {
-			dispatch({ type: 'selectState', id: data.id })
+			dispatch({ type: 'selectTransition', id: data.id })
 		}
 	}
 
@@ -37,15 +38,14 @@ function Transition(props: Props) {
 	}
 
 	return (
-		<g id={data.id + 'g'}>
+		<g id={data.id + 'g'} onClick={handleClick}>
 			<path
 				id={data.id}
 				className="Transition"
 				d={path}
 				fill="black"
-				stroke="#aaa"
+				stroke={selected ? 'blue' : '#aaa'}
 				strokeWidth={2}
-				onClick={handleClick}
 				markerEnd="url(#arrowHead)"
 			/>
 			<text

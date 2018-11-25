@@ -131,20 +131,40 @@ function handleSelectState(state: State, action: SelectStateAction) {
 	}
 
 	const id = action.id
-	if (state.selectedState === id) {
+	if (state.selectedState === id || id === '') {
 		return {
 			...state,
 			selectedState: '',
 			text: ''
 		}
 	} else {
-		const el = document.getElementById(id + 'text')
-		const text = el ? el.innerHTML : ''
-
 		return {
 			...state,
+			...deselectElements(),
 			selectedState: id,
-			text
+			text: state.states[action.id].name
+		}
+	}
+}
+
+function handleSelectTransition(state: State, action: SelectTransitionAction) {
+	if (state.buildState || state.buildTransition) {
+		return state
+	}
+
+	const id = action.id
+	if (state.selectedTransition === id || id === '') {
+		return {
+			...state,
+			selectedTransition: '',
+			text: ''
+		}
+	} else {
+		return {
+			...state,
+			...deselectElements(),
+			selectedTransition: id,
+			text: state.transitions[action.id].name
 		}
 	}
 }
@@ -180,16 +200,36 @@ export function reducer(state: State, action: CanvasAction): State {
 		case 'selectState':
 			return handleSelectState(state, action)
 		case 'selectTransition':
-			return {
-				...state,
-				selectedTransition:
-					state.selectedTransition === action.id ? '' : action.id
+			return handleSelectTransition(state, action)
+		case 'setInput': {
+			if (state.selectedState) {
+				state = {
+					...state,
+					states: {
+						...state.states,
+						[state.selectedState]: {
+							...state.states[state.selectedState],
+							name: action.value
+						}
+					}
+				}
+			} else if (state.selectedTransition) {
+				state = {
+					...state,
+					transitions: {
+						...state.transitions,
+						[state.selectedTransition]: {
+							...state.transitions[state.selectedTransition],
+							name: action.value
+						}
+					}
+				}
 			}
-		case 'setInput':
 			return {
 				...state,
 				input: action.value
 			}
+		}
 		case 'addState':
 			return {
 				...state,

@@ -66,3 +66,7 @@
 	font-family: 'Roboto';
 	font-size: 18px;
 }
+
+svg text {
+	cursor: pointer;
+}

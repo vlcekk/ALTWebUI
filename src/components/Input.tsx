@@ -5,18 +5,24 @@ import useCanvas from '../hooks/useCanvas'
 
 function Input() {
 	const [state, dispatch] = useCanvas()
+	let value = state.input
+	if (state.selectedState) {
+		value = state.states[state.selectedState].name
+	} else if (state.selectedTransition) {
+		value = state.transitions[state.selectedTransition].name
+	}
 
-	if (!state.buildState && !state.buildTransition && !state.selectedState) {
+	if (
+		!state.buildState &&
+		!state.buildTransition &&
+		!state.selectedState &&
+		!state.selectedTransition
+	) {
 		return null
 	}
 
 	function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
 		dispatch({ type: 'setInput', value: e.currentTarget.value })
-
-		if (state.selectedState) {
-			const el = document.getElementById(state.selectedState + 'text')
-			el!.innerHTML = e.currentTarget.value
-		}
 	}
 
 	function handleClick(e: React.MouseEvent<HTMLInputElement>) {
@@ -52,7 +58,7 @@ function Input() {
 			<input
 				type="text"
 				onChange={handleChange}
-				value={state.input}
+				value={value}
 				onMouseDown={handleClick}
 				placeholder={placeholder}
 			/>
