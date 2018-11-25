@@ -18,7 +18,6 @@ Allows export of defined machines in json, simple text formats
 ## Dependencies
 
 -   react
--   svg.js
 
 ## Roadmap
 
