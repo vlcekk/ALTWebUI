@@ -117,27 +117,3 @@ function Canvas() {
 }
 
 export default Canvas
-
-// function useCursor(): Position {
-// 	const [cursor, setCursor] = useState<Position>({ x: 0, y: 0 })
-
-// 	useEffect(() => {
-// 		document.addEventListener('mousemove', e =>
-// 			setCursor({
-// 				x: e.layerX,
-// 				y: e.layerY
-// 			})
-// 		)
-
-// 		return () => {
-// 			document.removeEventListener('mousemove', e =>
-// 				setCursor({
-// 					x: e.layerX,
-// 					y: e.layerY
-// 				})
-// 			)
-// 		}
-// 	})
-
-// 	return cursor
-// }
