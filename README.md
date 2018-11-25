@@ -40,13 +40,17 @@ Result should be application which enables drawing simple finite state machines,
 
 Application is developed as a bachelor's project at the CTU FIT by Petr Svoboda
 
+React is used for all element interaction. It is very helpful with the drawing of interactive svg elements and provides easy handling of events. On top of that new hook functionality is used and most application logic is handled via global state using reducer.
+
 ### Considered libraries for modeling visualization
 
 https://www.sitepoint.com/canvas-vs-svg-choosing-the-right-tool-for-the-job/
 
 #### SVG
 
--   SVG.js (best typescript sipport, lightweight, active)
+In the end, I chose native svg elements. Listed libraries don't add any useful functionality. Application doesn't use any difficult drawing.
+
+-   ~~SVG.js (best typescript sipport, lightweight, active)~~
 -   ~~Snap.svg~~
 -   ~~bonsaijs~~
 -   ~~Paper.js~~
