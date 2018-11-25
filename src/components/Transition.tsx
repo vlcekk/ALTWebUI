@@ -38,9 +38,8 @@ function Transition(props: Props) {
 	}
 
 	return (
-		<g id={data.id + 'g'} onClick={handleClick}>
+		<g onClick={handleClick}>
 			<path
-				id={data.id}
 				className="Transition"
 				d={path}
 				fill="black"
@@ -49,7 +48,6 @@ function Transition(props: Props) {
 				markerEnd="url(#arrowHead)"
 			/>
 			<text
-				id={data.id + 'text'}
 				fill="black"
 				fontFamily="Roboto"
 				x={position.x + 8}

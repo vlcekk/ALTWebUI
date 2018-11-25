@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { useEffect } from 'react'
+import { useEffect, createRef, useState } from 'react'
 
 import useCanvas from '../hooks/useCanvas'
 import useCursor from '../hooks/useCursor'
@@ -17,10 +17,12 @@ interface Props {
 function State(props: Props) {
 	const { data, variant } = props
 	const [state, dispatch] = useCanvas()
+	const [width, setWidth] = useState(100)
 	const [isDragging, setDragging] = useDrag()
 	const cursorPosition = useCursor(isDragging, data.position)
 	const selected = state.selectedState === data.id
 	const selectedAsTransition = state.buildTransitionStates.includes(data.id)
+	const textRef = createRef<SVGTextElement>()
 
 	useEffect(
 		() => {
@@ -31,8 +33,9 @@ function State(props: Props) {
 					position: cursorPosition
 				})
 			}
+			setWidth(textRef.current!.getBoundingClientRect().width + 20)
 		},
-		[isDragging, cursorPosition]
+		[isDragging, cursorPosition, data.name]
 	)
 
 	function handleClick() {
@@ -49,16 +52,9 @@ function State(props: Props) {
 		setDragging(true)
 	}
 
-	let width = 100
-	const ell = document.getElementById(data.id + 'text')
-	if (ell) {
-		width = ell.getBoundingClientRect().width + 20
-	}
-
 	return (
-		<g id={data.id + 'g'}>
+		<g>
 			<rect
-				id={data.id}
 				className="State"
 				width={width}
 				height={100}
@@ -75,12 +71,12 @@ function State(props: Props) {
 				onMouseDown={handleMouseDown}
 			/>
 			<text
-				id={data.id + 'text'}
 				fill="black"
 				fontFamily="Roboto"
 				x={data.position.x + 8}
 				y={data.position.y + 24}
 				fontSize={20}
+				ref={textRef}
 			>
 				{data.name}
 			</text>
