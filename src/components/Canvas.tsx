@@ -112,6 +112,16 @@ function Canvas() {
 				<State key={s.id} data={s} />
 			))}
 			{/* </g> */}
+			<marker
+				id="arrowHead"
+				orient="auto"
+				markerWidth="8"
+				markerHeight="16"
+				refX="8"
+				refY="8"
+			>
+				<path d="M0,0 V16 L8,8 Z" fill="#aaa" />
+			</marker>
 		</svg>
 	)
 }

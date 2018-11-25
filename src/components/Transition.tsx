@@ -46,6 +46,7 @@ function Transition(props: Props) {
 				stroke="#aaa"
 				strokeWidth={2}
 				onClick={handleClick}
+				markerEnd="url(#arrowHead)"
 			/>
 			<text
 				id={data.id + 'text'}
