@@ -1,70 +1,21 @@
-.App {
+html,
+body {
+	height: 100%;
+}
+
+#root {
 	height: 100%;
 	display: flex;
 	align-items: stretch;
-	font-family: 'Roboto';
-}
-
-.Toolbar {
-	display: flex;
-	flex-direction: column;
-	padding: 16px;
 }
 
 .Canvas {
 	position: relative;
 	flex-grow: 1;
-	background-color: #eee;
-}
-
-.Divider {
-	margin-bottom: 32px;
-}
-
-.Button {
-	width: 96px;
-	height: 96px;
-	margin-bottom: 16px;
-	font-family: 'Roboto';
-	font-size: 18px;
-}
-
-.Button-selected {
-	border-color: blue;
-}
-
-.Button:last-child {
-	margin-bottom: 0;
 }
 
 .State:hover {
 	cursor: pointer;
-}
-
-.Input {
-	position: absolute;
-	z-index: 10;
-	padding: 16px;
-	right: 0;
-	top: 0;
-}
-
-.Input input {
-	height: 44px;
-	padding: 0;
-	font-family: 'Roboto';
-	font-size: 18px;
-	margin-right: 16px;
-}
-
-.Input input:last-child {
-	margin-right: 0;
-}
-
-.Input button {
-	height: 48px;
-	font-family: 'Roboto';
-	font-size: 18px;
 }
 
 svg text {

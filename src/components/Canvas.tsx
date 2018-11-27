@@ -9,33 +9,15 @@ import Transition from './Transition'
 
 export const id = 'canvas'
 
-function isInRect(position: Position, rect: ClientRect | DOMRect) {
-	return position.x > rect.left &&
-		position.x < rect.left + rect.width &&
-		position.y > rect.top &&
-		position.y < rect.top + rect.height
-		? true
-		: false
-}
-
 function Canvas() {
 	const [state, dispatch] = useCanvas()
 	const cursorPosition = useCursor(state.buildState)
-	const [isIn, setIsIn] = useState(false)
 	const [currentPosition, setCurrentPosition] = useState<Position>({
 		x: 0,
 		y: 0
 	})
 
 	function handleMove(e: React.MouseEvent<SVGSVGElement>) {
-		const rect = e.currentTarget.getBoundingClientRect()
-		const position: Position = {
-			x: e.clientX,
-			y: e.clientY
-		}
-
-		setIsIn(isInRect(position, rect))
-
 		setCurrentPosition(cursorPosition)
 	}
 
@@ -91,7 +73,7 @@ function Canvas() {
 			{Object.values(state.transitions).map(t => (
 				<Transition key={t.id} data={t} />
 			))}
-			{state.buildState && isIn && (
+			{state.buildState && (
 				<State
 					key="state"
 					data={{

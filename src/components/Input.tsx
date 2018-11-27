@@ -1,9 +1,42 @@
 import * as React from 'react'
 
+import { makeStyles } from '@material-ui/styles'
+import IconButton from '@material-ui/core/IconButton'
+import Input from '@material-ui/core/Input'
+import Paper from '@material-ui/core/Paper'
+import Tooltip from '@material-ui/core/Tooltip'
+import ConfirmIcon from '@material-ui/icons/Done'
+
 import useCanvas from '../hooks/useCanvas'
 
-function Input() {
+const useStyles = makeStyles({
+	root: {
+		marginTop: 8,
+		marginLeft: 16,
+		height: 48,
+		display: 'flex',
+		alignItems: 'center'
+	},
+	input: {
+		padding: '0 16px'
+	},
+	button: {
+		height: 32,
+		padding: '4px 12px',
+		borderLeft: '1px solid #ddd',
+		borderRadius: 0,
+		'&:hover': {
+			color: '#4285F4',
+			backgroundColor: 'transparent',
+			opacity: 0.8
+		}
+	}
+})
+
+function TextInput() {
 	const [state, dispatch] = useCanvas()
+	const classes = useStyles({})
+
 	let value = state.input
 	if (state.selectedState) {
 		value = state.states[state.selectedState].name
@@ -47,24 +80,33 @@ function Input() {
 	}
 
 	return (
-		<div className="Input">
-			<input
+		<Paper className={classes.root}>
+			<Input
+				className={classes.input}
 				type="text"
 				onChange={handleChange}
 				value={value}
 				onMouseDown={handleClick}
 				placeholder={placeholder}
+				disableUnderline={true}
+				autoFocus={true}
 			/>
 			{state.buildTransition && (
-				<button
-					onClick={handleButtonClick}
-					onMouseDown={handleButtonDown}
-				>
-					Confirm
-				</button>
+				<Tooltip title="Confirm" placement="bottom">
+					<IconButton
+						className={classes.button}
+						onClick={handleButtonClick}
+						onMouseDown={handleButtonDown}
+						disableRipple={true}
+						disableTouchRipple={true}
+						disabled={state.buildTransitionStates.length < 2}
+					>
+						<ConfirmIcon />
+					</IconButton>
+				</Tooltip>
 			)}
-		</div>
+		</Paper>
 	)
 }
 
-export default Input
+export default TextInput
