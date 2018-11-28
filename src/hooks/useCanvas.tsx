@@ -46,6 +46,7 @@ export const Provider: React.ComponentType = ({ children }) => {
 					state.buildTransition
 				)
 					return
+				e.preventDefault()
 				dispatch({ type: 'toggleBuildState' })
 			} else if (e.key === 't') {
 				if (
@@ -55,6 +56,7 @@ export const Provider: React.ComponentType = ({ children }) => {
 					state.buildTransition
 				)
 					return
+				e.preventDefault()
 				dispatch({ type: 'toggleBuildTransition' })
 			}
 		}
