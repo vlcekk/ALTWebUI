@@ -1,5 +1,8 @@
 import * as React from 'react'
 import { useEffect, createRef, useState } from 'react'
+import * as classnames from 'classnames'
+
+import { makeStyles } from '@material-ui/styles'
 
 import useCanvas from '../hooks/useCanvas'
 import useCursor from '../hooks/useCursor'
@@ -14,8 +17,34 @@ interface Props {
 	variant?: Variant
 }
 
+const useStyles = makeStyles({
+	root: {
+		strokeWidth: 1,
+		stroke: 'rgba(0, 0, 0, 0.12)',
+		fill: 'white',
+		rx: 2,
+		ry: 2,
+		'&:hover': {
+			stroke: '#4285F4',
+			opacity: 0.8
+		}
+	},
+	selected: {
+		stroke: '#4285F4'
+	},
+	selectedTransition: {
+		stroke: '#29bc33s'
+	},
+	text: {
+		fill: 'rgba(0,0,0,0.87)',
+		fontFamily: 'Roboto',
+		fontSize: 20
+	}
+})
+
 function State(props: Props) {
 	const { data, variant } = props
+	const classes = useStyles({})
 	const [state, dispatch] = useCanvas()
 	const [width, setWidth] = useState(100)
 	const [isDragging, setDragging] = useDrag()
@@ -23,6 +52,10 @@ function State(props: Props) {
 	const selected = state.selectedState === data.id
 	const selectedAsTransition = state.buildTransitionStates.includes(data.id)
 	const textRef = createRef<SVGTextElement>()
+	const className = classnames(classes.root, {
+		[classes.selected]: selected,
+		[classes.selectedTransition]: selectedAsTransition
+	})
 
 	useEffect(
 		() => {
@@ -55,27 +88,18 @@ function State(props: Props) {
 	return (
 		<g>
 			<rect
-				className="State"
+				className={className}
 				width={width}
 				height={100}
 				x={data.position.x}
 				y={data.position.y}
-				rx={10}
-				ry={10}
-				fill="white"
-				stroke={
-					selected ? 'blue' : selectedAsTransition ? 'green' : '#aaa'
-				}
-				strokeWidth={2}
 				onClick={handleClick}
 				onMouseDown={handleMouseDown}
 			/>
 			<text
-				fill="black"
-				fontFamily="Roboto"
+				className={classes.text}
 				x={data.position.x + 8}
 				y={data.position.y + 24}
-				fontSize={20}
 				ref={textRef}
 			>
 				{data.name}

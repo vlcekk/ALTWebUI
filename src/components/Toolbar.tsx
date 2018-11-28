@@ -16,7 +16,11 @@ const useStyles = makeStyles({
 		top: 0,
 		left: 0,
 		zIndex: 10,
-		display: 'flex'
+		display: 'flex',
+		pointerEvents: 'none',
+		'& *': {
+			pointerEvents: 'auto'
+		}
 	},
 	group: {
 		display: 'flex',
@@ -40,11 +44,6 @@ function Toolbar() {
 	const [state, dispatch] = useCanvas()
 	const classes = useStyles({})
 
-	function handleMouseDown(e: React.MouseEvent<HTMLDivElement>) {
-		dispatch({ type: 'setBuildState', value: false })
-		dispatch({ type: 'setBuildTransition', value: false })
-	}
-
 	function handleToggleState() {
 		dispatch({ type: 'toggleBuildState' })
 	}
@@ -58,7 +57,7 @@ function Toolbar() {
 	}
 
 	return (
-		<div className={classes.root} onMouseDown={handleMouseDown}>
+		<div className={classes.root}>
 			<div className={classes.buttons}>
 				<Paper className={classes.group}>
 					<StateButton

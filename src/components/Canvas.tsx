@@ -1,14 +1,21 @@
 import * as React from 'react'
 
+import { makeStyles } from '@material-ui/styles'
+
 import useCanvas from '../hooks/useCanvas'
 import useCursor from '../hooks/useCursor'
 import State from './State'
 import Transition from './Transition'
 
-export const id = 'canvas'
+const useStyles = makeStyles({
+	root: {
+		width: '100%'
+	}
+})
 
 function Canvas() {
 	const [state, dispatch] = useCanvas()
+	const classes = useStyles({})
 	const cursorPosition = useCursor(state.buildState)
 
 	function handleMouseDown(e: React.MouseEvent<SVGSVGElement>) {
@@ -40,8 +47,7 @@ function Canvas() {
 
 	return (
 		<svg
-			id={id}
-			className="Canvas"
+			className={classes.root}
 			onMouseDown={handleMouseDown}
 			onClick={handleClick}
 			onContextMenu={handleContextMenu}

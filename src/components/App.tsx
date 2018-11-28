@@ -3,10 +3,9 @@ import './App.css'
 
 import CssBaseline from '@material-ui/core/CssBaseline'
 
+import { Provider as CanvasProvider } from '../hooks/useCanvas'
 import Canvas from './Canvas'
 import Toolbar from './Toolbar'
-
-import { Provider as CanvasProvider } from '../hooks/useCanvas'
 
 function App() {
 	return (
