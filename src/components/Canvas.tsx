@@ -74,7 +74,8 @@ function Canvas() {
 					data={{
 						id: 'state',
 						name: state.input || 'State',
-						position: cursorPosition
+						position: cursorPosition,
+						size: { width: 100, height: 100 }
 					}}
 					variant="disabled"
 				/>
@@ -86,12 +87,12 @@ function Canvas() {
 			<marker
 				id="arrowHead"
 				orient="auto"
-				markerWidth="8"
-				markerHeight="16"
-				refX="8"
-				refY="8"
+				markerWidth="3"
+				markerHeight="6"
+				refX="3"
+				refY="3"
 			>
-				<path d="M0,0 V16 L8,8 Z" fill="#aaa" />
+				<path d="M0,0 V6 L3,3 Z" fill="#E0E0E0" />
 			</marker>
 		</svg>
 	)

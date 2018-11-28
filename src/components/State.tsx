@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { useEffect, createRef, useState } from 'react'
+import { useEffect, createRef } from 'react'
 import * as classnames from 'classnames'
 
 import { makeStyles } from '@material-ui/styles'
@@ -19,15 +19,18 @@ interface Props {
 
 const useStyles = makeStyles({
 	root: {
+		cursor: 'pointer',
+		'&:hover rect': {
+			stroke: '#4285F4',
+			opacity: 0.8
+		}
+	},
+	state: {
 		strokeWidth: 1,
 		stroke: 'rgba(0, 0, 0, 0.12)',
 		fill: 'white',
 		rx: 2,
-		ry: 2,
-		'&:hover': {
-			stroke: '#4285F4',
-			opacity: 0.8
-		}
+		ry: 2
 	},
 	selected: {
 		stroke: '#4285F4'
@@ -46,13 +49,12 @@ function State(props: Props) {
 	const { data, variant } = props
 	const classes = useStyles({})
 	const [state, dispatch] = useCanvas()
-	const [width, setWidth] = useState(100)
 	const [isDragging, setDragging] = useDrag()
 	const cursorPosition = useCursor(isDragging, data.position)
 	const selected = state.selectedState === data.id
 	const selectedAsTransition = state.buildTransitionStates.includes(data.id)
 	const textRef = createRef<SVGTextElement>()
-	const className = classnames(classes.root, {
+	const className = classnames(classes.state, {
 		[classes.selected]: selected,
 		[classes.selectedTransition]: selectedAsTransition
 	})
@@ -66,7 +68,15 @@ function State(props: Props) {
 					position: cursorPosition
 				})
 			}
-			setWidth(textRef.current!.getBoundingClientRect().width + 20)
+			const rect = textRef.current!.getBoundingClientRect()
+			dispatch({
+				type: 'setStateSize',
+				id: data.id,
+				size: {
+					width: rect.width + 20,
+					height: rect.height + 20
+				}
+			})
 		},
 		[isDragging, cursorPosition, data.name]
 	)
@@ -86,15 +96,17 @@ function State(props: Props) {
 	}
 
 	return (
-		<g>
+		<g
+			className={classes.root}
+			onClick={handleClick}
+			onMouseDown={handleMouseDown}
+		>
 			<rect
 				className={className}
-				width={width}
-				height={100}
+				width={data.size.width}
+				height={data.size.height}
 				x={data.position.x}
 				y={data.position.y}
-				onClick={handleClick}
-				onMouseDown={handleMouseDown}
 			/>
 			<text
 				className={classes.text}

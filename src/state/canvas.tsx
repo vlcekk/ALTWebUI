@@ -1,6 +1,7 @@
 import * as uuid from 'uuid'
 
 import { Position } from '../interfaces/Position'
+import Size from '../interfaces/Size'
 import IState from '../interfaces/State'
 import ITransition from '../interfaces/Transition'
 
@@ -50,6 +51,11 @@ interface SetStatePositionAction extends Action<'setStatePosition'> {
 	position: Position
 }
 
+interface SetStateSizeAction extends Action<'setStateSize'> {
+	id: string
+	size: Size
+}
+
 interface AddTransitionAction extends Action<'addTransition'> {
 	transition: ITransition
 }
@@ -73,6 +79,7 @@ export type CanvasAction =
 	| RemoveStateAction
 	| BuildStateAction
 	| SetStatePositionAction
+	| SetStateSizeAction
 	| AddTransitionAction
 	| RemoveTransitionAction
 	| BuildTransitionAction
@@ -271,7 +278,8 @@ export function reducer(state: State, action: CanvasAction): State {
 					[id]: {
 						id,
 						name: state.input || 'State',
-						position: action.position
+						position: action.position,
+						size: { width: 100, height: 100 }
 					}
 				}
 			}
@@ -287,6 +295,21 @@ export function reducer(state: State, action: CanvasAction): State {
 					[action.id]: {
 						...selectedState,
 						position: action.position
+					}
+				}
+			}
+		}
+		case 'setStateSize': {
+			const selectedState = state.states[action.id]
+			if (!selectedState) return state
+
+			return {
+				...state,
+				states: {
+					...state.states,
+					[action.id]: {
+						...selectedState,
+						size: action.size
 					}
 				}
 			}

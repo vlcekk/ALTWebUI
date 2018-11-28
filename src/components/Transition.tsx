@@ -17,8 +17,8 @@ interface Props {
 
 const useStyles = makeStyles({
 	root: {
-		strokeWidth: 4,
-		stroke: 'rgba(0, 0, 0, 0.12)',
+		strokeWidth: 2,
+		stroke: '#E0E0E0',
 		'&:hover': {
 			stroke: '#4285F4',
 			opacity: 0.8
