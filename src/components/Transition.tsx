@@ -17,6 +17,13 @@ interface Props {
 
 const useStyles = makeStyles({
 	root: {
+		cursor: 'pointer',
+		'&:hover path': {
+			stroke: '#4285F4',
+			opacity: 0.8
+		}
+	},
+	transition: {
 		strokeWidth: 2,
 		stroke: '#E0E0E0',
 		'&:hover': {
@@ -42,7 +49,7 @@ function Transition(props: Props) {
 	const classes = useStyles({})
 	const [state, dispatch] = useCanvas()
 	const selected = state.selectedTransition === data.id
-	const className = classnames(classes.root, {
+	const className = classnames(classes.transition, {
 		[classes.selected]: selected
 	})
 
@@ -55,21 +62,29 @@ function Transition(props: Props) {
 		}
 	}
 
-	const startPosition = state.states[data.startState].position
-	const endPosition = state.states[data.endState].position
+	const startState = state.states[data.startState]
+	const endState = state.states[data.endState]
+	const startPoint = {
+		x: startState.position.x + startState.size.width / 2,
+		y: startState.position.y + startState.size.height / 2
+	}
+	const endPoint = {
+		x: endState.position.x + endState.size.width / 2,
+		y: endState.position.y + endState.size.height / 2
+	}
 
-	const path = `M ${startPosition.x} ${startPosition.y} L ${endPosition.x} ${
-		endPosition.y
+	const path = `M ${startPoint.x} ${startPoint.y} L ${endPoint.x} ${
+		endPoint.y
 	}`
 	const position: Position = {
-		x: startPosition.x + (endPosition.x - startPosition.x) / 2,
-		y: startPosition.y + (endPosition.y - startPosition.y) / 2
+		x: startPoint.x + (endPoint.x - startPoint.x) / 2,
+		y: startPoint.y + (endPoint.y - startPoint.y) / 2
 	}
 
 	return (
-		<g onClick={handleClick}>
+		<g className={classes.root} onClick={handleClick}>
 			<path className={className} d={path} markerEnd="url(#arrowHead)" />
-			<text className={classes.text} x={position.x + 8} y={position.y}>
+			<text className={classes.text} x={position.x + 12} y={position.y}>
 				{data.name}
 			</text>
 		</g>
