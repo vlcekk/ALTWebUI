@@ -62,6 +62,7 @@ function Transition(props: Props) {
 		}
 	}
 
+	// Soon trigonometry :(
 	const startState = state.states[data.startState]
 	const endState = state.states[data.endState]
 	const startPoint = {

@@ -36,7 +36,7 @@ const useStyles = makeStyles({
 		stroke: '#4285F4'
 	},
 	selectedTransition: {
-		stroke: '#29bc33s'
+		stroke: '#29bc33'
 	},
 	text: {
 		fill: 'rgba(0,0,0,0.87)',
