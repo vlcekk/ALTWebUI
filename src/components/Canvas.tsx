@@ -1,9 +1,7 @@
 import * as React from 'react'
-import { useState } from 'react'
 
 import useCanvas from '../hooks/useCanvas'
 import useCursor from '../hooks/useCursor'
-import { Position } from '../interfaces/Position'
 import State from './State'
 import Transition from './Transition'
 
@@ -12,14 +10,6 @@ export const id = 'canvas'
 function Canvas() {
 	const [state, dispatch] = useCanvas()
 	const cursorPosition = useCursor(state.buildState)
-	const [currentPosition, setCurrentPosition] = useState<Position>({
-		x: 0,
-		y: 0
-	})
-
-	function handleMove(e: React.MouseEvent<SVGSVGElement>) {
-		setCurrentPosition(cursorPosition)
-	}
 
 	function handleMouseDown(e: React.MouseEvent<SVGSVGElement>) {
 		e.stopPropagation()
@@ -53,7 +43,6 @@ function Canvas() {
 			id={id}
 			className="Canvas"
 			onMouseDown={handleMouseDown}
-			onMouseMove={handleMove}
 			onClick={handleClick}
 			onContextMenu={handleContextMenu}
 			onWheel={handleWheel}
@@ -79,7 +68,7 @@ function Canvas() {
 					data={{
 						id: 'state',
 						name: state.input || 'State',
-						position: currentPosition
+						position: cursorPosition
 					}}
 					variant="disabled"
 				/>
