@@ -52,6 +52,10 @@ function Toolbar() {
 		dispatch({ type: 'toggleBuildTransition' })
 	}
 
+	function handleToggleHint() {
+		dispatch({ type: 'toggleHint' })
+	}
+
 	function handleTemp() {
 		return
 	}
@@ -88,7 +92,7 @@ function Toolbar() {
 						Icon={Icon}
 						label="Show hint"
 						selected={false}
-						onClick={handleTemp}
+						onClick={handleToggleHint}
 					/>
 				</Paper>
 			</div>

@@ -65,6 +65,7 @@ interface RemoveTransitionAction extends Action<'removeTransition'> {
 }
 
 interface BuildTransitionAction extends Action<'buildTransition'> {}
+interface ToggleHintAction extends Action<'toggleHint'> {}
 
 export type CanvasAction =
 	| Action<'toggleBuildState'>
@@ -83,6 +84,7 @@ export type CanvasAction =
 	| AddTransitionAction
 	| RemoveTransitionAction
 	| BuildTransitionAction
+	| ToggleHintAction
 
 export interface State {
 	input: string
@@ -93,6 +95,7 @@ export interface State {
 	buildTransitionStates: string[]
 	states: { [key: string]: IState }
 	transitions: { [key: string]: ITransition }
+	showHint: boolean
 }
 
 export const initialState: State = {
@@ -103,7 +106,8 @@ export const initialState: State = {
 	buildTransition: false,
 	buildTransitionStates: [],
 	states: {},
-	transitions: {}
+	transitions: {},
+	showHint: true
 }
 
 function deselectElements(): Partial<State> {
@@ -345,6 +349,9 @@ export function reducer(state: State, action: CanvasAction): State {
 					}
 				}
 			}
+		}
+		case 'toggleHint': {
+			return { ...state, showHint: !state.showHint }
 		}
 		default:
 			return state
