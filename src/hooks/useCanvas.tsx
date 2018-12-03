@@ -29,8 +29,7 @@ export const Provider: React.ComponentType = ({ children }) => {
 					})
 				}
 			} else if (e.key === 'Escape') {
-				dispatch({ type: 'selectState', id: '' })
-				dispatch({ type: 'selectTransition', id: '' })
+				dispatch({ type: 'deselect' })
 			} else if (e.key === 'Enter') {
 				if (
 					state.buildTransition &&
@@ -61,9 +60,16 @@ export const Provider: React.ComponentType = ({ children }) => {
 			}
 		}
 
+		function handleContextMenu(e: MouseEvent) {
+			e.preventDefault()
+			dispatch({ type: 'deselect' })
+		}
+
 		document.addEventListener('keydown', handleKey)
+		document.addEventListener('contextmenu', handleContextMenu)
 		return () => {
 			document.removeEventListener('keydown', handleKey)
+			document.removeEventListener('contextmenu', handleContextMenu)
 		}
 	})
 

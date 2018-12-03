@@ -9,6 +9,8 @@ interface Action<T> {
 	type: T
 }
 
+interface DeselectAction extends Action<'deselect'> {}
+
 interface SetBuildStateAction extends Action<'setBuildState'> {
 	value: boolean
 }
@@ -67,6 +69,7 @@ interface RemoveTransitionAction extends Action<'removeTransition'> {
 interface BuildTransitionAction extends Action<'buildTransition'> {}
 
 export type CanvasAction =
+	| DeselectAction
 	| Action<'toggleBuildState'>
 	| Action<'toggleBuildTransition'>
 	| SetBuildStateAction
@@ -188,6 +191,11 @@ function handleSelectTransition(state: State, action: SelectTransitionAction) {
 
 export function reducer(state: State, action: CanvasAction): State {
 	switch (action.type) {
+		case 'deselect':
+			return {
+				...state,
+				...deselectElements()
+			}
 		case 'toggleBuildState':
 			return {
 				...state,

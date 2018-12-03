@@ -32,15 +32,6 @@ function Canvas() {
 		}
 	}
 
-	function handleContextMenu(e: React.MouseEvent<SVGSVGElement>) {
-		e.preventDefault()
-		if (state.buildState) {
-			dispatch({ type: 'setBuildState', value: false })
-		} else if (state.buildTransition) {
-			dispatch({ type: 'setBuildTransition', value: false })
-		}
-	}
-
 	function handleWheel(e: React.WheelEvent<SVGSVGElement>) {
 		// canvasContext.handleSetScale(e.deltaY / 1000)
 	}
@@ -50,7 +41,6 @@ function Canvas() {
 			className={classes.root}
 			onMouseDown={handleMouseDown}
 			onClick={handleClick}
-			onContextMenu={handleContextMenu}
 			onWheel={handleWheel}
 		>
 			{/* <g transform={canvasContext.scale}> */}
