@@ -2,9 +2,12 @@ import * as React from 'react'
 
 import { makeStyles } from '@material-ui/styles'
 import Paper from '@material-ui/core/Paper'
-import Icon from '@material-ui/icons/HelpOutline'
+import ExportIcon from '@material-ui/icons/CloudDownload'
+import ImportIcon from '@material-ui/icons/CloudUpload'
+import HelpIcon from '@material-ui/icons/HelpOutline'
 
 import useCanvas from '../hooks/useCanvas'
+import { downloadData } from '../utils/export'
 import ElementButton from './ElementButton'
 import StateButton from './StateButton'
 import TransitionButton from './TransitionButton'
@@ -52,6 +55,10 @@ function Toolbar() {
 		dispatch({ type: 'toggleBuildTransition' })
 	}
 
+	function handleExport() {
+		downloadData({ states: state.states, transitions: state.transitions })
+	}
+
 	function handleToggleHint() {
 		dispatch({ type: 'toggleHint' })
 	}
@@ -75,21 +82,21 @@ function Toolbar() {
 				</Paper>
 				<Paper className={classes.group}>
 					<ElementButton
-						Icon={Icon}
+						Icon={ImportIcon}
 						label="Import"
 						selected={false}
 						onClick={handleTemp}
 					/>
 					<ElementButton
-						Icon={Icon}
+						Icon={ExportIcon}
 						label="Export"
 						selected={false}
-						onClick={handleTemp}
+						onClick={handleExport}
 					/>
 				</Paper>
 				<Paper className={classes.group}>
 					<ElementButton
-						Icon={Icon}
+						Icon={HelpIcon}
 						label="Show hint"
 						selected={false}
 						onClick={handleToggleHint}
