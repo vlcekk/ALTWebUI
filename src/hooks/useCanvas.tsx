@@ -27,7 +27,12 @@ export const Provider: React.ComponentType = ({ children }) => {
 				dispatch({ type: 'deselect' })
 			} else if (e.key === 'Enter') {
 				if (state.buildState) {
-					dispatch(Actions.buildState(cursorPosition))
+					dispatch(
+						Actions.buildState({
+							x: cursorPosition.x - 50,
+							y: cursorPosition.y - 50
+						})
+					)
 				} else if (
 					state.buildTransition &&
 					state.buildTransitionStates.length === 2
@@ -67,7 +72,12 @@ export const Provider: React.ComponentType = ({ children }) => {
 				return
 
 			if (state.buildState) {
-				dispatch(Actions.buildState(cursorPosition))
+				dispatch(
+					Actions.buildState({
+						x: cursorPosition.x - 50,
+						y: cursorPosition.y - 50
+					})
+				)
 			}
 		}
 

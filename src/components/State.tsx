@@ -26,6 +26,9 @@ const useStyles = makeStyles({
 			opacity: 0.8
 		}
 	},
+	disabled: {
+		pointerEvents: 'none'
+	},
 	state: {
 		strokeWidth: 1,
 		stroke: 'rgba(0, 0, 0, 0.12)',
@@ -55,6 +58,10 @@ function State(props: Props) {
 	const selected = state.selectedState === data.id
 	const selectedAsTransition = state.buildTransitionStates.includes(data.id)
 	const textRef = createRef<SVGTextElement>()
+	const rootClassName = classnames({
+		[classes.root]: variant !== 'disabled',
+		[classes.disabled]: variant === 'disabled'
+	})
 	const className = classnames(classes.state, {
 		[classes.selected]: selected,
 		[classes.selectedTransition]: selectedAsTransition
@@ -92,7 +99,7 @@ function State(props: Props) {
 
 	return (
 		<g
-			className={classes.root}
+			className={rootClassName}
 			onClick={handleClick}
 			onMouseDown={handleMouseDown}
 		>

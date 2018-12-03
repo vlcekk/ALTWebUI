@@ -39,7 +39,10 @@ function Canvas() {
 					key="state"
 					data={{
 						id: state.input || 'State',
-						position: cursorPosition,
+						position: {
+							x: cursorPosition.x - 50,
+							y: cursorPosition.y - 50
+						},
 						size: { width: 100, height: 100 }
 					}}
 					variant="disabled"
