@@ -9,6 +9,7 @@ import { Theme } from '@material-ui/core/styles'
 import CloseIcon from '@material-ui/icons/Close'
 
 import useCanvas from '../hooks/useCanvas'
+import { Actions } from '../state/canvas'
 
 const useStyles = makeStyles((theme: Theme) => ({
 	root: {
@@ -21,11 +22,9 @@ const useStyles = makeStyles((theme: Theme) => ({
 }))
 
 function Error() {
-	const [state] = useCanvas()
 	const [open, setOpen] = useState(false)
+	const [state, dispatch] = useCanvas()
 	const classes = useStyles({})
-
-	if (!state.error) return null
 
 	useEffect(
 		() => {
@@ -39,7 +38,10 @@ function Error() {
 	function handleClose(_: React.MouseEvent<HTMLElement>, reason?: string) {
 		if (reason === 'clickaway') return
 		setOpen(false)
+		dispatch(Actions.setError(''))
 	}
+
+	if (!state.error) return null
 
 	return (
 		<Snackbar

@@ -49,7 +49,8 @@ export const Actions = {
 		createAction('addTransition', transition),
 	removeTransition: (id?: string) => createAction('removeTransition', id),
 	buildTransition: () => createAction('buildTransition'),
-	toggleHint: () => createAction('toggleHint')
+	toggleHint: () => createAction('toggleHint'),
+	setError: (error: string) => createAction('setError', error)
 }
 
 export type Actions = ActionsUnion<typeof Actions>
@@ -351,6 +352,9 @@ export function reducer(state: State, action: Actions): State {
 		}
 		case 'toggleHint': {
 			return { ...state, showHint: !state.showHint }
+		}
+		case 'setError': {
+			return { ...state, error: action.payload }
 		}
 		default:
 			return state
