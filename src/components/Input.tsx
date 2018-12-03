@@ -38,13 +38,6 @@ function TextInput() {
 	const [state, dispatch] = useCanvas()
 	const classes = useStyles({})
 
-	let value = state.input
-	if (state.selectedState) {
-		value = state.states[state.selectedState].id
-	} else if (state.selectedTransition) {
-		value = state.transitions[state.selectedTransition].id
-	}
-
 	if (
 		!state.buildState &&
 		!state.buildTransition &&
@@ -86,7 +79,7 @@ function TextInput() {
 				className={classes.input}
 				type="text"
 				onChange={handleChange}
-				value={value}
+				value={state.input}
 				onMouseDown={handleClick}
 				placeholder={placeholder}
 				disableUnderline={true}

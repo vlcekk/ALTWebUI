@@ -120,7 +120,7 @@ function handleSetBuildTransitionState(
 function handleSelectState(
 	state: State,
 	action: ReturnType<typeof Actions.selectState>
-) {
+): State {
 	if (state.buildState || state.buildTransition) {
 		return state
 	}
@@ -130,14 +130,14 @@ function handleSelectState(
 		return {
 			...state,
 			selectedState: '',
-			text: ''
+			input: ''
 		}
 	} else {
 		return {
 			...state,
 			...deselectElements(),
 			selectedState: id,
-			text: state.states[action.payload].id
+			input: state.states[action.payload].id
 		}
 	}
 }
@@ -145,7 +145,7 @@ function handleSelectState(
 function handleSelectTransition(
 	state: State,
 	action: ReturnType<typeof Actions.selectTransition>
-) {
+): State {
 	if (state.buildState || state.buildTransition) {
 		return state
 	}
@@ -155,14 +155,14 @@ function handleSelectTransition(
 		return {
 			...state,
 			selectedTransition: '',
-			text: ''
+			input: ''
 		}
 	} else {
 		return {
 			...state,
 			...deselectElements(),
 			selectedTransition: id,
-			text: state.transitions[action.payload].id
+			input: state.transitions[action.payload].id
 		}
 	}
 }
@@ -205,32 +205,56 @@ export function reducer(state: State, action: Actions): State {
 		case 'selectTransition':
 			return handleSelectTransition(state, action)
 		case 'setInput': {
+			const text = action.payload
 			if (state.selectedState) {
+				if (
+					Object.keys(state.states).includes(text) &&
+					text !== state.selectedState
+				) {
+					return {
+						...state,
+						input: text,
+						error: 'State with the same name already exists'
+					}
+				}
+
 				state = {
 					...state,
+					error: '',
 					states: {
 						...state.states,
 						[state.selectedState]: {
 							...state.states[state.selectedState],
-							id: action.payload
+							id: text
 						}
 					}
 				}
 			} else if (state.selectedTransition) {
+				if (
+					Object.keys(state.transitions).includes(text) &&
+					text !== state.selectedTransition
+				) {
+					return {
+						...state,
+						input: text,
+						error: 'Transition with the same name already exists'
+					}
+				}
+
 				state = {
 					...state,
 					transitions: {
 						...state.transitions,
 						[state.selectedTransition]: {
 							...state.transitions[state.selectedTransition],
-							id: action.payload
+							id: text
 						}
 					}
 				}
 			}
 			return {
 				...state,
-				input: action.payload
+				input: text
 			}
 		}
 		case 'addState':
