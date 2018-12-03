@@ -14,35 +14,12 @@ const useStyles = makeStyles({
 })
 
 function Canvas() {
-	const [state, dispatch] = useCanvas()
+	const [state] = useCanvas()
 	const classes = useStyles({})
 	const cursorPosition = useCursor(state.buildState)
 
-	function handleMouseDown(e: React.MouseEvent<SVGSVGElement>) {
-		e.stopPropagation()
-	}
-
-	function handleClick(e: React.MouseEvent<SVGSVGElement>) {
-		if (state.buildState) {
-			dispatch({
-				type: 'buildState',
-				position: cursorPosition
-			})
-			dispatch({ type: 'setInput', value: '' })
-		}
-	}
-
-	function handleWheel(e: React.WheelEvent<SVGSVGElement>) {
-		// canvasContext.handleSetScale(e.deltaY / 1000)
-	}
-
 	return (
-		<svg
-			className={classes.root}
-			onMouseDown={handleMouseDown}
-			onClick={handleClick}
-			onWheel={handleWheel}
-		>
+		<svg id="canvas" className={classes.root}>
 			{/* <g transform={canvasContext.scale}> */}
 			{state.buildTransition && state.buildTransitionStates.length === 2 && (
 				<Transition
