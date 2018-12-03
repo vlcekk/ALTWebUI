@@ -1,5 +1,3 @@
-import * as uuid from 'uuid'
-
 import { Position } from '../interfaces/Position'
 import Size from '../interfaces/Size'
 import IState from '../interfaces/State'
@@ -138,7 +136,7 @@ function handleSelectState(
 			...state,
 			...deselectElements(),
 			selectedState: id,
-			text: state.states[action.payload].name
+			text: state.states[action.payload].id
 		}
 	}
 }
@@ -163,7 +161,7 @@ function handleSelectTransition(
 			...state,
 			...deselectElements(),
 			selectedTransition: id,
-			text: state.transitions[action.payload].name
+			text: state.transitions[action.payload].id
 		}
 	}
 }
@@ -213,7 +211,7 @@ export function reducer(state: State, action: Actions): State {
 						...state.states,
 						[state.selectedState]: {
 							...state.states[state.selectedState],
-							name: action.payload
+							id: action.payload
 						}
 					}
 				}
@@ -224,7 +222,7 @@ export function reducer(state: State, action: Actions): State {
 						...state.transitions,
 						[state.selectedTransition]: {
 							...state.transitions[state.selectedTransition],
-							name: action.payload
+							id: action.payload
 						}
 					}
 				}
@@ -256,17 +254,23 @@ export function reducer(state: State, action: Actions): State {
 			}
 		}
 		case 'buildState': {
-			const id = uuid.v4()
+			const id = state.input || 'State'
+
+			if (Object.keys(state.states).includes(id)) {
+				return {
+					...state,
+					error: 'State with the same name already exists'
+				}
+			}
+
 			return {
 				...state,
 				...deselectElements(),
 				input: '',
-				error: state.input || 'State',
 				states: {
 					...state.states,
 					[id]: {
 						id,
-						name: state.input || 'State',
 						position: action.payload,
 						size: { width: 100, height: 100 }
 					}
@@ -322,7 +326,15 @@ export function reducer(state: State, action: Actions): State {
 			}
 		}
 		case 'buildTransition': {
-			const id = uuid.v4()
+			const id = state.input || 'Transition'
+
+			if (Object.keys(state.transitions).includes(id)) {
+				return {
+					...state,
+					error: 'Transition with the same name already exists'
+				}
+			}
+
 			return {
 				...state,
 				...deselectElements(),
@@ -331,7 +343,6 @@ export function reducer(state: State, action: Actions): State {
 					...state.transitions,
 					[id]: {
 						id,
-						name: state.input || 'Transition',
 						startState: state.buildTransitionStates[0],
 						endState: state.buildTransitionStates[1]
 					}

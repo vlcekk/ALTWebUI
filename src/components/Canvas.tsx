@@ -24,8 +24,7 @@ function Canvas() {
 			{state.buildTransition && state.buildTransitionStates.length === 2 && (
 				<Transition
 					data={{
-						id: 'transition',
-						name: state.input || 'Transition',
+						id: state.input || 'Transition',
 						startState: state.buildTransitionStates[0],
 						endState: state.buildTransitionStates[1]
 					}}
@@ -39,8 +38,7 @@ function Canvas() {
 				<State
 					key="state"
 					data={{
-						id: 'state',
-						name: state.input || 'State',
+						id: state.input || 'State',
 						position: cursorPosition,
 						size: { width: 100, height: 100 }
 					}}

@@ -73,7 +73,7 @@ function State(props: Props) {
 				})
 			)
 		},
-		[isDragging, cursorPosition, data.name]
+		[isDragging, cursorPosition, data.id]
 	)
 
 	function handleClick() {
@@ -109,7 +109,7 @@ function State(props: Props) {
 				y={data.position.y + 24}
 				ref={textRef}
 			>
-				{data.name}
+				{data.id}
 			</text>
 		</g>
 	)

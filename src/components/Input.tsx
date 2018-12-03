@@ -40,9 +40,9 @@ function TextInput() {
 
 	let value = state.input
 	if (state.selectedState) {
-		value = state.states[state.selectedState].name
+		value = state.states[state.selectedState].id
 	} else if (state.selectedTransition) {
-		value = state.transitions[state.selectedTransition].name
+		value = state.transitions[state.selectedTransition].id
 	}
 
 	if (

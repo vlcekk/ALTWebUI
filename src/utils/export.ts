@@ -13,7 +13,7 @@ export function exportData(data: Data) {
 	output = Object.values(data.states).reduce(
 		(o, s) => ({
 			...o,
-			[s.name]: {}
+			[s.id]: {}
 		}),
 		output
 	)
@@ -22,9 +22,9 @@ export function exportData(data: Data) {
 		const endState = data.states[t.endState]
 		return {
 			...o,
-			[startState.name]: {
-				...o[startState.name],
-				[t.name]: endState.name
+			[startState.id]: {
+				...o[startState.id],
+				[t.id]: endState.id
 			}
 		}
 	}, output)
