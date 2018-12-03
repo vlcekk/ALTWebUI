@@ -5,89 +5,56 @@ import Size from '../interfaces/Size'
 import IState from '../interfaces/State'
 import ITransition from '../interfaces/Transition'
 
-interface Action<T> {
+type FunctionType = (...args: any[]) => any
+interface ActionCreatorsMapObject {
+	[actionCreator: string]: FunctionType
+}
+
+type ActionsUnion<A extends ActionCreatorsMapObject> = ReturnType<A[keyof A]>
+
+interface Action<T extends string> {
 	type: T
 }
-
-interface DeselectAction extends Action<'deselect'> {}
-
-interface SetBuildStateAction extends Action<'setBuildState'> {
-	value: boolean
+interface ActionWithPayload<T extends string, P> extends Action<T> {
+	payload: P
 }
 
-interface SetBuildTransitionAction extends Action<'setBuildTransition'> {
-	value: boolean
+function createAction<T extends string>(type: T): Action<T>
+function createAction<T extends string, P>(
+	type: T,
+	payload: P
+): ActionWithPayload<T, P>
+function createAction<T extends string, P>(type: T, payload?: P) {
+	return payload === undefined ? { type } : { type, payload }
 }
 
-interface SetBuildTransitionStateAction
-	extends Action<'setBuildTransitionState'> {
-	id: string
+export const Actions = {
+	deselect: () => createAction('deselect'),
+	toggleBuildState: () => createAction('toggleBuildState'),
+	toggleBuildTransition: () => createAction('toggleBuildTransition'),
+	setBuildState: (value: boolean) => createAction('setBuildState', value),
+	setBuildTransition: (value: boolean) =>
+		createAction('setBuildTransition', value),
+	setBuildTransitionState: (id: string) =>
+		createAction('setBuildTransitionState', id),
+	selectState: (id: string) => createAction('selectState', id),
+	selectTransition: (id: string) => createAction('selectTransition', id),
+	setInput: (value: string) => createAction('setInput', value),
+	addState: (state: IState) => createAction('addState', state),
+	removeState: (id?: string) => createAction('removeState', id),
+	buildState: (position: Position) => createAction('buildState', position),
+	setStatePosition: (id: string, position: Position) =>
+		createAction('setStatePosition', { id, position }),
+	setStateSize: (id: string, size: Size) =>
+		createAction('setStateSize', { id, size }),
+	addTransition: (transition: ITransition) =>
+		createAction('addTransition', transition),
+	removeTransition: (id?: string) => createAction('removeTransition', id),
+	buildTransition: () => createAction('buildTransition'),
+	toggleHint: () => createAction('toggleHint')
 }
 
-interface SelectStateAction extends Action<'selectState'> {
-	id: string
-}
-
-interface SelectTransitionAction extends Action<'selectTransition'> {
-	id: string
-}
-
-interface SetInputAction extends Action<'setInput'> {
-	value: string
-}
-
-interface AddStateAction extends Action<'addState'> {
-	state: IState
-}
-
-interface RemoveStateAction extends Action<'removeState'> {
-	id: string
-}
-
-interface BuildStateAction extends Action<'buildState'> {
-	position: Position
-}
-
-interface SetStatePositionAction extends Action<'setStatePosition'> {
-	id: string
-	position: Position
-}
-
-interface SetStateSizeAction extends Action<'setStateSize'> {
-	id: string
-	size: Size
-}
-
-interface AddTransitionAction extends Action<'addTransition'> {
-	transition: ITransition
-}
-
-interface RemoveTransitionAction extends Action<'removeTransition'> {
-	id: string
-}
-
-interface BuildTransitionAction extends Action<'buildTransition'> {}
-interface ToggleHintAction extends Action<'toggleHint'> {}
-
-export type CanvasAction =
-	| DeselectAction
-	| Action<'toggleBuildState'>
-	| Action<'toggleBuildTransition'>
-	| SetBuildStateAction
-	| SetBuildTransitionAction
-	| SetBuildTransitionStateAction
-	| SelectStateAction
-	| SelectTransitionAction
-	| SetInputAction
-	| AddStateAction
-	| RemoveStateAction
-	| BuildStateAction
-	| SetStatePositionAction
-	| SetStateSizeAction
-	| AddTransitionAction
-	| RemoveTransitionAction
-	| BuildTransitionAction
-	| ToggleHintAction
+export type Actions = ActionsUnion<typeof Actions>
 
 export interface State {
 	input: string
@@ -125,9 +92,9 @@ function deselectElements(): Partial<State> {
 
 function handleSetBuildTransitionState(
 	state: State,
-	action: SetBuildTransitionStateAction
+	action: ReturnType<typeof Actions.setBuildTransitionState>
 ): State {
-	const { id } = action
+	const id = action.payload
 
 	if (state.buildTransitionStates.includes(id)) {
 		return {
@@ -149,12 +116,15 @@ function handleSetBuildTransitionState(
 	}
 }
 
-function handleSelectState(state: State, action: SelectStateAction) {
+function handleSelectState(
+	state: State,
+	action: ReturnType<typeof Actions.selectState>
+) {
 	if (state.buildState || state.buildTransition) {
 		return state
 	}
 
-	const id = action.id
+	const id = action.payload
 	if (state.selectedState === id || id === '') {
 		return {
 			...state,
@@ -166,17 +136,20 @@ function handleSelectState(state: State, action: SelectStateAction) {
 			...state,
 			...deselectElements(),
 			selectedState: id,
-			text: state.states[action.id].name
+			text: state.states[action.payload].name
 		}
 	}
 }
 
-function handleSelectTransition(state: State, action: SelectTransitionAction) {
+function handleSelectTransition(
+	state: State,
+	action: ReturnType<typeof Actions.selectTransition>
+) {
 	if (state.buildState || state.buildTransition) {
 		return state
 	}
 
-	const id = action.id
+	const id = action.payload
 	if (state.selectedTransition === id || id === '') {
 		return {
 			...state,
@@ -188,12 +161,12 @@ function handleSelectTransition(state: State, action: SelectTransitionAction) {
 			...state,
 			...deselectElements(),
 			selectedTransition: id,
-			text: state.transitions[action.id].name
+			text: state.transitions[action.payload].name
 		}
 	}
 }
 
-export function reducer(state: State, action: CanvasAction): State {
+export function reducer(state: State, action: Actions): State {
 	switch (action.type) {
 		case 'deselect':
 			return {
@@ -216,13 +189,13 @@ export function reducer(state: State, action: CanvasAction): State {
 			return {
 				...state,
 				...deselectElements(),
-				buildState: action.value
+				buildState: action.payload
 			}
 		case 'setBuildTransition':
 			return {
 				...state,
 				...deselectElements(),
-				buildTransition: action.value
+				buildTransition: action.payload
 			}
 		case 'setBuildTransitionState':
 			return handleSetBuildTransitionState(state, action)
@@ -238,7 +211,7 @@ export function reducer(state: State, action: CanvasAction): State {
 						...state.states,
 						[state.selectedState]: {
 							...state.states[state.selectedState],
-							name: action.value
+							name: action.payload
 						}
 					}
 				}
@@ -249,14 +222,14 @@ export function reducer(state: State, action: CanvasAction): State {
 						...state.transitions,
 						[state.selectedTransition]: {
 							...state.transitions[state.selectedTransition],
-							name: action.value
+							name: action.payload
 						}
 					}
 				}
 			}
 			return {
 				...state,
-				input: action.value
+				input: action.payload
 			}
 		}
 		case 'addState':
@@ -265,18 +238,18 @@ export function reducer(state: State, action: CanvasAction): State {
 				...deselectElements(),
 				states: {
 					...state.states,
-					[action.state.id]: action.state
+					[action.payload.id]: action.payload
 				}
 			}
 		case 'removeState': {
-			const { [action.id]: value, ...states } = state.states
+			const id = action.payload || state.selectedState || ''
+			const { [id]: _, ...states } = state.states
 			return {
 				...state,
 				states,
+				selectedState: '',
 				transitions: Object.values(state.transitions)
-					.filter(
-						t => ![t.startState, t.endState].includes(action.id)
-					)
+					.filter(t => ![t.startState, t.endState].includes(id))
 					.reduce((acc, cur) => ({ ...acc, [cur.id]: cur }), {})
 			}
 		}
@@ -285,43 +258,44 @@ export function reducer(state: State, action: CanvasAction): State {
 			return {
 				...state,
 				...deselectElements(),
+				input: '',
 				states: {
 					...state.states,
 					[id]: {
 						id,
 						name: state.input || 'State',
-						position: action.position,
+						position: action.payload,
 						size: { width: 100, height: 100 }
 					}
 				}
 			}
 		}
 		case 'setStatePosition': {
-			const selectedState = state.states[action.id]
+			const selectedState = state.states[action.payload.id]
 			if (!selectedState) return state
 
 			return {
 				...state,
 				states: {
 					...state.states,
-					[action.id]: {
+					[action.payload.id]: {
 						...selectedState,
-						position: action.position
+						position: action.payload.position
 					}
 				}
 			}
 		}
 		case 'setStateSize': {
-			const selectedState = state.states[action.id]
+			const selectedState = state.states[action.payload.id]
 			if (!selectedState) return state
 
 			return {
 				...state,
 				states: {
 					...state.states,
-					[action.id]: {
+					[action.payload.id]: {
 						...selectedState,
-						size: action.size
+						size: action.payload.size
 					}
 				}
 			}
@@ -332,13 +306,15 @@ export function reducer(state: State, action: CanvasAction): State {
 				...deselectElements(),
 				transitions: {
 					...state.transitions,
-					[action.transition.id]: action.transition
+					[action.payload.id]: action.payload
 				}
 			}
 		case 'removeTransition': {
-			const { [action.id]: value, ...transitions } = state.transitions
+			const id = action.payload || state.selectedTransition || ''
+			const { [id]: _, ...transitions } = state.transitions
 			return {
 				...state,
+				selectedTransition: '',
 				transitions
 			}
 		}
@@ -347,6 +323,7 @@ export function reducer(state: State, action: CanvasAction): State {
 			return {
 				...state,
 				...deselectElements(),
+				input: '',
 				transitions: {
 					...state.transitions,
 					[id]: {

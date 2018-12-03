@@ -1,7 +1,7 @@
 import * as React from 'react'
 const { createContext, useContext, useReducer, useEffect } = React
 
-import { CanvasAction, initialState, reducer, State } from '../state/canvas'
+import { Actions, initialState, reducer, State } from '../state/canvas'
 import useCursor from './useCursor'
 
 const context = createContext([
@@ -9,7 +9,7 @@ const context = createContext([
 	() => {
 		return
 	}
-] as [State, React.Dispatch<CanvasAction>])
+] as [State, React.Dispatch<Actions>])
 
 export const Provider: React.ComponentType = ({ children }) => {
 	const [state, dispatch] = useReducer(reducer, initialState)
@@ -19,32 +19,20 @@ export const Provider: React.ComponentType = ({ children }) => {
 		const handleKey = (e: KeyboardEvent) => {
 			if (e.key === 'Delete') {
 				if (state.selectedState) {
-					const selected = state.selectedState
-					dispatch({ type: 'selectState', id: '' })
-					dispatch({ type: 'removeState', id: selected })
+					dispatch(Actions.removeState())
 				} else if (state.selectedTransition) {
-					const selected = state.selectedTransition
-					dispatch({ type: 'selectTransition', id: '' })
-					dispatch({
-						type: 'removeTransition',
-						id: selected
-					})
+					dispatch(Actions.removeTransition())
 				}
 			} else if (e.key === 'Escape') {
 				dispatch({ type: 'deselect' })
 			} else if (e.key === 'Enter') {
 				if (state.buildState) {
-					dispatch({
-						type: 'buildState',
-						position: cursorPosition
-					})
-					dispatch({ type: 'setInput', value: '' })
+					dispatch(Actions.buildState(cursorPosition))
 				} else if (
 					state.buildTransition &&
 					state.buildTransitionStates.length === 2
 				) {
-					dispatch({ type: 'buildTransition' })
-					dispatch({ type: 'setInput', value: '' })
+					dispatch(Actions.buildTransition())
 				}
 			} else if (e.key === 's') {
 				if (
@@ -55,7 +43,7 @@ export const Provider: React.ComponentType = ({ children }) => {
 				)
 					return
 				e.preventDefault()
-				dispatch({ type: 'toggleBuildState' })
+				dispatch(Actions.toggleBuildState())
 			} else if (e.key === 't') {
 				if (
 					state.selectedState ||
@@ -65,7 +53,7 @@ export const Provider: React.ComponentType = ({ children }) => {
 				)
 					return
 				e.preventDefault()
-				dispatch({ type: 'toggleBuildTransition' })
+				dispatch(Actions.toggleBuildTransition())
 			}
 		}
 
@@ -79,11 +67,7 @@ export const Provider: React.ComponentType = ({ children }) => {
 				return
 
 			if (state.buildState) {
-				dispatch({
-					type: 'buildState',
-					position: cursorPosition
-				})
-				dispatch({ type: 'setInput', value: '' })
+				dispatch(Actions.buildState(cursorPosition))
 			}
 		}
 

@@ -8,6 +8,7 @@ import Tooltip from '@material-ui/core/Tooltip'
 import ConfirmIcon from '@material-ui/icons/Done'
 
 import useCanvas from '../hooks/useCanvas'
+import { Actions } from '../state/canvas'
 
 const useStyles = makeStyles({
 	root: {
@@ -55,7 +56,7 @@ function TextInput() {
 
 	function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
 		e.stopPropagation()
-		dispatch({ type: 'setInput', value: e.currentTarget.value })
+		dispatch(Actions.setInput(e.currentTarget.value))
 	}
 
 	function handleClick(e: React.MouseEvent<HTMLInputElement>) {

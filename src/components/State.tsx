@@ -8,6 +8,7 @@ import useCanvas from '../hooks/useCanvas'
 import useCursor from '../hooks/useCursor'
 import useDrag from '../hooks/useDrag'
 import IState from '../interfaces/State'
+import { Actions } from '../state/canvas'
 
 // type Status = 'placed' | 'selected' | 'created'
 type Variant = 'default' | 'disabled'
@@ -62,21 +63,15 @@ function State(props: Props) {
 	useEffect(
 		() => {
 			if (isDragging) {
-				dispatch({
-					type: 'setStatePosition',
-					id: data.id,
-					position: cursorPosition
-				})
+				dispatch(Actions.setStatePosition(data.id, cursorPosition))
 			}
 			const rect = textRef.current!.getBoundingClientRect()
-			dispatch({
-				type: 'setStateSize',
-				id: data.id,
-				size: {
+			dispatch(
+				Actions.setStateSize(data.id, {
 					width: rect.width + 20,
 					height: rect.height + 20
-				}
-			})
+				})
+			)
 		},
 		[isDragging, cursorPosition, data.name]
 	)
@@ -84,9 +79,9 @@ function State(props: Props) {
 	function handleClick() {
 		if (variant === 'disabled') return
 		if (state.buildTransition) {
-			dispatch({ type: 'setBuildTransitionState', id: data.id })
+			dispatch(Actions.setBuildTransitionState(data.id))
 		} else {
-			dispatch({ type: 'selectState', id: data.id })
+			dispatch(Actions.selectState(data.id))
 		}
 	}
 

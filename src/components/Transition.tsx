@@ -6,6 +6,7 @@ import { makeStyles } from '@material-ui/styles'
 import useCanvas from '../hooks/useCanvas'
 import { Position } from '../interfaces/Position'
 import ITransition from '../interfaces/Transition'
+import { Actions } from '../state/canvas'
 
 // type Status = 'placed' | 'selected' | 'created'
 type Variant = 'default' | 'disabled'
@@ -56,9 +57,9 @@ function Transition(props: Props) {
 	function handleClick() {
 		if (variant === 'disabled') return
 		if (state.buildTransition) {
-			dispatch({ type: 'setBuildTransitionState', id: data.id })
+			dispatch(Actions.setBuildTransitionState(data.id))
 		} else {
-			dispatch({ type: 'selectTransition', id: data.id })
+			dispatch(Actions.selectState(data.id))
 		}
 	}
 
