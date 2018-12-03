@@ -73,6 +73,19 @@ function TextInput() {
 		placeholder = 'Transition name...'
 	}
 
+	const confirmButton = (
+		<IconButton
+			className={classes.button}
+			onClick={handleButtonClick}
+			onMouseDown={handleButtonDown}
+			disableRipple={true}
+			disableTouchRipple={true}
+			disabled={state.buildTransitionStates.length < 2}
+		>
+			<ConfirmIcon />
+		</IconButton>
+	)
+
 	return (
 		<Paper className={classes.root}>
 			<Input
@@ -85,20 +98,14 @@ function TextInput() {
 				disableUnderline={true}
 				autoFocus={true}
 			/>
-			{state.buildTransition && (
-				<Tooltip title="Confirm" placement="bottom">
-					<IconButton
-						className={classes.button}
-						onClick={handleButtonClick}
-						onMouseDown={handleButtonDown}
-						disableRipple={true}
-						disableTouchRipple={true}
-						disabled={state.buildTransitionStates.length < 2}
-					>
-						<ConfirmIcon />
-					</IconButton>
-				</Tooltip>
-			)}
+			{state.buildTransition &&
+				(state.buildTransitionStates.length < 2 ? (
+					confirmButton
+				) : (
+					<Tooltip title="Confirm" placement="bottom">
+						{confirmButton}
+					</Tooltip>
+				))}
 		</Paper>
 	)
 }
