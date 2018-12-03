@@ -39,10 +39,10 @@
   dependencies:
     regenerator-runtime "^0.12.0"
 
-"@material-ui/core@^3.6.0":
-  version "3.6.0"
-  resolved "https://registry.yarnpkg.com/@material-ui/core/-/core-3.6.0.tgz#15d602e9316659368e33dd43279b7995b26423ea"
-  integrity sha512-Erg9PI1xYa8pQFZf6tvWMGyoKCup+P3HJ6phagKGGPzNQ8dswpgW/qNkTOJNG2DaTtXDmkOswpjWcceHqURwYw==
+"@material-ui/core@^3.6.1":
+  version "3.6.1"
+  resolved "https://registry.yarnpkg.com/@material-ui/core/-/core-3.6.1.tgz#6f8259c64eaa34c9f977165f6b8d175d9eb1858a"
+  integrity sha512-jmDtLQVXYHzvv6TljspaoHazGXkgmgnLUosFateBdB3Vva6WVJZ7WY5LaAGOqtuTEUW6KUKDumaGoOQs4xuJWA==
   dependencies:
     "@babel/runtime" "7.1.2"
     "@material-ui/utils" "^3.0.0-alpha.0"
@@ -80,10 +80,10 @@
     "@babel/runtime" "7.0.0"
     recompose "^0.29.0"
 
-"@material-ui/styles@^3.0.0-alpha.1":
-  version "3.0.0-alpha.1"
-  resolved "https://registry.yarnpkg.com/@material-ui/styles/-/styles-3.0.0-alpha.1.tgz#0a6357de91541872f55383edaa45047cba781039"
-  integrity sha512-xZRycjq/rfV6iPFaQVWISkkXHTkQzK3FhdiIcz1cqp7vHQ2zA9gebzhstjbi3N+BsCOR7S7+BzawkUCstiY40w==
+"@material-ui/styles@^3.0.0-alpha.2":
+  version "3.0.0-alpha.2"
+  resolved "https://registry.yarnpkg.com/@material-ui/styles/-/styles-3.0.0-alpha.2.tgz#63abcc7e770bc62c4101cf7fa6857740a2e2e97d"
+  integrity sha512-H6M2NDt+YG1+vJYV4VkQd9EyDF9j+IVPWK3MJWRQKckP8amosVVqNyFNhKXp2OkKq4Zo/CmzmbJEvuyZOa/9mg==
   dependencies:
     "@babel/runtime" "7.1.2"
     "@material-ui/utils" "^3.0.0-alpha.0"
