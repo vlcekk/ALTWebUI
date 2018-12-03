@@ -66,6 +66,7 @@ export interface State {
 	states: { [key: string]: IState }
 	transitions: { [key: string]: ITransition }
 	showHint: boolean
+	error: string
 }
 
 export const initialState: State = {
@@ -77,7 +78,8 @@ export const initialState: State = {
 	buildTransitionStates: [],
 	states: {},
 	transitions: {},
-	showHint: true
+	showHint: true,
+	error: ''
 }
 
 function deselectElements(): Partial<State> {
@@ -259,6 +261,7 @@ export function reducer(state: State, action: Actions): State {
 				...state,
 				...deselectElements(),
 				input: '',
+				error: state.input || 'State',
 				states: {
 					...state.states,
 					[id]: {
