@@ -66,6 +66,7 @@ function Transition(props: Props) {
 	// Soon trigonometry :(
 	const startState = state.states[data.startState]
 	const endState = state.states[data.endState]
+
 	const startPoint = {
 		x: startState.position.x + startState.size.width / 2,
 		y: startState.position.y + startState.size.height / 2
@@ -75,9 +76,29 @@ function Transition(props: Props) {
 		y: endState.position.y + endState.size.height / 2
 	}
 
-	const path = `M ${startPoint.x} ${startPoint.y} L ${endPoint.x} ${
-		endPoint.y
-	}`
+	const angle = Math.atan2(
+		startPoint.y - endPoint.y,
+		startPoint.x - endPoint.x
+	)
+
+	const distanceStart = Math.min(
+		Math.abs(startState.size.width / 2 / Math.cos(angle)),
+		Math.abs(startState.size.height / 2 / Math.sin(angle))
+	)
+
+	const distanceEnd = Math.min(
+		Math.abs(endState.size.width / 2 / Math.cos(angle)),
+		Math.abs(endState.size.height / 2 / Math.sin(angle))
+	)
+
+	startPoint.x -= Math.round(Math.cos(angle) * distanceStart)
+	startPoint.y -= Math.round(Math.sin(angle) * distanceStart)
+
+	endPoint.x += Math.round(Math.cos(angle) * distanceEnd)
+	endPoint.y += Math.round(Math.sin(angle) * distanceEnd)
+
+	const path = `M ${startPoint.x + 2} ${startPoint.y + 2} L ${endPoint.x -
+		2} ${endPoint.y - 2}`
 	const position: Position = {
 		x: startPoint.x + (endPoint.x - startPoint.x) / 2,
 		y: startPoint.y + (endPoint.y - startPoint.y) / 2
