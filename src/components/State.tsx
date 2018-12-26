@@ -48,11 +48,11 @@ const useStyles = makeStyles({
 		fontSize: 20
 	},
 	initialCircle: {
-		fill: 'rgba(0, 0, 0, 0.12)'
+		fill: '#E0E0E0'
 	},
 	initialArrow: {
-		stroke: 'rgba(0, 0, 0, 0.12)',
-		strokeWidth: 2
+		strokeWidth: 2,
+		stroke: '#E0E0E0'
 	}
 })
 
@@ -147,26 +147,12 @@ function State(props: Props) {
 						cx={data.position.x + data.size.width / 2}
 						cy={data.position.y - 60}
 					/>
-					<line
+					<path
 						className={classes.initialArrow}
-						x1={data.position.x + data.size.width / 2}
-						x2={data.position.x + data.size.width / 2}
-						y1={data.position.y - 10}
-						y2={data.position.y - 50}
-					/>
-					<line
-						className={classes.initialArrow}
-						x1={data.position.x + data.size.width / 2}
-						x2={data.position.x + data.size.width / 2 + 5}
-						y1={data.position.y - 10}
-						y2={data.position.y - 20}
-					/>
-					<line
-						className={classes.initialArrow}
-						x1={data.position.x + data.size.width / 2}
-						x2={data.position.x + data.size.width / 2 - 5}
-						y1={data.position.y - 10}
-						y2={data.position.y - 20}
+						d={`M ${data.position.x + data.size.width / 2} ${data
+							.position.y - 50} L ${data.position.x +
+							data.size.width / 2} ${data.position.y - 2}`}
+						markerEnd="url(#arrowHead)"
 					/>
 				</React.Fragment>
 			)}
