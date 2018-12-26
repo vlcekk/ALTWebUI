@@ -69,6 +69,7 @@ function State(props: Props) {
 
 	useEffect(
 		() => {
+			if (variant === 'disabled') return
 			if (isDragging) {
 				dispatch(Actions.setStatePosition(data.id, cursorPosition))
 			}

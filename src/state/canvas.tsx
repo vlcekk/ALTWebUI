@@ -2,6 +2,7 @@ import { Position } from '../interfaces/Position'
 import Size from '../interfaces/Size'
 import IState from '../interfaces/State'
 import ITransition from '../interfaces/Transition'
+import { persistState } from './persist'
 
 type FunctionType = (...args: any[]) => any
 interface ActionCreatorsMapObject {
@@ -168,42 +169,59 @@ function handleSelectTransition(
 }
 
 export function reducer(state: State, action: Actions): State {
+	let newState = state
 	switch (action.type) {
-		case 'deselect':
-			return {
+		case 'deselect': {
+			newState = {
 				...state,
 				...deselectElements()
 			}
-		case 'toggleBuildState':
-			return {
+			break
+		}
+		case 'toggleBuildState': {
+			newState = {
 				...state,
 				...deselectElements(),
 				buildState: !state.buildState
 			}
-		case 'toggleBuildTransition':
-			return {
+			break
+		}
+		case 'toggleBuildTransition': {
+			newState = {
 				...state,
 				...deselectElements(),
 				buildTransition: !state.buildTransition
 			}
-		case 'setBuildState':
-			return {
+			break
+		}
+		case 'setBuildState': {
+			newState = {
 				...state,
 				...deselectElements(),
 				buildState: action.payload
 			}
-		case 'setBuildTransition':
-			return {
+			break
+		}
+		case 'setBuildTransition': {
+			newState = {
 				...state,
 				...deselectElements(),
 				buildTransition: action.payload
 			}
-		case 'setBuildTransitionState':
-			return handleSetBuildTransitionState(state, action)
-		case 'selectState':
-			return handleSelectState(state, action)
-		case 'selectTransition':
-			return handleSelectTransition(state, action)
+			break
+		}
+		case 'setBuildTransitionState': {
+			newState = handleSetBuildTransitionState(state, action)
+			break
+		}
+		case 'selectState': {
+			newState = handleSelectState(state, action)
+			break
+		}
+		case 'selectTransition': {
+			newState = handleSelectTransition(state, action)
+			break
+		}
 		case 'setInput': {
 			const text = action.payload
 			if (state.selectedState) {
@@ -211,20 +229,27 @@ export function reducer(state: State, action: Actions): State {
 					Object.keys(state.states).includes(text) &&
 					text !== state.selectedState
 				) {
-					return {
+					newState = {
 						...state,
 						input: text,
 						error: 'State with the same name already exists'
 					}
+					break
 				}
 
-				state = {
+				const {
+					[state.selectedState]: oldState,
+					...restStates
+				} = state.states
+				const selectedState = state.states[state.selectedState]
+				newState = {
 					...state,
+					selectedState: text,
 					error: '',
 					states: {
-						...state.states,
-						[state.selectedState]: {
-							...state.states[state.selectedState],
+						...restStates,
+						[text]: {
+							...selectedState,
 							id: text
 						}
 					}
@@ -234,31 +259,41 @@ export function reducer(state: State, action: Actions): State {
 					Object.keys(state.transitions).includes(text) &&
 					text !== state.selectedTransition
 				) {
-					return {
+					newState = {
 						...state,
 						input: text,
 						error: 'Transition with the same name already exists'
 					}
+					break
 				}
 
-				state = {
+				const {
+					[state.selectedTransition]: oldTransition,
+					...restTransitions
+				} = state.transitions
+				const selectedTransition =
+					state.transitions[state.selectedTransition]
+				newState = {
 					...state,
+					selectedTransition: text,
+					error: '',
 					transitions: {
-						...state.transitions,
-						[state.selectedTransition]: {
-							...state.transitions[state.selectedTransition],
+						...restTransitions,
+						[text]: {
+							...selectedTransition,
 							id: text
 						}
 					}
 				}
 			}
-			return {
-				...state,
+			newState = {
+				...newState,
 				input: text
 			}
+			break
 		}
-		case 'addState':
-			return {
+		case 'addState': {
+			newState = {
 				...state,
 				...deselectElements(),
 				states: {
@@ -266,10 +301,12 @@ export function reducer(state: State, action: Actions): State {
 					[action.payload.id]: action.payload
 				}
 			}
+			break
+		}
 		case 'removeState': {
 			const id = action.payload || state.selectedState || ''
 			const { [id]: _, ...states } = state.states
-			return {
+			newState = {
 				...state,
 				states,
 				selectedState: '',
@@ -277,18 +314,20 @@ export function reducer(state: State, action: Actions): State {
 					.filter(t => ![t.startState, t.endState].includes(id))
 					.reduce((acc, cur) => ({ ...acc, [cur.id]: cur }), {})
 			}
+			break
 		}
 		case 'buildState': {
 			const id = state.input || 'State'
 
 			if (Object.keys(state.states).includes(id)) {
-				return {
+				newState = {
 					...state,
 					error: 'State with the same name already exists'
 				}
+				break
 			}
 
-			return {
+			newState = {
 				...state,
 				...deselectElements(),
 				input: '',
@@ -301,12 +340,13 @@ export function reducer(state: State, action: Actions): State {
 					}
 				}
 			}
+			break
 		}
 		case 'setStatePosition': {
 			const selectedState = state.states[action.payload.id]
-			if (!selectedState) return state
+			if (!selectedState) newState = state
 
-			return {
+			newState = {
 				...state,
 				states: {
 					...state.states,
@@ -316,12 +356,13 @@ export function reducer(state: State, action: Actions): State {
 					}
 				}
 			}
+			break
 		}
 		case 'setStateSize': {
 			const selectedState = state.states[action.payload.id]
-			if (!selectedState) return state
+			if (!selectedState) newState = state
 
-			return {
+			newState = {
 				...state,
 				states: {
 					...state.states,
@@ -331,9 +372,10 @@ export function reducer(state: State, action: Actions): State {
 					}
 				}
 			}
+			break
 		}
-		case 'addTransition':
-			return {
+		case 'addTransition': {
+			newState = {
 				...state,
 				...deselectElements(),
 				transitions: {
@@ -341,26 +383,30 @@ export function reducer(state: State, action: Actions): State {
 					[action.payload.id]: action.payload
 				}
 			}
+			break
+		}
 		case 'removeTransition': {
 			const id = action.payload || state.selectedTransition || ''
 			const { [id]: _, ...transitions } = state.transitions
-			return {
+			newState = {
 				...state,
 				selectedTransition: '',
 				transitions
 			}
+			break
 		}
 		case 'buildTransition': {
 			const id = state.input || 'Transition'
 
 			if (Object.keys(state.transitions).includes(id)) {
-				return {
+				newState = {
 					...state,
 					error: 'Transition with the same name already exists'
 				}
+				break
 			}
 
-			return {
+			newState = {
 				...state,
 				...deselectElements(),
 				input: '',
@@ -373,14 +419,21 @@ export function reducer(state: State, action: Actions): State {
 					}
 				}
 			}
+			break
 		}
 		case 'toggleHint': {
-			return { ...state, showHint: !state.showHint }
+			newState = { ...state, showHint: !state.showHint }
+			break
 		}
 		case 'setError': {
-			return { ...state, error: action.payload }
+			newState = { ...state, error: action.payload }
+			break
 		}
-		default:
-			return state
+		default: {
+			newState = state
+			break
+		}
 	}
+	persistState(newState)
+	return newState
 }

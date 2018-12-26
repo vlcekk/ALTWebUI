@@ -2,6 +2,7 @@ import * as React from 'react'
 const { createContext, useContext, useReducer, useEffect } = React
 
 import { Actions, initialState, reducer, State } from '../state/canvas'
+import { loadState } from '../state/persist'
 import useCursor from './useCursor'
 
 const context = createContext([
@@ -12,7 +13,7 @@ const context = createContext([
 ] as [State, React.Dispatch<Actions>])
 
 export const Provider: React.ComponentType = ({ children }) => {
-	const [state, dispatch] = useReducer(reducer, initialState)
+	const [state, dispatch] = useReducer(reducer, loadState() || initialState)
 	const cursorPosition = useCursor(state.buildState)
 
 	useEffect(() => {
