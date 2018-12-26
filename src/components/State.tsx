@@ -114,7 +114,12 @@ function State(props: Props) {
 	}
 
 	function handleMouseDown(e: React.MouseEvent<SVGRectElement>) {
-		if (variant === 'disabled') return
+		if (
+			variant === 'disabled' ||
+			state.buildTransition ||
+			state.selectedTransition
+		)
+			return
 		setDragging(true)
 	}
 
