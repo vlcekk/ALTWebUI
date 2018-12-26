@@ -46,6 +46,13 @@ const useStyles = makeStyles({
 		fill: 'rgba(0,0,0,0.87)',
 		fontFamily: 'Roboto',
 		fontSize: 20
+	},
+	initialCircle: {
+		fill: 'rgba(0, 0, 0, 0.12)'
+	},
+	initialArrow: {
+		stroke: 'rgba(0, 0, 0, 0.12)',
+		strokeWidth: 2
 	}
 })
 
@@ -56,7 +63,15 @@ function State(props: Props) {
 	const [isDragging, setDragging] = useDrag()
 	const cursorPosition = useCursor(isDragging, data.position)
 	const selected = state.selectedState === data.id
-	const selectedAsTransition = state.buildTransitionStates.includes(data.id)
+	const selectedAsTransition =
+		state.buildTransitionStates.includes(data.id) ||
+		(state.selectedTransition &&
+			(state.transitions[state.selectedTransition].startState ===
+				data.id ||
+				state.transitions[state.selectedTransition].endState ===
+					data.id))
+
+	const isInitial = state.initialState === data.id
 	const textRef = createRef<SVGTextElement>()
 	const rootClassName = classnames({
 		[classes.root]: variant !== 'disabled',
@@ -71,7 +86,12 @@ function State(props: Props) {
 		() => {
 			if (variant === 'disabled') return
 			if (isDragging) {
-				dispatch(Actions.setStatePosition(data.id, cursorPosition))
+				dispatch(
+					Actions.setStatePosition(data.id, {
+						x: cursorPosition.x - data.size.width / 2,
+						y: cursorPosition.y - data.size.height / 2
+					})
+				)
 			}
 			const rect = textRef.current!.getBoundingClientRect()
 			dispatch(
@@ -119,6 +139,37 @@ function State(props: Props) {
 			>
 				{data.id}
 			</text>
+			{isInitial && (
+				<React.Fragment>
+					<circle
+						className={classes.initialCircle}
+						r={12}
+						cx={data.position.x + data.size.width / 2}
+						cy={data.position.y - 60}
+					/>
+					<line
+						className={classes.initialArrow}
+						x1={data.position.x + data.size.width / 2}
+						x2={data.position.x + data.size.width / 2}
+						y1={data.position.y - 10}
+						y2={data.position.y - 50}
+					/>
+					<line
+						className={classes.initialArrow}
+						x1={data.position.x + data.size.width / 2}
+						x2={data.position.x + data.size.width / 2 + 5}
+						y1={data.position.y - 10}
+						y2={data.position.y - 20}
+					/>
+					<line
+						className={classes.initialArrow}
+						x1={data.position.x + data.size.width / 2}
+						x2={data.position.x + data.size.width / 2 - 5}
+						y1={data.position.y - 10}
+						y2={data.position.y - 20}
+					/>
+				</React.Fragment>
+			)}
 		</g>
 	)
 }

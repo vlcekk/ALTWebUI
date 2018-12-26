@@ -56,7 +56,11 @@ function Toolbar() {
 	}
 
 	function handleExport() {
-		downloadData({ states: state.states, transitions: state.transitions })
+		downloadData({
+			initialState: state.initialState,
+			states: state.states,
+			transitions: state.transitions
+		})
 	}
 
 	function handleToggleHint() {

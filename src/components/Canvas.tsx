@@ -9,7 +9,8 @@ import Transition from './Transition'
 
 const useStyles = makeStyles({
 	root: {
-		width: '100%'
+		width: '100%',
+		userSelect: 'none'
 	}
 })
 

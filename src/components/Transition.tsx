@@ -59,7 +59,7 @@ function Transition(props: Props) {
 		if (state.buildTransition) {
 			dispatch(Actions.setBuildTransitionState(data.id))
 		} else {
-			dispatch(Actions.selectState(data.id))
+			dispatch(Actions.selectTransition(data.id))
 		}
 	}
 

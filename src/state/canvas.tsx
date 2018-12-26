@@ -50,6 +50,7 @@ export const Actions = {
 		createAction('addTransition', transition),
 	removeTransition: (id?: string) => createAction('removeTransition', id),
 	buildTransition: () => createAction('buildTransition'),
+	setInitialState: (id: string) => createAction('setInitialState', id),
 	toggleHint: () => createAction('toggleHint'),
 	setError: (error: string) => createAction('setError', error)
 }
@@ -63,6 +64,7 @@ export interface State {
 	buildState: boolean
 	buildTransition: boolean
 	buildTransitionStates: string[]
+	initialState: string
 	states: { [key: string]: IState }
 	transitions: { [key: string]: ITransition }
 	showHint: boolean
@@ -76,6 +78,7 @@ export const initialState: State = {
 	buildState: false,
 	buildTransition: false,
 	buildTransitionStates: [],
+	initialState: '',
 	states: {},
 	transitions: {},
 	showHint: true,
@@ -138,7 +141,7 @@ function handleSelectState(
 			...state,
 			...deselectElements(),
 			selectedState: id,
-			input: state.states[action.payload].id
+			input: state.states[id].id
 		}
 	}
 }
@@ -419,6 +422,10 @@ export function reducer(state: State, action: Actions): State {
 					}
 				}
 			}
+			break
+		}
+		case 'setInitialState': {
+			newState = { ...state, initialState: action.payload }
 			break
 		}
 		case 'toggleHint': {

@@ -6,9 +6,11 @@ import Input from '@material-ui/core/Input'
 import Paper from '@material-ui/core/Paper'
 import Tooltip from '@material-ui/core/Tooltip'
 import ConfirmIcon from '@material-ui/icons/Done'
+import InitialIcon from '@material-ui/icons/PlayForWork'
 
 import useCanvas from '../hooks/useCanvas'
 import { Actions } from '../state/canvas'
+import ElementButton from './ElementButton'
 
 const useStyles = makeStyles({
 	root: {
@@ -31,12 +33,19 @@ const useStyles = makeStyles({
 			backgroundColor: 'transparent',
 			opacity: 0.8
 		}
+	},
+	actions: {
+		marginTop: 8,
+		marginLeft: 16,
+		alignSelf: 'flex-start'
 	}
 })
 
 function TextInput() {
 	const [state, dispatch] = useCanvas()
 	const classes = useStyles({})
+	const stateAction = state.selectedState || state.buildState
+	const transitionAction = state.selectedTransition || state.buildTransition
 
 	if (
 		!state.buildState &&
@@ -63,9 +72,11 @@ function TextInput() {
 	function handleButtonClick(e: React.MouseEvent<HTMLButtonElement>) {
 		e.stopPropagation()
 
-		dispatch({
-			type: 'buildTransition'
-		})
+		dispatch(Actions.buildTransition())
+	}
+
+	function handleInitialClick() {
+		dispatch(Actions.setInitialState(state.selectedState))
 	}
 
 	let placeholder = 'State name...'
@@ -87,26 +98,38 @@ function TextInput() {
 	)
 
 	return (
-		<Paper className={classes.root}>
-			<Input
-				className={classes.input}
-				type="text"
-				onChange={handleChange}
-				value={state.input}
-				onMouseDown={handleClick}
-				placeholder={placeholder}
-				disableUnderline={true}
-				autoFocus={true}
-			/>
-			{state.buildTransition &&
-				(state.buildTransitionStates.length < 2 ? (
-					confirmButton
-				) : (
-					<Tooltip title="Confirm" placement="bottom">
-						{confirmButton}
-					</Tooltip>
-				))}
-		</Paper>
+		<React.Fragment>
+			<Paper className={classes.root}>
+				<Input
+					className={classes.input}
+					type="text"
+					onChange={handleChange}
+					value={state.input}
+					onMouseDown={handleClick}
+					placeholder={placeholder}
+					disableUnderline={true}
+					autoFocus={true}
+				/>
+				{transitionAction &&
+					(state.buildTransitionStates.length < 2 ? (
+						confirmButton
+					) : (
+						<Tooltip title="Confirm" placement="bottom">
+							{confirmButton}
+						</Tooltip>
+					))}
+			</Paper>
+			{stateAction && (
+				<Paper className={classes.actions}>
+					<ElementButton
+						label="Initial state"
+						selected={state.initialState === state.selectedState}
+						onClick={handleInitialClick}
+						Icon={InitialIcon}
+					/>
+				</Paper>
+			)}
+		</React.Fragment>
 	)
 }
 

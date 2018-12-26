@@ -3,17 +3,26 @@ import { saveAs } from 'file-saver'
 import Data from '../interfaces/Data'
 
 interface ExportData {
-	[key: string]: {
-		[key: string]: string
+	initial: string
+	states: {
+		[key: string]: {
+			[key: string]: string
+		}
 	}
 }
 
 export function exportData(data: Data) {
-	let output: ExportData = {}
+	let output: ExportData = {
+		initial: data.initialState,
+		states: {}
+	}
 	output = Object.values(data.states).reduce(
 		(o, s) => ({
 			...o,
-			[s.id]: {}
+			states: {
+				...o.states,
+				[s.id]: {}
+			}
 		}),
 		output
 	)
@@ -22,9 +31,12 @@ export function exportData(data: Data) {
 		const endState = data.states[t.endState]
 		return {
 			...o,
-			[startState.id]: {
-				...o[startState.id],
-				[t.id]: endState.id
+			states: {
+				...o.states,
+				[startState.id]: {
+					...o.states[startState.id],
+					[t.id]: endState.id
+				}
 			}
 		}
 	}, output)
