@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { useEffect, createRef } from 'react'
-import * as classnames from 'classnames'
+import classnames from 'classnames'
 
 import { makeStyles } from '@material-ui/styles'
 

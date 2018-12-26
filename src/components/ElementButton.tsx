@@ -1,5 +1,5 @@
 import * as React from 'react'
-import * as classnames from 'classnames'
+import classnames from 'classnames'
 
 import { makeStyles } from '@material-ui/styles'
 import IconButton from '@material-ui/core/IconButton'

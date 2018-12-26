@@ -3,9 +3,9 @@ import * as ReactDOM from 'react-dom'
 import { install } from '@material-ui/styles'
 
 import App from './components/App'
-import registerServiceWorker from './registerServiceWorker'
+import * as serviceWorker from './serviceWorker'
 
 install()
 
 ReactDOM.render(<App />, document.getElementById('root') as HTMLElement)
-registerServiceWorker()
+serviceWorker.register()

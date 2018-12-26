@@ -51,7 +51,7 @@ function Error() {
 			}}
 			open={open}
 			autoHideDuration={3000}
-			onClose={handleClose}
+			onClose={handleClose as any}
 		>
 			<SnackbarContent
 				className={classes.root}
