@@ -4,9 +4,9 @@
 	"private": true,
 	"homepage": "https://portgass.gitlab.io/statemaker",
 	"dependencies": {
-		"@material-ui/core": "^3.7.1",
+		"@material-ui/core": "^3.8.1",
 		"@material-ui/icons": "^3.0.1",
-		"@material-ui/styles": "^3.0.0-alpha.4",
+		"@material-ui/styles": "^3.0.0-alpha.6",
 		"classnames": "^2.2.6",
 		"file-saver": "^2.0.0",
 		"react": "16.7.0-alpha.2",
