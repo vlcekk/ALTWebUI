@@ -99,6 +99,7 @@ function State(props: Props) {
 
 	useEffect(
 		() => {
+			if (variant === 'disabled') return
 			const rect = textRef.current!.getBoundingClientRect()
 			dispatch(
 				Actions.setStateSize(data.id, {
