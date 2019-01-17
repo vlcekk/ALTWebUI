@@ -9,7 +9,7 @@ import ConfirmIcon from '@material-ui/icons/Done'
 import InitialIcon from '@material-ui/icons/PlayForWork'
 
 import useCanvas from '../hooks/useCanvas'
-import { Actions } from '../state/canvas'
+import { Actions, initialState } from '../state/canvas'
 import ElementButton from './ElementButton'
 
 const useStyles = makeStyles({
@@ -123,7 +123,10 @@ function TextInput() {
 				<Paper className={classes.actions}>
 					<ElementButton
 						label="Initial state"
-						selected={state.initialState === state.selectedState}
+						selected={
+							state.initialState === state.selectedState &&
+							state.initialState !== ''
+						}
 						onClick={handleInitialClick}
 						Icon={InitialIcon}
 					/>
