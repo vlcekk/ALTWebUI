@@ -69,6 +69,8 @@ export interface State {
 	transitions: { [key: string]: ITransition }
 	showHint: boolean
 	error: string
+	nameCount: number
+	transitionCount: number
 }
 
 export const initialState: State = {
@@ -82,7 +84,9 @@ export const initialState: State = {
 	states: {},
 	transitions: {},
 	showHint: true,
-	error: ''
+	error: '',
+	nameCount: 1,
+	transitionCount: 1
 }
 
 function deselectElements(): Partial<State> {
@@ -91,7 +95,8 @@ function deselectElements(): Partial<State> {
 		selectedTransition: '',
 		buildState: false,
 		buildTransition: false,
-		buildTransitionStates: []
+		buildTransitionStates: [],
+		input: ''
 	}
 }
 
@@ -320,7 +325,8 @@ export function reducer(state: State, action: Actions): State {
 			break
 		}
 		case 'buildState': {
-			const id = state.input || 'State'
+			const hasName = !!state.input
+			const id = hasName ? state.input : 'State' + state.nameCount
 
 			if (Object.keys(state.states).includes(id)) {
 				newState = {
@@ -334,6 +340,7 @@ export function reducer(state: State, action: Actions): State {
 				...state,
 				...deselectElements(),
 				input: '',
+				nameCount: hasName ? state.nameCount : state.nameCount + 1,
 				states: {
 					...state.states,
 					[id]: {
