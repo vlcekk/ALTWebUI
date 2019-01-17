@@ -13,7 +13,8 @@ const context = createContext([
 ] as [State, React.Dispatch<Actions>])
 
 export const Provider: React.ComponentType = ({ children }) => {
-	const [state, dispatch] = useReducer(reducer, loadState() || initialState)
+	// const [state, dispatch] = useReducer(reducer, loadState() || initialState)
+	const [state, dispatch] = useReducer(reducer, initialState)
 	const cursorPosition = useCursor(state.buildState)
 
 	useEffect(() => {
