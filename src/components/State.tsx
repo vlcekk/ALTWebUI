@@ -93,6 +93,12 @@ function State(props: Props) {
 					})
 				)
 			}
+		},
+		[isDragging, cursorPosition]
+	)
+
+	useEffect(
+		() => {
 			const rect = textRef.current!.getBoundingClientRect()
 			dispatch(
 				Actions.setStateSize(data.id, {
@@ -101,7 +107,7 @@ function State(props: Props) {
 				})
 			)
 		},
-		[isDragging, cursorPosition, data.id]
+		[data.name]
 	)
 
 	function handleClick() {
@@ -142,7 +148,7 @@ function State(props: Props) {
 				y={data.position.y + 24}
 				ref={textRef}
 			>
-				{data.id}
+				{data.name}
 			</text>
 			{isInitial && (
 				<React.Fragment>

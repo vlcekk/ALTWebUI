@@ -1,3 +1,5 @@
+import * as uuid from 'uuid'
+
 import { Position } from '../interfaces/Position'
 import Size from '../interfaces/Size'
 import IState from '../interfaces/State'
@@ -146,7 +148,7 @@ function handleSelectState(
 			...state,
 			...deselectElements(),
 			selectedState: id,
-			input: state.states[id].id
+			input: state.states[id].name
 		}
 	}
 }
@@ -171,7 +173,7 @@ function handleSelectTransition(
 			...state,
 			...deselectElements(),
 			selectedTransition: id,
-			input: state.transitions[action.payload].id
+			input: state.transitions[action.payload].name
 		}
 	}
 }
@@ -252,13 +254,12 @@ export function reducer(state: State, action: Actions): State {
 				const selectedState = state.states[state.selectedState]
 				newState = {
 					...state,
-					selectedState: text,
 					error: '',
 					states: {
 						...restStates,
-						[text]: {
+						[state.selectedState]: {
 							...selectedState,
-							id: text
+							name: text
 						}
 					}
 				}
@@ -283,13 +284,12 @@ export function reducer(state: State, action: Actions): State {
 					state.transitions[state.selectedTransition]
 				newState = {
 					...state,
-					selectedTransition: text,
 					error: '',
 					transitions: {
 						...restTransitions,
-						[text]: {
+						[state.selectedTransition]: {
 							...selectedTransition,
-							id: text
+							name: text
 						}
 					}
 				}
@@ -325,8 +325,9 @@ export function reducer(state: State, action: Actions): State {
 			break
 		}
 		case 'buildState': {
-			const hasName = !!state.input
-			const id = hasName ? state.input : 'State' + state.nameCount
+			const id = uuid.v4()
+			const hasInput = !!state.input
+			const name = hasInput ? state.input : 'State' + state.nameCount
 
 			if (Object.keys(state.states).includes(id)) {
 				newState = {
@@ -340,11 +341,12 @@ export function reducer(state: State, action: Actions): State {
 				...state,
 				...deselectElements(),
 				input: '',
-				nameCount: hasName ? state.nameCount : state.nameCount + 1,
+				nameCount: hasInput ? state.nameCount : state.nameCount + 1,
 				states: {
 					...state.states,
 					[id]: {
 						id,
+						name,
 						position: action.payload,
 						size: { width: 100, height: 100 }
 					}
@@ -406,15 +408,8 @@ export function reducer(state: State, action: Actions): State {
 			break
 		}
 		case 'buildTransition': {
-			const id = state.input || 'Transition'
-
-			if (Object.keys(state.transitions).includes(id)) {
-				newState = {
-					...state,
-					error: 'Transition with the same name already exists'
-				}
-				break
-			}
+			const id = uuid.v4()
+			const name = state.input || 'Transition'
 
 			newState = {
 				...state,
@@ -424,6 +419,7 @@ export function reducer(state: State, action: Actions): State {
 					...state.transitions,
 					[id]: {
 						id,
+						name,
 						startState: state.buildTransitionStates[0],
 						endState: state.buildTransitionStates[1]
 					}

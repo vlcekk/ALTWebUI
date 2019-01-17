@@ -108,7 +108,7 @@ function Transition(props: Props) {
 		<g className={classes.root} onClick={handleClick}>
 			<path className={className} d={path} markerEnd="url(#arrowHead)" />
 			<text className={classes.text} x={position.x + 12} y={position.y}>
-				{data.id}
+				{data.name}
 			</text>
 		</g>
 	)
