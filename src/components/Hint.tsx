@@ -3,7 +3,7 @@ import * as React from 'react'
 import { makeStyles } from '@material-ui/styles'
 import Typography from '@material-ui/core/Typography'
 
-import useCanvas from '../hooks/useCanvas'
+import ToolbarContext from '../hooks/ToolbarContext'
 
 const useStyles = makeStyles({
 	root: {
@@ -45,8 +45,8 @@ const useStyles = makeStyles({
 })
 
 function Hint() {
-	const [state] = useCanvas()
-	const classes = useStyles({})
+	const [state] = React.useContext(ToolbarContext)
+	const classes = useStyles()
 
 	if (!state.showHint) return null
 

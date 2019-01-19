@@ -1,15 +1,18 @@
 import * as React from 'react'
-import './App.css'
 
 import CssBaseline from '@material-ui/core/CssBaseline'
 import { createMuiTheme, MuiThemeProvider } from '@material-ui/core/styles'
 import { ThemeProvider } from '@material-ui/styles'
 
-import { Provider as CanvasProvider } from '../hooks/useCanvas'
+import { Provider as CanvasProvider } from '../hooks/CanvasContext'
+import { Provider as CursorContextProvider } from '../hooks/CursorContext'
+import { Provider as DataContextProvider } from '../hooks/DataContext'
+import { Provider as ToolbarContextProvider } from '../hooks/ToolbarContext'
 import Canvas from './Canvas'
 import Error from './Error'
 import Hint from './Hint'
 import Toolbar from './Toolbar'
+import './App.css'
 
 const theme = createMuiTheme({
 	typography: {
@@ -23,10 +26,16 @@ function App() {
 			<ThemeProvider theme={theme}>
 				<CssBaseline />
 				<CanvasProvider>
-					<Error />
-					<Toolbar />
-					<Hint />
-					<Canvas />
+					<CursorContextProvider>
+						<DataContextProvider>
+							<ToolbarContextProvider>
+								<Error />
+								<Toolbar />
+								<Hint />
+								<Canvas />
+							</ToolbarContextProvider>
+						</DataContextProvider>
+					</CursorContextProvider>
 				</CanvasProvider>
 			</ThemeProvider>
 		</MuiThemeProvider>

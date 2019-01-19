@@ -8,8 +8,11 @@ import Tooltip from '@material-ui/core/Tooltip'
 import ConfirmIcon from '@material-ui/icons/Done'
 import InitialIcon from '@material-ui/icons/PlayForWork'
 
-import useCanvas from '../hooks/useCanvas'
-import { Actions, initialState } from '../state/canvas'
+import CanvasContext from '../hooks/CanvasContext'
+import DataContext from '../hooks/DataContext'
+import ToolbarContext from '../hooks/ToolbarContext'
+import { Actions as DataActions } from '../state/data'
+import { Actions as ToolbarActions } from '../state/toolbar'
 import ElementButton from './ElementButton'
 
 const useStyles = makeStyles({
@@ -42,23 +45,18 @@ const useStyles = makeStyles({
 })
 
 function TextInput() {
-	const [state, dispatch] = useCanvas()
+	const [canvasState] = React.useContext(CanvasContext)
+	const [dataState, dataDispatch] = React.useContext(DataContext)
+	const [toolbarState, toolbarDispatch] = React.useContext(ToolbarContext)
 	const classes = useStyles({})
-	const stateAction = state.selectedState || state.buildState
-	const transitionAction = state.selectedTransition || state.buildTransition
 
-	if (
-		!state.buildState &&
-		!state.buildTransition &&
-		!state.selectedState &&
-		!state.selectedTransition
-	) {
+	if (!canvasState.selectedState && !canvasState.selectedTransition) {
 		return null
 	}
 
 	function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
 		e.stopPropagation()
-		dispatch(Actions.setInput(e.currentTarget.value))
+		toolbarDispatch(ToolbarActions.setInput(e.currentTarget.value))
 	}
 
 	function handleClick(e: React.MouseEvent<HTMLInputElement>) {
@@ -71,17 +69,10 @@ function TextInput() {
 
 	function handleButtonClick(e: React.MouseEvent<HTMLButtonElement>) {
 		e.stopPropagation()
-
-		dispatch(Actions.buildTransition())
 	}
 
 	function handleInitialClick() {
-		dispatch(Actions.setInitialState(state.selectedState))
-	}
-
-	let placeholder = 'State name...'
-	if (state.buildTransition) {
-		placeholder = 'Transition name...'
+		dataDispatch(DataActions.addInitialState(canvasState.selectedState))
 	}
 
 	const confirmButton = (
@@ -91,7 +82,7 @@ function TextInput() {
 			onMouseDown={handleButtonDown}
 			disableRipple={true}
 			disableTouchRipple={true}
-			disabled={state.buildTransitionStates.length < 2}
+			disabled={canvasState.buildTransitionStates.length < 2}
 		>
 			<ConfirmIcon />
 		</IconButton>
@@ -104,14 +95,13 @@ function TextInput() {
 					className={classes.input}
 					type="text"
 					onChange={handleChange}
-					value={state.input}
+					value={toolbarState.input}
 					onMouseDown={handleClick}
-					placeholder={placeholder}
 					disableUnderline={true}
 					autoFocus={true}
 				/>
-				{transitionAction &&
-					(state.buildTransitionStates.length < 2 ? (
+				{canvasState.selectedTransition &&
+					(canvasState.buildTransitionStates.length < 2 ? (
 						confirmButton
 					) : (
 						<Tooltip title="Confirm" placement="bottom">
@@ -119,14 +109,13 @@ function TextInput() {
 						</Tooltip>
 					))}
 			</Paper>
-			{stateAction && (
+			{canvasState.selectedState && (
 				<Paper className={classes.actions}>
 					<ElementButton
 						label="Initial state"
-						selected={
-							state.initialState === state.selectedState &&
-							state.initialState !== ''
-						}
+						selected={dataState.initialStates.includes(
+							canvasState.selectedState
+						)}
 						onClick={handleInitialClick}
 						Icon={InitialIcon}
 					/>

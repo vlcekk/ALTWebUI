@@ -1,5 +1,4 @@
 import * as React from 'react'
-import { useEffect, useState } from 'react'
 
 import { makeStyles } from '@material-ui/styles'
 import Snackbar from '@material-ui/core/Snackbar'
@@ -8,8 +7,8 @@ import IconButton from '@material-ui/core/IconButton'
 import { Theme } from '@material-ui/core/styles'
 import CloseIcon from '@material-ui/icons/Close'
 
-import useCanvas from '../hooks/useCanvas'
-import { Actions } from '../state/canvas'
+import ToolbarContext from '../hooks/ToolbarContext'
+import { Actions } from '../state/toolbar'
 
 const useStyles = makeStyles((theme: Theme) => ({
 	root: {
@@ -22,11 +21,11 @@ const useStyles = makeStyles((theme: Theme) => ({
 }))
 
 function Error() {
-	const [open, setOpen] = useState(false)
-	const [state, dispatch] = useCanvas()
+	const [open, setOpen] = React.useState(false)
+	const [state, dispatch] = React.useContext(ToolbarContext)
 	const classes = useStyles({})
 
-	useEffect(
+	React.useEffect(
 		() => {
 			if (state.error) {
 				setOpen(true)

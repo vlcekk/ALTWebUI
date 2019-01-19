@@ -2,8 +2,11 @@ import * as React from 'react'
 
 import { makeStyles } from '@material-ui/styles'
 
-import useCanvas from '../hooks/useCanvas'
-import useCursor from '../hooks/useCursor'
+import CanvasContext from '../hooks/CanvasContext'
+import CursorContext from '../hooks/CursorContext'
+import DataContext from '../hooks/DataContext'
+import ToolbarContext from '../hooks/ToolbarContext'
+import useKeyBindings from '../hooks/useKeyBindings'
 import State from './State'
 import Transition from './Transition'
 
@@ -15,46 +18,51 @@ const useStyles = makeStyles({
 })
 
 function Canvas() {
-	const [state] = useCanvas()
+	const [canvasState] = React.useContext(CanvasContext)
+	const cursor = React.useContext(CursorContext)
+	const [dataState] = React.useContext(DataContext)
+	const [toolbarState] = React.useContext(ToolbarContext)
 	const classes = useStyles({})
-	const cursorPosition = useCursor(state.buildState)
+	useKeyBindings()
+
+	const { buildTransitionStates } = canvasState
+	const { states, transitions } = dataState
+	const { buildState, buildTransition, input } = toolbarState
 
 	return (
 		<svg id="canvas" className={classes.root}>
-			{/* <g transform={canvasContext.scale}> */}
-			{state.buildTransition && state.buildTransitionStates.length === 2 && (
+			{buildTransition && buildTransitionStates.length === 2 && (
 				<Transition
 					data={{
 						id: '1',
-						name: state.input || 'Transition',
-						startState: state.buildTransitionStates[0],
-						endState: state.buildTransitionStates[1]
+						name: input || 'Transition',
+						startState: buildTransitionStates[0],
+						endState: buildTransitionStates[1]
 					}}
 					variant="disabled"
 				/>
 			)}
-			{Object.values(state.transitions).map(t => (
+			{Object.values(transitions).map(t => (
 				<Transition key={t.id} data={t} />
 			))}
-			{state.buildState && (
+			{buildState && (
 				<State
 					key="state"
 					data={{
 						id: '1',
-						name: state.input || 'State' + state.nameCount,
+						name: input || 'State',
 						position: {
-							x: cursorPosition.x - 50,
-							y: cursorPosition.y - 50
+							x: cursor.x - 50,
+							y: cursor.y - 50
 						},
 						size: { width: 100, height: 100 }
 					}}
 					variant="disabled"
 				/>
 			)}
-			{Object.values(state.states).map(s => (
+			{Object.values(states).map(s => (
 				<State key={s.id} data={s} />
 			))}
-			{/* </g> */}
 			<marker
 				id="arrowHead"
 				orient="auto"

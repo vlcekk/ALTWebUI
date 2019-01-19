@@ -6,7 +6,8 @@ import ExportIcon from '@material-ui/icons/CloudDownload'
 import ImportIcon from '@material-ui/icons/CloudUpload'
 import HelpIcon from '@material-ui/icons/HelpOutline'
 
-import useCanvas from '../hooks/useCanvas'
+import DataContext from '../hooks/DataContext'
+import ToolbarContext from '../hooks/ToolbarContext'
 import { downloadData } from '../utils/export'
 import ElementButton from './ElementButton'
 import StateButton from './StateButton'
@@ -44,7 +45,8 @@ const useStyles = makeStyles({
 })
 
 function Toolbar() {
-	const [state, dispatch] = useCanvas()
+	const [dataState, dataDispatch] = React.useContext(DataContext)
+	const [state, dispatch] = React.useContext(ToolbarContext)
 	const classes = useStyles({})
 
 	function handleToggleState() {
@@ -57,14 +59,14 @@ function Toolbar() {
 
 	function handleExport() {
 		downloadData({
-			initialState: state.initialState,
-			states: state.states,
-			transitions: state.transitions
+			initialState: '',
+			states: dataState.states,
+			transitions: dataState.transitions
 		})
 	}
 
 	function handleToggleHint() {
-		dispatch({ type: 'toggleHint' })
+		dispatch({ type: 'toggleShowHint' })
 	}
 
 	function handleTemp() {

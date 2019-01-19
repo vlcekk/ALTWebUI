@@ -3,10 +3,12 @@ import classnames from 'classnames'
 
 import { makeStyles } from '@material-ui/styles'
 
-import useCanvas from '../hooks/useCanvas'
-import { Position } from '../interfaces/Position'
+import CanvasContext from '../hooks/CanvasContext'
+import DataContext from '../hooks/DataContext'
+import Position from '../interfaces/Position'
 import ITransition from '../interfaces/Transition'
-import { Actions } from '../state/canvas'
+import { Actions as CanvasActions } from '../state/canvas'
+import { Actions as DataActions } from '../state/data'
 
 // type Status = 'placed' | 'selected' | 'created'
 type Variant = 'default' | 'disabled'
@@ -46,26 +48,25 @@ const useStyles = makeStyles({
 })
 
 function Transition(props: Props) {
+	const classes = useStyles()
+	const [canvasState, canvasDispatch] = React.useContext(CanvasContext)
+	const [dataState] = React.useContext(DataContext)
+
 	const { data, variant } = props
-	const classes = useStyles({})
-	const [state, dispatch] = useCanvas()
-	const selected = state.selectedTransition === data.id
+	const { selectedTransition } = canvasState
+	const { states } = dataState
+	const selected = selectedTransition === data.id
 	const className = classnames(classes.transition, {
 		[classes.selected]: selected
 	})
 
 	function handleClick() {
 		if (variant === 'disabled') return
-		if (state.buildTransition) {
-			dispatch(Actions.setBuildTransitionState(data.id))
-		} else {
-			dispatch(Actions.selectTransition(data.id))
-		}
+		canvasDispatch(CanvasActions.selectTransition(data.id))
 	}
 
-	// Soon trigonometry :(
-	const startState = state.states[data.startState]
-	const endState = state.states[data.endState]
+	const startState = states[data.startState]
+	const endState = states[data.endState]
 
 	const startPoint = {
 		x: startState.position.x + startState.size.width / 2,
