@@ -45,7 +45,7 @@ const useStyles = makeStyles({
 })
 
 function Toolbar() {
-	const [dataState, dataDispatch] = React.useContext(DataContext)
+	const [dataState] = React.useContext(DataContext)
 	const [state, dispatch] = React.useContext(ToolbarContext)
 	const classes = useStyles({})
 
@@ -58,11 +58,7 @@ function Toolbar() {
 	}
 
 	function handleExport() {
-		downloadData({
-			initialState: '',
-			states: dataState.states,
-			transitions: dataState.transitions
-		})
+		downloadData(dataState)
 	}
 
 	function handleToggleHint() {
