@@ -4,10 +4,12 @@ import { makeStyles } from '@material-ui/styles'
 import Input from '@material-ui/core/Input'
 import Paper from '@material-ui/core/Paper'
 import InitialIcon from '@material-ui/icons/PlayForWork'
+import RemoveIcon from '@material-ui/icons/Delete'
 
 import CanvasContext from '../hooks/CanvasContext'
 import DataContext from '../hooks/DataContext'
 import ToolbarContext from '../hooks/ToolbarContext'
+import { Actions as CanvasActions } from '../state/canvas'
 import { Actions as DataActions } from '../state/data'
 import { Actions as ToolbarActions } from '../state/toolbar'
 import ElementButton from './ElementButton'
@@ -45,7 +47,7 @@ const useStyles = makeStyles({
 })
 
 function TextInput() {
-	const [canvasState] = React.useContext(CanvasContext)
+	const [canvasState, canvasDispatch] = React.useContext(CanvasContext)
 	const [dataState, dataDispatch] = React.useContext(DataContext)
 	const [toolbarState, toolbarDispatch] = React.useContext(ToolbarContext)
 	const classes = useStyles()
@@ -55,8 +57,22 @@ function TextInput() {
 	}
 
 	function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
+		const value = e.currentTarget.value
 		e.stopPropagation()
-		toolbarDispatch(ToolbarActions.setInput(e.currentTarget.value))
+		toolbarDispatch(ToolbarActions.setInput(value))
+		if (canvasState.selectedState) {
+			dataDispatch(
+				DataActions.updateState(canvasState.selectedState, {
+					name: value
+				})
+			)
+		} else {
+			dataDispatch(
+				DataActions.updateTransition(canvasState.selectedTransition, {
+					name: value
+				})
+			)
+		}
 	}
 
 	function handleClick(e: React.MouseEvent<HTMLInputElement>) {
@@ -69,6 +85,18 @@ function TextInput() {
 
 	function handleFinalClick() {
 		dataDispatch(DataActions.toggleFinalState(canvasState.selectedState))
+	}
+
+	function handleRemoveClick() {
+		if (canvasState.selectedState) {
+			dataDispatch(DataActions.removeState(canvasState.selectedState))
+		} else {
+			dataDispatch(
+				DataActions.removeTransition(canvasState.selectedTransition)
+			)
+		}
+		canvasDispatch(CanvasActions.deselect())
+		toolbarDispatch(ToolbarActions.reset())
 	}
 
 	return (
@@ -105,6 +133,13 @@ function TextInput() {
 					/>
 				</Paper>
 			)}
+			<Paper className={classes.actions}>
+				<ElementButton
+					label="Remove element"
+					onAction={handleRemoveClick}
+					Icon={RemoveIcon}
+				/>
+			</Paper>
 		</React.Fragment>
 	)
 }

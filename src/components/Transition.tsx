@@ -6,10 +6,11 @@ import { makeStyles } from '@material-ui/styles'
 import CanvasContext from '../hooks/CanvasContext'
 import CursorContext from '../hooks/CursorContext'
 import DataContext from '../hooks/DataContext'
+import ToolbarContext from '../hooks/ToolbarContext'
 import Position from '../interfaces/Position'
 import ITransition from '../interfaces/Transition'
 import { Actions as CanvasActions } from '../state/canvas'
-import { Actions as DataActions } from '../state/data'
+import { Actions as ToolbarActions } from '../state/toolbar'
 import { getEdgePoints, getEdgePointsCursor } from '../utils/positioning'
 
 // type Status = 'placed' | 'selected' | 'created'
@@ -54,6 +55,7 @@ function Transition(props: Props) {
 	const [canvasState, canvasDispatch] = React.useContext(CanvasContext)
 	const cursor = React.useContext(CursorContext)
 	const [dataState] = React.useContext(DataContext)
+	const [, toolbarDispatch] = React.useContext(ToolbarContext)
 
 	const { data, variant } = props
 	const { selectedTransition } = canvasState
@@ -70,6 +72,7 @@ function Transition(props: Props) {
 	function handleClick() {
 		if (variant === 'ghost') return
 		canvasDispatch(CanvasActions.selectTransition(data.id))
+		toolbarDispatch(ToolbarActions.setInput(data.name))
 	}
 
 	const startState = states[data.startState]

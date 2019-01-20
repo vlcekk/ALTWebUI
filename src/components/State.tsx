@@ -80,7 +80,7 @@ const {
 	updateGhostTransition
 } = CanvasActions
 const { addState, updateState, addTransition } = DataActions
-const { setBuildState, setBuildTransition } = ToolbarActions
+const { setBuildState, setBuildTransition, setInput } = ToolbarActions
 
 type Variant = 'default' | 'ghost'
 
@@ -155,6 +155,7 @@ function State(props: Props) {
 	function handleClick() {
 		if (variant === 'ghost' || buildTransition) return
 		canvasDispatch(selectState(data.id))
+		toolbarDispatch(setInput(data.name))
 	}
 
 	function handleMouseDown(e: React.MouseEvent<SVGRectElement>) {

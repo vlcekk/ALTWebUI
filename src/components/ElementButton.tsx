@@ -8,7 +8,7 @@ import Tooltip from '@material-ui/core/Tooltip'
 interface Props {
 	Icon: React.ComponentType
 	label: string
-	selected: boolean
+	selected?: boolean
 	onAction: () => void
 	event?: 'onClick' | 'onMouseDown'
 	className?: string
