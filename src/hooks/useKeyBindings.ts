@@ -29,25 +29,15 @@ function useKeyBindings() {
 		function handleKey(e: KeyboardEvent) {
 			if (e.key === 'Delete') {
 				if (selectedState) {
+					canvasDispatch({ type: 'deselect' })
 					dataDispatch(removeState(selectedState))
-					canvasDispatch({ type: 'deselect' })
 				} else if (selectedTransition) {
-					dataDispatch(removeTransition(selectedTransition))
 					canvasDispatch({ type: 'deselect' })
+					dataDispatch(removeTransition(selectedTransition))
 				}
 			} else if (e.key === 'Escape') {
 				canvasDispatch({ type: 'deselect' })
 				toolbarDispatch(resetToolbar())
-			} else if (e.key === 'Enter') {
-				if (buildTransition) {
-					dataDispatch(
-						addTransition({
-							name: 'a',
-							startState: '',
-							endState: ''
-						})
-					)
-				}
 			} else if (e.key === 's') {
 				if (ongoingAction) return
 				e.preventDefault()

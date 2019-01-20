@@ -1,11 +1,8 @@
 import * as React from 'react'
 
 import { makeStyles } from '@material-ui/styles'
-import IconButton from '@material-ui/core/IconButton'
 import Input from '@material-ui/core/Input'
 import Paper from '@material-ui/core/Paper'
-import Tooltip from '@material-ui/core/Tooltip'
-import ConfirmIcon from '@material-ui/icons/Done'
 import InitialIcon from '@material-ui/icons/PlayForWork'
 
 import CanvasContext from '../hooks/CanvasContext'
@@ -63,30 +60,9 @@ function TextInput() {
 		e.stopPropagation()
 	}
 
-	function handleButtonDown(e: React.MouseEvent<HTMLButtonElement>) {
-		e.stopPropagation()
-	}
-
-	function handleButtonClick(e: React.MouseEvent<HTMLButtonElement>) {
-		e.stopPropagation()
-	}
-
 	function handleInitialClick() {
 		dataDispatch(DataActions.addInitialState(canvasState.selectedState))
 	}
-
-	const confirmButton = (
-		<IconButton
-			className={classes.button}
-			onClick={handleButtonClick}
-			onMouseDown={handleButtonDown}
-			disableRipple={true}
-			disableTouchRipple={true}
-			disabled={canvasState.buildTransitionStates.length < 2}
-		>
-			<ConfirmIcon />
-		</IconButton>
-	)
 
 	return (
 		<React.Fragment>
@@ -100,14 +76,6 @@ function TextInput() {
 					disableUnderline={true}
 					autoFocus={true}
 				/>
-				{canvasState.selectedTransition &&
-					(canvasState.buildTransitionStates.length < 2 ? (
-						confirmButton
-					) : (
-						<Tooltip title="Confirm" placement="bottom">
-							{confirmButton}
-						</Tooltip>
-					))}
 			</Paper>
 			{canvasState.selectedState && (
 				<Paper className={classes.actions}>

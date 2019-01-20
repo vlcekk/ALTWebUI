@@ -78,9 +78,6 @@ function Hint() {
 					Cancel action <span className={classes.code}>Esc</span>/
 					<span className={classes.code}>RightMouse</span>
 				</Typography>
-				<Typography className={classes.text}>
-					Confirm action <span className={classes.code}>Enter</span>
-				</Typography>
 			</div>
 		</React.Fragment>
 	)

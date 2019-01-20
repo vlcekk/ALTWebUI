@@ -8,8 +8,6 @@ export const Actions = {
 		createAction('updateGhostState', state),
 	updateGhostTransition: (transition: Partial<ITransition>) =>
 		createAction('updateGhostTransition', transition),
-	setBuildTransitionState: (id: string) =>
-		createAction('setBuildTransitionState', id),
 	selectState: (id: string) => createAction('selectState', id),
 	selectTransition: (id: string) => createAction('selectTransition', id),
 	useStateNameId: () => createAction('useStateNameId')
@@ -18,7 +16,6 @@ export const Actions = {
 export type Actions = ActionsUnion<typeof Actions>
 
 export interface State {
-	buildTransitionStates: string[]
 	ghostState: IState
 	ghostTransition: ITransition
 	selectedState: string
@@ -27,7 +24,6 @@ export interface State {
 }
 
 export const initialState: State = {
-	buildTransitionStates: [],
 	ghostState: {
 		id: 'state',
 		name: 'State',
@@ -51,46 +47,13 @@ export const initialState: State = {
 	stateNameId: 1
 }
 
-function deselectElements(): Partial<State> {
-	return {
-		selectedState: '',
-		selectedTransition: '',
-		buildTransitionStates: []
-	}
-}
-
-function handleSetBuildTransitionState(
-	state: State,
-	action: ReturnType<typeof Actions.setBuildTransitionState>
-): State {
-	const id = action.payload
-
-	if (state.buildTransitionStates.includes(id)) {
-		return {
-			...state,
-			buildTransitionStates: state.buildTransitionStates.filter(
-				s => s !== id
-			)
-		}
-	} else if (state.buildTransitionStates.length >= 2) {
-		return {
-			...state,
-			buildTransitionStates: [state.buildTransitionStates.pop()!, id]
-		}
-	} else {
-		return {
-			...state,
-			buildTransitionStates: [...state.buildTransitionStates, id]
-		}
-	}
-}
-
 export function reducer(state: State, action: Actions): State {
 	switch (action.type) {
 		case 'deselect': {
 			return {
 				...state,
-				...deselectElements()
+				selectedState: '',
+				selectedTransition: ''
 			}
 		}
 		case 'updateGhostState': {
@@ -110,9 +73,6 @@ export function reducer(state: State, action: Actions): State {
 					...action.payload
 				}
 			}
-		}
-		case 'setBuildTransitionState': {
-			return handleSetBuildTransitionState(state, action)
 		}
 		case 'selectState': {
 			return {
