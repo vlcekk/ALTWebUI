@@ -6,18 +6,14 @@ import { makeStyles } from '@material-ui/styles'
 import CanvasContext from '../hooks/CanvasContext'
 import CursorContext from '../hooks/CursorContext'
 import DataContext from '../hooks/DataContext'
+import ToolbarContext from '../hooks/ToolbarContext'
 import useDrag from '../hooks/useDrag'
+import Position from '../interfaces/Position'
+import Size from '../interfaces/Size'
 import IState from '../interfaces/State'
 import { Actions as CanvasActions } from '../state/canvas'
 import { Actions as DataActions } from '../state/data'
-
-// type Status = 'placed' | 'selected' | 'created'
-type Variant = 'default' | 'disabled'
-
-interface Props {
-	data: IState
-	variant?: Variant
-}
+import { Actions as ToolbarActions } from '../state/toolbar'
 
 const useStyles = makeStyles({
 	root: {
@@ -27,8 +23,8 @@ const useStyles = makeStyles({
 			opacity: 0.8
 		}
 	},
-	disabled: {
-		pointerEvents: 'none'
+	ghost: {
+		opacity: 0.5
 	},
 	state: {
 		strokeWidth: 1,
@@ -57,14 +53,27 @@ const useStyles = makeStyles({
 	}
 })
 
+const { updateGhostState, selectState, useStateNameId } = CanvasActions
+const { addState, updateState } = DataActions
+const { setBuildState } = ToolbarActions
+
+type Variant = 'default' | 'ghost'
+
+interface Props {
+	data: IState
+	variant?: Variant
+}
+
 function State(props: Props) {
+	const { data, variant } = props
+
 	const [canvasState, canvasDispatch] = React.useContext(CanvasContext)
 	const cursor = React.useContext(CursorContext)
 	const [dataState, dataDispatch] = React.useContext(DataContext)
+	const [, toolbarDispatch] = React.useContext(ToolbarContext)
 	const [isDragging, setDragging] = useDrag()
 	const classes = useStyles()
 
-	const { data, variant } = props
 	const {
 		selectedState,
 		selectedTransition,
@@ -80,8 +89,8 @@ function State(props: Props) {
 	const isInitial = initialStates.includes(data.id)
 	const textRef = React.createRef<SVGTextElement>()
 	const rootClassName = classnames({
-		[classes.root]: variant !== 'disabled',
-		[classes.disabled]: variant === 'disabled'
+		[classes.root]: variant !== 'ghost',
+		[classes.ghost]: variant === 'ghost'
 	})
 	const className = classnames(classes.state, {
 		[classes.selected]: selected,
@@ -90,17 +99,15 @@ function State(props: Props) {
 
 	React.useEffect(
 		() => {
-			if (variant === 'disabled') return
+			const position: Position = {
+				x: cursor.x - data.size.width / 2,
+				y: cursor.y - data.size.height / 2
+			}
+			if (variant === 'ghost') {
+				canvasDispatch(updateGhostState({ position }))
+			}
 			if (isDragging) {
-				dataDispatch(
-					DataActions.updateState(data.id, {
-						...data,
-						position: {
-							x: cursor.x - data.size.width / 2,
-							y: cursor.y - data.size.height / 2
-						}
-					})
-				)
+				dataDispatch(updateState(data.id, { ...data, position }))
 			}
 		},
 		[isDragging, cursor]
@@ -108,29 +115,46 @@ function State(props: Props) {
 
 	React.useEffect(
 		() => {
-			if (variant === 'disabled') return
 			const rect = textRef.current!.getBoundingClientRect()
-			dataDispatch(
-				DataActions.updateState(data.id, {
-					...data,
-					size: {
-						width: rect.width + 20,
-						height: rect.height + 20
-					}
-				})
-			)
+			const size: Size = {
+				width: rect.width + 20,
+				height: rect.height + 20
+			}
+			if (variant === 'ghost') {
+				canvasDispatch(updateGhostState({ size }))
+			} else {
+				dataDispatch(updateState(data.id, { ...data, size }))
+			}
 		},
-		[data.name]
+		[data.name, textRef.current]
 	)
 
 	function handleClick() {
-		if (variant === 'disabled') return
-		canvasDispatch(CanvasActions.selectState(data.id))
+		if (variant === 'ghost') return
+		canvasDispatch(selectState(data.id))
 	}
 
 	function handleMouseDown(e: React.MouseEvent<SVGRectElement>) {
-		if (variant === 'disabled' || selectedTransition) return
+		e.preventDefault()
+		if (selectedTransition) return
 		setDragging(true)
+	}
+
+	function handleMouseUp(e: React.MouseEvent<SVGRectElement>) {
+		if (selectedTransition) return
+		if (variant === 'ghost') {
+			dataDispatch(
+				addState({
+					name: data.name,
+					position: data.position,
+					size: data.size
+				})
+			)
+			canvasDispatch(useStateNameId())
+			toolbarDispatch(setBuildState(false))
+		} else {
+			setDragging(false)
+		}
 	}
 
 	return (
@@ -138,6 +162,7 @@ function State(props: Props) {
 			className={rootClassName}
 			onClick={handleClick}
 			onMouseDown={handleMouseDown}
+			onMouseUp={handleMouseUp}
 		>
 			<rect
 				className={className}

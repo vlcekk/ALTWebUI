@@ -116,7 +116,7 @@ function TextInput() {
 						selected={dataState.initialStates.includes(
 							canvasState.selectedState
 						)}
-						onClick={handleInitialClick}
+						onAction={handleInitialClick}
 						Icon={InitialIcon}
 					/>
 				</Paper>

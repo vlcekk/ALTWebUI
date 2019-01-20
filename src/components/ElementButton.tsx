@@ -9,7 +9,8 @@ interface Props {
 	Icon: React.ComponentType
 	label: string
 	selected: boolean
-	onClick: () => void
+	onAction: () => void
+	event?: 'onClick' | 'onMouseDown'
 }
 
 const useStyles = makeStyles({
@@ -26,16 +27,23 @@ const useStyles = makeStyles({
 })
 
 function ElementButton(props: Props) {
-	const { Icon, label, onClick } = props
+	const { Icon, label, onAction, event } = props
 	const classes = useStyles({})
 
 	function handleClick(e: React.MouseEvent<HTMLButtonElement>) {
 		e.stopPropagation()
-		onClick()
+		e.preventDefault()
+		if (!event || event === 'onClick') {
+			onAction()
+		}
 	}
 
 	function handleMouseDown(e: React.MouseEvent<HTMLButtonElement>) {
 		e.stopPropagation()
+		e.preventDefault()
+		if (event === 'onMouseDown') {
+			onAction()
+		}
 	}
 
 	const className = classnames(classes.root, {

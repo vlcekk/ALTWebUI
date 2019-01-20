@@ -6,11 +6,18 @@ import ElementButton from './ElementButton'
 
 interface Props {
 	selected: boolean
-	onClick: () => void
+	onAction: () => void
 }
 
-function TransitionButton(props: Props) {
-	return <ElementButton Icon={StateIcon} label="State" {...props} />
+function StateButton(props: Props) {
+	return (
+		<ElementButton
+			Icon={StateIcon}
+			label="State"
+			event="onMouseDown"
+			{...props}
+		/>
+	)
 }
 
-export default TransitionButton
+export default StateButton

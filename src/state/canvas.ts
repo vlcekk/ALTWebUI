@@ -1,29 +1,54 @@
+import IState from '../interfaces/State'
+import ITransition from '../interfaces/Transition'
 import { ActionsUnion, createAction } from '../utils/state'
 
 export const Actions = {
 	deselect: () => createAction('deselect'),
+	updateGhostState: (state: Partial<IState>) =>
+		createAction('updateGhostState', state),
+	updateGhostTransition: (transition: Partial<ITransition>) =>
+		createAction('updateGhostTransition', transition),
 	setBuildTransitionState: (id: string) =>
 		createAction('setBuildTransitionState', id),
 	selectState: (id: string) => createAction('selectState', id),
-	selectTransition: (id: string) => createAction('selectTransition', id)
+	selectTransition: (id: string) => createAction('selectTransition', id),
+	useStateNameId: () => createAction('useStateNameId')
 }
 
 export type Actions = ActionsUnion<typeof Actions>
 
 export interface State {
+	buildTransitionStates: string[]
+	ghostState: IState
+	ghostTransition: ITransition
 	selectedState: string
 	selectedTransition: string
-	buildTransitionStates: string[]
-	nameCount: number
-	transitionCount: number
+	stateNameId: number
 }
 
 export const initialState: State = {
+	buildTransitionStates: [],
+	ghostState: {
+		id: 'state',
+		name: 'State',
+		position: {
+			x: 0,
+			y: 0
+		},
+		size: {
+			height: 0,
+			width: 0
+		}
+	},
+	ghostTransition: {
+		id: 'transition',
+		name: 'Transition',
+		startState: '',
+		endState: ''
+	},
 	selectedState: '',
 	selectedTransition: '',
-	buildTransitionStates: [],
-	nameCount: 1,
-	transitionCount: 1
+	stateNameId: 1
 }
 
 function deselectElements(): Partial<State> {
@@ -68,6 +93,24 @@ export function reducer(state: State, action: Actions): State {
 				...deselectElements()
 			}
 		}
+		case 'updateGhostState': {
+			return {
+				...state,
+				ghostState: {
+					...state.ghostState,
+					...action.payload
+				}
+			}
+		}
+		case 'updateGhostTransition': {
+			return {
+				...state,
+				ghostTransition: {
+					...state.ghostTransition,
+					...action.payload
+				}
+			}
+		}
 		case 'setBuildTransitionState': {
 			return handleSetBuildTransitionState(state, action)
 		}
@@ -85,6 +128,12 @@ export function reducer(state: State, action: Actions): State {
 					state.selectedTransition === action.payload
 						? ''
 						: action.payload
+			}
+		}
+		case 'useStateNameId': {
+			return {
+				...state,
+				stateNameId: state.stateNameId + 1
 			}
 		}
 		default:

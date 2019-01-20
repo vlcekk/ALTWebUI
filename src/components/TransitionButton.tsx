@@ -6,7 +6,7 @@ import ElementButton from './ElementButton'
 
 interface Props {
 	selected: boolean
-	onClick: () => void
+	onAction: () => void
 }
 
 function TransitionButton(props: Props) {

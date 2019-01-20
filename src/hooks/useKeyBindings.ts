@@ -25,20 +25,6 @@ function useKeyBindings() {
 	const ongoingAction =
 		selectedState || selectedTransition || buildState || buildTransition
 
-	function createState() {
-		dataDispatch(
-			addState({
-				id: 'a',
-				name: 'a',
-				position: cursor,
-				size: {
-					width: 50,
-					height: 50
-				}
-			})
-		)
-	}
-
 	React.useEffect(() => {
 		function handleKey(e: KeyboardEvent) {
 			if (e.key === 'Delete') {
@@ -53,9 +39,7 @@ function useKeyBindings() {
 				canvasDispatch({ type: 'deselect' })
 				toolbarDispatch(resetToolbar())
 			} else if (e.key === 'Enter') {
-				if (buildState) {
-					createState()
-				} else if (buildTransition) {
+				if (buildTransition) {
 					dataDispatch(
 						addTransition({
 							id: 'a',
@@ -76,31 +60,15 @@ function useKeyBindings() {
 			}
 		}
 
-		function handleClick(e: MouseEvent) {
-			const { target } = e
-			if (
-				!target ||
-				!(target instanceof Element) ||
-				target.id !== 'canvas'
-			)
-				return
-
-			if (buildState) {
-				createState()
-			}
-		}
-
 		function handleContextMenu(e: MouseEvent) {
 			e.preventDefault()
 			canvasDispatch({ type: 'deselect' })
 			toolbarDispatch(resetToolbar())
 		}
 
-		document.addEventListener('click', handleClick)
 		document.addEventListener('keydown', handleKey)
 		document.addEventListener('contextmenu', handleContextMenu)
 		return () => {
-			document.removeEventListener('click', handleClick)
 			document.removeEventListener('keydown', handleKey)
 			document.removeEventListener('contextmenu', handleContextMenu)
 		}

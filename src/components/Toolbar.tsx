@@ -79,11 +79,11 @@ function Toolbar() {
 				<Paper className={classes.group}>
 					<StateButton
 						selected={state.buildState}
-						onClick={handleToggleState}
+						onAction={handleToggleState}
 					/>
 					<TransitionButton
 						selected={state.buildTransition}
-						onClick={handleToggleTrainsition}
+						onAction={handleToggleTrainsition}
 					/>
 				</Paper>
 				<Paper className={classes.group}>
@@ -91,13 +91,13 @@ function Toolbar() {
 						Icon={ImportIcon}
 						label="Import"
 						selected={false}
-						onClick={handleTemp}
+						onAction={handleTemp}
 					/>
 					<ElementButton
 						Icon={ExportIcon}
 						label="Export"
 						selected={false}
-						onClick={handleExport}
+						onAction={handleExport}
 					/>
 				</Paper>
 				<Paper className={classes.group}>
@@ -105,7 +105,7 @@ function Toolbar() {
 						Icon={HelpIcon}
 						label="Show hint"
 						selected={false}
-						onClick={handleToggleHint}
+						onAction={handleToggleHint}
 					/>
 				</Paper>
 			</div>
