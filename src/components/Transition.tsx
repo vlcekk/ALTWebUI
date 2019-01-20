@@ -4,14 +4,16 @@ import classnames from 'classnames'
 import { makeStyles } from '@material-ui/styles'
 
 import CanvasContext from '../hooks/CanvasContext'
+import CursorContext from '../hooks/CursorContext'
 import DataContext from '../hooks/DataContext'
 import Position from '../interfaces/Position'
 import ITransition from '../interfaces/Transition'
 import { Actions as CanvasActions } from '../state/canvas'
 import { Actions as DataActions } from '../state/data'
+import { getEdgePoints, getEdgePointsCursor } from '../utils/positioning'
 
 // type Status = 'placed' | 'selected' | 'created'
-type Variant = 'default' | 'disabled'
+type Variant = 'default' | 'ghost'
 
 interface Props {
 	data: ITransition
@@ -50,6 +52,7 @@ const useStyles = makeStyles({
 function Transition(props: Props) {
 	const classes = useStyles()
 	const [canvasState, canvasDispatch] = React.useContext(CanvasContext)
+	const cursor = React.useContext(CursorContext)
 	const [dataState] = React.useContext(DataContext)
 
 	const { data, variant } = props
@@ -60,46 +63,32 @@ function Transition(props: Props) {
 		[classes.selected]: selected
 	})
 
+	if (data.startState === '') {
+		return null
+	}
+
 	function handleClick() {
-		if (variant === 'disabled') return
+		if (variant === 'ghost') return
 		canvasDispatch(CanvasActions.selectTransition(data.id))
 	}
 
 	const startState = states[data.startState]
 	const endState = states[data.endState]
 
-	const startPoint = {
-		x: startState.position.x + startState.size.width / 2,
-		y: startState.position.y + startState.size.height / 2
+	let points: {
+		startPoint: Position
+		endPoint: Position
 	}
-	const endPoint = {
-		x: endState.position.x + endState.size.width / 2,
-		y: endState.position.y + endState.size.height / 2
+	if (endState) {
+		points = getEdgePoints(startState, endState)
+	} else {
+		points = getEdgePointsCursor(startState, cursor)
 	}
+	const { startPoint, endPoint } = points
 
-	const angle = Math.atan2(
-		startPoint.y - endPoint.y,
-		startPoint.x - endPoint.x
-	)
-
-	const distanceStart = Math.min(
-		Math.abs(startState.size.width / 2 / Math.cos(angle)),
-		Math.abs(startState.size.height / 2 / Math.sin(angle))
-	)
-
-	const distanceEnd = Math.min(
-		Math.abs(endState.size.width / 2 / Math.cos(angle)),
-		Math.abs(endState.size.height / 2 / Math.sin(angle))
-	)
-
-	startPoint.x -= Math.round(Math.cos(angle) * distanceStart)
-	startPoint.y -= Math.round(Math.sin(angle) * distanceStart)
-
-	endPoint.x += Math.round(Math.cos(angle) * distanceEnd)
-	endPoint.y += Math.round(Math.sin(angle) * distanceEnd)
-
-	const path = `M ${startPoint.x + 2} ${startPoint.y + 2} L ${endPoint.x -
-		2} ${endPoint.y - 2}`
+	const path = `M ${startPoint.x} ${startPoint.y} L ${endPoint.x} ${
+		endPoint.y
+	}`
 	const position: Position = {
 		x: startPoint.x + (endPoint.x - startPoint.x) / 2,
 		y: startPoint.y + (endPoint.y - startPoint.y) / 2

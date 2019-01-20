@@ -25,19 +25,14 @@ function Canvas() {
 	const classes = useStyles({})
 	useKeyBindings()
 
-	const {
-		buildTransitionStates,
-		ghostState,
-		ghostTransition,
-		stateNameId
-	} = canvasState
+	const { ghostState, ghostTransition, stateNameId } = canvasState
 	const { states, transitions } = dataState
 	const { buildState, buildTransition } = toolbarState
 
 	return (
 		<svg id="canvas" className={classes.root}>
-			{buildTransition && buildTransitionStates.length === 2 && (
-				<Transition data={ghostTransition} variant="disabled" />
+			{buildTransition && (
+				<Transition data={ghostTransition} variant="ghost" />
 			)}
 			{Object.values(transitions).map(t => (
 				<Transition key={t.id} data={t} />

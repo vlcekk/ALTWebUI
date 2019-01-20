@@ -1,6 +1,7 @@
 import * as React from 'react'
 import classnames from 'classnames'
 
+import TransitionIcon from '@material-ui/icons/ArrowRightAlt'
 import { makeStyles } from '@material-ui/styles'
 
 import CanvasContext from '../hooks/CanvasContext'
@@ -17,11 +18,7 @@ import { Actions as ToolbarActions } from '../state/toolbar'
 
 const useStyles = makeStyles({
 	root: {
-		cursor: 'pointer',
-		'&:hover rect': {
-			stroke: '#4285F4',
-			opacity: 0.8
-		}
+		cursor: 'pointer'
 	},
 	ghost: {
 		opacity: 0.5
@@ -31,7 +28,10 @@ const useStyles = makeStyles({
 		stroke: 'rgba(0, 0, 0, 0.12)',
 		fill: 'white',
 		rx: 2,
-		ry: 2
+		ry: 2,
+		'&:hover': {
+			stroke: '#4285F4'
+		}
 	},
 	selected: {
 		stroke: '#4285F4'
@@ -42,7 +42,8 @@ const useStyles = makeStyles({
 	text: {
 		fill: 'rgba(0,0,0,0.87)',
 		fontFamily: 'Roboto',
-		fontSize: 20
+		fontSize: 20,
+		pointerEvents: 'none'
 	},
 	initialCircle: {
 		fill: '#E0E0E0'
@@ -50,12 +51,28 @@ const useStyles = makeStyles({
 	initialArrow: {
 		strokeWidth: 2,
 		stroke: '#E0E0E0'
+	},
+	transition: {
+		strokeWidth: 1,
+		stroke: 'rgba(0, 0, 0, 0.12)',
+		fill: 'white',
+		'&:hover': {
+			stroke: '#4285F4'
+		}
+	},
+	transitionIcon: {
+		pointerEvents: 'none'
 	}
 })
 
-const { updateGhostState, selectState, useStateNameId } = CanvasActions
-const { addState, updateState } = DataActions
-const { setBuildState } = ToolbarActions
+const {
+	updateGhostState,
+	selectState,
+	useStateNameId,
+	updateGhostTransition
+} = CanvasActions
+const { addState, updateState, addTransition } = DataActions
+const { setBuildState, setBuildTransition } = ToolbarActions
 
 type Variant = 'default' | 'ghost'
 
@@ -70,19 +87,17 @@ function State(props: Props) {
 	const [canvasState, canvasDispatch] = React.useContext(CanvasContext)
 	const cursor = React.useContext(CursorContext)
 	const [dataState, dataDispatch] = React.useContext(DataContext)
-	const [, toolbarDispatch] = React.useContext(ToolbarContext)
+	const [toolbarState, toolbarDispatch] = React.useContext(ToolbarContext)
 	const [isDragging, setDragging] = useDrag()
 	const classes = useStyles()
 
-	const {
-		selectedState,
-		selectedTransition,
-		buildTransitionStates
-	} = canvasState
+	const { selectedState, selectedTransition, ghostTransition } = canvasState
 	const { transitions, initialStates } = dataState
+	const { buildTransition } = toolbarState
+
 	const selected = selectedState === data.id
 	const selectedAsTransition =
-		buildTransitionStates.includes(data.id) ||
+		ghostTransition.startState === data.id ||
 		(selectedTransition &&
 			(transitions[selectedTransition].startState === data.id ||
 				transitions[selectedTransition].endState === data.id))
@@ -152,24 +167,36 @@ function State(props: Props) {
 			)
 			canvasDispatch(useStateNameId())
 			toolbarDispatch(setBuildState(false))
+		} else if (buildTransition) {
+			dataDispatch(
+				addTransition({ ...ghostTransition, endState: data.id })
+			)
+			canvasDispatch(updateGhostTransition({ startState: '' }))
+			toolbarDispatch(setBuildTransition(false))
 		} else {
 			setDragging(false)
 		}
 	}
 
+	function handleIconMouseDown(e: React.MouseEvent<SVGCircleElement>) {
+		e.preventDefault()
+		canvasDispatch(updateGhostTransition({ startState: data.id }))
+		toolbarDispatch(setBuildTransition(true))
+	}
+
+	const path = `M ${data.position.x + data.size.width / 2} ${data.position.y -
+		50} L ${data.position.x + data.size.width / 2} ${data.position.y - 2}`
 	return (
-		<g
-			className={rootClassName}
-			onClick={handleClick}
-			onMouseDown={handleMouseDown}
-			onMouseUp={handleMouseUp}
-		>
+		<g className={rootClassName}>
 			<rect
 				className={className}
 				width={data.size.width}
 				height={data.size.height}
 				x={data.position.x}
 				y={data.position.y}
+				onClick={handleClick}
+				onMouseUp={handleMouseUp}
+				onMouseDown={handleMouseDown}
 			/>
 			<text
 				className={classes.text}
@@ -179,6 +206,21 @@ function State(props: Props) {
 			>
 				{data.name}
 			</text>
+			<circle
+				className={classes.transition}
+				r={12}
+				cx={data.position.x + data.size.width}
+				cy={data.position.y + data.size.height}
+				onMouseDown={handleIconMouseDown}
+			/>
+			<TransitionIcon
+				x={data.position.x + data.size.width - 12}
+				y={data.position.y + data.size.height - 12}
+				width={24}
+				height={24}
+				color="action"
+				className={classes.transitionIcon}
+			/>
 			{isInitial && (
 				<React.Fragment>
 					<circle
@@ -189,9 +231,7 @@ function State(props: Props) {
 					/>
 					<path
 						className={classes.initialArrow}
-						d={`M ${data.position.x + data.size.width / 2} ${data
-							.position.y - 50} L ${data.position.x +
-							data.size.width / 2} ${data.position.y - 2}`}
+						d={path}
 						markerEnd="url(#arrowHead)"
 					/>
 				</React.Fragment>

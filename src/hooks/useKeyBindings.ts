@@ -42,7 +42,6 @@ function useKeyBindings() {
 				if (buildTransition) {
 					dataDispatch(
 						addTransition({
-							id: 'a',
 							name: 'a',
 							startState: '',
 							endState: ''

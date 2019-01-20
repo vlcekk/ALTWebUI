@@ -11,8 +11,11 @@ export const Actions = {
 		createAction('addState', data),
 	addInitialState: (id: string) => createAction('addInitialState', id),
 	addFinalState: (id: string) => createAction('addFinalState', id),
-	addTransition: (transition: ITransition) =>
-		createAction('addTransition', transition),
+	addTransition: (data: {
+		name: string
+		startState: string
+		endState: string
+	}) => createAction('addTransition', data),
 	updateState: (id: string, state: Partial<IState>) =>
 		createAction('updateState', { id, state }),
 	updateTransition: (id: string, transition: Partial<ITransition>) =>
@@ -48,8 +51,8 @@ export function reducer(state: State, action: Actions): State {
 				states: {
 					...state.states,
 					[id]: {
-						id,
-						...action.payload
+						...action.payload,
+						id
 					}
 				}
 			}
@@ -71,13 +74,15 @@ export function reducer(state: State, action: Actions): State {
 			}
 		}
 		case 'addTransition': {
-			const transition = action.payload
-			if (state.transitions.hasOwnProperty(transition.id)) return state
+			const id = uuid.v4()
 			return {
 				...state,
 				transitions: {
 					...state.transitions,
-					[transition.id]: transition
+					[id]: {
+						...action.payload,
+						id
+					}
 				}
 			}
 		}
