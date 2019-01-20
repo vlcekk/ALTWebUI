@@ -97,6 +97,7 @@ function State(props: Props) {
 	const [dataState, dataDispatch] = React.useContext(DataContext)
 	const [toolbarState, toolbarDispatch] = React.useContext(ToolbarContext)
 	const [isDragging, setDragging] = useDrag()
+	const [isMoving, setMoving] = React.useState(false)
 	const classes = useStyles()
 
 	const { selectedState, selectedTransition, ghostTransition } = canvasState
@@ -129,11 +130,11 @@ function State(props: Props) {
 			if (variant === 'ghost') {
 				canvasDispatch(updateGhostState({ position }))
 			}
-			if (isDragging) {
+			if (isDragging && isMoving) {
 				dataDispatch(updateState(data.id, { ...data, position }))
 			}
 		},
-		[isDragging, cursor]
+		[isDragging, cursor, isMoving]
 	)
 
 	React.useEffect(
@@ -160,8 +161,15 @@ function State(props: Props) {
 
 	function handleMouseDown(e: React.MouseEvent<SVGRectElement>) {
 		e.preventDefault()
-		if (selectedTransition) return
+		if (selectedTransition || buildTransition) return
 		setDragging(true)
+	}
+
+	function handleMouseMove(e: React.MouseEvent<SVGRectElement>) {
+		e.preventDefault()
+		if (isDragging) {
+			setMoving(true)
+		}
 	}
 
 	function handleMouseUp(e: React.MouseEvent<SVGRectElement>) {
@@ -178,15 +186,18 @@ function State(props: Props) {
 			toolbarDispatch(setBuildState(false))
 		} else if (buildTransition) {
 			if (ghostTransition.startState) {
+				if (ghostTransition.startState === data.id) return
 				dataDispatch(
 					addTransition({ ...ghostTransition, endState: data.id })
 				)
+				canvasDispatch(updateGhostTransition({ startState: '' }))
 				toolbarDispatch(setBuildTransition(false))
 			} else {
 				canvasDispatch(updateGhostTransition({ startState: data.id }))
 			}
 		} else {
 			setDragging(false)
+			setMoving(false)
 		}
 	}
 
@@ -209,6 +220,7 @@ function State(props: Props) {
 				onClick={handleClick}
 				onMouseUp={handleMouseUp}
 				onMouseDown={handleMouseDown}
+				onMouseMove={handleMouseMove}
 			/>
 			<text
 				className={classes.text}
