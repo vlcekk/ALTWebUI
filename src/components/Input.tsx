@@ -38,6 +38,9 @@ const useStyles = makeStyles({
 		marginTop: 8,
 		marginLeft: 16,
 		alignSelf: 'flex-start'
+	},
+	flip: {
+		transform: 'rotate(180deg)'
 	}
 })
 
@@ -45,7 +48,7 @@ function TextInput() {
 	const [canvasState] = React.useContext(CanvasContext)
 	const [dataState, dataDispatch] = React.useContext(DataContext)
 	const [toolbarState, toolbarDispatch] = React.useContext(ToolbarContext)
-	const classes = useStyles({})
+	const classes = useStyles()
 
 	if (!canvasState.selectedState && !canvasState.selectedTransition) {
 		return null
@@ -61,7 +64,11 @@ function TextInput() {
 	}
 
 	function handleInitialClick() {
-		dataDispatch(DataActions.addInitialState(canvasState.selectedState))
+		dataDispatch(DataActions.toggleInitialState(canvasState.selectedState))
+	}
+
+	function handleFinalClick() {
+		dataDispatch(DataActions.toggleFinalState(canvasState.selectedState))
 	}
 
 	return (
@@ -85,6 +92,15 @@ function TextInput() {
 							canvasState.selectedState
 						)}
 						onAction={handleInitialClick}
+						Icon={InitialIcon}
+					/>
+					<ElementButton
+						className={classes.flip}
+						label="Final state"
+						selected={dataState.finalStates.includes(
+							canvasState.selectedState
+						)}
+						onAction={handleFinalClick}
 						Icon={InitialIcon}
 					/>
 				</Paper>

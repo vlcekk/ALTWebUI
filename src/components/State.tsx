@@ -62,6 +62,14 @@ const useStyles = makeStyles({
 	},
 	transitionIcon: {
 		pointerEvents: 'none'
+	},
+	final: {
+		strokeWidth: 1,
+		stroke: 'rgba(0, 0, 0, 0.12)',
+		fillOpacity: 0,
+		rx: 4,
+		ry: 4,
+		pointerEvents: 'none'
 	}
 })
 
@@ -92,16 +100,16 @@ function State(props: Props) {
 	const classes = useStyles()
 
 	const { selectedState, selectedTransition, ghostTransition } = canvasState
-	const { transitions, initialStates } = dataState
+	const { transitions, initialStates, finalStates } = dataState
 	const { buildTransition } = toolbarState
 
 	const selected = selectedState === data.id
 	const selectedAsTransition =
-		ghostTransition.startState === data.id ||
-		(selectedTransition &&
-			(transitions[selectedTransition].startState === data.id ||
-				transitions[selectedTransition].endState === data.id))
+		selectedTransition &&
+		(transitions[selectedTransition].startState === data.id ||
+			transitions[selectedTransition].endState === data.id)
 	const isInitial = initialStates.includes(data.id)
+	const isFinal = finalStates.includes(data.id)
 	const textRef = React.createRef<SVGTextElement>()
 	const rootClassName = classnames({
 		[classes.root]: variant !== 'ghost',
@@ -145,7 +153,7 @@ function State(props: Props) {
 	)
 
 	function handleClick() {
-		if (variant === 'ghost') return
+		if (variant === 'ghost' || buildTransition) return
 		canvasDispatch(selectState(data.id))
 	}
 
@@ -168,11 +176,14 @@ function State(props: Props) {
 			canvasDispatch(useStateNameId())
 			toolbarDispatch(setBuildState(false))
 		} else if (buildTransition) {
-			dataDispatch(
-				addTransition({ ...ghostTransition, endState: data.id })
-			)
-			canvasDispatch(updateGhostTransition({ startState: '' }))
-			toolbarDispatch(setBuildTransition(false))
+			if (ghostTransition.startState) {
+				dataDispatch(
+					addTransition({ ...ghostTransition, endState: data.id })
+				)
+				toolbarDispatch(setBuildTransition(false))
+			} else {
+				canvasDispatch(updateGhostTransition({ startState: data.id }))
+			}
 		} else {
 			setDragging(false)
 		}
@@ -206,21 +217,6 @@ function State(props: Props) {
 			>
 				{data.name}
 			</text>
-			<circle
-				className={classes.transition}
-				r={12}
-				cx={data.position.x + data.size.width}
-				cy={data.position.y + data.size.height}
-				onMouseDown={handleIconMouseDown}
-			/>
-			<TransitionIcon
-				x={data.position.x + data.size.width - 12}
-				y={data.position.y + data.size.height - 12}
-				width={24}
-				height={24}
-				color="action"
-				className={classes.transitionIcon}
-			/>
 			{isInitial && (
 				<React.Fragment>
 					<circle
@@ -233,6 +229,34 @@ function State(props: Props) {
 						className={classes.initialArrow}
 						d={path}
 						markerEnd="url(#arrowHead)"
+					/>
+				</React.Fragment>
+			)}
+			{isFinal && (
+				<rect
+					className={classes.final}
+					width={data.size.width + 8}
+					height={data.size.height + 8}
+					x={data.position.x - 4}
+					y={data.position.y - 4}
+				/>
+			)}
+			{variant !== 'ghost' && (
+				<React.Fragment>
+					<circle
+						className={classes.transition}
+						r={12}
+						cx={data.position.x + data.size.width}
+						cy={data.position.y + data.size.height}
+						onMouseDown={handleIconMouseDown}
+					/>
+					<TransitionIcon
+						x={data.position.x + data.size.width - 12}
+						y={data.position.y + data.size.height - 12}
+						width={24}
+						height={24}
+						color="action"
+						className={classes.transitionIcon}
 					/>
 				</React.Fragment>
 			)}

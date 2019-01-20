@@ -11,6 +11,7 @@ interface Props {
 	selected: boolean
 	onAction: () => void
 	event?: 'onClick' | 'onMouseDown'
+	className?: string
 }
 
 const useStyles = makeStyles({
@@ -27,7 +28,7 @@ const useStyles = makeStyles({
 })
 
 function ElementButton(props: Props) {
-	const { Icon, label, onAction, event } = props
+	const { Icon, label, onAction, event, className } = props
 	const classes = useStyles({})
 
 	function handleClick(e: React.MouseEvent<HTMLButtonElement>) {
@@ -46,13 +47,13 @@ function ElementButton(props: Props) {
 		}
 	}
 
-	const className = classnames(classes.root, {
+	const customClassName = classnames(className, classes.root, {
 		[classes.selected]: props.selected
 	})
 	return (
 		<Tooltip title={label} placement="right">
 			<IconButton
-				className={className}
+				className={customClassName}
 				onClick={handleClick}
 				onMouseDown={handleMouseDown}
 				disableRipple={true}

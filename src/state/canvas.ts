@@ -53,7 +53,12 @@ export function reducer(state: State, action: Actions): State {
 			return {
 				...state,
 				selectedState: '',
-				selectedTransition: ''
+				selectedTransition: '',
+				ghostTransition: {
+					...state.ghostTransition,
+					startState: '',
+					endState: ''
+				}
 			}
 		}
 		case 'updateGhostState': {
@@ -78,12 +83,16 @@ export function reducer(state: State, action: Actions): State {
 			return {
 				...state,
 				selectedState:
-					state.selectedState === action.payload ? '' : action.payload
+					state.selectedState === action.payload
+						? ''
+						: action.payload,
+				selectedTransition: ''
 			}
 		}
 		case 'selectTransition': {
 			return {
 				...state,
+				selectedState: '',
 				selectedTransition:
 					state.selectedTransition === action.payload
 						? ''
