@@ -1,13 +1,17 @@
 import * as React from 'react'
 
 import CanvasContext from '../hooks/CanvasContext'
-import CursorContext from '../hooks/CursorContext'
 import DataContext from '../hooks/DataContext'
 import ToolbarContext from '../hooks/ToolbarContext'
 import { Actions as DataActions } from '../state/data'
 import { Actions as ToolbarActions } from '../state/toolbar'
 
-const { addState, addTransition, removeState, removeTransition } = DataActions
+const {
+	toggleInitialState,
+	toggleFinalState,
+	removeState,
+	removeTransition
+} = DataActions
 const {
 	reset: resetToolbar,
 	toggleBuildState,
@@ -16,7 +20,6 @@ const {
 
 function useKeyBindings() {
 	const [canvasState, canvasDispatch] = React.useContext(CanvasContext)
-	const cursor = React.useContext(CursorContext)
 	const [, dataDispatch] = React.useContext(DataContext)
 	const [toolbarState, toolbarDispatch] = React.useContext(ToolbarContext)
 
@@ -46,6 +49,16 @@ function useKeyBindings() {
 				if (ongoingAction) return
 				e.preventDefault()
 				toolbarDispatch(toggleBuildTransition())
+			} else if (e.key === 'i') {
+				e.preventDefault()
+				if (selectedState) {
+					dataDispatch(toggleInitialState(selectedState))
+				}
+			} else if (e.key === 'f') {
+				e.preventDefault()
+				if (selectedState) {
+					dataDispatch(toggleFinalState(selectedState))
+				}
 			}
 		}
 

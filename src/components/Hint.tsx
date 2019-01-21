@@ -28,8 +28,8 @@ const useStyles = makeStyles({
 	},
 	text: {
 		color: 'rgba(0,0,0,0.2)',
-		fontSize: '2rem',
-		lineHeight: '2rem',
+		fontSize: '1.5rem',
+		lineHeight: '1.5rem',
 		whiteSpace: 'pre-line',
 		marginBottom: 16,
 		'&:last-child': {
@@ -52,10 +52,9 @@ function Hint() {
 
 	let actionText
 	if (state.buildState) {
-		actionText = 'Click on canvas to place state'
+		actionText = 'Drop or click on canvas to place state'
 	} else if (state.buildTransition) {
-		actionText =
-			'Select two states and confirm transition\nSelected states are green'
+		actionText = 'Drag or click onto state to place'
 	}
 
 	return (
@@ -68,11 +67,20 @@ function Hint() {
 				</div>
 			)}
 			<div className={classes.root}>
+				<Typography className={classes.text}>Shortcuts:</Typography>
 				<Typography className={classes.text}>
 					Build state <span className={classes.code}>S</span>
 				</Typography>
 				<Typography className={classes.text}>
 					Build transition <span className={classes.code}>T</span>
+				</Typography>
+				<Typography className={classes.text}>
+					Set initial state(when selected){' '}
+					<span className={classes.code}>I</span>
+				</Typography>
+				<Typography className={classes.text}>
+					Set final state (when selected){' '}
+					<span className={classes.code}>F</span>
 				</Typography>
 				<Typography className={classes.text}>
 					Cancel action <span className={classes.code}>Esc</span>/
