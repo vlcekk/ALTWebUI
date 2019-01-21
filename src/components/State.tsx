@@ -1,6 +1,6 @@
 import * as React from 'react'
-import classnames from 'classnames'
 
+import { Theme } from '@material-ui/core/styles'
 import TransitionIcon from '@material-ui/icons/ArrowRightAlt'
 import { makeStyles } from '@material-ui/styles'
 
@@ -16,48 +16,51 @@ import { Actions as CanvasActions } from '../state/canvas'
 import { Actions as DataActions } from '../state/data'
 import { Actions as ToolbarActions } from '../state/toolbar'
 
-const useStyles = makeStyles({
+const useStyles = makeStyles((theme: Theme) => ({
 	root: {
-		cursor: 'pointer'
-	},
-	ghost: {
-		opacity: 0.5
+		cursor: 'pointer',
+		'&[data-ghost="true"]': {
+			opacity: 0.4
+		}
 	},
 	state: {
 		strokeWidth: 1,
-		stroke: 'rgba(0, 0, 0, 0.12)',
-		fill: 'white',
+		stroke: theme.palette.grey[300],
+		fill: theme.palette.common.white,
 		rx: 2,
 		ry: 2,
 		'&:hover': {
-			stroke: '#4285F4'
+			stroke: theme.palette.primary.light
+		},
+		'&[data-selected="true"]': {
+			stroke: theme.palette.primary.main
+		},
+		'&[data-transition-selected="true"]': {
+			stroke: theme.palette.secondary.main
 		}
 	},
-	selected: {
-		stroke: '#4285F4'
-	},
-	selectedTransition: {
-		stroke: '#29bc33'
-	},
 	text: {
-		fill: 'rgba(0,0,0,0.87)',
+		fill: theme.palette.text.primary,
 		fontFamily: 'Roboto',
 		fontSize: 20,
 		pointerEvents: 'none'
 	},
 	initialCircle: {
-		fill: '#E0E0E0'
+		fill: theme.palette.grey[300]
 	},
 	initialArrow: {
 		strokeWidth: 2,
-		stroke: '#E0E0E0'
+		stroke: theme.palette.grey[300]
+	},
+	initialArrowHead: {
+		fill: theme.palette.grey[300]
 	},
 	transition: {
 		strokeWidth: 1,
-		stroke: 'rgba(0, 0, 0, 0.12)',
+		stroke: theme.palette.grey[300],
 		fill: 'white',
 		'&:hover': {
-			stroke: '#4285F4'
+			stroke: theme.palette.primary.light
 		}
 	},
 	transitionIcon: {
@@ -65,13 +68,13 @@ const useStyles = makeStyles({
 	},
 	final: {
 		strokeWidth: 1,
-		stroke: 'rgba(0, 0, 0, 0.12)',
+		stroke: theme.palette.grey[300],
 		fillOpacity: 0,
 		rx: 4,
 		ry: 4,
 		pointerEvents: 'none'
 	}
-})
+}))
 
 const {
 	updateGhostState,
@@ -118,14 +121,6 @@ function State(props: Props) {
 	const isInitial = initialStates.includes(data.id)
 	const isFinal = finalStates.includes(data.id)
 	const textRef = React.createRef<SVGTextElement>()
-	const rootClassName = classnames({
-		[classes.root]: variant !== 'ghost',
-		[classes.ghost]: variant === 'ghost'
-	})
-	const className = classnames(classes.state, {
-		[classes.selected]: selected,
-		[classes.selectedTransition]: selectedAsTransition
-	})
 
 	React.useEffect(
 		() => {
@@ -221,9 +216,9 @@ function State(props: Props) {
 	const path = `M ${data.position.x + data.size.width / 2} ${data.position.y -
 		50} L ${data.position.x + data.size.width / 2} ${data.position.y - 2}`
 	return (
-		<g className={rootClassName}>
+		<g className={classes.root} data-ghost={variant === 'ghost'}>
 			<rect
-				className={className}
+				className={classes.state}
 				width={data.size.width}
 				height={data.size.height}
 				x={data.position.x}
@@ -232,6 +227,8 @@ function State(props: Props) {
 				onMouseUp={handleMouseUp}
 				onMouseDown={handleMouseDown}
 				onMouseMove={handleMouseMove}
+				data-selected={selected}
+				data-transition-selected={selectedAsTransition}
 			/>
 			<text
 				className={classes.text}
@@ -243,16 +240,27 @@ function State(props: Props) {
 			</text>
 			{isInitial && (
 				<React.Fragment>
+					<marker
+						id={'arrowHead_' + data.id}
+						orient="auto"
+						markerWidth="3"
+						markerHeight="6"
+						refX="3"
+						refY="3"
+						className={classes.initialArrowHead}
+					>
+						<path d="M0,0 V6 L3,3 Z" />
+					</marker>
 					<circle
 						className={classes.initialCircle}
-						r={12}
+						r={8}
 						cx={data.position.x + data.size.width / 2}
-						cy={data.position.y - 60}
+						cy={data.position.y - 52}
 					/>
 					<path
 						className={classes.initialArrow}
 						d={path}
-						markerEnd="url(#arrowHead)"
+						markerEnd={'url(#arrowHead_' + data.id + ')'}
 					/>
 				</React.Fragment>
 			)}

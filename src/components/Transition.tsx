@@ -1,6 +1,6 @@
 import * as React from 'react'
-import classnames from 'classnames'
 
+import { Theme } from '@material-ui/core/styles'
 import { makeStyles } from '@material-ui/styles'
 
 import CanvasContext from '../hooks/CanvasContext'
@@ -21,34 +21,36 @@ interface Props {
 	variant?: Variant
 }
 
-const useStyles = makeStyles({
+const useStyles = makeStyles((theme: Theme) => ({
 	root: {
 		cursor: 'pointer',
-		'&:hover path': {
-			stroke: '#4285F4',
-			opacity: 0.8
+		'&:hover > path': {
+			stroke: theme.palette.primary.light
+		},
+		'&:hover > marker': {
+			fill: theme.palette.primary.light
 		}
 	},
-	transition: {
+	line: {
 		strokeWidth: 2,
-		stroke: '#E0E0E0',
-		'&:hover': {
-			stroke: '#4285F4',
-			opacity: 0.8
+		stroke: theme.palette.grey[300],
+		'&[data-selected="true"]': {
+			fill: theme.palette.primary.main,
+			stroke: theme.palette.primary.main
 		}
 	},
-	selected: {
-		stroke: '#4285F4'
-	},
-	selectedTransition: {
-		stroke: '#29bc33s'
+	arrowHead: {
+		fill: theme.palette.grey[300],
+		'&[data-selected="true"]': {
+			fill: theme.palette.primary.main
+		}
 	},
 	text: {
-		fill: 'rgba(0,0,0,0.87)',
+		fill: theme.palette.text.primary,
 		fontFamily: 'Roboto',
 		fontSize: 20
 	}
-})
+}))
 
 function Transition(props: Props) {
 	const classes = useStyles()
@@ -61,9 +63,6 @@ function Transition(props: Props) {
 	const { selectedTransition } = canvasState
 	const { states } = dataState
 	const selected = selectedTransition === data.id
-	const className = classnames(classes.transition, {
-		[classes.selected]: selected
-	})
 
 	if (data.startState === '') {
 		return null
@@ -92,15 +91,36 @@ function Transition(props: Props) {
 	const path = `M ${startPoint.x} ${startPoint.y} L ${endPoint.x} ${
 		endPoint.y
 	}`
-	const position: Position = {
+	const textPosition: Position = {
 		x: startPoint.x + (endPoint.x - startPoint.x) / 2,
 		y: startPoint.y + (endPoint.y - startPoint.y) / 2
 	}
 
 	return (
 		<g className={classes.root} onClick={handleClick}>
-			<path className={className} d={path} markerEnd="url(#arrowHead)" />
-			<text className={classes.text} x={position.x + 12} y={position.y}>
+			<marker
+				id={'arrowHead_' + data.id}
+				orient="auto"
+				markerWidth="3"
+				markerHeight="6"
+				refX="3"
+				refY="3"
+				data-selected={selected}
+				className={classes.arrowHead}
+			>
+				<path d="M0,0 V6 L3,3 Z" />
+			</marker>
+			<path
+				className={classes.line}
+				d={path}
+				data-selected={selected}
+				markerEnd={'url(#arrowHead_' + data.id + ')'}
+			/>
+			<text
+				className={classes.text}
+				x={textPosition.x + 12}
+				y={textPosition.y}
+			>
 				{data.name}
 			</text>
 		</g>

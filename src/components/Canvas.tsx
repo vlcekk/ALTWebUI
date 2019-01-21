@@ -58,16 +58,6 @@ function Canvas() {
 			{Object.values(states).map(s => (
 				<State key={s.id} data={s} />
 			))}
-			<marker
-				id="arrowHead"
-				orient="auto"
-				markerWidth="3"
-				markerHeight="6"
-				refX="3"
-				refY="3"
-			>
-				<path d="M0,0 V6 L3,3 Z" fill="#E0E0E0" />
-			</marker>
 		</svg>
 	)
 }
