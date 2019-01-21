@@ -77,6 +77,7 @@ const {
 	updateGhostState,
 	selectState,
 	useStateNameId,
+	useTransitionNameId,
 	updateGhostTransition
 } = CanvasActions
 const { addState, updateState, addTransition } = DataActions
@@ -100,7 +101,12 @@ function State(props: Props) {
 	const [isMoving, setMoving] = React.useState(false)
 	const classes = useStyles()
 
-	const { selectedState, selectedTransition, ghostTransition } = canvasState
+	const {
+		selectedState,
+		selectedTransition,
+		ghostTransition,
+		transitionNameId
+	} = canvasState
 	const { transitions, initialStates, finalStates } = dataState
 	const { buildTransition } = toolbarState
 
@@ -188,8 +194,13 @@ function State(props: Props) {
 			if (ghostTransition.startState) {
 				if (ghostTransition.startState === data.id) return
 				dataDispatch(
-					addTransition({ ...ghostTransition, endState: data.id })
+					addTransition({
+						...ghostTransition,
+						name: ghostTransition.name + transitionNameId,
+						endState: data.id
+					})
 				)
+				canvasDispatch(useTransitionNameId())
 				canvasDispatch(updateGhostTransition({ startState: '' }))
 				toolbarDispatch(setBuildTransition(false))
 			} else {

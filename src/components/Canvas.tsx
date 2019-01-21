@@ -3,7 +3,6 @@ import * as React from 'react'
 import { makeStyles } from '@material-ui/styles'
 
 import CanvasContext from '../hooks/CanvasContext'
-import CursorContext from '../hooks/CursorContext'
 import DataContext from '../hooks/DataContext'
 import ToolbarContext from '../hooks/ToolbarContext'
 import useKeyBindings from '../hooks/useKeyBindings'
@@ -19,20 +18,30 @@ const useStyles = makeStyles({
 
 function Canvas() {
 	const [canvasState] = React.useContext(CanvasContext)
-	const cursor = React.useContext(CursorContext)
 	const [dataState] = React.useContext(DataContext)
 	const [toolbarState] = React.useContext(ToolbarContext)
 	const classes = useStyles({})
 	useKeyBindings()
 
-	const { ghostState, ghostTransition, stateNameId } = canvasState
+	const {
+		ghostState,
+		ghostTransition,
+		stateNameId,
+		transitionNameId
+	} = canvasState
 	const { states, transitions } = dataState
 	const { buildState, buildTransition } = toolbarState
 
 	return (
 		<svg id="canvas" className={classes.root}>
 			{buildTransition && (
-				<Transition data={ghostTransition} variant="ghost" />
+				<Transition
+					data={{
+						...ghostTransition,
+						name: ghostTransition.name + transitionNameId
+					}}
+					variant="ghost"
+				/>
 			)}
 			{Object.values(transitions).map(t => (
 				<Transition key={t.id} data={t} />

@@ -10,7 +10,8 @@ export const Actions = {
 		createAction('updateGhostTransition', transition),
 	selectState: (id: string) => createAction('selectState', id),
 	selectTransition: (id: string) => createAction('selectTransition', id),
-	useStateNameId: () => createAction('useStateNameId')
+	useStateNameId: () => createAction('useStateNameId'),
+	useTransitionNameId: () => createAction('useTransitionNameId')
 }
 
 export type Actions = ActionsUnion<typeof Actions>
@@ -21,6 +22,7 @@ export interface State {
 	selectedState: string
 	selectedTransition: string
 	stateNameId: number
+	transitionNameId: number
 }
 
 export const initialState: State = {
@@ -44,7 +46,8 @@ export const initialState: State = {
 	},
 	selectedState: '',
 	selectedTransition: '',
-	stateNameId: 1
+	stateNameId: 1,
+	transitionNameId: 1
 }
 
 export function reducer(state: State, action: Actions): State {
@@ -103,6 +106,12 @@ export function reducer(state: State, action: Actions): State {
 			return {
 				...state,
 				stateNameId: state.stateNameId + 1
+			}
+		}
+		case 'useTransitionNameId': {
+			return {
+				...state,
+				transitionNameId: state.transitionNameId + 1
 			}
 		}
 		default:
