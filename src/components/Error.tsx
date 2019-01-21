@@ -7,40 +7,29 @@ import IconButton from '@material-ui/core/IconButton'
 import { Theme } from '@material-ui/core/styles'
 import CloseIcon from '@material-ui/icons/Close'
 
-import ToolbarContext from '../hooks/ToolbarContext'
-import { Actions } from '../state/toolbar'
-
 const useStyles = makeStyles((theme: Theme) => ({
 	root: {
 		marginTop: 8,
-		backgroundColor: theme.palette.error.dark
+		backgroundColor: theme.palette.error.main
 	},
 	close: {
 		padding: 4
 	}
 }))
 
-function Error() {
-	const [open, setOpen] = React.useState(false)
-	const [state, dispatch] = React.useContext(ToolbarContext)
-	const classes = useStyles({})
+interface Props {
+	error: string
+}
 
-	React.useEffect(
-		() => {
-			if (state.error) {
-				setOpen(true)
-			}
-		},
-		[state.error]
-	)
+function Error(props: Props) {
+	const [open, setOpen] = React.useState(true)
+	const classes = useStyles()
+	const { error } = props
 
 	function handleClose(_: React.MouseEvent<HTMLElement>, reason?: string) {
 		if (reason === 'clickaway') return
 		setOpen(false)
-		dispatch(Actions.setError(''))
 	}
-
-	if (!state.error) return null
 
 	return (
 		<Snackbar
@@ -54,7 +43,7 @@ function Error() {
 		>
 			<SnackbarContent
 				className={classes.root}
-				message={state.error}
+				message={error}
 				action={
 					<IconButton
 						color="inherit"

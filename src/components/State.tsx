@@ -15,6 +15,7 @@ import IState from '../interfaces/State'
 import { Actions as CanvasActions } from '../state/canvas'
 import { Actions as DataActions } from '../state/data'
 import { Actions as ToolbarActions } from '../state/toolbar'
+import { hasStateError } from '../utils/errors'
 
 const useStyles = makeStyles((theme: Theme) => ({
 	root: {
@@ -31,6 +32,9 @@ const useStyles = makeStyles((theme: Theme) => ({
 		ry: 2,
 		'&:hover': {
 			stroke: theme.palette.primary.light
+		},
+		'&[data-error="true"]': {
+			stroke: theme.palette.error.main
 		},
 		'&[data-selected="true"]': {
 			stroke: theme.palette.primary.main
@@ -110,7 +114,7 @@ function State(props: Props) {
 		ghostTransition,
 		transitionNameId
 	} = canvasState
-	const { transitions, initialStates, finalStates } = dataState
+	const { states, transitions, initialStates, finalStates } = dataState
 	const { buildTransition } = toolbarState
 
 	const selected = selectedState === data.id
@@ -120,6 +124,7 @@ function State(props: Props) {
 			transitions[selectedTransition].endState === data.id)
 	const isInitial = initialStates.includes(data.id)
 	const isFinal = finalStates.includes(data.id)
+	const hasError = hasStateError(states, data)
 	const textRef = React.createRef<SVGTextElement>()
 
 	React.useEffect(
@@ -213,20 +218,24 @@ function State(props: Props) {
 		toolbarDispatch(setBuildTransition(true))
 	}
 
-	const path = `M ${data.position.x + data.size.width / 2} ${data.position.y -
-		50} L ${data.position.x + data.size.width / 2} ${data.position.y - 2}`
+	const width = data.size.width > 48 ? data.size.width : 48
+	const height = data.size.height > 24 ? data.size.height : 24
+	const path = `M ${data.position.x + width / 2} ${data.position.y -
+		50} L ${data.position.x + width / 2} ${data.position.y - 2}`
+
 	return (
 		<g className={classes.root} data-ghost={variant === 'ghost'}>
 			<rect
 				className={classes.state}
-				width={data.size.width}
-				height={data.size.height}
+				height={height}
+				width={width}
 				x={data.position.x}
 				y={data.position.y}
 				onClick={handleClick}
 				onMouseUp={handleMouseUp}
 				onMouseDown={handleMouseDown}
 				onMouseMove={handleMouseMove}
+				data-error={hasError}
 				data-selected={selected}
 				data-transition-selected={selectedAsTransition}
 			/>
@@ -254,7 +263,7 @@ function State(props: Props) {
 					<circle
 						className={classes.initialCircle}
 						r={8}
-						cx={data.position.x + data.size.width / 2}
+						cx={data.position.x + width / 2}
 						cy={data.position.y - 52}
 					/>
 					<path
@@ -267,8 +276,8 @@ function State(props: Props) {
 			{isFinal && (
 				<rect
 					className={classes.final}
-					width={data.size.width + 8}
-					height={data.size.height + 8}
+					width={width + 8}
+					height={height + 8}
 					x={data.position.x - 4}
 					y={data.position.y - 4}
 				/>
@@ -278,13 +287,13 @@ function State(props: Props) {
 					<circle
 						className={classes.transition}
 						r={12}
-						cx={data.position.x + data.size.width}
-						cy={data.position.y + data.size.height}
+						cx={data.position.x + width}
+						cy={data.position.y + height}
 						onMouseDown={handleIconMouseDown}
 					/>
 					<TransitionIcon
-						x={data.position.x + data.size.width - 12}
-						y={data.position.y + data.size.height - 12}
+						x={data.position.x + width - 12}
+						y={data.position.y + height - 12}
 						width={24}
 						height={24}
 						color="action"

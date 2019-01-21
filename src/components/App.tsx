@@ -9,7 +9,7 @@ import { Provider as CursorContextProvider } from '../hooks/CursorContext'
 import { Provider as DataContextProvider } from '../hooks/DataContext'
 import { Provider as ToolbarContextProvider } from '../hooks/ToolbarContext'
 import Canvas from './Canvas'
-import Error from './Error'
+import Errors from './Errors'
 import Hint from './Hint'
 import Toolbar from './Toolbar'
 import './App.css'
@@ -29,7 +29,7 @@ function App() {
 					<CursorContextProvider>
 						<DataContextProvider>
 							<ToolbarContextProvider>
-								<Error />
+								<Errors />
 								<Toolbar />
 								<Hint />
 								<Canvas />

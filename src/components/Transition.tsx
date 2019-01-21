@@ -11,9 +11,9 @@ import Position from '../interfaces/Position'
 import ITransition from '../interfaces/Transition'
 import { Actions as CanvasActions } from '../state/canvas'
 import { Actions as ToolbarActions } from '../state/toolbar'
+import { hasTransitionError } from '../utils/errors'
 import { getEdgePoints, getEdgePointsCursor } from '../utils/positioning'
 
-// type Status = 'placed' | 'selected' | 'created'
 type Variant = 'default' | 'ghost'
 
 interface Props {
@@ -34,6 +34,10 @@ const useStyles = makeStyles((theme: Theme) => ({
 	line: {
 		strokeWidth: 2,
 		stroke: theme.palette.grey[300],
+		'&[data-error="true"]': {
+			fill: theme.palette.error.main,
+			stroke: theme.palette.error.main
+		},
 		'&[data-selected="true"]': {
 			fill: theme.palette.primary.main,
 			stroke: theme.palette.primary.main
@@ -41,6 +45,9 @@ const useStyles = makeStyles((theme: Theme) => ({
 	},
 	arrowHead: {
 		fill: theme.palette.grey[300],
+		'&[data-error="true"]': {
+			fill: theme.palette.error.main
+		},
 		'&[data-selected="true"]': {
 			fill: theme.palette.primary.main
 		}
@@ -61,8 +68,9 @@ function Transition(props: Props) {
 
 	const { data, variant } = props
 	const { selectedTransition } = canvasState
-	const { states } = dataState
+	const { states, transitions } = dataState
 	const selected = selectedTransition === data.id
+	const hasError = hasTransitionError(transitions, data)
 
 	if (data.startState === '') {
 		return null
@@ -105,6 +113,7 @@ function Transition(props: Props) {
 				markerHeight="6"
 				refX="3"
 				refY="3"
+				data-error={hasError}
 				data-selected={selected}
 				className={classes.arrowHead}
 			>
@@ -113,6 +122,7 @@ function Transition(props: Props) {
 			<path
 				className={classes.line}
 				d={path}
+				data-error={hasError}
 				data-selected={selected}
 				markerEnd={'url(#arrowHead_' + data.id + ')'}
 			/>
