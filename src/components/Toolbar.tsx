@@ -5,10 +5,15 @@ import Paper from '@material-ui/core/Paper'
 import ExportIcon from '@material-ui/icons/CloudDownload'
 import ImportIcon from '@material-ui/icons/CloudUpload'
 import HelpIcon from '@material-ui/icons/HelpOutline'
+import SaveIcon from '@material-ui/icons/Save'
+import LoadIcon from '@material-ui/icons/OpenInBrowser'
+import ResetIcon from '@material-ui/icons/Restore'
 
 import DataContext from '../hooks/DataContext'
 import ToolbarContext from '../hooks/ToolbarContext'
+import { Actions as DataActions } from '../state/data'
 import { downloadData } from '../utils/export'
+import { saveState, loadState, deleteState } from '../utils/persist'
 import ElementButton from './ElementButton'
 import StateButton from './StateButton'
 import TransitionButton from './TransitionButton'
@@ -44,8 +49,10 @@ const useStyles = makeStyles({
 	}
 })
 
+const { reset, set } = DataActions
+
 function Toolbar() {
-	const [dataState] = React.useContext(DataContext)
+	const [dataState, dataDispatch] = React.useContext(DataContext)
 	const [state, dispatch] = React.useContext(ToolbarContext)
 	const classes = useStyles({})
 
@@ -59,6 +66,22 @@ function Toolbar() {
 
 	function handleExport() {
 		downloadData(dataState)
+	}
+
+	function handleSave() {
+		saveState(dataState)
+	}
+
+	function handleLoad() {
+		const data = loadState()
+		if (data) {
+			dataDispatch(set(data))
+		}
+	}
+
+	function handleReset() {
+		deleteState()
+		dataDispatch(reset())
 	}
 
 	function handleToggleHint() {
@@ -94,6 +117,26 @@ function Toolbar() {
 						label="Export"
 						selected={false}
 						onAction={handleExport}
+					/>
+				</Paper>
+				<Paper className={classes.group}>
+					<ElementButton
+						Icon={SaveIcon}
+						label="Save"
+						selected={false}
+						onAction={handleSave}
+					/>
+					<ElementButton
+						Icon={LoadIcon}
+						label="Load"
+						selected={false}
+						onAction={handleLoad}
+					/>
+					<ElementButton
+						Icon={ResetIcon}
+						label="Reset"
+						selected={false}
+						onAction={handleReset}
 					/>
 				</Paper>
 				<Paper className={classes.group}>

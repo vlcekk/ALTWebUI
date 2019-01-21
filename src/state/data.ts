@@ -21,7 +21,9 @@ export const Actions = {
 	removeState: (id: string) => createAction('removeState', id),
 	removeTransition: (id: string) => createAction('removeTransition', id),
 	toggleInitialState: (id: string) => createAction('toggleInitialState', id),
-	toggleFinalState: (id: string) => createAction('toggleFinalState', id)
+	toggleFinalState: (id: string) => createAction('toggleFinalState', id),
+	set: (data: State) => createAction('set', data),
+	reset: () => createAction('reset')
 }
 
 export type Actions = ActionsUnion<typeof Actions>
@@ -136,6 +138,12 @@ export function reducer(state: State, action: Actions): State {
 				...state,
 				finalStates
 			}
+		}
+		case 'set': {
+			return action.payload
+		}
+		case 'reset': {
+			return initialState
 		}
 		default:
 			return state
