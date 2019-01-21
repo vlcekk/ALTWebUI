@@ -49,16 +49,16 @@ function useKeyBindings() {
 				if (ongoingAction) return
 				e.preventDefault()
 				toolbarDispatch(toggleBuildTransition())
-			} else if (e.key === 'i') {
-				e.preventDefault()
-				if (selectedState) {
-					dataDispatch(toggleInitialState(selectedState))
-				}
-			} else if (e.key === 'f') {
-				e.preventDefault()
-				if (selectedState) {
-					dataDispatch(toggleFinalState(selectedState))
-				}
+				// } else if (e.key === 'i') {
+				// 	e.preventDefault()
+				// 	if (selectedState) {
+				// 		dataDispatch(toggleInitialState(selectedState))
+				// 	}
+				// } else if (e.key === 'f') {
+				// 	e.preventDefault()
+				// 	if (selectedState) {
+				// 		dataDispatch(toggleFinalState(selectedState))
+				// 	}
 			}
 		}
 

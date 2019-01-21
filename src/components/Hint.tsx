@@ -74,14 +74,14 @@ function Hint() {
 				<Typography className={classes.text}>
 					Build transition <span className={classes.code}>T</span>
 				</Typography>
-				<Typography className={classes.text}>
+				{/* <Typography className={classes.text}>
 					Set initial state(when selected){' '}
 					<span className={classes.code}>I</span>
 				</Typography>
 				<Typography className={classes.text}>
 					Set final state (when selected){' '}
 					<span className={classes.code}>F</span>
-				</Typography>
+				</Typography> */}
 				<Typography className={classes.text}>
 					Cancel action <span className={classes.code}>Esc</span>/
 					<span className={classes.code}>RightMouse</span>
