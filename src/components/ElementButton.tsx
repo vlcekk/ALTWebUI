@@ -1,9 +1,10 @@
 import * as React from 'react'
 import classnames from 'classnames'
 
-import { makeStyles } from '@material-ui/styles'
 import IconButton from '@material-ui/core/IconButton'
 import Tooltip from '@material-ui/core/Tooltip'
+import { Theme } from '@material-ui/core/styles'
+import { makeStyles } from '@material-ui/styles'
 
 interface Props {
 	Icon: React.ComponentType
@@ -14,18 +15,18 @@ interface Props {
 	className?: string
 }
 
-const useStyles = makeStyles({
+const useStyles = makeStyles((theme: Theme) => ({
 	root: {
 		'&:hover': {
-			color: '#4285F4',
+			color: theme.palette.primary.light,
 			backgroundColor: 'transparent',
 			opacity: 0.8
+		},
+		'&[data-selected="true"]': {
+			color: theme.palette.primary.main
 		}
-	},
-	selected: {
-		color: '#4285F4'
 	}
-})
+}))
 
 function ElementButton(props: Props) {
 	const { Icon, label, onAction, event, className } = props
@@ -47,9 +48,7 @@ function ElementButton(props: Props) {
 		}
 	}
 
-	const customClassName = classnames(className, classes.root, {
-		[classes.selected]: props.selected
-	})
+	const customClassName = classnames(className, classes.root)
 	return (
 		<Tooltip title={label} placement="right">
 			<IconButton
@@ -58,6 +57,7 @@ function ElementButton(props: Props) {
 				onMouseDown={handleMouseDown}
 				disableRipple={true}
 				disableTouchRipple={true}
+				data-selected={props.selected}
 			>
 				<Icon />
 			</IconButton>

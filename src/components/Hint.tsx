@@ -86,6 +86,9 @@ function Hint() {
 					Cancel action <span className={classes.code}>Esc</span>/
 					<span className={classes.code}>RightMouse</span>
 				</Typography>
+				<Typography className={classes.text}>
+					Delete element <span className={classes.code}>Del</span>
+				</Typography>
 			</div>
 		</React.Fragment>
 	)
