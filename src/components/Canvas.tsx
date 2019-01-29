@@ -53,6 +53,7 @@ function Canvas() {
 						name: ghostState.name + stateNameId
 					}}
 					variant="ghost"
+					type={toolbarState.buildStateType}
 				/>
 			)}
 			{Object.values(states).map(s => (

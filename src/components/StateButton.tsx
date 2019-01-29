@@ -1,7 +1,8 @@
 import * as React from 'react'
 
-import StateIcon from '@material-ui/icons/CropDin'
+import SvgIcon from '@material-ui/core/SvgIcon'
 
+import { ReactComponent as StateIcon } from '../icons/state.svg'
 import ElementButton from './ElementButton'
 
 interface Props {
@@ -9,10 +10,16 @@ interface Props {
 	onAction: () => void
 }
 
+const Icon = () => (
+	<SvgIcon>
+		<StateIcon />
+	</SvgIcon>
+)
+
 function StateButton(props: Props) {
 	return (
 		<ElementButton
-			Icon={StateIcon}
+			Icon={Icon}
 			label="State"
 			event="onMouseDown"
 			{...props}

@@ -1,3 +1,4 @@
+import { StateType } from '../interfaces/State'
 import { ActionsUnion, createAction } from '../utils/state'
 
 export const Actions = {
@@ -5,7 +6,8 @@ export const Actions = {
 	resetInput: () => createAction('resetInput'),
 	setError: (text: string) => createAction('setError', text),
 	resetError: () => createAction('resetError'),
-	toggleBuildState: () => createAction('toggleBuildState'),
+	toggleBuildState: (stateType?: StateType) =>
+		createAction('toggleBuildState', stateType),
 	toggleBuildTransition: () => createAction('toggleBuildTransition'),
 	setBuildState: (value: boolean) => createAction('setBuildState', value),
 	setBuildTransition: (value: boolean) =>
@@ -20,6 +22,7 @@ export interface State {
 	input: string
 	error: string
 	buildState: boolean
+	buildStateType?: StateType
 	buildTransition: boolean
 	showHint: boolean
 }
@@ -61,7 +64,8 @@ export function reducer(state: State, action: Actions): State {
 		case 'toggleBuildState': {
 			return {
 				...state,
-				buildState: !state.buildState
+				buildState: !state.buildState,
+				buildStateType: action.payload
 			}
 		}
 		case 'toggleBuildTransition': {

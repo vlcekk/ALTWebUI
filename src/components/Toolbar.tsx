@@ -12,10 +12,13 @@ import ResetIcon from '@material-ui/icons/Restore'
 import DataContext from '../hooks/DataContext'
 import ToolbarContext from '../hooks/ToolbarContext'
 import { Actions as DataActions } from '../state/data'
+import { Actions as ToolbarActions } from '../state/toolbar'
 import { downloadData } from '../utils/export'
 import { saveState, loadState, deleteState } from '../utils/persist'
 import ElementButton from './ElementButton'
 import StateButton from './StateButton'
+import InitialStateButton from './InitialStateButton'
+import FinalStateButton from './FinalStateButton'
 import TransitionButton from './TransitionButton'
 import Input from './Input'
 
@@ -50,6 +53,7 @@ const useStyles = makeStyles({
 })
 
 const { reset, set } = DataActions
+const { toggleBuildState, toggleBuildTransition } = ToolbarActions
 
 function Toolbar() {
 	const [dataState, dataDispatch] = React.useContext(DataContext)
@@ -57,11 +61,19 @@ function Toolbar() {
 	const classes = useStyles({})
 
 	function handleToggleState() {
-		dispatch({ type: 'toggleBuildState' })
+		dispatch(toggleBuildState('default'))
+	}
+
+	function handleToggleInitialState() {
+		dispatch(toggleBuildState('initial'))
+	}
+
+	function handleToggleFinalState() {
+		dispatch(toggleBuildState('final'))
 	}
 
 	function handleToggleTrainsition() {
-		dispatch({ type: 'toggleBuildTransition' })
+		dispatch(toggleBuildTransition())
 	}
 
 	function handleExport() {
@@ -97,8 +109,24 @@ function Toolbar() {
 			<div className={classes.buttons}>
 				<Paper className={classes.group}>
 					<StateButton
-						selected={state.buildState}
+						selected={
+							state.buildState &&
+							state.buildStateType === 'default'
+						}
 						onAction={handleToggleState}
+					/>
+					<InitialStateButton
+						selected={
+							state.buildState &&
+							state.buildStateType === 'initial'
+						}
+						onAction={handleToggleInitialState}
+					/>
+					<FinalStateButton
+						selected={
+							state.buildState && state.buildStateType === 'final'
+						}
+						onAction={handleToggleFinalState}
 					/>
 					<TransitionButton
 						selected={state.buildTransition}

@@ -11,7 +11,7 @@ import ToolbarContext from '../hooks/ToolbarContext'
 import useDrag from '../hooks/useDrag'
 import Position from '../interfaces/Position'
 import Size from '../interfaces/Size'
-import IState from '../interfaces/State'
+import IState, { StateType } from '../interfaces/State'
 import { Actions as CanvasActions } from '../state/canvas'
 import { Actions as DataActions } from '../state/data'
 import { Actions as ToolbarActions } from '../state/toolbar'
@@ -87,7 +87,13 @@ const {
 	useTransitionNameId,
 	updateGhostTransition
 } = CanvasActions
-const { addState, updateState, addTransition } = DataActions
+const {
+	addState,
+	updateState,
+	addTransition,
+	toggleInitialState,
+	toggleFinalState
+} = DataActions
 const { setBuildState, setBuildTransition, setInput } = ToolbarActions
 
 type Variant = 'default' | 'ghost'
@@ -95,10 +101,11 @@ type Variant = 'default' | 'ghost'
 interface Props {
 	data: IState
 	variant?: Variant
+	type?: StateType
 }
 
 function State(props: Props) {
-	const { data, variant } = props
+	const { data, variant, type } = props
 
 	const [canvasState, canvasDispatch] = React.useContext(CanvasContext)
 	const cursor = React.useContext(CursorContext)
@@ -122,8 +129,8 @@ function State(props: Props) {
 		selectedTransition &&
 		(transitions[selectedTransition].startState === data.id ||
 			transitions[selectedTransition].endState === data.id)
-	const isInitial = initialStates.includes(data.id)
-	const isFinal = finalStates.includes(data.id)
+	const isInitial = initialStates.includes(data.id) || type === 'initial'
+	const isFinal = finalStates.includes(data.id) || type === 'final'
 	const hasError = hasStateError(states, data)
 	const textRef = React.createRef<SVGTextElement>()
 
@@ -182,11 +189,14 @@ function State(props: Props) {
 		if (selectedTransition) return
 		if (variant === 'ghost') {
 			dataDispatch(
-				addState({
-					name: data.name,
-					position: data.position,
-					size: data.size
-				})
+				addState(
+					{
+						name: data.name,
+						position: data.position,
+						size: data.size
+					},
+					type
+				)
 			)
 			canvasDispatch(useStateNameId())
 			toolbarDispatch(setBuildState(false))

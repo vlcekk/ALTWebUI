@@ -2,13 +2,15 @@ import * as uuid from 'uuid'
 
 import Position from '../interfaces/Position'
 import Size from '../interfaces/Size'
-import IState from '../interfaces/State'
+import IState, { StateType } from '../interfaces/State'
 import ITransition from '../interfaces/Transition'
 import { ActionsUnion, createAction } from '../utils/state'
 
 export const Actions = {
-	addState: (data: { name: string; position: Position; size: Size }) =>
-		createAction('addState', data),
+	addState: (
+		data: { name: string; position: Position; size: Size },
+		type?: StateType
+	) => createAction('addState', { data, type }),
 	addTransition: (data: {
 		name: string
 		startState: string
@@ -46,12 +48,22 @@ export function reducer(state: State, action: Actions): State {
 	switch (action.type) {
 		case 'addState': {
 			const id = uuid.v4()
+			const initialStates =
+				action.payload.type === 'initial'
+					? [...state.initialStates, id]
+					: state.initialStates
+			const finalStates =
+				action.payload.type === 'final'
+					? [...state.finalStates, id]
+					: state.finalStates
 			return {
 				...state,
+				initialStates,
+				finalStates,
 				states: {
 					...state.states,
 					[id]: {
-						...action.payload,
+						...action.payload.data,
 						id
 					}
 				}
