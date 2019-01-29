@@ -3,12 +3,14 @@ import * as React from 'react'
 import { makeStyles } from '@material-ui/styles'
 import Input from '@material-ui/core/Input'
 import Paper from '@material-ui/core/Paper'
-import InitialIcon from '@material-ui/icons/PlayForWork'
+import SvgIcon from '@material-ui/core/SvgIcon'
 import RemoveIcon from '@material-ui/icons/Delete'
 
 import CanvasContext from '../hooks/CanvasContext'
 import DataContext from '../hooks/DataContext'
 import ToolbarContext from '../hooks/ToolbarContext'
+import { ReactComponent as InitialIcon } from '../icons/state_initial.svg'
+import { ReactComponent as FinalIcon } from '../icons/state_final.svg'
 import { Actions as CanvasActions } from '../state/canvas'
 import { Actions as DataActions } from '../state/data'
 import { Actions as ToolbarActions } from '../state/toolbar'
@@ -40,11 +42,20 @@ const useStyles = makeStyles({
 		marginTop: 8,
 		marginLeft: 16,
 		alignSelf: 'flex-start'
-	},
-	flip: {
-		transform: 'rotate(180deg)'
 	}
 })
+
+const InitialStateIcon = () => (
+	<SvgIcon>
+		<InitialIcon />
+	</SvgIcon>
+)
+
+const FinalStateIcon = () => (
+	<SvgIcon>
+		<FinalIcon />
+	</SvgIcon>
+)
 
 function TextInput() {
 	const [canvasState, canvasDispatch] = React.useContext(CanvasContext)
@@ -115,21 +126,20 @@ function TextInput() {
 			{canvasState.selectedState && (
 				<Paper className={classes.actions}>
 					<ElementButton
-						label="Initial state"
+						label="Set as Initial state"
 						selected={dataState.initialStates.includes(
 							canvasState.selectedState
 						)}
 						onAction={handleInitialClick}
-						Icon={InitialIcon}
+						Icon={InitialStateIcon}
 					/>
 					<ElementButton
-						className={classes.flip}
-						label="Final state"
+						label="Set as Final state"
 						selected={dataState.finalStates.includes(
 							canvasState.selectedState
 						)}
 						onAction={handleFinalClick}
-						Icon={InitialIcon}
+						Icon={FinalStateIcon}
 					/>
 				</Paper>
 			)}
