@@ -72,16 +72,14 @@ function Hint() {
 					Build state <span className={classes.code}>S</span>
 				</Typography>
 				<Typography className={classes.text}>
-					Build transition <span className={classes.code}>T</span>
-				</Typography>
-				{/* <Typography className={classes.text}>
-					Set initial state(when selected){' '}
-					<span className={classes.code}>I</span>
+					Build initial state <span className={classes.code}>I</span>
 				</Typography>
 				<Typography className={classes.text}>
-					Set final state (when selected){' '}
-					<span className={classes.code}>F</span>
-				</Typography> */}
+					Build final state <span className={classes.code}>F</span>
+				</Typography>
+				<Typography className={classes.text}>
+					Build transition <span className={classes.code}>T</span>
+				</Typography>
 				<Typography className={classes.text}>
 					Cancel action <span className={classes.code}>Esc</span>/
 					<span className={classes.code}>RightMouse</span>
