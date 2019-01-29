@@ -26,7 +26,7 @@ const useStyles = makeStyles((theme: Theme) => ({
 	},
 	state: {
 		strokeWidth: 1,
-		stroke: theme.palette.grey[300],
+		stroke: theme.palette.grey[400],
 		fill: theme.palette.common.white,
 		rx: 2,
 		ry: 2,
@@ -72,7 +72,7 @@ const useStyles = makeStyles((theme: Theme) => ({
 	},
 	final: {
 		strokeWidth: 1,
-		stroke: theme.palette.grey[300],
+		stroke: theme.palette.grey[400],
 		fillOpacity: 0,
 		rx: 4,
 		ry: 4,
