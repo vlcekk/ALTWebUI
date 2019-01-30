@@ -16,6 +16,7 @@ import { Actions as CanvasActions } from '../state/canvas'
 import { Actions as DataActions } from '../state/data'
 import { Actions as ToolbarActions } from '../state/toolbar'
 import { hasStateError } from '../utils/errors'
+import { line } from '../utils/svg'
 
 const useStyles = makeStyles((theme: Theme) => ({
 	root: {
@@ -230,8 +231,16 @@ function State(props: Props) {
 
 	const width = data.size.width > 48 ? data.size.width : 48
 	const height = data.size.height > 24 ? data.size.height : 24
-	const path = `M ${data.position.x + width / 2} ${data.position.y -
-		50} L ${data.position.x + width / 2} ${data.position.y - 2}`
+	const initialArrowPath = line(
+		{
+			x: data.position.x + width / 2,
+			y: data.position.y - 50
+		},
+		{
+			x: data.position.x + width / 2,
+			y: data.position.y - 2
+		}
+	)
 
 	return (
 		<g className={classes.root} data-ghost={variant === 'ghost'}>
@@ -278,7 +287,7 @@ function State(props: Props) {
 					/>
 					<path
 						className={classes.initialArrow}
-						d={path}
+						d={initialArrowPath}
 						markerEnd={'url(#arrowHead_' + data.id + ')'}
 					/>
 				</React.Fragment>

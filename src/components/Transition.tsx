@@ -12,7 +12,12 @@ import ITransition from '../interfaces/Transition'
 import { Actions as CanvasActions } from '../state/canvas'
 import { Actions as ToolbarActions } from '../state/toolbar'
 import { hasTransitionError } from '../utils/errors'
-import { getEdgePoints, getEdgePointsCursor } from '../utils/positioning'
+import {
+	getEdgePoints,
+	getEdgePointsCursor,
+	curvePoint
+} from '../utils/positioning'
+import { curve } from '../utils/svg'
 
 type Variant = 'default' | 'ghost'
 
@@ -34,12 +39,11 @@ const useStyles = makeStyles((theme: Theme) => ({
 	line: {
 		strokeWidth: 2,
 		stroke: theme.palette.grey[300],
+		fill: 'none',
 		'&[data-error="true"]': {
-			fill: theme.palette.error.main,
 			stroke: theme.palette.error.main
 		},
 		'&[data-selected="true"]': {
-			fill: theme.palette.primary.main,
 			stroke: theme.palette.primary.main
 		}
 	},
@@ -96,13 +100,14 @@ function Transition(props: Props) {
 	}
 	const { startPoint, endPoint } = points
 
-	const path = `M ${startPoint.x} ${startPoint.y} L ${endPoint.x} ${
-		endPoint.y
-	}`
-	const textPosition: Position = {
-		x: startPoint.x + (endPoint.x - startPoint.x) / 2,
-		y: startPoint.y + (endPoint.y - startPoint.y) / 2
-	}
+	const sameTransitions = Object.values(dataState.transitions).filter(
+		t => t.startState !== data.startState && t.endState !== data.endState
+	)
+	console.log(sameTransitions)
+	const index = sameTransitions.map(t => t.id).indexOf(data.id)
+	const middlePoint = curvePoint(startPoint, endPoint, index)
+	const path = curve(startPoint, endPoint, middlePoint, middlePoint)
+	const textPosition: Position = middlePoint
 
 	return (
 		<g className={classes.root} onClick={handleClick}>
