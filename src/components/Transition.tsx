@@ -101,7 +101,7 @@ function Transition(props: Props) {
 	const { startPoint, endPoint } = points
 
 	const sameTransitions = Object.values(dataState.transitions).filter(
-		t => t.startState !== data.startState && t.endState !== data.endState
+		t => t.startState !== data.startState || t.endState !== data.endState
 	)
 	console.log(sameTransitions)
 	const index = sameTransitions.map(t => t.id).indexOf(data.id)
