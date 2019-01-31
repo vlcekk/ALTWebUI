@@ -100,11 +100,21 @@ function Transition(props: Props) {
 	}
 	const { startPoint, endPoint } = points
 
-	const sameTransitions = Object.values(dataState.transitions).filter(
-		t => t.startState !== data.startState || t.endState !== data.endState
-	)
-	console.log(sameTransitions)
-	const index = sameTransitions.map(t => t.id).indexOf(data.id)
+	const sameTransitions = [
+		...Object.values(dataState.transitions).filter(
+			t =>
+				t.startState === data.startState && t.endState === data.endState
+		),
+		...Object.values(dataState.transitions).filter(
+			t =>
+				t.startState === data.endState && t.endState === data.startState
+		)
+	]
+	const index =
+		sameTransitions.length === 0
+			? 0
+			: sameTransitions.map(t => t.id).indexOf(data.id) -
+			  Math.floor(sameTransitions.length / 2)
 	const middlePoint = curvePoint(startPoint, endPoint, index)
 	const path = curve(startPoint, endPoint, middlePoint, middlePoint)
 	const textPosition: Position = middlePoint

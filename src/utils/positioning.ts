@@ -19,8 +19,8 @@ export const curvePoint = (
 	const lineAngle = angle(start, end)
 
 	return {
-		x: middle.x + -Math.sin(lineAngle) * offset * 20,
-		y: middle.y + Math.cos(lineAngle) * offset * 20
+		x: middle.x + -Math.sin(lineAngle) * offset * 30,
+		y: middle.y + Math.cos(lineAngle) * offset * 30
 	}
 }
 
