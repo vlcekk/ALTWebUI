@@ -232,10 +232,16 @@ newY = y + (height / 2)
 
 ### Transition arrows
 
-_not completed_
-
 Transition should display arrow from between the closest edges of the start and end states leading from their center.
 For that it requires their edge points and angle of the arrow.
+
+The idea is to:
+1.  Get the center points of each state.
+2.  Compute the angle between them.
+3.  Get the distance between the edge of state and its center using the angle
+4.  Find the relative (to the state center) point on the edge of the state using the angle and distance
+5.  Use the relative point and compute the edge point of each state on the canvas
+
 First we get the center point of the states, then we compute the angle between them.
 
 We will use `Math.atan2(y, x)` that returns angle in radians between the x axis and point(x, y).
