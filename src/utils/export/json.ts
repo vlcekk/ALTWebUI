@@ -1,4 +1,5 @@
 import Data from '../../interfaces/Data'
+import Export from '../../interfaces/Export'
 
 interface ExportData {
 	initial: string[]
@@ -10,7 +11,7 @@ interface ExportData {
 	}
 }
 
-export function exportData(data: Data) {
+function exportData(data: Data) {
 	let output: ExportData = {
 		initial: data.initialStates.map(s => data.states[s].name),
 		final: data.finalStates.map(s => data.states[s].name),
@@ -42,3 +43,5 @@ export function exportData(data: Data) {
 	}, output)
 	return JSON.stringify(output, null, 4)
 }
+
+export default <Export>{ exportData }

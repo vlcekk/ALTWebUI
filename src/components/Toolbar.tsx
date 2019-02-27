@@ -13,7 +13,7 @@ import DataContext from '../hooks/DataContext'
 import ToolbarContext from '../hooks/ToolbarContext'
 import { Actions as DataActions } from '../state/data'
 import { Actions as ToolbarActions } from '../state/toolbar'
-import { downloadData } from '../utils/export'
+import { downloadData, Variant as ExportVariant } from '../utils/export'
 import { saveState, loadState, deleteState } from '../utils/persist'
 import ElementButton from './ElementButton'
 import MenuButton from './MenuButton'
@@ -61,24 +61,18 @@ function Toolbar() {
 	const [state, dispatch] = React.useContext(ToolbarContext)
 	const classes = useStyles({})
 
-	function handleToggleState() {
-		dispatch(toggleBuildState('default'))
-	}
-
-	function handleToggleInitialState() {
-		dispatch(toggleBuildState('initial'))
-	}
-
-	function handleToggleFinalState() {
-		dispatch(toggleBuildState('final'))
+	const handleToggleBuildState = (
+		type: 'default' | 'initial' | 'final'
+	) => () => {
+		dispatch(toggleBuildState(type))
 	}
 
 	function handleToggleTrainsition() {
 		dispatch(toggleBuildTransition())
 	}
 
-	function handleExport() {
-		downloadData(dataState)
+	const handleExport = (variant: ExportVariant) => () => {
+		downloadData(dataState, variant)
 	}
 
 	function handleSave() {
@@ -114,20 +108,20 @@ function Toolbar() {
 							state.buildState &&
 							state.buildStateType === 'default'
 						}
-						onAction={handleToggleState}
+						onAction={handleToggleBuildState('default')}
 					/>
 					<InitialStateButton
 						selected={
 							state.buildState &&
 							state.buildStateType === 'initial'
 						}
-						onAction={handleToggleInitialState}
+						onAction={handleToggleBuildState('initial')}
 					/>
 					<FinalStateButton
 						selected={
 							state.buildState && state.buildStateType === 'final'
 						}
-						onAction={handleToggleFinalState}
+						onAction={handleToggleBuildState('final')}
 					/>
 					<TransitionButton
 						selected={state.buildTransition}
@@ -135,11 +129,24 @@ function Toolbar() {
 					/>
 				</Paper>
 				<Paper className={classes.group}>
-					<ElementButton
+					<MenuButton
 						Icon={ImportIcon}
 						label="Import"
 						selected={false}
-						onAction={handleTemp}
+						menuItems={[
+							{
+								label: 'json',
+								onAction: handleExport('json')
+							},
+							{
+								label: 'json - xstate',
+								onAction: handleExport('json-x')
+							},
+							{
+								label: 'txt',
+								onAction: handleExport('txt')
+							}
+						]}
 					/>
 					<MenuButton
 						Icon={ExportIcon}
@@ -148,15 +155,15 @@ function Toolbar() {
 						menuItems={[
 							{
 								label: 'json',
-								onAction: handleExport
+								onAction: handleExport('json')
 							},
 							{
 								label: 'json - xstate',
-								onAction: handleExport
+								onAction: handleExport('json-x')
 							},
 							{
 								label: 'txt',
-								onAction: handleExport
+								onAction: handleExport('txt')
 							}
 						]}
 					/>
