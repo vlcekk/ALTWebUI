@@ -29,6 +29,9 @@ interface Props {
 const useStyles = makeStyles((theme: Theme) => ({
 	root: {
 		cursor: 'pointer',
+		'&[data-ghost="true"]': {
+			pointerEvents: 'none'
+		},
 		'&:hover > path': {
 			stroke: theme.palette.primary.light
 		},
@@ -120,7 +123,11 @@ function Transition(props: Props) {
 	const textPosition: Position = middlePoint
 
 	return (
-		<g className={classes.root} onClick={handleClick}>
+		<g
+			className={classes.root}
+			onClick={handleClick}
+			data-ghost={variant === 'ghost'}
+		>
 			<marker
 				id={'arrowHead_' + data.id}
 				orient="auto"
