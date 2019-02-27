@@ -236,6 +236,7 @@ Transition should display arrow from between the closest edges of the start and 
 For that it requires their edge points and angle of the arrow.
 
 The idea is to:
+
 1.  Get the center points of each state.
 2.  Compute the angle between them.
 3.  Get the distance between the edge of state and its center using the angle
@@ -330,7 +331,7 @@ Result should be application which enables drawing simple finite state machines,
 
 [ ] Do separate graph and automata modes
 [ ] Improve showing selected elemets
-[ ] Enter to comfirm and deselect
+[x] Enter to comfirm and deselect
 [ ] Relation to itself
 [ ] Decide positioning algorithms (graphviz)
 [ ] Text export
