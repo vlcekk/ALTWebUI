@@ -1,5 +1,5 @@
 import * as React from 'react'
-import classnames from 'classnames'
+import classnames from 'clsx'
 
 import IconButton from '@material-ui/core/IconButton'
 import Tooltip from '@material-ui/core/Tooltip'

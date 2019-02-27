@@ -15,9 +15,7 @@ import Toolbar from './Toolbar'
 import './App.css'
 
 const theme = createMuiTheme({
-	typography: {
-		useNextVariants: true
-	}
+	typography: {}
 })
 
 function App() {
