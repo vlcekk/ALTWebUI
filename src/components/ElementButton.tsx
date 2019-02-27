@@ -6,11 +6,11 @@ import Tooltip from '@material-ui/core/Tooltip'
 import { Theme } from '@material-ui/core/styles'
 import { makeStyles } from '@material-ui/styles'
 
-interface Props {
+export interface Props {
 	Icon: React.ComponentType
 	label: string
 	selected?: boolean
-	onAction: () => void
+	onAction?: (e: React.MouseEvent<HTMLButtonElement>) => void
 	event?: 'onClick' | 'onMouseDown'
 	className?: string
 }
@@ -35,16 +35,16 @@ function ElementButton(props: Props) {
 	function handleClick(e: React.MouseEvent<HTMLButtonElement>) {
 		e.stopPropagation()
 		e.preventDefault()
-		if (!event || event === 'onClick') {
-			onAction()
+		if ((!event || event === 'onClick') && onAction) {
+			onAction(e)
 		}
 	}
 
 	function handleMouseDown(e: React.MouseEvent<HTMLButtonElement>) {
 		e.stopPropagation()
 		e.preventDefault()
-		if (event === 'onMouseDown') {
-			onAction()
+		if (event === 'onMouseDown' && onAction) {
+			onAction(e)
 		}
 	}
 

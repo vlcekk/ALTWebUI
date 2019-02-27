@@ -16,6 +16,7 @@ import { Actions as ToolbarActions } from '../state/toolbar'
 import { downloadData } from '../utils/export'
 import { saveState, loadState, deleteState } from '../utils/persist'
 import ElementButton from './ElementButton'
+import MenuButton from './MenuButton'
 import StateButton from './StateButton'
 import InitialStateButton from './InitialStateButton'
 import FinalStateButton from './FinalStateButton'
@@ -140,11 +141,24 @@ function Toolbar() {
 						selected={false}
 						onAction={handleTemp}
 					/>
-					<ElementButton
+					<MenuButton
 						Icon={ExportIcon}
 						label="Export"
 						selected={false}
-						onAction={handleExport}
+						menuItems={[
+							{
+								label: 'json',
+								onAction: handleExport
+							},
+							{
+								label: 'json - xstate',
+								onAction: handleExport
+							},
+							{
+								label: 'txt',
+								onAction: handleExport
+							}
+						]}
 					/>
 				</Paper>
 				<Paper className={classes.group}>
