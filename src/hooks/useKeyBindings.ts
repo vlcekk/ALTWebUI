@@ -38,7 +38,7 @@ function useKeyBindings() {
 					canvasDispatch({ type: 'deselect' })
 					dataDispatch(removeTransition(selectedTransition))
 				}
-			} else if (e.key === 'Escape') {
+			} else if (e.key === 'Escape' || e.key === 'Enter') {
 				canvasDispatch({ type: 'deselect' })
 				toolbarDispatch(resetToolbar())
 			} else if (e.key === 's') {

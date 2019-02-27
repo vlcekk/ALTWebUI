@@ -232,10 +232,17 @@ newY = y + (height / 2)
 
 ### Transition arrows
 
-_not completed_
-
 Transition should display arrow from between the closest edges of the start and end states leading from their center.
 For that it requires their edge points and angle of the arrow.
+
+The idea is to:
+
+1.  Get the center points of each state.
+2.  Compute the angle between them.
+3.  Get the distance between the edge of state and its center using the angle
+4.  Find the relative (to the state center) point on the edge of the state using the angle and distance
+5.  Use the relative point and compute the edge point of each state on the canvas
+
 First we get the center point of the states, then we compute the angle between them.
 
 We will use `Math.atan2(y, x)` that returns angle in radians between the x axis and point(x, y).
@@ -302,7 +309,33 @@ And this results in the actual edge points of the transition arrow.
 | Week 12         | Reserve                                                                               |
 | Week 13         | Reserve                                                                               |
 
+| Summer semester | Goal                        |
+| --------------- | --------------------------- |
+| Week 1          | Prepare development plan    |
+| Week 2          | Refactoring, prepare import |
+| Week 3          | Complete import             |
+| Week 4          |                             |
+| Week 5          |                             |
+| Week 6          |                             |
+| Week 7          |                             |
+| Week 8          |                             |
+| Week 9          |                             |
+| Week 10         |                             |
+| Week 11         |                             |
+| Week 12         |                             |
+| Week 13         |                             |
+
 Result should be application which enables drawing simple finite state machines, enables naming states and transitions, manually positioning of elements and outputs finite machine declaration.
+
+## Todo
+
+[ ] Do separate graph and automata modes
+[ ] Improve showing selected elemets
+[x] Enter to comfirm and deselect
+[ ] Relation to itself
+[ ] Decide positioning algorithms (graphviz)
+[ ] Text export
+[ ] Moving and zooming camera
 
 ## About
 

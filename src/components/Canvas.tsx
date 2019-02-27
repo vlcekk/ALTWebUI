@@ -6,6 +6,7 @@ import CanvasContext from '../hooks/CanvasContext'
 import DataContext from '../hooks/DataContext'
 import ToolbarContext from '../hooks/ToolbarContext'
 import useKeyBindings from '../hooks/useKeyBindings'
+import { Actions as CanvasActions } from '../state/canvas'
 import State from './State'
 import Transition from './Transition'
 
@@ -16,8 +17,10 @@ const useStyles = makeStyles({
 	}
 })
 
+const { useStateNameId, useTransitionNameId } = CanvasActions
+
 function Canvas() {
-	const [canvasState] = React.useContext(CanvasContext)
+	const [canvasState, canvasDispatch] = React.useContext(CanvasContext)
 	const [dataState] = React.useContext(DataContext)
 	const [toolbarState] = React.useContext(ToolbarContext)
 	const classes = useStyles({})
@@ -32,13 +35,32 @@ function Canvas() {
 	const { states, transitions } = dataState
 	const { buildState, buildTransition } = toolbarState
 
+	const ghostStateName = ghostState.name + stateNameId
+	const ghostTransitionName = ghostTransition.name + transitionNameId
+
+	if (
+		Object.values(dataState.states)
+			.map(s => s.name)
+			.includes(ghostStateName)
+	) {
+		canvasDispatch(useStateNameId())
+	}
+
+	if (
+		Object.values(dataState.transitions)
+			.map(s => s.name)
+			.includes(ghostTransitionName)
+	) {
+		canvasDispatch(useTransitionNameId())
+	}
+
 	return (
 		<svg id="canvas" className={classes.root}>
 			{buildTransition && (
 				<Transition
 					data={{
 						...ghostTransition,
-						name: ghostTransition.name + transitionNameId
+						name: ghostTransitionName
 					}}
 					variant="ghost"
 				/>
@@ -50,7 +72,7 @@ function Canvas() {
 				<State
 					data={{
 						...ghostState,
-						name: ghostState.name + stateNameId
+						name: ghostStateName
 					}}
 					variant="ghost"
 					type={toolbarState.buildStateType}
