@@ -18,55 +18,26 @@ interface ExportData {
 }
 
 function exportData(data: Data) {
-	let output: ExportData = {
-		type: 'FA',
-		transitionNames: Object.values(data.transitions).map(t => t.name),
-		states: Object.values(data.states).reduce(
-			(acc, curr) => ({
-				...acc,
-				[curr.name]: {
-					initial: false,
-					final: false,
-					trainsitions: []
-				}
-			}),
-			{} as ExportStateMap
-		)
-	}
+	const outputArr: string[][] = [
+		Object.values(data.states).map(s => s.name),
+		data.initialStates.map(s => {
+			const state = data.states[s]
+			if (!state) return ''
 
-	for (const s of data.initialStates) {
-		if (!output.states[s]) continue
-		output.states[s].initial = true
-	}
+			return state.name
+		}),
+		data.finalStates.map(s => {
+			const state = data.states[s]
+			if (!state) return ''
 
-	for (const s of data.finalStates) {
-		if (!output.states[s]) continue
-		output.states[s].final = true
-	}
+			return state.name
+		}),
+		...Object.values(data.transitions).map(t => {
+			const startState = data.states[t.startState]
+			const endState = data.states[t.endState]
+			if (!startState || !endState) return []
 
-	for (const t of Object.values(data.transitions)) {
-		if (!output.states[t.startState]) continue
-		output.states[t.startState].trainsitions = [
-			...output.states[t.startState].trainsitions,
-			t.endState
-		]
-	}
-
-	let outputArr: string[][] = [[output.type, ...output.transitionNames]]
-	outputArr = [
-		...outputArr,
-		...Object.keys(output.states).map(key => {
-			const state = output.states[key]
-			let name = key
-			if (state.final) name = '<' + name
-			if (state.initial) name = '>' + name
-
-			return [
-				name,
-				...output.transitionNames.map(t =>
-					state.trainsitions.includes(t) ? t : '-'
-				)
-			]
+			return [startState.name, t.name, endState.name]
 		})
 	]
 
