@@ -2,19 +2,22 @@ import Data from '../../interfaces/Data'
 import Export from '../../interfaces/Export'
 
 interface ExportData {
-	initial: string[]
-	final: string[]
+	id: string
+	initial: string
 	states: {
 		[key: string]: {
-			[key: string]: string
+			on: { [key: string]: string }
 		}
 	}
 }
 
 function exportData(data: Data) {
 	let output: ExportData = {
-		initial: data.initialStates.map(s => data.states[s].name),
-		final: data.finalStates.map(s => data.states[s].name),
+		id: 'statemaker',
+		initial:
+			data.initialStates[0] && data.states[data.initialStates[0]]
+				? data.states[data.initialStates[0]].name
+				: '',
 		states: {}
 	}
 	output = Object.values(data.states).reduce(
@@ -22,7 +25,7 @@ function exportData(data: Data) {
 			...o,
 			states: {
 				...o.states,
-				[s.name]: {}
+				[s.name]: { on: {} }
 			}
 		}),
 		output
@@ -35,8 +38,10 @@ function exportData(data: Data) {
 			states: {
 				...o.states,
 				[startState.name]: {
-					...o.states[startState.name],
-					[t.name]: endState.name
+					on: {
+						...o.states[startState.name].on,
+						[t.name]: endState.name
+					}
 				}
 			}
 		}
