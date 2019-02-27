@@ -140,11 +140,15 @@ function Toolbar() {
 							},
 							{
 								label: 'json - xstate',
-								onAction: handleExport('json-x')
+								onAction: handleExport('json-xstate')
 							},
 							{
 								label: 'txt',
 								onAction: handleExport('txt')
+							},
+							{
+								label: 'txt - fit',
+								onAction: handleExport('txt-fit')
 							}
 						]}
 					/>
@@ -159,11 +163,15 @@ function Toolbar() {
 							},
 							{
 								label: 'json - xstate',
-								onAction: handleExport('json-x')
+								onAction: handleExport('json-xstate')
 							},
 							{
 								label: 'txt',
 								onAction: handleExport('txt')
+							},
+							{
+								label: 'txt - fit',
+								onAction: handleExport('txt-fit')
 							}
 						]}
 					/>
