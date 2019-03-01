@@ -1,45 +1,32 @@
 import Data from '../interfaces/Data'
-import Export from '../interfaces/Export'
-import JSON from './export/json'
-import JSONXSTATE from './export/json-xstate'
-import TXT from './export/txt'
-import TXTFIT from './export/txt-fit'
+import Import from '../interfaces/Import'
+import JSON from './import/json'
+import JSONXSTATE from './import/json-xstate'
+import TXT from './import/txt'
+import TXTFIT from './import/txt-fit'
 
 export type Variant = 'json' | 'json-xstate' | 'txt' | 'txt-fit'
 
-export function loadData(data: File) {
-	let exportType: Export
+export function loadData(data: string, variant: Variant) {
+	let importType: Import
 
-	const filename = data.name.split('.')
-	if (filename.length !== 2 || !['json', 'txt'].includes(filename[1])) {
-		return
-	}
-
-	const variant = filename[1]
 	switch (variant) {
 		case 'json':
-			exportType = JSON
+			importType = JSONXSTATE
 			break
 		case 'json-xstate':
-			exportType = JSONXSTATE
+			importType = JSONXSTATE
 			break
 		case 'txt':
-			exportType = TXT
+			importType = JSONXSTATE
 			break
 		case 'txt-fit':
-			exportType = TXTFIT
+			importType = JSONXSTATE
 			break
 		default:
-			exportType = JSON
+			importType = JSONXSTATE
 			break
 	}
 
-	let dataString: string
-
-	const reader = new FileReader()
-	reader.addEventListener('loadend', () => {
-		dataString = reader.result as string
-		console.log(dataString)
-	})
-	reader.readAsText(data, 'utf-8')
+	return importType.importData(data)
 }

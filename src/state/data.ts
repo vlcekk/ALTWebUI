@@ -1,5 +1,6 @@
 import * as uuid from 'uuid'
 
+import Data from '../interfaces/Data'
 import Position from '../interfaces/Position'
 import Size from '../interfaces/Size'
 import IState, { StateType } from '../interfaces/State'
@@ -24,18 +25,13 @@ export const Actions = {
 	removeTransition: (id: string) => createAction('removeTransition', id),
 	toggleInitialState: (id: string) => createAction('toggleInitialState', id),
 	toggleFinalState: (id: string) => createAction('toggleFinalState', id),
-	set: (data: State) => createAction('set', data),
+	set: (data: Data) => createAction('set', data),
 	reset: () => createAction('reset')
 }
 
 export type Actions = ActionsUnion<typeof Actions>
 
-export interface State {
-	initialStates: string[]
-	finalStates: string[]
-	states: { [key: string]: IState }
-	transitions: { [key: string]: ITransition }
-}
+export interface State extends Data {}
 
 export const initialState: State = {
 	initialStates: [],

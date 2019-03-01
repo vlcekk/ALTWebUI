@@ -87,8 +87,25 @@ function Toolbar() {
 	}
 
 	const handleLoadFile = (e: React.ChangeEvent<HTMLInputElement>) => {
-		if (e.target.files && e.target.files.length === 1) {
-			loadData(e.target.files[0])
+		const files = e.target.files
+		if (files && files.length === 1) {
+			const file = files[0]
+			const reader = new FileReader()
+
+			const filename = file.name.split('.')
+			if (
+				filename.length !== 2 ||
+				!['json', 'txt'].includes(filename[1])
+			) {
+				return
+			}
+
+			reader.addEventListener('loadend', () => {
+				const dataString = reader.result as string
+				const data = loadData(dataString, 'json-xstate')
+				dataDispatch(set(data))
+			})
+			reader.readAsText(file, 'utf-8')
 		}
 	}
 
