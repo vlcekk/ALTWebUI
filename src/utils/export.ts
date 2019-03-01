@@ -11,17 +11,17 @@ export type Variant = 'json' | 'json-xstate' | 'txt' | 'txt-fit'
 
 export function downloadData(data: Data, variant: Variant) {
 	let exportType: Export
-	let metaType: 'text/json' | 'text/plain'
+	let metaType: 'application/json' | 'text/plain'
 	let fileType: 'json' | 'txt'
 	switch (variant) {
 		case 'json':
 			exportType = JSON
-			metaType = 'text/json'
+			metaType = 'application/json'
 			fileType = 'json'
 			break
 		case 'json-xstate':
 			exportType = JSONXSTATE
-			metaType = 'text/json'
+			metaType = 'application/json'
 			fileType = 'json'
 			break
 		case 'txt':
@@ -36,7 +36,7 @@ export function downloadData(data: Data, variant: Variant) {
 			break
 		default:
 			exportType = JSON
-			metaType = 'text/json'
+			metaType = 'application/json'
 			fileType = 'json'
 			break
 	}

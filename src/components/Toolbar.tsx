@@ -14,6 +14,7 @@ import ToolbarContext from '../hooks/ToolbarContext'
 import { Actions as DataActions } from '../state/data'
 import { Actions as ToolbarActions } from '../state/toolbar'
 import { downloadData, Variant as ExportVariant } from '../utils/export'
+import { loadData } from '../utils/import'
 import { saveState, loadState, deleteState } from '../utils/persist'
 import ElementButton from './ElementButton'
 import MenuButton from './MenuButton'
@@ -50,6 +51,9 @@ const useStyles = makeStyles({
 		'& > *:last-child': {
 			marginBottom: 0
 		}
+	},
+	fileInput: {
+		display: 'none'
 	}
 })
 
@@ -59,6 +63,7 @@ const { toggleBuildState, toggleBuildTransition } = ToolbarActions
 function Toolbar() {
 	const [dataState, dataDispatch] = React.useContext(DataContext)
 	const [state, dispatch] = React.useContext(ToolbarContext)
+	const fileInput = React.createRef<HTMLInputElement>()
 	const classes = useStyles({})
 
 	const handleToggleBuildState = (
@@ -73,6 +78,18 @@ function Toolbar() {
 
 	const handleExport = (variant: ExportVariant) => () => {
 		downloadData(dataState, variant)
+	}
+
+	const handleImport = () => {
+		if (fileInput && fileInput.current) {
+			fileInput.current.click()
+		}
+	}
+
+	const handleLoadFile = (e: React.ChangeEvent<HTMLInputElement>) => {
+		if (e.target.files && e.target.files.length === 1) {
+			loadData(e.target.files[0])
+		}
 	}
 
 	function handleSave() {
@@ -101,6 +118,13 @@ function Toolbar() {
 
 	return (
 		<div className={classes.root}>
+			<input
+				className={classes.fileInput}
+				ref={fileInput}
+				type="file"
+				accept="application/json, text/plain, .json, .txt"
+				onChange={handleLoadFile}
+			/>
 			<div className={classes.buttons}>
 				<Paper className={classes.group}>
 					<StateButton
@@ -129,28 +153,11 @@ function Toolbar() {
 					/>
 				</Paper>
 				<Paper className={classes.group}>
-					<MenuButton
+					<ElementButton
 						Icon={ImportIcon}
 						label="Import"
 						selected={false}
-						menuItems={[
-							{
-								label: 'json',
-								onAction: handleExport('json')
-							},
-							{
-								label: 'json - xstate',
-								onAction: handleExport('json-xstate')
-							},
-							{
-								label: 'txt',
-								onAction: handleExport('txt')
-							},
-							{
-								label: 'txt - fit',
-								onAction: handleExport('txt-fit')
-							}
-						]}
+						onAction={handleImport}
 					/>
 					<MenuButton
 						Icon={ExportIcon}
