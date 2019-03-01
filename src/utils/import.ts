@@ -1,18 +1,29 @@
 import Data from '../interfaces/Data'
 import Import from '../interfaces/Import'
-import JSON from './import/json'
+import JSONBASIC from './import/json'
 import JSONXSTATE from './import/json-xstate'
 import TXT from './import/txt'
 import TXTFIT from './import/txt-fit'
 
 export type Variant = 'json' | 'json-xstate' | 'txt' | 'txt-fit'
 
-export function loadData(data: string, variant: Variant) {
+export function loadData(data: string, filetype: string) {
+	let variant: Variant | undefined
 	let importType: Import
+
+	if (filetype === 'json') {
+		const obj = JSON.parse(data) as Object
+
+		if (obj.hasOwnProperty('id')) {
+			variant = 'json-xstate'
+		} else {
+			variant = 'json'
+		}
+	}
 
 	switch (variant) {
 		case 'json':
-			importType = JSONXSTATE
+			importType = JSONBASIC
 			break
 		case 'json-xstate':
 			importType = JSONXSTATE
@@ -24,7 +35,7 @@ export function loadData(data: string, variant: Variant) {
 			importType = JSONXSTATE
 			break
 		default:
-			importType = JSONXSTATE
+			importType = { importData: () => ({} as Data) }
 			break
 	}
 

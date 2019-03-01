@@ -16,7 +16,7 @@ interface ExportData {
 function importData(dataString: string) {
 	const importData = JSON.parse(dataString) as ExportData
 	const data: Data = {
-		initialStates: [importData.initial],
+		initialStates: [],
 		finalStates: [],
 		states: Object.keys(importData.states).reduce(
 			(acc, curr) => {
@@ -37,6 +37,13 @@ function importData(dataString: string) {
 			{} as StateMap
 		),
 		transitions: {}
+	}
+
+	if (importData.initial) {
+		const state = Object.values(data.states).find(
+			s => s.name === importData.initial
+		)
+		data.initialStates = state ? [state.id] : []
 	}
 
 	data.transitions = Object.keys(importData.states).reduce(

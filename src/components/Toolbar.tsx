@@ -102,7 +102,7 @@ function Toolbar() {
 
 			reader.addEventListener('loadend', () => {
 				const dataString = reader.result as string
-				const data = loadData(dataString, 'json-xstate')
+				const data = loadData(dataString, filename[1])
 				dataDispatch(set(data))
 			})
 			reader.readAsText(file, 'utf-8')

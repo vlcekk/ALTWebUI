@@ -1,5 +1,7 @@
-import Data from '../../interfaces/Data'
-import Export from '../../interfaces/Export'
+import uuid from 'uuid'
+
+import Data, { StateMap, TransitionMap } from '../../interfaces/Data'
+import Import from '../../interfaces/Import'
 
 interface ExportData {
 	initial: string[]
@@ -11,37 +13,82 @@ interface ExportData {
 	}
 }
 
-function exportData(data: Data) {
-	let output: ExportData = {
-		initial: data.initialStates.map(s => data.states[s].name),
-		final: data.finalStates.map(s => data.states[s].name),
-		states: {}
-	}
-	output = Object.values(data.states).reduce(
-		(o, s) => ({
-			...o,
-			states: {
-				...o.states,
-				[s.name]: {}
-			}
-		}),
-		output
-	)
-	output = Object.values(data.transitions).reduce((o, t) => {
-		const startState = data.states[t.startState]
-		const endState = data.states[t.endState]
-		return {
-			...o,
-			states: {
-				...o.states,
-				[startState.name]: {
-					...o.states[startState.name],
-					[t.name]: endState.name
+function importData(dataString: string) {
+	const importData = JSON.parse(dataString) as ExportData
+	const data: Data = {
+		initialStates: [],
+		finalStates: [],
+		states: Object.keys(importData.states).reduce(
+			(acc, curr) => {
+				const id = uuid.v4()
+				return {
+					...acc,
+					[id]: {
+						id,
+						name: curr,
+						position: { x: 0, y: 0 },
+						size: {
+							width: 0,
+							height: 0
+						}
+					}
 				}
-			}
-		}
-	}, output)
-	return JSON.stringify(output, null, 4)
+			},
+			{} as StateMap
+		),
+		transitions: {}
+	}
+
+	data.initialStates = importData.initial.reduce(
+		(acc, curr) => {
+			const id = Object.values(data.states).find(s => s.name === curr)
+			return id ? [...acc, id.id] : acc
+		},
+		[] as string[]
+	)
+
+	data.finalStates = importData.final.reduce(
+		(acc, curr) => {
+			const id = Object.values(data.states).find(s => s.name === curr)
+			return id ? [...acc, id.id] : acc
+		},
+		[] as string[]
+	)
+
+	data.transitions = Object.keys(importData.states).reduce(
+		(acc, curr) => ({
+			...acc,
+			...Object.keys(importData.states[curr]).reduce(
+				(a, c) => {
+					const id = uuid.v4()
+					const startState = Object.values(data.states).find(
+						s => s.name === curr
+					)
+					const endState = Object.values(data.states).find(
+						s => s.name === importData.states[curr][c]
+					)
+
+					if (!startState || !endState) {
+						return a
+					}
+
+					return {
+						...a,
+						[id]: {
+							id,
+							name: c,
+							startState: startState.id,
+							endState: endState.id
+						}
+					}
+				},
+				{} as TransitionMap
+			)
+		}),
+		{} as TransitionMap
+	)
+
+	return data
 }
 
-export default <Export>{ exportData }
+export default <Import>{ importData }
