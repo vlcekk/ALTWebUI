@@ -15,7 +15,8 @@ import { hasTransitionError } from '../utils/errors'
 import {
 	getEdgePoints,
 	getEdgePointsCursor,
-	curvePoint
+	curvePoint,
+	middlePoint
 } from '../utils/positioning'
 import { curve } from '../utils/svg'
 
@@ -118,9 +119,29 @@ function Transition(props: Props) {
 			? 0
 			: sameTransitions.map(t => t.id).indexOf(data.id) -
 			  Math.floor(sameTransitions.length / 2)
-	const middlePoint = curvePoint(startPoint, endPoint, index)
-	const path = curve(startPoint, endPoint, middlePoint, middlePoint)
-	const textPosition: Position = middlePoint
+
+	let path: string
+	let textPosition: Position
+	if (data.startState === data.endState) {
+		const middle = middlePoint(startPoint, endPoint)
+		const left: Position = {
+			x: middle.x - (2 * startState.size.width) / 2,
+			y: middle.y - (4 * startState.size.height) / 2
+		}
+		const right: Position = {
+			x: middle.x + (2 * startState.size.width) / 2,
+			y: middle.y - (4 * startState.size.height) / 2
+		}
+		path = curve(startPoint, endPoint, left, right)
+		textPosition = {
+			x: middle.x - (1 * startState.size.width) / 2,
+			y: middle.y - (7 * startState.size.height) / 4
+		}
+	} else {
+		const curveMiddle = curvePoint(startPoint, endPoint, index)
+		path = curve(startPoint, endPoint, curveMiddle, curveMiddle)
+		textPosition = curveMiddle
+	}
 
 	return (
 		<g

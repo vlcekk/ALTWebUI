@@ -135,37 +135,31 @@ function State(props: Props) {
 	const hasError = hasStateError(states, data)
 	const textRef = React.createRef<SVGTextElement>()
 
-	React.useEffect(
-		() => {
-			const position: Position = {
-				x: cursor.x - data.size.width / 2,
-				y: cursor.y - data.size.height / 2
-			}
-			if (variant === 'ghost') {
-				canvasDispatch(updateGhostState({ position }))
-			}
-			if (isDragging && isMoving) {
-				dataDispatch(updateState(data.id, { ...data, position }))
-			}
-		},
-		[isDragging, cursor, isMoving]
-	)
+	React.useEffect(() => {
+		const position: Position = {
+			x: cursor.x - data.size.width / 2,
+			y: cursor.y - data.size.height / 2
+		}
+		if (variant === 'ghost') {
+			canvasDispatch(updateGhostState({ position }))
+		}
+		if (isDragging && isMoving) {
+			dataDispatch(updateState(data.id, { ...data, position }))
+		}
+	}, [isDragging, cursor, isMoving])
 
-	React.useEffect(
-		() => {
-			const rect = textRef.current!.getBoundingClientRect()
-			const size: Size = {
-				width: rect.width + 20,
-				height: rect.height + 20
-			}
-			if (variant === 'ghost') {
-				canvasDispatch(updateGhostState({ size }))
-			} else {
-				dataDispatch(updateState(data.id, { ...data, size }))
-			}
-		},
-		[data.name, textRef.current]
-	)
+	React.useEffect(() => {
+		const rect = textRef.current!.getBoundingClientRect()
+		const size: Size = {
+			width: rect.width + 20,
+			height: rect.height + 20
+		}
+		if (variant === 'ghost') {
+			canvasDispatch(updateGhostState({ size }))
+		} else {
+			dataDispatch(updateState(data.id, { ...data, size }))
+		}
+	}, [data.name, textRef.current])
 
 	function handleClick() {
 		if (variant === 'ghost' || buildTransition) return
@@ -203,7 +197,6 @@ function State(props: Props) {
 			toolbarDispatch(setBuildState(false))
 		} else if (buildTransition) {
 			if (ghostTransition.startState) {
-				if (ghostTransition.startState === data.id) return
 				dataDispatch(
 					addTransition({
 						...ghostTransition,
