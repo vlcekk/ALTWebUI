@@ -43,7 +43,6 @@ function importData(dataString: string) {
 		},
 		[] as string[]
 	)
-	console.log(importData.slice(3))
 
 	data.transitions = importData.slice(3).reduce(
 		(acc, curr) => {

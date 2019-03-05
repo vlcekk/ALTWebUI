@@ -40,7 +40,7 @@ export function loadData(data: string, filetype: string) {
 			importType = TXT
 			break
 		case 'txt-fit':
-			importType = JSONXSTATE
+			importType = TXTFIT
 			break
 		default:
 			importType = { importData: () => ({} as Data) }

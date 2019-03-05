@@ -4,7 +4,7 @@ import Export from '../../interfaces/Export'
 interface ExportState {
 	initial: boolean
 	final: boolean
-	trainsitions: {
+	transitions: {
 		[key: string]: string
 	}
 }
@@ -33,7 +33,7 @@ function exportData(data: Data) {
 				[curr.name]: {
 					initial: false,
 					final: false,
-					trainsitions: {}
+					transitions: {}
 				}
 			}),
 			{} as ExportStateMap
@@ -68,8 +68,8 @@ function exportData(data: Data) {
 		const name = startState.name
 		if (!output.states[name]) continue
 
-		const transitions = output.states[name].trainsitions
-		output.states[name].trainsitions = {
+		const transitions = output.states[name].transitions
+		output.states[name].transitions = {
 			...transitions,
 			[t.name]: transitions[t.name]
 				? transitions[t.name] + '|' + endState.name
@@ -89,7 +89,7 @@ function exportData(data: Data) {
 			return [
 				name,
 				...output.transitionNames.map(t =>
-					state.trainsitions[t] ? state.trainsitions[t] : '-'
+					state.transitions[t] ? state.transitions[t] : '-'
 				)
 			]
 		})
