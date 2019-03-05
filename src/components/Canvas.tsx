@@ -56,6 +56,22 @@ function Canvas() {
 
 	return (
 		<svg id="canvas" className={classes.root}>
+			<defs>
+				<filter
+					id="shadow"
+					x="-20%"
+					y="-20%"
+					width="200%"
+					height="200%"
+				>
+					<feDropShadow
+						dx="0"
+						dy="1"
+						stdDeviation="1.2"
+						floodColor="rgba(0,0,0,0.37)"
+					/>
+				</filter>
+			</defs>
 			{buildTransition && (
 				<Transition
 					data={{

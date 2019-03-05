@@ -18,6 +18,14 @@ import { Actions as ToolbarActions } from '../state/toolbar'
 import { hasStateError } from '../utils/errors'
 import { line } from '../utils/svg'
 
+declare global {
+	namespace JSX {
+		interface IntrinsicElements {
+			feDropShadow: any
+		}
+	}
+}
+
 const useStyles = makeStyles((theme: Theme) => ({
 	root: {
 		cursor: 'pointer',
@@ -239,6 +247,7 @@ function State(props: Props) {
 		<g className={classes.root} data-ghost={variant === 'ghost'}>
 			<rect
 				className={classes.state}
+				// filter={'url(#shadow)'}
 				height={height}
 				width={width}
 				x={data.position.x}
