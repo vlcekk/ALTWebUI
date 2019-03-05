@@ -19,6 +19,14 @@ export function loadData(data: string, filetype: string) {
 		} else {
 			variant = 'json'
 		}
+	} else if (filetype === 'txt') {
+		const txtType = data.slice(0, 2)
+
+		if (txtType === 'FA') {
+			variant = 'txt-fit'
+		} else {
+			variant = 'txt'
+		}
 	}
 
 	switch (variant) {
@@ -29,7 +37,7 @@ export function loadData(data: string, filetype: string) {
 			importType = JSONXSTATE
 			break
 		case 'txt':
-			importType = JSONXSTATE
+			importType = TXT
 			break
 		case 'txt-fit':
 			importType = JSONXSTATE

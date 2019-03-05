@@ -1,47 +1,82 @@
-import Data from '../../interfaces/Data'
-import Export from '../../interfaces/Export'
+import uuid from 'uuid'
 
-interface ExportState {
-	initial: boolean
-	final: boolean
-	trainsitions: string[]
+import Data, { StateMap, TransitionMap } from '../../interfaces/Data'
+import Import from '../../interfaces/Import'
+
+function importData(dataString: string) {
+	const importData = dataString.split('\n').map(r => r.split('\t'))
+	const data: Data = {
+		initialStates: [],
+		finalStates: [],
+		states: {},
+		transitions: {}
+	}
+
+	data.states = importData[0].reduce(
+		(acc, curr) => {
+			const id = uuid.v4()
+			return {
+				...acc,
+				[id]: {
+					id,
+					name: curr,
+					position: { x: 0, y: 0 },
+					size: { height: 0, width: 0 }
+				}
+			}
+		},
+		{} as StateMap
+	)
+
+	data.initialStates = importData[1].reduce(
+		(acc, curr) => {
+			const id = Object.values(data.states).find(s => s.name === curr)
+			return id ? [...acc, id.id] : acc
+		},
+		[] as string[]
+	)
+
+	data.finalStates = importData[2].reduce(
+		(acc, curr) => {
+			const id = Object.values(data.states).find(s => s.name === curr)
+			return id ? [...acc, id.id] : acc
+		},
+		[] as string[]
+	)
+	console.log(importData.slice(3))
+
+	data.transitions = importData.slice(3).reduce(
+		(acc, curr) => {
+			const startStateName = curr[0]
+			const name = curr[1]
+			const endStateName = curr[2]
+
+			const id = uuid.v4()
+			const startState = Object.values(data.states).find(
+				s => s.name === startStateName
+			)
+			const endState = Object.values(data.states).find(
+				s => s.name === endStateName
+			)
+
+			if (!startState || !endState) {
+				return acc
+			}
+
+			return {
+				...acc,
+				[id]: {
+					id,
+					name,
+					startState: startState.id,
+					endState: endState.id
+				}
+			}
+		},
+		{} as TransitionMap
+	)
+
+	return data
 }
 
-interface ExportStateMap {
-	[key: string]: ExportState
-}
-
-interface ExportData {
-	type: string
-	transitionNames: string[]
-	states: ExportStateMap
-}
-
-function exportData(data: Data) {
-	const outputArr: string[][] = [
-		Object.values(data.states).map(s => s.name),
-		data.initialStates.map(s => {
-			const state = data.states[s]
-			if (!state) return ''
-
-			return state.name
-		}),
-		data.finalStates.map(s => {
-			const state = data.states[s]
-			if (!state) return ''
-
-			return state.name
-		}),
-		...Object.values(data.transitions).map(t => {
-			const startState = data.states[t.startState]
-			const endState = data.states[t.endState]
-			if (!startState || !endState) return []
-
-			return [startState.name, t.name, endState.name]
-		})
-	]
-
-	return outputArr.map(arr => arr.join('\t')).join('\n')
-}
-
-export default <Export>{ exportData }
+export default <Import>{ importData }
