@@ -46,7 +46,9 @@ const rectEdgeDistance = (size: Size, angle: number) =>
 	)
 
 function rectEdgeOffset(size: Size, angle: number) {
-	const distance = rectEdgeDistance(size, angle)
+	let distance = rectEdgeDistance(size, angle)
+
+	if (isNaN(distance)) distance = 0
 
 	return {
 		x: Math.round(Math.cos(angle) * distance),
