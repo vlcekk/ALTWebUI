@@ -5,11 +5,14 @@ import JSONXSTATE from './import/json-xstate'
 import TXT from './import/txt'
 import TXTFIT from './import/txt-fit'
 
+import validate from './validate/json'
+
 export type Variant = 'json' | 'json-xstate' | 'txt' | 'txt-fit'
 
 export function loadData(data: string, filetype: string) {
 	let variant: Variant | undefined
 	let importType: Import
+	let valid = true
 
 	if (filetype === 'json') {
 		const obj = JSON.parse(data) as Object
@@ -18,6 +21,7 @@ export function loadData(data: string, filetype: string) {
 			variant = 'json-xstate'
 		} else {
 			variant = 'json'
+			valid = validate(obj)
 		}
 	} else if (filetype === 'txt') {
 		const txtType = data.slice(0, 2)
@@ -27,7 +31,11 @@ export function loadData(data: string, filetype: string) {
 		} else {
 			variant = 'txt'
 		}
+	} else {
+		console.log('Wrong filetype')
 	}
+
+	if (!valid) return
 
 	switch (variant) {
 		case 'json':
