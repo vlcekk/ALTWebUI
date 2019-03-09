@@ -7,6 +7,8 @@ import TXTFIT from './import/txt-fit'
 
 import validateJSONBASIC from './validation/json'
 import validateJSONXSTATE from './validation/json-xstate'
+import validateTXT from './validation/txt'
+import validateTXTFIT from './validation/txt-fit'
 
 export type Variant = 'json' | 'json-xstate' | 'txt' | 'txt-fit'
 
@@ -27,11 +29,14 @@ export function loadData(data: string, filetype: string) {
 		}
 	} else if (filetype === 'txt') {
 		const txtType = data.slice(0, 2)
+		const arr = data.split('\n').map(l => l.split('\t'))
 
 		if (txtType === 'FA') {
 			variant = 'txt-fit'
+			valid = validateTXTFIT(arr)
 		} else {
 			variant = 'txt'
+			valid = validateTXT(arr)
 		}
 	} else {
 		console.log('Wrong filetype')

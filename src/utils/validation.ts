@@ -27,3 +27,24 @@ export const validateProp = (data: any[], getter: Getter, validate: Validate) =>
 		(acc, prop) => [...acc, ...validate(getter(prop))],
 		[]
 	)
+
+const hasLength = (arr: any[], length: number, err: string) =>
+	arr.length === length ? [] : [`${err}: length error (not ${length})`]
+
+const isChildrenString = (arr: any[], err: string) =>
+	arr.reduce((acc, curr) => acc && typeof curr === 'string', true)
+		? []
+		: [`${err}: type error (not string)`]
+
+export const validateStringArr = (err: string) => (
+	arr: string[][],
+	length: number
+) =>
+	arr.reduce<string[]>(
+		(acc, curr, id) => [
+			...acc,
+			...hasLength(curr, length, err + ' ' + id),
+			...isChildrenString(curr, err + ' ' + id)
+		],
+		[]
+	)

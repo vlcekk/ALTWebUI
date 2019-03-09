@@ -7,16 +7,6 @@ import {
 	validateProp
 } from '../validation'
 
-interface ExportData {
-	id: string
-	initial: string
-	states: {
-		[key: string]: {
-			on: { [key: string]: string }
-		}
-	}
-}
-
 function validate(data: any) {
 	const keys = ['id', 'initial', 'states']
 	const stateNames = Object.keys(data.states)
