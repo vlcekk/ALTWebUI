@@ -5,7 +5,8 @@ import JSONXSTATE from './import/json-xstate'
 import TXT from './import/txt'
 import TXTFIT from './import/txt-fit'
 
-import validate from './validate/json'
+import validateJSONBASIC from './validation/json'
+import validateJSONXSTATE from './validation/json-xstate'
 
 export type Variant = 'json' | 'json-xstate' | 'txt' | 'txt-fit'
 
@@ -15,13 +16,14 @@ export function loadData(data: string, filetype: string) {
 	let valid = true
 
 	if (filetype === 'json') {
-		const obj = JSON.parse(data) as Object
+		const obj = JSON.parse(data)
 
 		if (obj.hasOwnProperty('id')) {
 			variant = 'json-xstate'
+			valid = validateJSONXSTATE(obj)
 		} else {
 			variant = 'json'
-			valid = validate(obj)
+			valid = validateJSONBASIC(obj)
 		}
 	} else if (filetype === 'txt') {
 		const txtType = data.slice(0, 2)
