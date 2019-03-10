@@ -1,5 +1,4 @@
 import Data from '../../interfaces/Data'
-import Export from '../../interfaces/Export'
 
 interface ExportData {
 	id: string

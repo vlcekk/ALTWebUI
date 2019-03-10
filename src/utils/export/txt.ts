@@ -1,21 +1,4 @@
 import Data from '../../interfaces/Data'
-import Export from '../../interfaces/Export'
-
-interface ExportState {
-	initial: boolean
-	final: boolean
-	trainsitions: string[]
-}
-
-interface ExportStateMap {
-	[key: string]: ExportState
-}
-
-interface ExportData {
-	type: string
-	transitionNames: string[]
-	states: ExportStateMap
-}
 
 function exportData(data: Data) {
 	const outputArr: string[][] = [

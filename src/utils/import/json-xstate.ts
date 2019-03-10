@@ -1,7 +1,6 @@
 import uuid from 'uuid'
 
 import Data, { StateMap, TransitionMap } from '../../interfaces/Data'
-import Import from '../../interfaces/Import'
 
 interface ExportData {
 	id: string
