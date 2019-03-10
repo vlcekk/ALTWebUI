@@ -44,4 +44,4 @@ function exportData(data: Data) {
 	return JSON.stringify(output, null, 4)
 }
 
-export default <Export>{ exportData }
+export default exportData

@@ -41,7 +41,7 @@ export function downloadData(data: Data, variant: Variant) {
 			break
 	}
 
-	const exportString = exportType.exportData(data)
+	const exportString = exportType(data)
 
 	const exportBlob = new Blob([exportString], {
 		type: metaType + ';charset=utf-8'

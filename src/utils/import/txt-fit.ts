@@ -111,4 +111,4 @@ function importData(dataString: string) {
 	return data
 }
 
-export default <Import>{ importData }
+export default importData

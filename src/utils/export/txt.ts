@@ -44,4 +44,4 @@ function exportData(data: Data) {
 	return outputArr.map(arr => arr.join('\t')).join('\n')
 }
 
-export default <Export>{ exportData }
+export default exportData

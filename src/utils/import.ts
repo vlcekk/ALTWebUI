@@ -58,9 +58,9 @@ export function loadData(data: string, filetype: string) {
 			importType = TXTFIT
 			break
 		default:
-			importType = { importData: () => ({} as Data) }
+			importType = () => ({} as Data)
 			break
 	}
 
-	return importType.importData(data)
+	return importType(data)
 }

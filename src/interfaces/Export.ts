@@ -1,5 +1,5 @@
 import Data from './Data'
 
-export default interface Export {
-	exportData: (data: Data) => string
-}
+type Export = (data: Data) => string
+
+export default Export
