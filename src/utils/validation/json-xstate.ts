@@ -49,7 +49,7 @@ function validate(data: any) {
 		).map(e => 'Transition error: ' + e)
 	]
 
-	return errors.length === 0
+	return errors
 }
 
 export default validate

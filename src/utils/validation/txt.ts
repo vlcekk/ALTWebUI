@@ -23,7 +23,7 @@ function validate(data: string[][]) {
 		]
 	}
 
-	return errors.length === 0
+	return errors
 }
 
 export default validate

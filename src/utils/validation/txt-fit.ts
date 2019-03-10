@@ -4,14 +4,12 @@ function validate(data: string[][]) {
 	let errors: string[] = []
 
 	if (data.length === 0) {
-		errors = [...errors, 'Missing data lines']
-		return false
+		return [...errors, 'Missing data lines']
 	}
 
 	const id = data[0][0]
 	if (id !== 'FA') {
-		errors = [...errors, 'Data identifier type is not FA']
-		return false
+		return [...errors, 'Data identifier type is not FA']
 	}
 
 	const transitionNames = data[0].slice(1)
@@ -24,7 +22,7 @@ function validate(data: string[][]) {
 		...validateStringArr('State')(states, transitionCount + 1)
 	]
 
-	return errors.length === 0
+	return errors
 }
 
 export default validate

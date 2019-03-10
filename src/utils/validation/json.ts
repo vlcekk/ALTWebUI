@@ -27,7 +27,7 @@ function validate(data: any) {
 		)
 	]
 
-	return errors.length === 0
+	return errors
 }
 
 export default validate

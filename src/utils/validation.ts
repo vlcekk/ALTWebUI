@@ -48,3 +48,19 @@ export const validateStringArr = (err: string) => (
 		],
 		[]
 	)
+
+export const existsInArr = (arr: string[], err: string) => (data: string[]) =>
+	arr.reduce<string[]>(
+		(acc, curr) =>
+			data.includes(curr)
+				? acc
+				: [...acc, err + " doesn't exist - " + curr],
+		[]
+	)
+
+export const hasEmptyString = (arr: string[], err: string) =>
+	arr.reduce<string[]>(
+		(acc, curr) =>
+			curr === '' ? [...acc, err + " can't be empty string"] : acc,
+		[]
+	)

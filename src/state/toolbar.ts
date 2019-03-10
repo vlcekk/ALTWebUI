@@ -4,8 +4,8 @@ import { ActionsUnion, createAction } from '../utils/state'
 export const Actions = {
 	setInput: (text: string) => createAction('setInput', text),
 	resetInput: () => createAction('resetInput'),
-	setError: (text: string) => createAction('setError', text),
-	resetError: () => createAction('resetError'),
+	setErrors: (errors: string[]) => createAction('setErrors', errors),
+	resetErrors: () => createAction('resetErrors'),
 	toggleBuildState: (stateType?: StateType) =>
 		createAction('toggleBuildState', stateType),
 	toggleBuildTransition: () => createAction('toggleBuildTransition'),
@@ -20,7 +20,7 @@ export type Actions = ActionsUnion<typeof Actions>
 
 export interface State {
 	input: string
-	error: string
+	errors: string[]
 	buildState: boolean
 	buildStateType?: StateType
 	buildTransition: boolean
@@ -29,7 +29,7 @@ export interface State {
 
 export const initialState: State = {
 	input: '',
-	error: '',
+	errors: [],
 	buildState: false,
 	buildTransition: false,
 	showHint: true
@@ -49,16 +49,16 @@ export function reducer(state: State, action: Actions): State {
 				input: ''
 			}
 		}
-		case 'setError': {
+		case 'setErrors': {
 			return {
 				...state,
-				error: action.payload
+				errors: action.payload
 			}
 		}
-		case 'resetError': {
+		case 'resetErrors': {
 			return {
 				...state,
-				error: ''
+				errors: []
 			}
 		}
 		case 'toggleBuildState': {
@@ -98,7 +98,7 @@ export function reducer(state: State, action: Actions): State {
 				buildState: false,
 				buildTransition: false,
 				input: '',
-				error: ''
+				errors: []
 			}
 		}
 		default:

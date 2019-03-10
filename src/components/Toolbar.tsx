@@ -58,7 +58,7 @@ const useStyles = makeStyles({
 })
 
 const { reset, set } = DataActions
-const { toggleBuildState, toggleBuildTransition } = ToolbarActions
+const { toggleBuildState, toggleBuildTransition, setErrors } = ToolbarActions
 
 function Toolbar() {
 	const [dataState, dataDispatch] = React.useContext(DataContext)
@@ -102,9 +102,10 @@ function Toolbar() {
 
 			reader.addEventListener('loadend', () => {
 				const dataString = reader.result as string
-				const data = loadData(dataString, filename[1])
+				const result = loadData(dataString, filename[1])
 
-				if (data) dataDispatch(set(data))
+				if (result.data) dataDispatch(set(result.data))
+				else if (result.errors) dispatch(setErrors(result.errors))
 			})
 			reader.readAsText(file, 'utf-8')
 		}
@@ -129,10 +130,6 @@ function Toolbar() {
 
 	function handleToggleHint() {
 		dispatch({ type: 'toggleShowHint' })
-	}
-
-	function handleTemp() {
-		return
 	}
 
 	return (

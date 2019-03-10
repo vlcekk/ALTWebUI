@@ -5,6 +5,7 @@ import JSONXSTATE from './import/json-xstate'
 import TXT from './import/txt'
 import TXTFIT from './import/txt-fit'
 
+import validateData from './validation/data'
 import validateJSONBASIC from './validation/json'
 import validateJSONXSTATE from './validation/json-xstate'
 import validateTXT from './validation/txt'
@@ -12,20 +13,21 @@ import validateTXTFIT from './validation/txt-fit'
 
 export type Variant = 'json' | 'json-xstate' | 'txt' | 'txt-fit'
 
-export function loadData(data: string, filetype: string) {
+type ReturnType = { data?: Data; errors?: string[] }
+export function loadData(data: string, filetype: string): ReturnType {
 	let variant: Variant | undefined
 	let importType: Import
-	let valid = true
+	let errors: string[] = []
 
 	if (filetype === 'json') {
 		const obj = JSON.parse(data)
 
 		if (obj.hasOwnProperty('id')) {
 			variant = 'json-xstate'
-			valid = validateJSONXSTATE(obj)
+			errors = [...errors, ...validateJSONXSTATE(obj)]
 		} else {
 			variant = 'json'
-			valid = validateJSONBASIC(obj)
+			errors = [...errors, ...validateJSONBASIC(obj)]
 		}
 	} else if (filetype === 'txt') {
 		const txtType = data.slice(0, 2)
@@ -33,16 +35,16 @@ export function loadData(data: string, filetype: string) {
 
 		if (txtType === 'FA') {
 			variant = 'txt-fit'
-			valid = validateTXTFIT(arr)
+			errors = [...errors, ...validateTXTFIT(arr)]
 		} else {
 			variant = 'txt'
-			valid = validateTXT(arr)
+			errors = [...errors, ...validateTXT(arr)]
 		}
 	} else {
 		console.log('Wrong filetype')
 	}
 
-	if (!valid) return
+	if (errors.length > 0) return { errors }
 
 	switch (variant) {
 		case 'json':
@@ -62,5 +64,10 @@ export function loadData(data: string, filetype: string) {
 			break
 	}
 
-	return importType(data)
+	const importedData = importType(data)
+
+	errors = [...errors, ...validateData(importedData)]
+	if (errors.length > 0) return { errors }
+
+	return { data: importedData }
 }

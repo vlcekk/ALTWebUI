@@ -18,18 +18,25 @@ const useStyles = makeStyles((theme: Theme) => ({
 }))
 
 interface Props {
-	error: string
+	errors: string[]
 }
 
 function Error(props: Props) {
 	const [open, setOpen] = React.useState(true)
 	const classes = useStyles()
-	const { error } = props
+	const { errors } = props
 
 	function handleClose(_: React.MouseEvent<HTMLElement>, reason?: string) {
 		if (reason === 'clickaway') return
 		setOpen(false)
 	}
+	console.log(errors)
+
+	React.useEffect(() => {
+		if (errors.length !== 0) setOpen(true)
+	}, [errors])
+
+	const content = errors.map(e => <div>{e}</div>)
 
 	return (
 		<Snackbar
@@ -38,12 +45,11 @@ function Error(props: Props) {
 				horizontal: 'center'
 			}}
 			open={open}
-			autoHideDuration={3000}
 			onClose={handleClose as any}
 		>
 			<SnackbarContent
 				className={classes.root}
-				message={error}
+				message={content}
 				action={
 					<IconButton
 						color="inherit"
@@ -58,4 +64,8 @@ function Error(props: Props) {
 	)
 }
 
-export default Error
+export default React.memo(
+	Error,
+	(prevProps, nextProps) =>
+		prevProps.errors.toString() === nextProps.errors.toString()
+)
