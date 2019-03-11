@@ -10,7 +10,6 @@ import DataContext from '../hooks/DataContext'
 import ToolbarContext from '../hooks/ToolbarContext'
 import useDrag from '../hooks/useDrag'
 import Position from '../interfaces/Position'
-import Size from '../interfaces/Size'
 import IState, { StateType } from '../interfaces/State'
 import { Actions as CanvasActions } from '../state/canvas'
 import { Actions as DataActions } from '../state/data'
@@ -62,14 +61,14 @@ const useStyles = makeStyles((theme: Theme) => ({
 		pointerEvents: 'none'
 	},
 	initialCircle: {
-		fill: theme.palette.grey[300]
+		fill: theme.palette.grey[400]
 	},
 	initialArrow: {
 		strokeWidth: 2,
-		stroke: theme.palette.grey[300]
+		stroke: theme.palette.grey[400]
 	},
 	initialArrowHead: {
-		fill: theme.palette.grey[300]
+		fill: theme.palette.grey[400]
 	},
 	button: {
 		display: 'none',
@@ -84,7 +83,7 @@ const useStyles = makeStyles((theme: Theme) => ({
 	},
 	transition: {
 		strokeWidth: 1,
-		stroke: theme.palette.grey[300],
+		stroke: theme.palette.grey[400],
 		fill: 'white',
 		'&:hover': {
 			stroke: theme.palette.primary.light
@@ -110,13 +109,7 @@ const {
 	useTransitionNameId,
 	updateGhostTransition
 } = CanvasActions
-const {
-	addState,
-	updateState,
-	addTransition,
-	toggleInitialState,
-	toggleFinalState
-} = DataActions
+const { addState, updateState, addTransition } = DataActions
 const { setBuildState, setBuildTransition, setInput } = ToolbarActions
 
 type Variant = 'default' | 'ghost'
@@ -242,7 +235,7 @@ function State(props: Props) {
 		toolbarDispatch(setBuildTransition(true))
 	}
 
-	let size = data.size > 24 ? data.size : 24
+	let size = data.size > 18 ? data.size : 18
 	size += 4
 	const initialArrowPath = line(
 		{

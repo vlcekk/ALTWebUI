@@ -42,7 +42,7 @@ const useStyles = makeStyles((theme: Theme) => ({
 	},
 	line: {
 		strokeWidth: 2,
-		stroke: theme.palette.grey[300],
+		stroke: theme.palette.grey[400],
 		fill: 'none',
 		'&[data-error="true"]': {
 			stroke: theme.palette.error.main
@@ -52,7 +52,7 @@ const useStyles = makeStyles((theme: Theme) => ({
 		}
 	},
 	arrowHead: {
-		fill: theme.palette.grey[300],
+		fill: theme.palette.grey[400],
 		'&[data-error="true"]': {
 			fill: theme.palette.error.main
 		},
