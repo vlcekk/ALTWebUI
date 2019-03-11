@@ -2,14 +2,13 @@ import * as uuid from 'uuid'
 
 import Data from '../interfaces/Data'
 import Position from '../interfaces/Position'
-import Size from '../interfaces/Size'
 import IState, { StateType } from '../interfaces/State'
 import ITransition from '../interfaces/Transition'
 import { ActionsUnion, createAction } from '../utils/state'
 
 export const Actions = {
 	addState: (
-		data: { name: string; position: Position; size: Size },
+		data: { name: string, position: Position, size: number },
 		type?: StateType
 	) => createAction('addState', { data, type }),
 	addTransition: (data: {

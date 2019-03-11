@@ -26,10 +26,7 @@ function importData(dataString: string) {
 						id,
 						name: curr,
 						position: { x: 0, y: 0 },
-						size: {
-							width: 0,
-							height: 0
-						}
+						size: 0
 					}
 				}
 			},

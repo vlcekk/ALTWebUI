@@ -125,17 +125,17 @@ function Transition(props: Props) {
 	if (data.startState === data.endState) {
 		const middle = middlePoint(startPoint, endPoint)
 		const left: Position = {
-			x: middle.x - (2 * startState.size.width) / 2,
-			y: middle.y - (4 * startState.size.height) / 2
+			x: middle.x - (2 * startState.size) / 2,
+			y: middle.y - (4 * startState.size) / 2
 		}
 		const right: Position = {
-			x: middle.x + (2 * startState.size.width) / 2,
-			y: middle.y - (4 * startState.size.height) / 2
+			x: middle.x + (2 * startState.size) / 2,
+			y: middle.y - (4 * startState.size) / 2
 		}
 		path = curve(startPoint, endPoint, left, right)
 		textPosition = {
-			x: middle.x - (1 * startState.size.width) / 2,
-			y: middle.y - (7 * startState.size.height) / 4
+			x: middle.x - (1 * startState.size) / 2,
+			y: middle.y - (7 * startState.size) / 4
 		}
 	} else {
 		const curveMiddle = curvePoint(startPoint, endPoint, index)

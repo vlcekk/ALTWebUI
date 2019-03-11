@@ -20,7 +20,7 @@ function importData(dataString: string) {
 					id,
 					name: curr,
 					position: { x: 0, y: 0 },
-					size: { height: 0, width: 0 }
+					size: 0
 				}
 			}
 		},

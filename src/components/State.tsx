@@ -145,8 +145,8 @@ function State(props: Props) {
 
 	React.useEffect(() => {
 		const position: Position = {
-			x: cursor.x - data.size.width / 2,
-			y: cursor.y - data.size.height / 2
+			x: cursor.x,
+			y: cursor.y
 		}
 		if (variant === 'ghost') {
 			canvasDispatch(updateGhostState({ position }))
@@ -158,10 +158,8 @@ function State(props: Props) {
 
 	React.useEffect(() => {
 		const rect = textRef.current!.getBoundingClientRect()
-		const size: Size = {
-			width: rect.width + 20,
-			height: rect.height + 20
-		}
+		let size = rect.width > rect.height ? rect.width : rect.height
+		size = size / 2
 		if (variant === 'ghost') {
 			canvasDispatch(updateGhostState({ size }))
 		} else {
@@ -175,20 +173,20 @@ function State(props: Props) {
 		toolbarDispatch(setInput(data.name))
 	}
 
-	function handleMouseDown(e: React.MouseEvent<SVGRectElement>) {
+	function handleMouseDown(e: React.MouseEvent<SVGCircleElement>) {
 		e.preventDefault()
 		if (selectedTransition || buildTransition) return
 		setDragging(true)
 	}
 
-	function handleMouseMove(e: React.MouseEvent<SVGRectElement>) {
+	function handleMouseMove(e: React.MouseEvent<SVGCircleElement>) {
 		e.preventDefault()
 		if (isDragging) {
 			setMoving(true)
 		}
 	}
 
-	function handleMouseUp(e: React.MouseEvent<SVGRectElement>) {
+	function handleMouseUp(e: React.MouseEvent<SVGCircleElement>) {
 		if (selectedTransition) return
 		if (variant === 'ghost') {
 			dataDispatch(
@@ -230,44 +228,21 @@ function State(props: Props) {
 		toolbarDispatch(setBuildTransition(true))
 	}
 
-	const width = data.size.width > 48 ? data.size.width : 48
-	const height = data.size.height > 24 ? data.size.height : 24
+	let size = data.size > 24 ? data.size : 24
+	size += 4
 	const initialArrowPath = line(
 		{
-			x: data.position.x + width / 2,
-			y: data.position.y - 50
+			x: data.position.x,
+			y: data.position.y - size - 50
 		},
 		{
-			x: data.position.x + width / 2,
-			y: data.position.y - 2
+			x: data.position.x,
+			y: data.position.y - size
 		}
 	)
 
 	return (
 		<g className={classes.root} data-ghost={variant === 'ghost'}>
-			<rect
-				className={classes.state}
-				// filter={'url(#shadow)'}
-				height={height}
-				width={width}
-				x={data.position.x}
-				y={data.position.y}
-				onClick={handleClick}
-				onMouseUp={handleMouseUp}
-				onMouseDown={handleMouseDown}
-				onMouseMove={handleMouseMove}
-				data-error={hasError}
-				data-selected={selected}
-				data-transition-selected={selectedAsTransition}
-			/>
-			<text
-				className={classes.text}
-				x={data.position.x + 8}
-				y={data.position.y + 24}
-				ref={textRef}
-			>
-				{data.name}
-			</text>
 			{isInitial && (
 				<React.Fragment>
 					<marker
@@ -284,8 +259,8 @@ function State(props: Props) {
 					<circle
 						className={classes.initialCircle}
 						r={8}
-						cx={data.position.x + width / 2}
-						cy={data.position.y - 52}
+						cx={data.position.x}
+						cy={data.position.y - size - 50}
 					/>
 					<path
 						className={classes.initialArrow}
@@ -295,26 +270,50 @@ function State(props: Props) {
 				</React.Fragment>
 			)}
 			{isFinal && (
-				<rect
+				<circle
 					className={classes.final}
-					width={width + 8}
-					height={height + 8}
-					x={data.position.x - 4}
-					y={data.position.y - 4}
+					r={size + 4}
+					cx={data.position.x}
+					cy={data.position.y}
 				/>
 			)}
+			<circle
+				className={classes.state}
+				// filter={'url(#shadow)'}
+				r={size}
+				cx={data.position.x}
+				cy={data.position.y}
+				onClick={handleClick}
+				onMouseUp={handleMouseUp}
+				onMouseDown={handleMouseDown}
+				onMouseMove={handleMouseMove}
+				data-error={hasError}
+				data-selected={selected}
+				data-transition-selected={selectedAsTransition}
+			/>
+			<text
+				className={classes.text}
+				x={data.position.x}
+				y={data.position.y}
+				alignmentBaseline="middle"
+				textAnchor="middle"
+				ref={textRef}
+			>
+				{data.name}
+			</text>
+
 			{variant !== 'ghost' && (
 				<React.Fragment>
 					<circle
 						className={classes.transition}
 						r={12}
-						cx={data.position.x + width}
-						cy={data.position.y + height}
+						cx={data.position.x + size}
+						cy={data.position.y + size}
 						onMouseDown={handleIconMouseDown}
 					/>
 					<TransitionIcon
-						x={data.position.x + width - 12}
-						y={data.position.y + height - 12}
+						x={data.position.x + size - 12}
+						y={data.position.y + size - 12}
 						width={24}
 						height={24}
 						color="action"

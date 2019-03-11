@@ -63,7 +63,7 @@ function importData(dataString: string) {
 				id: curr.id,
 				name: curr.name,
 				position: { x: 0, y: 0 },
-				size: { height: 0, width: 0 }
+				size: 0
 			}
 		}),
 		{}
