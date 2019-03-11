@@ -29,6 +29,9 @@ declare global {
 const useStyles = makeStyles((theme: Theme) => ({
 	root: {
 		cursor: 'pointer',
+		'&:hover > #button': {
+			display: 'block'
+		},
 		'&[data-ghost="true"]': {
 			opacity: 0.4
 		}
@@ -67,6 +70,17 @@ const useStyles = makeStyles((theme: Theme) => ({
 	},
 	initialArrowHead: {
 		fill: theme.palette.grey[300]
+	},
+	button: {
+		display: 'none',
+		'& > #shadow': {
+			display: 'none',
+			pointerEvents: 'none'
+		},
+		'&:hover > #shadow': {
+			display: 'block',
+			fill: theme.palette.text.disabled
+		}
 	},
 	transition: {
 		strokeWidth: 1,
@@ -295,31 +309,37 @@ function State(props: Props) {
 				className={classes.text}
 				x={data.position.x}
 				y={data.position.y}
+				ref={textRef}
 				alignmentBaseline="middle"
 				textAnchor="middle"
-				ref={textRef}
 			>
 				{data.name}
 			</text>
 
 			{variant !== 'ghost' && (
-				<React.Fragment>
+				<g
+					id="button"
+					className={classes.button}
+					transform={`translate(${data.position.x}, ${data.position
+						.y - size})`}
+				>
+					<circle id="shadow" r={size + 0.5} cy={size} />
 					<circle
 						className={classes.transition}
 						r={12}
-						cx={data.position.x + size}
-						cy={data.position.y + size}
 						onMouseDown={handleIconMouseDown}
 					/>
 					<TransitionIcon
-						x={data.position.x + size - 12}
-						y={data.position.y + size - 12}
 						width={24}
 						height={24}
+						x={-12}
+						y={-12}
 						color="action"
 						className={classes.transitionIcon}
+						alignmentBaseline="middle"
+						textAnchor="middle"
 					/>
-				</React.Fragment>
+				</g>
 			)}
 		</g>
 	)
