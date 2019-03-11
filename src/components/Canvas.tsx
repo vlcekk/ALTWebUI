@@ -6,6 +6,7 @@ import CanvasContext from '../hooks/CanvasContext'
 import DataContext from '../hooks/DataContext'
 import ToolbarContext from '../hooks/ToolbarContext'
 import useKeyBindings from '../hooks/useKeyBindings'
+import { TransitionMap } from '../interfaces/Data'
 import { Actions as CanvasActions } from '../state/canvas'
 import State from './State'
 import Transition from './Transition'
@@ -54,6 +55,37 @@ function Canvas() {
 		canvasDispatch(useTransitionNameId())
 	}
 
+	const groupedTransitions = Object.values(transitions).reduce<TransitionMap>(
+		(acc, curr) => {
+			const same = Object.values(transitions).filter(
+				t =>
+					t.startState === curr.startState &&
+					t.endState === curr.endState &&
+					t.id !== curr.id
+			)
+			const inAlready =
+				Object.values(acc).filter(
+					t =>
+						t.startState === curr.startState &&
+						t.endState === curr.endState &&
+						t.id !== curr.id
+				).length !== 0
+
+			return inAlready
+				? acc
+				: {
+						...acc,
+						[curr.id]: {
+							...curr,
+							name: [curr.name, ...same.map(t => t.name)].join(
+								', '
+							)
+						}
+				  }
+		},
+		{}
+	)
+
 	return (
 		<svg id="canvas" className={classes.root}>
 			<defs>
@@ -81,7 +113,7 @@ function Canvas() {
 					variant="ghost"
 				/>
 			)}
-			{Object.values(transitions).map(t => (
+			{Object.values(groupedTransitions).map(t => (
 				<Transition key={t.id} data={t} />
 			))}
 			{buildState && (

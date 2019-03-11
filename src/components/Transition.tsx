@@ -104,21 +104,9 @@ function Transition(props: Props) {
 	}
 	const { startPoint, endPoint } = points
 
-	const sameTransitions = [
-		...Object.values(dataState.transitions).filter(
-			t =>
-				t.startState === data.startState && t.endState === data.endState
-		),
-		...Object.values(dataState.transitions).filter(
-			t =>
-				t.startState === data.endState && t.endState === data.startState
-		)
-	]
-	const index =
-		sameTransitions.length === 0
-			? 0
-			: sameTransitions.map(t => t.id).indexOf(data.id) -
-			  Math.floor(sameTransitions.length / 2)
+	const hasReverseTransition = Object.values(dataState.transitions).some(
+		t => t.startState === data.endState && t.endState === data.startState
+	)
 
 	let path: string
 	let textPosition: Position
@@ -138,7 +126,11 @@ function Transition(props: Props) {
 			y: middle.y - (7 * startState.size) / 4
 		}
 	} else {
-		const curveMiddle = curvePoint(startPoint, endPoint, index)
+		const curveMiddle = curvePoint(
+			startPoint,
+			endPoint,
+			hasReverseTransition ? 1 : 0
+		)
 		path = curve(startPoint, endPoint, curveMiddle, curveMiddle)
 		textPosition = curveMiddle
 	}
