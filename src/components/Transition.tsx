@@ -42,7 +42,7 @@ const useStyles = makeStyles((theme: Theme) => ({
 	},
 	line: {
 		strokeWidth: 2,
-		stroke: theme.palette.grey[300],
+		stroke: theme.palette.grey[400],
 		fill: 'none',
 		'&[data-error="true"]': {
 			stroke: theme.palette.error.main
@@ -52,7 +52,7 @@ const useStyles = makeStyles((theme: Theme) => ({
 		}
 	},
 	arrowHead: {
-		fill: theme.palette.grey[300],
+		fill: theme.palette.grey[400],
 		'&[data-error="true"]': {
 			fill: theme.palette.error.main
 		},
@@ -104,41 +104,33 @@ function Transition(props: Props) {
 	}
 	const { startPoint, endPoint } = points
 
-	const sameTransitions = [
-		...Object.values(dataState.transitions).filter(
-			t =>
-				t.startState === data.startState && t.endState === data.endState
-		),
-		...Object.values(dataState.transitions).filter(
-			t =>
-				t.startState === data.endState && t.endState === data.startState
-		)
-	]
-	const index =
-		sameTransitions.length === 0
-			? 0
-			: sameTransitions.map(t => t.id).indexOf(data.id) -
-			  Math.floor(sameTransitions.length / 2)
+	const hasReverseTransition = Object.values(dataState.transitions).some(
+		t => t.startState === data.endState && t.endState === data.startState
+	)
 
 	let path: string
 	let textPosition: Position
 	if (data.startState === data.endState) {
 		const middle = middlePoint(startPoint, endPoint)
 		const left: Position = {
-			x: middle.x - (2 * startState.size.width) / 2,
-			y: middle.y - (4 * startState.size.height) / 2
+			x: middle.x - (2 * startState.size) / 2,
+			y: middle.y - (4 * startState.size) / 2
 		}
 		const right: Position = {
-			x: middle.x + (2 * startState.size.width) / 2,
-			y: middle.y - (4 * startState.size.height) / 2
+			x: middle.x + (2 * startState.size) / 2,
+			y: middle.y - (4 * startState.size) / 2
 		}
 		path = curve(startPoint, endPoint, left, right)
 		textPosition = {
-			x: middle.x - (1 * startState.size.width) / 2,
-			y: middle.y - (7 * startState.size.height) / 4
+			x: middle.x - (1 * startState.size) / 2,
+			y: middle.y - (7 * startState.size) / 4
 		}
 	} else {
-		const curveMiddle = curvePoint(startPoint, endPoint, index)
+		const curveMiddle = curvePoint(
+			startPoint,
+			endPoint,
+			hasReverseTransition ? 1 : 0
+		)
 		path = curve(startPoint, endPoint, curveMiddle, curveMiddle)
 		textPosition = curveMiddle
 	}

@@ -30,13 +30,12 @@ function Error(props: Props) {
 		if (reason === 'clickaway') return
 		setOpen(false)
 	}
-	console.log(errors)
 
 	React.useEffect(() => {
 		if (errors.length !== 0) setOpen(true)
 	}, [errors])
 
-	const content = errors.map(e => <div>{e}</div>)
+	const content = errors.map((e, id) => <div key={id}>{e}</div>)
 
 	return (
 		<Snackbar

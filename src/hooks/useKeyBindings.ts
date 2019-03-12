@@ -6,16 +6,12 @@ import ToolbarContext from '../hooks/ToolbarContext'
 import { Actions as DataActions } from '../state/data'
 import { Actions as ToolbarActions } from '../state/toolbar'
 
-const {
-	toggleInitialState,
-	toggleFinalState,
-	removeState,
-	removeTransition
-} = DataActions
+const { removeState, removeTransition } = DataActions
 const {
 	reset: resetToolbar,
 	toggleBuildState,
-	toggleBuildTransition
+	toggleBuildTransition,
+	toggleShowHint
 } = ToolbarActions
 
 function useKeyBindings() {
@@ -57,6 +53,9 @@ function useKeyBindings() {
 				if (ongoingAction) return
 				e.preventDefault()
 				toolbarDispatch(toggleBuildState('final'))
+			} else if (e.key === 'h') {
+				e.preventDefault()
+				toolbarDispatch(toggleShowHint())
 			}
 		}
 

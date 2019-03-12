@@ -1,5 +1,4 @@
 import Position from '../interfaces/Position'
-import Size from '../interfaces/Size'
 import State from '../interfaces/State'
 
 const angle = (start: Position, end: Position) =>
@@ -34,18 +33,18 @@ const substractOffset = (point: Position, offset: Position): Position => ({
 	y: point.y - offset.y
 })
 
-const rectCenter = (position: Position, size: Size): Position => ({
-	x: position.x + size.width / 2,
-	y: position.y + size.height / 2
+const rectCenter = (position: Position, size: number): Position => ({
+	x: position.x + size / 2,
+	y: position.y + size / 2
 })
 
-const rectEdgeDistance = (size: Size, angle: number) =>
+const rectEdgeDistance = (size: number, angle: number) =>
 	Math.min(
-		Math.abs(size.width / 2 / Math.cos(angle)),
-		Math.abs(size.height / 2 / Math.sin(angle))
+		Math.abs(size / 2 / Math.cos(angle)),
+		Math.abs(size / 2 / Math.sin(angle))
 	)
 
-function rectEdgeOffset(size: Size, angle: number) {
+function rectEdgeOffset(size: number, angle: number) {
 	let distance = rectEdgeDistance(size, angle)
 
 	if (isNaN(distance)) distance = 0
@@ -56,23 +55,32 @@ function rectEdgeOffset(size: Size, angle: number) {
 	}
 }
 
+function circEdgeOffset(size: number, angle: number) {
+	return {
+		x: (4 + size) * Math.cos(angle),
+		y: (4 + size) * Math.sin(angle)
+	}
+}
+
 interface EdgePoints {
 	startPoint: Position
 	endPoint: Position
 }
 
 export function getEdgePoints(startState: State, endState: State): EdgePoints {
-	const startPoint = rectCenter(startState.position, startState.size)
-	const endPoint = rectCenter(endState.position, endState.size)
+	// const startPoint = rectCenter(startState.position, startState.size)
+	// const endPoint = rectCenter(endState.position, endState.size)
+	const startPoint = startState.position
+	const endPoint = endState.position
 
 	const angl = angle(startPoint, endPoint)
 
 	return {
 		startPoint: substractOffset(
 			startPoint,
-			rectEdgeOffset(startState.size, angl)
+			circEdgeOffset(startState.size, angl)
 		),
-		endPoint: addOffset(endPoint, rectEdgeOffset(endState.size, angl))
+		endPoint: addOffset(endPoint, circEdgeOffset(endState.size, angl))
 	}
 }
 
@@ -80,14 +88,15 @@ export function getEdgePointsCursor(
 	state: State,
 	cursor: Position
 ): EdgePoints {
-	const startPoint = rectCenter(state.position, state.size)
+	// const startPoint = rectCenter(state.position, state.size)
+	const startPoint = state.position
 
 	const angl = angle(startPoint, cursor)
 
 	return {
 		startPoint: substractOffset(
 			startPoint,
-			rectEdgeOffset(state.size, angl)
+			circEdgeOffset(state.size, angl)
 		),
 		endPoint: cursor
 	}

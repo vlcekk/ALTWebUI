@@ -37,10 +37,7 @@ export const initialState: State = {
 			x: 0,
 			y: 0
 		},
-		size: {
-			height: 0,
-			width: 0
-		}
+		size: 0
 	},
 	ghostTransition: {
 		id: 'transition',

@@ -44,6 +44,11 @@ const useStyles = makeStyles({
 	}
 })
 
+function Code(props: { children: string }) {
+	const classes = useStyles()
+	return <span className={classes.code}>{props.children}</span>
+}
+
 function Hint() {
 	const [state] = React.useContext(ToolbarContext)
 	const classes = useStyles()
@@ -69,23 +74,28 @@ function Hint() {
 			<div className={classes.root}>
 				<Typography className={classes.text}>Shortcuts:</Typography>
 				<Typography className={classes.text}>
-					Build state <span className={classes.code}>S</span>
+					Build state <Code>S</Code>
 				</Typography>
 				<Typography className={classes.text}>
-					Build initial state <span className={classes.code}>I</span>
+					Build initial state <Code>I</Code>
 				</Typography>
 				<Typography className={classes.text}>
-					Build final state <span className={classes.code}>F</span>
+					Build final state <Code>F</Code>
 				</Typography>
 				<Typography className={classes.text}>
-					Build transition <span className={classes.code}>T</span>
+					Build transition <Code>T</Code>
 				</Typography>
 				<Typography className={classes.text}>
-					Cancel action <span className={classes.code}>Esc</span>/
-					<span className={classes.code}>RightMouse</span>
+					Toggle hint <Code>H</Code>
 				</Typography>
 				<Typography className={classes.text}>
-					Delete element <span className={classes.code}>Del</span>
+					Confirm action <Code>Enter</Code>
+				</Typography>
+				<Typography className={classes.text}>
+					Cancel action <Code>Esc</Code>/<Code>RightMouse</Code>
+				</Typography>
+				<Typography className={classes.text}>
+					Delete element <Code>Del</Code>
 				</Typography>
 			</div>
 		</React.Fragment>
