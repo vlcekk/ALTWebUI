@@ -1,8 +1,10 @@
+import Position from '../interfaces/Position'
 import IState from '../interfaces/State'
 import ITransition from '../interfaces/Transition'
 import { ActionsUnion, createAction } from '../utils/state'
 
 export const Actions = {
+	move: (value: Position) => createAction('move', value),
 	deselect: () => createAction('deselect'),
 	updateGhostState: (state: Partial<IState>) =>
 		createAction('updateGhostState', state),
@@ -17,6 +19,7 @@ export const Actions = {
 export type Actions = ActionsUnion<typeof Actions>
 
 export interface State {
+	position: Position
 	ghostState: IState
 	ghostTransition: ITransition
 	selectedState: string
@@ -26,6 +29,7 @@ export interface State {
 }
 
 export const initialState: State = {
+	position: { x: 0, y: 0 },
 	ghostState: {
 		id: 'state',
 		name: 'State',
@@ -52,6 +56,12 @@ export const initialState: State = {
 
 export function reducer(state: State, action: Actions): State {
 	switch (action.type) {
+		case 'move': {
+			return {
+				...state,
+				position: action.payload
+			}
+		}
 		case 'deselect': {
 			return {
 				...state,
