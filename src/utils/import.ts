@@ -4,6 +4,7 @@ import JSONBASIC from './import/json'
 import JSONXSTATE from './import/json-xstate'
 import TXT from './import/txt'
 import TXTFIT from './import/txt-fit'
+import position from './positioning/layered'
 
 import validateData from './validation/data'
 import validateJSONBASIC from './validation/json'
@@ -68,6 +69,8 @@ export function loadData(data: string, filetype: string): ReturnType {
 
 	errors = [...errors, ...validateData(importedData)]
 	if (errors.length > 0) return { errors }
+
+	position(importedData)
 
 	return { data: importedData }
 }
