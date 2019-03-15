@@ -23,6 +23,11 @@ declare global {
 			feDropShadow: any
 		}
 	}
+	namespace React {
+		interface SVGProps<T> {
+			['shape-inside']?: any
+		}
+	}
 }
 
 const useStyles = makeStyles((theme: Theme) => ({
@@ -297,6 +302,7 @@ function State(props: Props) {
 				data-error={hasError}
 				data-selected={selected}
 				data-transition-selected={selectedAsTransition}
+				id={'state#' + data.id}
 			/>
 			<text
 				className={classes.text}
@@ -305,6 +311,7 @@ function State(props: Props) {
 				ref={textRef}
 				alignmentBaseline="middle"
 				textAnchor="middle"
+				shape-inside={'url(state#' + data.id + ');'}
 			>
 				{data.name}
 			</text>

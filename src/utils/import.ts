@@ -70,7 +70,7 @@ export function loadData(data: string, filetype: string): ReturnType {
 	errors = [...errors, ...validateData(importedData)]
 	if (errors.length > 0) return { errors }
 
-	position(importedData)
+	const positionedData = position(importedData)
 
-	return { data: importedData }
+	return { data: positionedData }
 }

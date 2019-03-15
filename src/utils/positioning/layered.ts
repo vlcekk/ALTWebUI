@@ -1,8 +1,10 @@
 import uuid from 'uuid'
 
-import Data from '../../interfaces/Data'
-import Graph, { Edge, Vertex } from '../../interfaces/Graph'
+import Data, { StateMap } from '../../interfaces/Data'
+import Graph, { Edge, Vertex, VertexMap } from '../../interfaces/Graph'
+import Position from '../../interfaces/Position'
 import { toGraph } from '../graph'
+import { getTextSize } from '../textSize'
 
 function getInitialStates(edges: Edge[], vertices: string[]) {
 	const fromStates = edges.map(e => e.to)
@@ -38,29 +40,22 @@ function removeSpanningEdges(graph: Graph): Graph {
 		if (!fromState || !fromState.layer || !toState || !toState.layer)
 			return acc
 
-		const layerDiff = toState.layer - fromState.layer
+		const layerDiff = Math.abs(toState.layer - fromState.layer)
 		if (layerDiff > 1) {
 			let tempEdges: Edge[] = []
+			let tempVertices: Vertex[] = [fromState, toState]
 			for (const i of Array.from(Array(layerDiff).keys())) {
-				const layer = fromState.layer + i
-				const fromTemp: Vertex =
-					i === 0
-						? fromState
-						: {
-								id: uuid.v4(),
-								isTemp: true,
-								layer: layer
-						  }
-				const toTemp: Vertex =
-					i === layerDiff - 1
-						? toState
-						: {
-								id: uuid.v4(),
-								isTemp: true,
-								layer: layer + 1
-						  }
+				if (i !== layerDiff - 1) {
+					const layer = fromState.layer + i + 1
+					tempVertices = [
+						...tempVertices.slice(0, tempVertices.length - 1),
+						{ id: uuid.v4(), isTemp: true, layer: layer },
+						tempVertices[tempVertices.length - 1]
+					]
+				}
 
-				//FIXME: Create only once
+				const fromTemp = tempVertices[i]
+				const toTemp = tempVertices[i + 1]
 
 				tempEdges = [
 					...tempEdges,
@@ -70,6 +65,13 @@ function removeSpanningEdges(graph: Graph): Graph {
 						to: toTemp.id
 					}
 				]
+			}
+			graph.vertices = {
+				...graph.vertices,
+				...tempVertices.reduce<VertexMap>(
+					(acc, curr) => ({ ...acc, [curr.id]: curr }),
+					{}
+				)
 			}
 			return [...acc, ...tempEdges]
 		} else {
@@ -90,8 +92,43 @@ function assignLayers(graph: Graph): Graph {
 function orderVertices(graph: Graph): Graph {
 	return removeSpanningEdges(graph)
 }
-function assignPosition(graph: Graph): Graph {
-	return graph
+function assignPosition(graph: Graph, data: Data): Data {
+	const cursors: Position[] = []
+	return {
+		...data,
+		states: Object.values(graph.vertices)
+			.sort((a, b) =>
+				a.layer !== undefined && b.layer !== undefined
+					? a.layer - b.layer
+					: 0
+			)
+			.reduce<StateMap>((acc, curr) => {
+				const state = data.states[curr.id]
+				if (!state) return acc
+				const size = getTextSize(state.name) + 80
+				const layer = curr.layer || 0
+
+				let position = cursors[layer]
+				if (!position) {
+					const previousLayer = cursors[layer - 1]
+					position = {
+						x: size + 40,
+						y: size + (previousLayer ? previousLayer.y : 0)
+					}
+				} else {
+					position = { x: position.x + size, y: position.y }
+				}
+				cursors[layer] = position
+
+				return {
+					...acc,
+					[curr.id]: {
+						...state,
+						position
+					}
+				}
+			}, {})
+	}
 }
 
 export default function position(data: Data) {
@@ -100,8 +137,7 @@ export default function position(data: Data) {
 	graph = removeCycles(graph)
 	graph = assignLayers(graph)
 	graph = orderVertices(graph)
+	const positionedData = assignPosition(graph, data)
 
-	console.log(graph)
-
-	return graph
+	return positionedData
 }
