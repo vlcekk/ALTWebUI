@@ -56,9 +56,10 @@ function rectEdgeOffset(size: number, angle: number) {
 }
 
 function circEdgeOffset(size: number, angle: number) {
+	//FIXME: Maybe share the min size const
 	return {
-		x: (4 + size) * Math.cos(angle),
-		y: (4 + size) * Math.sin(angle)
+		x: (4 + Math.max(size, 18)) * Math.cos(angle),
+		y: (4 + Math.max(size, 18)) * Math.sin(angle)
 	}
 }
 
