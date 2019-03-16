@@ -8,6 +8,7 @@ import HelpIcon from '@material-ui/icons/HelpOutline'
 import SaveIcon from '@material-ui/icons/Save'
 import LoadIcon from '@material-ui/icons/OpenInBrowser'
 import ResetIcon from '@material-ui/icons/Restore'
+import PositionIcon from '@material-ui/icons/GpsFixed'
 
 import DataContext from '../hooks/DataContext'
 import ToolbarContext from '../hooks/ToolbarContext'
@@ -16,6 +17,7 @@ import { Actions as ToolbarActions } from '../state/toolbar'
 import { downloadData, Variant as ExportVariant } from '../utils/export'
 import { loadData } from '../utils/import'
 import { saveState, loadState, deleteState } from '../utils/persist'
+import position from '../utils/positioning/layered'
 import ElementButton from './ElementButton'
 import MenuButton from './MenuButton'
 import StateButton from './StateButton'
@@ -112,6 +114,10 @@ function Toolbar() {
 		e.target.value = ''
 	}
 
+	function handlePosition() {
+		dataDispatch(set(position(dataState)))
+	}
+
 	function handleSave() {
 		saveState(dataState)
 	}
@@ -166,6 +172,14 @@ function Toolbar() {
 					<TransitionButton
 						selected={state.buildTransition}
 						onAction={handleToggleTrainsition}
+					/>
+				</Paper>
+				<Paper className={classes.group}>
+					<ElementButton
+						Icon={PositionIcon}
+						label="Position"
+						selected={false}
+						onAction={handlePosition}
 					/>
 				</Paper>
 				<Paper className={classes.group}>
