@@ -22,7 +22,7 @@ function setEdgeMakesCycle(graph: Graph, edge: Edge): Graph {
 	return graph
 }
 
-function getDFS(graph: Graph, vertex: Vertex): Graph {
+function dfsMarkEdges(graph: Graph, vertex: Vertex): Graph {
 	if (vertex.isMarked) return graph
 	graph.vertices[vertex.id].isMarked = true
 
@@ -31,23 +31,11 @@ function getDFS(graph: Graph, vertex: Vertex): Graph {
 		(acc, curr) =>
 			acc.vertices[curr.to].isMarked
 				? setEdgeMakesCycle(graph, curr)
-				: getDFS(acc, graph.vertices[curr.to]),
+				: dfsMarkEdges(acc, graph.vertices[curr.to]),
 		graph
 	)
 	newGraph.vertices[vertex.id].isMarked = false
 	return newGraph
-}
-
-function dfsMarkEdges(graph: Graph) {
-	graph = Object.values(graph.vertices).reduce<Graph>(
-		(acc, curr) => getDFS(acc, acc.vertices[curr.id]),
-		graph
-	)
-	graph.edges = graph.edges.reduce<Edge[]>(
-		(acc, curr) => (curr.makesCycle ? acc : [...acc, curr]),
-		[]
-	)
-	return graph
 }
 
 function getInitialStates(edges: Edge[], vertices: string[]) {
@@ -59,7 +47,6 @@ function topologicalSort(graph: Graph): Graph {
 	let edges = graph.edges
 	let vertices = Object.keys(graph.vertices)
 	let initial = getInitialStates(edges, vertices)
-	console.log(initial.map(v => graph.vertices[v].name))
 	let layer = 0
 
 	while (initial.length > 0) {
@@ -82,7 +69,12 @@ function removeSpanningEdges(graph: Graph): Graph {
 		const fromState = graph.vertices[curr.from]
 		const toState = graph.vertices[curr.to]
 
-		if (!fromState || !fromState.layer || !toState || !toState.layer)
+		if (
+			!fromState ||
+			fromState.layer === undefined ||
+			!toState ||
+			toState.layer === undefined
+		)
 			return acc
 
 		const layerDiff = Math.abs(toState.layer - fromState.layer)
@@ -98,7 +90,8 @@ function removeSpanningEdges(graph: Graph): Graph {
 							id: uuid.v4(),
 							isTemp: true,
 							isMarked: false,
-							layer: layer
+							layer: layer,
+							medianCrossing: 0
 						},
 						tempVertices[tempVertices.length - 1]
 					]
@@ -133,15 +126,58 @@ function removeSpanningEdges(graph: Graph): Graph {
 	return graph
 }
 
+function assignMedian(graph: Graph): Graph {
+	let layers = Object.values(graph.vertices).reduce<Vertex[][]>(
+		(acc, curr) => {
+			if (curr.layer === undefined) return acc
+			acc[curr.layer] = [...acc[curr.layer], curr]
+			return acc
+		},
+		[]
+	)
+	console.log(layers)
+	layers = layers.map((layer, i) =>
+		i === 0
+			? layer
+			: layer.map(v => {
+					console.log(graph.edges)
+					console.log(graph.edges.filter(e => e.to === v.id))
+					return v
+					// const length = graph.edges
+					// 	.filter(e => e.to === v.id)
+					// 	.map(e => graph.vertices[e.from])
+					// 	.filter(s => s.layer === v.layer - 1).length
+					// const median =
+					// 	length === 0 ? 0 : Math.floor((length + 1) / 2)
+					// console.log(median)
+					// return {
+					// 	...v,
+					// 	medianCrossing: median
+					// }
+			  })
+	)
+	return graph
+}
+
 function removeCycles(graph: Graph): Graph {
-	return dfsMarkEdges(graph)
+	graph = Object.values(graph.vertices).reduce<Graph>(
+		(acc, curr) => dfsMarkEdges(acc, acc.vertices[curr.id]),
+		graph
+	)
+	graph.edges = graph.edges.reduce<Edge[]>(
+		(acc, curr) => (curr.makesCycle ? acc : [...acc, curr]),
+		[]
+	)
+	return graph
 }
 function assignLayers(graph: Graph): Graph {
 	const sorted = topologicalSort(graph)
 	return sorted
 }
 function orderVertices(graph: Graph): Graph {
-	return removeSpanningEdges(graph)
+	graph = removeSpanningEdges(graph)
+	// graph = assignMedian(graph)
+	return graph
 }
 function assignPosition(graph: Graph, data: Data): Data {
 	const cursors: Position[] = []
@@ -154,7 +190,7 @@ function assignPosition(graph: Graph, data: Data): Data {
 					: 0
 			)
 			.reduce<StateMap>((acc, curr) => {
-				const state = data.states[curr.id]
+				let state = data.states[curr.id]
 				if (!state) return acc
 				const size = getTextSize(state.name) + 80
 				const layer = curr.layer || 0

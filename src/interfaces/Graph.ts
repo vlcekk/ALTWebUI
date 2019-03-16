@@ -1,6 +1,7 @@
 export interface Vertex {
 	id: string
-	layer?: number
+	layer: number
+	medianCrossing: number
 	isMarked: boolean
 	isTemp: boolean
 	name?: string

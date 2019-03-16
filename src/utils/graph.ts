@@ -9,7 +9,9 @@ export const toGraph = (data: Data): Graph => ({
 				id: curr.id,
 				isMarked: false,
 				isTemp: false,
-				name: curr.name
+				name: curr.name,
+				medianCrossing: 0,
+				layer: 0
 			}
 		}),
 		{} as VertexMap
