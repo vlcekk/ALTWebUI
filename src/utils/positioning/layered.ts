@@ -6,6 +6,50 @@ import Position from '../../interfaces/Position'
 import { toGraph } from '../graph'
 import { getTextSize } from '../textSize'
 
+function setEdgeMakesCycle(graph: Graph, edge: Edge): Graph {
+	graph.edges = graph.edges.reduce<Edge[]>(
+		(acc, curr) => [
+			...acc,
+			curr.id === edge.id
+				? {
+						...curr,
+						makesCycle: true
+				  }
+				: curr
+		],
+		[]
+	)
+	return graph
+}
+
+function getDFS(graph: Graph, vertex: Vertex): Graph {
+	if (vertex.isMarked) return graph
+	graph.vertices[vertex.id].isMarked = true
+
+	const outEdges = graph.edges.filter(e => e.from === vertex.id)
+	const newGraph = outEdges.reduce<Graph>(
+		(acc, curr) =>
+			acc.vertices[curr.to].isMarked
+				? setEdgeMakesCycle(graph, curr)
+				: getDFS(acc, graph.vertices[curr.to]),
+		graph
+	)
+	newGraph.vertices[vertex.id].isMarked = false
+	return newGraph
+}
+
+function dfsMarkEdges(graph: Graph) {
+	graph = Object.values(graph.vertices).reduce<Graph>(
+		(acc, curr) => getDFS(acc, acc.vertices[curr.id]),
+		graph
+	)
+	graph.edges = graph.edges.reduce<Edge[]>(
+		(acc, curr) => (curr.makesCycle ? acc : [...acc, curr]),
+		[]
+	)
+	return graph
+}
+
 function getInitialStates(edges: Edge[], vertices: string[]) {
 	const fromStates = edges.map(e => e.to)
 	return vertices.filter(v => !fromStates.includes(v))
@@ -15,6 +59,7 @@ function topologicalSort(graph: Graph): Graph {
 	let edges = graph.edges
 	let vertices = Object.keys(graph.vertices)
 	let initial = getInitialStates(edges, vertices)
+	console.log(initial.map(v => graph.vertices[v].name))
 	let layer = 0
 
 	while (initial.length > 0) {
@@ -49,7 +94,12 @@ function removeSpanningEdges(graph: Graph): Graph {
 					const layer = fromState.layer + i + 1
 					tempVertices = [
 						...tempVertices.slice(0, tempVertices.length - 1),
-						{ id: uuid.v4(), isTemp: true, layer: layer },
+						{
+							id: uuid.v4(),
+							isTemp: true,
+							isMarked: false,
+							layer: layer
+						},
 						tempVertices[tempVertices.length - 1]
 					]
 				}
@@ -62,7 +112,8 @@ function removeSpanningEdges(graph: Graph): Graph {
 					{
 						id: uuid.v4(),
 						from: fromTemp.id,
-						to: toTemp.id
+						to: toTemp.id,
+						makesCycle: false
 					}
 				]
 			}
@@ -83,7 +134,7 @@ function removeSpanningEdges(graph: Graph): Graph {
 }
 
 function removeCycles(graph: Graph): Graph {
-	return graph
+	return dfsMarkEdges(graph)
 }
 function assignLayers(graph: Graph): Graph {
 	const sorted = topologicalSort(graph)

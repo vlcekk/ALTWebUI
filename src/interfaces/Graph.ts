@@ -1,7 +1,9 @@
 export interface Vertex {
 	id: string
 	layer?: number
+	isMarked: boolean
 	isTemp: boolean
+	name?: string
 }
 
 export interface VertexMap {
@@ -12,6 +14,8 @@ export interface Edge {
 	id: string
 	from: string
 	to: string
+	makesCycle: boolean
+	name?: string
 }
 
 export default interface Graph {
