@@ -6,6 +6,11 @@ import Position from '../../interfaces/Position'
 import { toGraph } from '../graph'
 import { getTextSize } from '../textSize'
 
+const medianSort = (a: Vertex, b: Vertex) =>
+	a.medianCrossing !== undefined && b.medianCrossing !== undefined
+		? a.medianCrossing - b.medianCrossing
+		: 0
+
 function setEdgeMakesCycle(graph: Graph, edge: Edge): Graph {
 	graph.edges = graph.edges.reduce<Edge[]>(
 		(acc, curr) => [
@@ -44,7 +49,10 @@ function getInitialStates(edges: Edge[], vertices: string[]) {
 }
 
 function topologicalSort(graph: Graph): Graph {
-	let edges = graph.edges
+	let edges = graph.edges.reduce<Edge[]>(
+		(acc, curr) => (curr.makesCycle ? acc : [...acc, curr]),
+		[]
+	)
 	let vertices = Object.keys(graph.vertices)
 	let initial = getInitialStates(edges, vertices)
 	let layer = 0
@@ -126,47 +134,49 @@ function removeSpanningEdges(graph: Graph): Graph {
 	return graph
 }
 
-function assignMedian(graph: Graph): Graph {
-	let layers = Object.values(graph.vertices).reduce<Vertex[][]>(
-		(acc, curr) => {
-			if (curr.layer === undefined) return acc
-			acc[curr.layer] = [...acc[curr.layer], curr]
-			return acc
-		},
-		[]
-	)
-	console.log(layers)
-	layers = layers.map((layer, i) =>
-		i === 0
-			? layer
-			: layer.map(v => {
-					console.log(graph.edges)
-					console.log(graph.edges.filter(e => e.to === v.id))
-					return v
-					// const length = graph.edges
-					// 	.filter(e => e.to === v.id)
-					// 	.map(e => graph.vertices[e.from])
-					// 	.filter(s => s.layer === v.layer - 1).length
-					// const median =
-					// 	length === 0 ? 0 : Math.floor((length + 1) / 2)
-					// console.log(median)
-					// return {
-					// 	...v,
-					// 	medianCrossing: median
-					// }
-			  })
+function getLayers(graph: Graph): Vertex[][] {
+	return Object.values(graph.vertices).reduce<Vertex[][]>((acc, curr) => {
+		if (curr.layer === undefined) return acc
+		const currLayer = acc[curr.layer] || []
+		acc[curr.layer] = [...currLayer, curr]
+		return acc
+	}, [])
+}
+
+function assignMedian(graph: Graph, layers: Vertex[][]): Graph {
+	graph = layers.reduce<Graph>(
+		(acc, curr, i) =>
+			i === 0
+				? curr.reduce<Graph>((acc, curr, i) => {
+						acc.vertices[curr.id].medianCrossing = i
+						return acc
+				  }, acc)
+				: curr.reduce<Graph>((acc, curr) => {
+						const fromStates = acc.edges
+							.filter(e => e.to === curr.id)
+							.map(e => acc.vertices[e.from])
+							.filter(s => s.layer === curr.layer - 1)
+							.sort(medianSort)
+						const median =
+							fromStates.length === 0
+								? 0
+								: fromStates[
+										Math.floor(
+											(fromStates.length + 1) / 2
+										) - 1
+								  ].medianCrossing
+						acc.vertices[curr.id].medianCrossing = median
+						return acc
+				  }, acc),
+		graph
 	)
 	return graph
 }
 
-function removeCycles(graph: Graph): Graph {
+function markCycles(graph: Graph): Graph {
 	graph = Object.values(graph.vertices).reduce<Graph>(
 		(acc, curr) => dfsMarkEdges(acc, acc.vertices[curr.id]),
 		graph
-	)
-	graph.edges = graph.edges.reduce<Edge[]>(
-		(acc, curr) => (curr.makesCycle ? acc : [...acc, curr]),
-		[]
 	)
 	return graph
 }
@@ -176,7 +186,9 @@ function assignLayers(graph: Graph): Graph {
 }
 function orderVertices(graph: Graph): Graph {
 	graph = removeSpanningEdges(graph)
-	// graph = assignMedian(graph)
+	const layers = getLayers(graph)
+	graph = assignMedian(graph, layers)
+	// graph = transposeLayer(graph)
 	return graph
 }
 function assignPosition(graph: Graph, data: Data): Data {
@@ -184,6 +196,7 @@ function assignPosition(graph: Graph, data: Data): Data {
 	return {
 		...data,
 		states: Object.values(graph.vertices)
+			.sort(medianSort)
 			.sort((a, b) =>
 				a.layer !== undefined && b.layer !== undefined
 					? a.layer - b.layer
@@ -221,7 +234,7 @@ function assignPosition(graph: Graph, data: Data): Data {
 export default function position(data: Data) {
 	let graph = toGraph(data)
 
-	graph = removeCycles(graph)
+	graph = markCycles(graph)
 	graph = assignLayers(graph)
 	graph = orderVertices(graph)
 	const positionedData = assignPosition(graph, data)
