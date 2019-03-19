@@ -140,15 +140,6 @@ function removeSpanningEdges(graph: Graph): Graph {
 	return graph
 }
 
-function getLayers(graph: Graph): Vertex[][] {
-	return Object.values(graph.vertices).reduce<Vertex[][]>((acc, curr) => {
-		if (curr.layer === undefined) return acc
-		const currLayer = acc[curr.layer] || []
-		acc[curr.layer] = [...currLayer, curr]
-		return acc
-	}, [])
-}
-
 function getVertexPositions(
 	graph: Graph,
 	vertex: string,
@@ -160,6 +151,37 @@ function getVertexPositions(
 		.filter(v => v.layer === layer)
 		.map(v => graph.layers[layer].indexOf(v.id))
 		.sort((a, b) => a - b)
+}
+
+function getLayerPositions(graph: Graph, layer: number) {
+	return graph.edges
+		.filter(e => graph.vertices[e.from].layer === layer)
+		.map(e =>
+			[graph.vertices[e.from], graph.vertices[e.to]].map(v =>
+				graph.layers[v.layer].findIndex(id => id === v.id)
+			)
+		)
+}
+
+function countGraphCrossings(graph: Graph) {
+	const layers = Array.from(Array(graph.layers.length).keys()).map(i =>
+		getLayerPositions(graph, i)
+	)
+	return layers.reduce(
+		(count, layer) =>
+			count +
+			layer.reduce(
+				(layerCount, pair) =>
+					layerCount +
+					layer.filter(
+						tmpPair =>
+							(pair[0] < tmpPair[0] && pair[1] > tmpPair[1]) ||
+							(pair[0] > tmpPair[0] && pair[1] < tmpPair[1])
+					).length,
+				0
+			),
+		0
+	)
 }
 
 interface MedianMap {
@@ -252,8 +274,11 @@ function assignLayers(graph: Graph): Graph {
 function orderVertices(graph: Graph): Graph {
 	graph = removeSpanningEdges(graph)
 	for (let i = 0; i < 24; i++) {
-		// graph = assignMedian(graph)
-		// graph = transposeLayer(graph)
+		let newGraph = assignMedian(Object.assign({}, graph))
+		newGraph = transposeLayer(newGraph)
+		if (countGraphCrossings(graph) > countGraphCrossings(newGraph)) {
+			graph = newGraph
+		}
 	}
 	return graph
 }
