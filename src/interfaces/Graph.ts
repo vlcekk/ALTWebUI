@@ -19,7 +19,11 @@ export interface Edge {
 	name?: string
 }
 
+export type Layer = string[]
+export type Layers = Layer[]
+
 export default interface Graph {
 	vertices: VertexMap
 	edges: Edge[]
+	layers: Layers
 }

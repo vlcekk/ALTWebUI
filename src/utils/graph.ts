@@ -1,5 +1,5 @@
 import Data from '../interfaces/Data'
-import Graph, { VertexMap } from '../interfaces/Graph'
+import Graph, { Vertex, VertexMap, Layers } from '../interfaces/Graph'
 
 export const toGraph = (data: Data): Graph => ({
 	vertices: Object.values(data.states).reduce(
@@ -22,5 +22,9 @@ export const toGraph = (data: Data): Graph => ({
 		to: t.endState,
 		makesCycle: false,
 		name: t.name
-	}))
+	})),
+	layers: []
 })
+
+export const toVertices = (layers: Layers) =>
+	layers.reduce<string[]>((acc, curr) => [...acc, ...curr], [])

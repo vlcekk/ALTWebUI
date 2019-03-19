@@ -55,18 +55,20 @@ function topologicalSort(graph: Graph): Graph {
 	)
 	let vertices = Object.keys(graph.vertices)
 	let initial = getInitialStates(edges, vertices)
-	let layer = 0
+	let layerIndex = 0
 
 	while (initial.length > 0) {
 		for (const v of initial) {
 			if (graph.vertices[v] === undefined) continue
-			graph.vertices[v].layer = layer
+			const layer = graph.layers[layerIndex] || []
+			graph.layers[layerIndex] = [...layer, v]
+			graph.vertices[v].layer = layerIndex
 		}
 
 		vertices = vertices.filter(v => !initial.includes(v))
 		edges = edges.filter(e => !initial.includes(e.from))
 		initial = getInitialStates(edges, vertices)
-		layer++
+		layerIndex++
 	}
 
 	return graph
@@ -91,11 +93,12 @@ function removeSpanningEdges(graph: Graph): Graph {
 			let tempVertices: Vertex[] = [fromState, toState]
 			for (const i of Array.from(Array(layerDiff).keys())) {
 				if (i !== layerDiff - 1) {
+					const id = uuid.v4()
 					const layer = fromState.layer + i + 1
 					tempVertices = [
 						...tempVertices.slice(0, tempVertices.length - 1),
 						{
-							id: uuid.v4(),
+							id,
 							isTemp: true,
 							isMarked: false,
 							layer: layer,
@@ -103,6 +106,7 @@ function removeSpanningEdges(graph: Graph): Graph {
 						},
 						tempVertices[tempVertices.length - 1]
 					]
+					graph.layers[layer] = [...graph.layers[layer], id]
 				}
 
 				const fromTemp = tempVertices[i]
@@ -143,7 +147,38 @@ function getLayers(graph: Graph): Vertex[][] {
 	}, [])
 }
 
-function assignMedian(graph: Graph, layers: Vertex[][]): Graph {
+interface MedianMap {
+	[key: string]: number
+}
+function assignMedian(graph: Graph): Graph {
+	const medians = graph.layers.map((layer, i) =>
+		i === 0
+			? layer.reduce<MedianMap>(
+					(acc, curr, id) => ({ ...acc, [curr]: id }),
+					{}
+			  )
+			: layer.reduce<MedianMap>((acc, curr, id) => {
+					const fromMedians = graph.edges
+						.filter(e => e.to === curr)
+						.map(e => graph.vertices[e.from])
+						.filter(v => v.layer === i - 1)
+						.map(v => graph.layers[i - 1].indexOf(v.id))
+						.sort((a, b) => a - b)
+					const length = fromMedians.length
+					const median = Math.floor((length + 1) / 2)
+					const medianValue =
+						length === 0 ? 0 : fromMedians[median - 1]
+					return { ...acc, [curr]: medianValue }
+			  }, {})
+	)
+	graph.layers = graph.layers.map((layer, i) =>
+		layer.sort((a, b) => medians[i][a] - medians[i][b])
+	)
+	return graph
+}
+
+function transposeLayer(graph: Graph): Graph {
+	const layers = getLayers(graph)
 	graph = layers.reduce<Graph>(
 		(acc, curr, i) =>
 			i === 0
@@ -186,8 +221,7 @@ function assignLayers(graph: Graph): Graph {
 }
 function orderVertices(graph: Graph): Graph {
 	graph = removeSpanningEdges(graph)
-	const layers = getLayers(graph)
-	graph = assignMedian(graph, layers)
+	graph = assignMedian(graph)
 	// graph = transposeLayer(graph)
 	return graph
 }
@@ -195,13 +229,9 @@ function assignPosition(graph: Graph, data: Data): Data {
 	const cursors: Position[] = []
 	return {
 		...data,
-		states: Object.values(graph.vertices)
-			.sort(medianSort)
-			.sort((a, b) =>
-				a.layer !== undefined && b.layer !== undefined
-					? a.layer - b.layer
-					: 0
-			)
+		states: graph.layers
+			.map(layer => layer.map(id => graph.vertices[id]))
+			.reduce((acc, curr) => [...acc, ...curr], [])
 			.reduce<StateMap>((acc, curr) => {
 				let state = data.states[curr.id]
 				if (!state) return acc
