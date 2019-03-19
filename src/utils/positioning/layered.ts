@@ -1,7 +1,7 @@
 import uuid from 'uuid'
 
 import Data, { StateMap } from '../../interfaces/Data'
-import Graph, { Edge, Vertex, VertexMap } from '../../interfaces/Graph'
+import Graph, { Edge, Vertex, VertexMap, Layer } from '../../interfaces/Graph'
 import Position from '../../interfaces/Position'
 import { toGraph } from '../graph'
 import { getTextSize } from '../textSize'
@@ -102,7 +102,9 @@ function removeSpanningEdges(graph: Graph): Graph {
 							isTemp: true,
 							isMarked: false,
 							layer: layer,
-							medianCrossing: 0
+							medianCrossing: 0,
+							size: 0,
+							name: 'tmp'
 						},
 						tempVertices[tempVertices.length - 1]
 					]
@@ -147,6 +149,19 @@ function getLayers(graph: Graph): Vertex[][] {
 	}, [])
 }
 
+function getVertexPositions(
+	graph: Graph,
+	vertex: string,
+	layer: number
+): number[] {
+	return graph.edges
+		.filter(e => e.to === vertex)
+		.map(e => graph.vertices[e.from])
+		.filter(v => v.layer === layer)
+		.map(v => graph.layers[layer].indexOf(v.id))
+		.sort((a, b) => a - b)
+}
+
 interface MedianMap {
 	[key: string]: number
 }
@@ -158,12 +173,7 @@ function assignMedian(graph: Graph): Graph {
 					{}
 			  )
 			: layer.reduce<MedianMap>((acc, curr, id) => {
-					const fromMedians = graph.edges
-						.filter(e => e.to === curr)
-						.map(e => graph.vertices[e.from])
-						.filter(v => v.layer === i - 1)
-						.map(v => graph.layers[i - 1].indexOf(v.id))
-						.sort((a, b) => a - b)
+					const fromMedians = getVertexPositions(graph, curr, i - 1)
 					const length = fromMedians.length
 					const median = Math.floor((length + 1) / 2)
 					const medianValue =
@@ -177,34 +187,54 @@ function assignMedian(graph: Graph): Graph {
 	return graph
 }
 
-function transposeLayer(graph: Graph): Graph {
-	const layers = getLayers(graph)
-	graph = layers.reduce<Graph>(
-		(acc, curr, i) =>
-			i === 0
-				? curr.reduce<Graph>((acc, curr, i) => {
-						acc.vertices[curr.id].medianCrossing = i
-						return acc
-				  }, acc)
-				: curr.reduce<Graph>((acc, curr) => {
-						const fromStates = acc.edges
-							.filter(e => e.to === curr.id)
-							.map(e => acc.vertices[e.from])
-							.filter(s => s.layer === curr.layer - 1)
-							.sort(medianSort)
-						const median =
-							fromStates.length === 0
-								? 0
-								: fromStates[
-										Math.floor(
-											(fromStates.length + 1) / 2
-										) - 1
-								  ].medianCrossing
-						acc.vertices[curr.id].medianCrossing = median
-						return acc
-				  }, acc),
-		graph
+function countLayerCrossings(left: number[], right: number[]): number {
+	return left.reduce<number>(
+		(acc, curr) => acc + right.filter(e => e < curr).length,
+		0
 	)
+}
+
+function countCrossings(graph: Graph, left: string, right: string) {
+	const layer = graph.vertices[left].layer
+
+	const positionsTopL = getVertexPositions(graph, left, layer - 1)
+	const positionsBottomL = getVertexPositions(graph, left, layer + 1)
+
+	const positionsTopR = getVertexPositions(graph, right, layer - 1)
+	const positionsBottomR = getVertexPositions(graph, right, layer + 1)
+
+	return (
+		countLayerCrossings(positionsTopL, positionsTopR) +
+		countLayerCrossings(positionsBottomL, positionsBottomR)
+	)
+}
+
+function transposeLayer(graph: Graph): Graph {
+	let improved = true
+
+	while (improved) {
+		improved = false
+		graph.layers = graph.layers.map((layer, index) => {
+			for (let i = 0; i < layer.length - 2; i++) {
+				const curr = layer[i]
+				const next = layer[i + 1]
+				if (
+					countCrossings(graph, curr, next) >
+					countCrossings(graph, next, curr)
+				) {
+					improved = true
+					layer = [
+						...layer.slice(0, i),
+						next,
+						curr,
+						...layer.slice(i + 2, layer.length)
+					]
+				}
+			}
+			return layer
+		})
+	}
+
 	return graph
 }
 
@@ -221,8 +251,10 @@ function assignLayers(graph: Graph): Graph {
 }
 function orderVertices(graph: Graph): Graph {
 	graph = removeSpanningEdges(graph)
-	graph = assignMedian(graph)
-	// graph = transposeLayer(graph)
+	for (let i = 0; i < 24; i++) {
+		// graph = assignMedian(graph)
+		// graph = transposeLayer(graph)
+	}
 	return graph
 }
 function assignPosition(graph: Graph, data: Data): Data {
@@ -230,32 +262,46 @@ function assignPosition(graph: Graph, data: Data): Data {
 	return {
 		...data,
 		states: graph.layers
-			.map(layer => layer.map(id => graph.vertices[id]))
-			.reduce((acc, curr) => [...acc, ...curr], [])
+			.map(layer =>
+				layer
+					.map(id => graph.vertices[id])
+					.map(v => ({ ...v, size: getTextSize(v.name) + 80 }))
+			)
 			.reduce<StateMap>((acc, curr) => {
-				let state = data.states[curr.id]
-				if (!state) return acc
-				const size = getTextSize(state.name) + 80
-				const layer = curr.layer || 0
-
-				let position = cursors[layer]
-				if (!position) {
-					const previousLayer = cursors[layer - 1]
-					position = {
-						x: size + 40,
-						y: size + (previousLayer ? previousLayer.y : 0)
-					}
-				} else {
-					position = { x: position.x + size, y: position.y }
-				}
-				cursors[layer] = position
-
+				const maxSize = curr.reduce<number>(
+					(acc, curr) => (curr.size > acc ? curr.size : acc),
+					0
+				)
 				return {
 					...acc,
-					[curr.id]: {
-						...state,
-						position
-					}
+					...curr.reduce<StateMap>((acc, curr) => {
+						let state = data.states[curr.id]
+						if (!state) return acc
+						const size = getTextSize(state.name) + 80
+						const layer = curr.layer || 0
+
+						let position = cursors[layer]
+						if (!position) {
+							const previousLayer = cursors[layer - 1]
+							position = {
+								x: size + 40,
+								y:
+									maxSize +
+									(previousLayer ? previousLayer.y : 0)
+							}
+						} else {
+							position = { x: position.x + size, y: position.y }
+						}
+						cursors[layer] = position
+
+						return {
+							...acc,
+							[curr.id]: {
+								...state,
+								position
+							}
+						}
+					}, {})
 				}
 			}, {})
 	}

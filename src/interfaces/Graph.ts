@@ -4,7 +4,8 @@ export interface Vertex {
 	medianCrossing: number
 	isMarked: boolean
 	isTemp: boolean
-	name?: string
+	name: string
+	size: number
 }
 
 export interface VertexMap {
