@@ -314,28 +314,35 @@ And this results in the actual edge points of the transition arrow.
 | Week 1          | Prepare development plan                   |
 | Week 2          | Refactoring, prepare import, finish export |
 | Week 3          | Complete import                            |
-| Week 4          |                                            |
-| Week 5          |                                            |
-| Week 6          |                                            |
-| Week 7          |                                            |
-| Week 8          |                                            |
-| Week 9          |                                            |
-| Week 10         |                                            |
-| Week 11         |                                            |
-| Week 12         |                                            |
-| Week 13         |                                            |
+| Week 4          | Positioning alg 1                          |
+| Week 5          | Positioning alg 2                          |
+| Week 6          | Positioning alg 3                          |
+| Week 7          | User testing                               |
+| Week 8          | User testing                               |
+| Week 9          | Refactoring / bugfixing / documenting      |
+| Week 10         | Refactoring / bugfixing / documenting      |
+| Week 11         | Refactoring / bugfixing / documenting      |
+| Week 12         | Refactoring / bugfixing / documenting      |
+| Week 13         | Refactoring / bugfixing / documenting      |
 
 Result should be application which enables drawing simple finite state machines, enables naming states and transitions, manually positioning of elements and outputs finite machine declaration.
 
 ## Todo
 
--   [ ] Do separate graph and automata modes
--   [ ] Improve showing selected elemets
--   [x] Enter to comfirm and deselect
--   [ ] Relation to itself
--   [ ] Decide positioning algorithms (graphviz)
+-   ~~[ ] Do separate graph and automata modes~~
+-   [ ] Rework multiple transitions graphics
+-   [ ] Improve showing selected elements
+-   [ ] Transition text improvement - follow line
+-   [x] Enter to confirm and deselect
+-   [x] Relation to itself
+-   [x] Relation to itself improve graphics
+-   [x] Decide positioning algorithms (graphviz)
 -   [x] Text export
 -   [ ] Moving and zooming camera
+-   [x] Positioning alg 1
+-   [ ] Positioning alg 2
+-   [ ] Positioning alg 3
+-   [ ] Choose doc library
 
 ## About
 
