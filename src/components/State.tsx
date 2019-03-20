@@ -150,7 +150,7 @@ function State(props: Props) {
 	const hasError = hasStateError(states, data)
 	const textRef = React.createRef<SVGTextElement>()
 
-	React.useEffect(() => {
+	React.useLayoutEffect(() => {
 		const position: Position = {
 			x: cursor.x,
 			y: cursor.y
@@ -163,7 +163,7 @@ function State(props: Props) {
 		}
 	}, [isDragging, cursor, isMoving])
 
-	React.useEffect(() => {
+	React.useLayoutEffect(() => {
 		const rect = textRef.current!.getBoundingClientRect()
 		let size = rect.width > rect.height ? rect.width : rect.height
 		size = size / 2
