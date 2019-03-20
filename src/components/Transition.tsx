@@ -93,6 +93,8 @@ function Transition(props: Props) {
 	const startState = states[data.startState]
 	const endState = states[data.endState]
 
+	if (!startState) return null
+
 	let points: {
 		startPoint: Position
 		endPoint: Position

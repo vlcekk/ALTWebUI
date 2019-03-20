@@ -104,7 +104,8 @@ function removeSpanningEdges(graph: Graph): Graph {
 							layer: layer,
 							medianCrossing: 0,
 							size: 0,
-							name: 'tmp'
+							name: 'tmp',
+							position: 0
 						},
 						tempVertices[tempVertices.length - 1]
 					]
@@ -283,52 +284,66 @@ function orderVertices(graph: Graph): Graph {
 	return graph
 }
 function assignPosition(graph: Graph, data: Data): Data {
-	const cursors: Position[] = []
+	const middle = document.body.clientWidth / 2
+
+	const layers = graph.layers
+		.map(layer =>
+			layer
+				.map(id => graph.vertices[id])
+				.map(v => ({ ...v, size: getTextSize(v.name) }))
+		)
+		.map(layer => {
+			const left = layer.slice(0, Math.floor(layer.length / 2)).reverse()
+			const right = layer.slice(
+				Math.floor(layer.length / 2),
+				layer.length
+			)
+			let cursor = middle
+			for (const v of right) {
+				v.position = cursor
+				cursor += (v.isTemp ? 0 : v.size) + 40
+			}
+			const prevSize = right[0] || right[0].isTemp ? 0 : right[0].size
+			cursor = middle - prevSize - 80
+			for (const v of left) {
+				v.position = cursor
+				cursor -= (v.isTemp ? 0 : v.size) + 40
+			}
+
+			return [...left.reverse(), ...right]
+		})
+
+	let verticalPosition = 100
+	let maxLayerSize = 0
 	return {
 		...data,
-		states: graph.layers
-			.map(layer =>
-				layer
-					.map(id => graph.vertices[id])
-					.map(v => ({ ...v, size: getTextSize(v.name) + 80 }))
-			)
-			.reduce<StateMap>((acc, curr) => {
-				const maxSize = curr.reduce<number>(
+		states: layers
+			.map(layer => {
+				maxLayerSize = layer.reduce<number>(
 					(acc, curr) => (curr.size > acc ? curr.size : acc),
 					0
 				)
-				return {
-					...acc,
-					...curr.reduce<StateMap>((acc, curr) => {
-						let state = data.states[curr.id]
-						if (!state) return acc
-						const size = getTextSize(state.name) + 80
-						const layer = curr.layer || 0
 
-						let position = cursors[layer]
-						if (!position) {
-							const previousLayer = cursors[layer - 1]
-							position = {
-								x: size + 40,
-								y:
-									maxSize +
-									(previousLayer ? previousLayer.y : 0)
-							}
-						} else {
-							position = { x: position.x + size, y: position.y }
-						}
-						cursors[layer] = position
+				const states = layer.reduce<StateMap>((acc, curr) => {
+					const currState = data.states[curr.id]
+					if (!currState) return acc
 
-						return {
-							...acc,
-							[curr.id]: {
-								...state,
-								position
+					return {
+						...acc,
+						[currState.id]: {
+							...currState,
+							size: curr.size / 2,
+							position: {
+								x: curr.position,
+								y: verticalPosition + maxLayerSize / 2
 							}
 						}
-					}, {})
-				}
-			}, {})
+					}
+				}, {})
+				verticalPosition += maxLayerSize + 80
+				return states
+			})
+			.reduce<StateMap>((acc, curr) => ({ ...acc, ...curr }), {})
 	}
 }
 
@@ -339,6 +354,7 @@ export default function position(data: Data) {
 	graph = assignLayers(graph)
 	graph = orderVertices(graph)
 	const positionedData = assignPosition(graph, data)
+	console.log(positionedData)
 
 	return positionedData
 }
