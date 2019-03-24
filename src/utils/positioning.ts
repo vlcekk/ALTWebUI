@@ -1,7 +1,7 @@
 import Position from '../interfaces/Position'
 import State from '../interfaces/State'
 
-const angle = (start: Position, end: Position) =>
+export const angle = (start: Position, end: Position) =>
 	Math.atan2(start.y - end.y, start.x - end.x)
 
 export const middlePoint = (start: Position, end: Position): Position => ({

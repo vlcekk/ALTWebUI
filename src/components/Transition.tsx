@@ -16,7 +16,8 @@ import {
 	getEdgePoints,
 	getEdgePointsCursor,
 	curvePoint,
-	middlePoint
+	middlePoint,
+	angle
 } from '../utils/positioning'
 import { curve } from '../utils/svg'
 
@@ -60,10 +61,16 @@ const useStyles = makeStyles((theme: Theme) => ({
 			fill: theme.palette.primary.main
 		}
 	},
+	textBckg: {
+		stroke: theme.palette.grey[50],
+		strokeWidth: 2,
+		fontFamily: 'Roboto',
+		fontSize: 16
+	},
 	text: {
 		fill: theme.palette.text.primary,
 		fontFamily: 'Roboto',
-		fontSize: 20
+		fontSize: 16
 	}
 }))
 
@@ -111,7 +118,6 @@ function Transition(props: Props) {
 	)
 
 	let path: string
-	let textPosition: Position
 	if (data.startState === data.endState) {
 		const middle = middlePoint(startPoint, endPoint)
 		const left: Position = {
@@ -123,10 +129,6 @@ function Transition(props: Props) {
 			y: middle.y - (4 * startState.size) / 2
 		}
 		path = curve(startPoint, endPoint, left, right)
-		textPosition = {
-			x: middle.x - (1 * startState.size) / 2,
-			y: middle.y - (7 * startState.size) / 4
-		}
 	} else {
 		const curveMiddle = curvePoint(
 			startPoint,
@@ -134,7 +136,6 @@ function Transition(props: Props) {
 			hasReverseTransition ? 1 : 0
 		)
 		path = curve(startPoint, endPoint, curveMiddle, curveMiddle)
-		textPosition = curveMiddle
 	}
 
 	return (
@@ -157,18 +158,33 @@ function Transition(props: Props) {
 				<path d="M0,0 V6 L3,3 Z" />
 			</marker>
 			<path
+				id={'path_' + data.id}
 				className={classes.line}
 				d={path}
 				data-error={hasError}
 				data-selected={selected}
 				markerEnd={'url(#arrowHead_' + data.id + ')'}
 			/>
-			<text
-				className={classes.text}
-				x={textPosition.x + 12}
-				y={textPosition.y}
-			>
-				{data.name}
+
+			<text className={classes.textBckg}>
+				<textPath
+					xlinkHref={'#path_' + data.id}
+					startOffset="50%"
+					textAnchor="middle"
+					alignmentBaseline="middle"
+				>
+					{data.name}
+				</textPath>
+			</text>
+			<text className={classes.text}>
+				<textPath
+					xlinkHref={'#path_' + data.id}
+					startOffset="50%"
+					textAnchor="middle"
+					alignmentBaseline="middle"
+				>
+					{data.name}
+				</textPath>
 			</text>
 		</g>
 	)
