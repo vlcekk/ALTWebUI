@@ -154,4 +154,4 @@ function TextInput() {
 	)
 }
 
-export default TextInput
+export default React.memo(TextInput, () => true)

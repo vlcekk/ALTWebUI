@@ -65,4 +65,7 @@ function ElementButton(props: Props) {
 	)
 }
 
-export default ElementButton
+export default React.memo(
+	ElementButton,
+	(prev, next) => prev.selected === next.selected
+)
