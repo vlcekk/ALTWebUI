@@ -247,6 +247,4 @@ function Toolbar() {
 	)
 }
 
-const MemoToolbar = React.memo(Toolbar, () => true)
-
-export default MemoToolbar
+export default Toolbar

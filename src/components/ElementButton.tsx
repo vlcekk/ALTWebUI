@@ -67,5 +67,6 @@ function ElementButton(props: Props) {
 
 export default React.memo(
 	ElementButton,
-	(prev, next) => prev.selected === next.selected
+	(prev, next) =>
+		prev.selected === next.selected && prev.onAction === next.onAction
 )
