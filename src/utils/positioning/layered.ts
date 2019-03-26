@@ -3,7 +3,7 @@ import uuid from 'uuid'
 import Data, { StateMap } from '../../interfaces/Data'
 import Graph, { Edge, Vertex, VertexMap, Layer } from '../../interfaces/Graph'
 import Position from '../../interfaces/Position'
-import { toGraph } from '../graph'
+import { toGraph, createVertex } from '../graph'
 import { getTextSize } from '../textSize'
 
 const medianSort = (a: Vertex, b: Vertex) =>
@@ -97,16 +97,7 @@ function removeSpanningEdges(graph: Graph): Graph {
 					const layer = fromState.layer + i + 1
 					tempVertices = [
 						...tempVertices.slice(0, tempVertices.length - 1),
-						{
-							id,
-							isTemp: true,
-							isMarked: false,
-							layer: layer,
-							medianCrossing: 0,
-							size: 0,
-							name: 'tmp',
-							position: 0
-						},
+						createVertex({ id, layer, isTemp: true }),
 						tempVertices[tempVertices.length - 1]
 					]
 					graph.layers[layer] = [...graph.layers[layer], id]
@@ -300,13 +291,13 @@ function assignPosition(graph: Graph, data: Data): Data {
 			)
 			let cursor = middle
 			for (const v of right) {
-				v.position = cursor
+				v.index = cursor
 				cursor += (v.isTemp ? 0 : v.size) + 40
 			}
 			const prevSize = right[0] || right[0].isTemp ? 0 : right[0].size
 			cursor = middle - prevSize - 80
 			for (const v of left) {
-				v.position = cursor
+				v.index = cursor
 				cursor -= (v.isTemp ? 0 : v.size) + 40
 			}
 
@@ -334,7 +325,7 @@ function assignPosition(graph: Graph, data: Data): Data {
 							...currState,
 							size: curr.size / 2,
 							position: {
-								x: curr.position,
+								x: curr.index,
 								y: verticalPosition + maxLayerSize / 2
 							}
 						}
@@ -354,7 +345,6 @@ export default function position(data: Data) {
 	graph = assignLayers(graph)
 	graph = orderVertices(graph)
 	const positionedData = assignPosition(graph, data)
-	console.log(positionedData)
 
 	return positionedData
 }

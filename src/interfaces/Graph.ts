@@ -6,7 +6,9 @@ export interface Vertex {
 	isTemp: boolean
 	name: string
 	size: number
-	position: number
+	index: number
+	displacement: { x: number; y: number }
+	position: { x: number; y: number }
 }
 
 export interface VertexMap {
