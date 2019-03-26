@@ -1,8 +1,11 @@
 import { StateType } from '../interfaces/State'
 import { ActionsUnion, createAction } from '../utils/state'
 
+type Algorithm = 'force' | 'layer'
+
 export const Actions = {
 	setInput: (text: string) => createAction('setInput', text),
+	setAlgorithm: (value: Algorithm) => createAction('setAlgorithm', value),
 	resetInput: () => createAction('resetInput'),
 	setErrors: (errors: string[]) => createAction('setErrors', errors),
 	resetErrors: () => createAction('resetErrors'),
@@ -25,6 +28,7 @@ export interface State {
 	buildStateType?: StateType
 	buildTransition: boolean
 	showHint: boolean
+	algorithm: Algorithm
 }
 
 export const initialState: State = {
@@ -32,7 +36,8 @@ export const initialState: State = {
 	errors: [],
 	buildState: false,
 	buildTransition: false,
-	showHint: true
+	showHint: true,
+	algorithm: 'layer'
 }
 
 export function reducer(state: State, action: Actions): State {
@@ -41,6 +46,12 @@ export function reducer(state: State, action: Actions): State {
 			return {
 				...state,
 				input: action.payload
+			}
+		}
+		case 'setAlgorithm': {
+			return {
+				...state,
+				algorithm: action.payload
 			}
 		}
 		case 'resetInput': {

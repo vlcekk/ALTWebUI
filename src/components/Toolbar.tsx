@@ -9,6 +9,7 @@ import SaveIcon from '@material-ui/icons/Save'
 import LoadIcon from '@material-ui/icons/OpenInBrowser'
 import ResetIcon from '@material-ui/icons/Restore'
 import PositionIcon from '@material-ui/icons/GpsFixed'
+import AlgorithmIcon from '@material-ui/icons/Settings'
 
 import DataContext from '../hooks/DataContext'
 import ToolbarContext from '../hooks/ToolbarContext'
@@ -17,7 +18,8 @@ import { Actions as ToolbarActions } from '../state/toolbar'
 import { downloadData, Variant as ExportVariant } from '../utils/export'
 import { loadData } from '../utils/import'
 import { saveState, loadState, deleteState } from '../utils/persist'
-import position from '../utils/positioning/force'
+import positionForce from '../utils/positioning/force'
+import positionLayer from '../utils/positioning/layered'
 import ElementButton from './ElementButton'
 import MenuButton from './MenuButton'
 import StateButton from './StateButton'
@@ -60,7 +62,12 @@ const useStyles = makeStyles({
 })
 
 const { reset, set } = DataActions
-const { toggleBuildState, toggleBuildTransition, setErrors } = ToolbarActions
+const {
+	toggleBuildState,
+	toggleBuildTransition,
+	setErrors,
+	setAlgorithm
+} = ToolbarActions
 
 function Toolbar() {
 	const [dataState, dataDispatch] = React.useContext(DataContext)
@@ -106,7 +113,10 @@ function Toolbar() {
 				const dataString = reader.result as string
 				const result = loadData(dataString, filename[1])
 
-				if (result.data) dataDispatch(set(result.data))
+				let chosenPosition = positionLayer
+				if (state.algorithm === 'force') chosenPosition = positionForce
+
+				if (result.data) dataDispatch(set(chosenPosition(result.data)))
 				else if (result.errors) dispatch(setErrors(result.errors))
 			})
 			reader.readAsText(file, 'utf-8')
@@ -115,7 +125,13 @@ function Toolbar() {
 	}
 
 	function handlePosition() {
-		dataDispatch(set(position(dataState)))
+		let chosenPosition = positionLayer
+		if (state.algorithm === 'force') chosenPosition = positionForce
+		dataDispatch(set(chosenPosition(dataState)))
+	}
+
+	const handleChooseAlg = (variant: 'force' | 'layer') => () => {
+		dispatch(setAlgorithm(variant))
 	}
 
 	function handleSave() {
@@ -180,6 +196,23 @@ function Toolbar() {
 						label="Position"
 						selected={false}
 						onAction={handlePosition}
+					/>
+					<MenuButton
+						Icon={AlgorithmIcon}
+						label="Choose algorithm"
+						selected={false}
+						menuItems={[
+							{
+								label: 'Force-directed',
+								selected: state.algorithm === 'force',
+								onAction: handleChooseAlg('force')
+							},
+							{
+								label: 'Layered',
+								selected: state.algorithm === 'layer',
+								onAction: handleChooseAlg('layer')
+							}
+						]}
 					/>
 				</Paper>
 				<Paper className={classes.group}>

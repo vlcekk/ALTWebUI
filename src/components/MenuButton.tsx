@@ -14,6 +14,7 @@ const useStyles = makeStyles({
 
 interface IMenuItem {
 	label: string
+	selected?: boolean
 	onAction: () => void
 }
 
@@ -34,8 +35,18 @@ function MenuButton(props: Props) {
 		setAnchorEl(null)
 	}
 
+	const handleAction = (action: () => void) => () => {
+		action()
+		handleClose()
+	}
+
 	const mapMenuItem = (i: IMenuItem) => (
-		<MenuItem key={i.label} onClick={i.onAction} dense={true}>
+		<MenuItem
+			key={i.label}
+			onClick={handleAction(i.onAction)}
+			dense={true}
+			selected={i.selected}
+		>
 			{i.label}
 		</MenuItem>
 	)
