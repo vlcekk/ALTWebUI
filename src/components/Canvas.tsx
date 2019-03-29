@@ -3,6 +3,7 @@ import * as React from 'react'
 import { makeStyles } from '@material-ui/styles'
 
 import CanvasContext from '../hooks/CanvasContext'
+import CursorContext from '../hooks/CursorContext'
 import DataContext from '../hooks/DataContext'
 import ToolbarContext from '../hooks/ToolbarContext'
 import useKeyBindings from '../hooks/useKeyBindings'
@@ -21,6 +22,7 @@ const useStyles = makeStyles({
 const { useStateNameId, useTransitionNameId } = CanvasActions
 
 function Canvas() {
+	const { offset, scale } = React.useContext(CursorContext)
 	const [canvasState, canvasDispatch] = React.useContext(CanvasContext)
 	const [dataState] = React.useContext(DataContext)
 	const [toolbarState] = React.useContext(ToolbarContext)
@@ -88,47 +90,52 @@ function Canvas() {
 
 	return (
 		<svg id="canvas" className={classes.root}>
-			<defs>
-				<filter
-					id="shadow"
-					x="-20%"
-					y="-20%"
-					width="200%"
-					height="200%"
-				>
-					<feDropShadow
-						dx="0"
-						dy="1"
-						stdDeviation="1.2"
-						floodColor="rgba(0,0,0,0.37)"
+			<g
+				transform={`scale(${scale}), translate(${offset.x *
+					scale}, ${offset.y * scale})`}
+			>
+				<defs>
+					<filter
+						id="shadow"
+						x="-20%"
+						y="-20%"
+						width="200%"
+						height="200%"
+					>
+						<feDropShadow
+							dx="0"
+							dy="1"
+							stdDeviation="1.2"
+							floodColor="rgba(0,0,0,0.37)"
+						/>
+					</filter>
+				</defs>
+				{buildTransition && (
+					<Transition
+						data={{
+							...ghostTransition,
+							name: ghostTransitionName
+						}}
+						variant="ghost"
 					/>
-				</filter>
-			</defs>
-			{buildTransition && (
-				<Transition
-					data={{
-						...ghostTransition,
-						name: ghostTransitionName
-					}}
-					variant="ghost"
-				/>
-			)}
-			{Object.values(groupedTransitions).map(t => (
-				<Transition key={t.id} data={t} />
-			))}
-			{buildState && (
-				<State
-					data={{
-						...ghostState,
-						name: ghostStateName
-					}}
-					variant="ghost"
-					type={toolbarState.buildStateType}
-				/>
-			)}
-			{Object.values(states).map(s => (
-				<State key={s.id} data={s} />
-			))}
+				)}
+				{Object.values(groupedTransitions).map(t => (
+					<Transition key={t.id} data={t} />
+				))}
+				{buildState && (
+					<State
+						data={{
+							...ghostState,
+							name: ghostStateName
+						}}
+						variant="ghost"
+						type={toolbarState.buildStateType}
+					/>
+				)}
+				{Object.values(states).map(s => (
+					<State key={s.id} data={s} />
+				))}
+			</g>
 		</svg>
 	)
 }

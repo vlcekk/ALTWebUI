@@ -77,7 +77,7 @@ const useStyles = makeStyles((theme: Theme) => ({
 function Transition(props: Props) {
 	const classes = useStyles()
 	const [canvasState, canvasDispatch] = React.useContext(CanvasContext)
-	const cursor = React.useContext(CursorContext)
+	const { position: cursor } = React.useContext(CursorContext)
 	const [dataState] = React.useContext(DataContext)
 	const [, toolbarDispatch] = React.useContext(ToolbarContext)
 

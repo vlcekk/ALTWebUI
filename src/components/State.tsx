@@ -124,7 +124,7 @@ function State(props: Props) {
 	const { data, variant, type } = props
 
 	const [canvasState, canvasDispatch] = React.useContext(CanvasContext)
-	const cursor = React.useContext(CursorContext)
+	const { position: cursor, offset, scale } = React.useContext(CursorContext)
 	const [dataState, dataDispatch] = React.useContext(DataContext)
 	const [toolbarState, toolbarDispatch] = React.useContext(ToolbarContext)
 	const [isDragging, setDragging] = useDrag()
@@ -152,8 +152,8 @@ function State(props: Props) {
 
 	React.useLayoutEffect(() => {
 		const position: Position = {
-			x: cursor.x,
-			y: cursor.y
+			x: (1 / scale) * (cursor.x - offset.x),
+			y: (1 / scale) * (cursor.y - offset.y)
 		}
 		if (variant === 'ghost') {
 			canvasDispatch(updateGhostState({ position }))
