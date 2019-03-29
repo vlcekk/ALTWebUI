@@ -9,7 +9,8 @@ import ToolbarContext from '../hooks/ToolbarContext'
 import useKeyBindings from '../hooks/useKeyBindings'
 import { TransitionMap } from '../interfaces/Data'
 import { Actions as CanvasActions } from '../state/canvas'
-import State from './State'
+import GhostState from './Elements/GhostStateContainer'
+import State from './Elements/StateContainer'
 import Transition from './Transition'
 
 const useStyles = makeStyles({
@@ -122,18 +123,9 @@ function Canvas() {
 				{Object.values(groupedTransitions).map(t => (
 					<Transition key={t.id} data={t} />
 				))}
-				{buildState && (
-					<State
-						data={{
-							...ghostState,
-							name: ghostStateName
-						}}
-						variant="ghost"
-						type={toolbarState.buildStateType}
-					/>
-				)}
-				{Object.values(states).map(s => (
-					<State key={s.id} data={s} />
+				<GhostState />
+				{Object.keys(states).map(id => (
+					<State key={id} id={id} />
 				))}
 			</g>
 		</svg>

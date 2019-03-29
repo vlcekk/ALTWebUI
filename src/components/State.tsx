@@ -15,7 +15,8 @@ import { Actions as CanvasActions } from '../state/canvas'
 import { Actions as DataActions } from '../state/data'
 import { Actions as ToolbarActions } from '../state/toolbar'
 import { hasStateError } from '../utils/errors'
-import { line } from '../utils/svg'
+import FinalState from './Elements/FinalState'
+import InitialState from './Elements/InitialState'
 
 declare global {
 	namespace JSX {
@@ -33,6 +34,28 @@ const useStyles = makeStyles((theme: Theme) => ({
 		},
 		'&[data-ghost="true"]': {
 			opacity: 0.4
+		},
+		'& > #final': {
+			'& > circle': {
+				strokeWidth: 2,
+				stroke: theme.palette.grey[400],
+				fillOpacity: 0,
+				rx: 4,
+				ry: 4,
+				pointerEvents: 'none'
+			}
+		},
+		'& > #initial': {
+			'& > circle': {
+				fill: theme.palette.grey[400]
+			},
+			'& > path': {
+				strokeWidth: 2,
+				stroke: theme.palette.grey[400]
+			},
+			'& > marker': {
+				fill: theme.palette.grey[400]
+			}
 		}
 	},
 	state: {
@@ -60,16 +83,6 @@ const useStyles = makeStyles((theme: Theme) => ({
 		fontSize: 20,
 		pointerEvents: 'none'
 	},
-	initialCircle: {
-		fill: theme.palette.grey[400]
-	},
-	initialArrow: {
-		strokeWidth: 2,
-		stroke: theme.palette.grey[400]
-	},
-	initialArrowHead: {
-		fill: theme.palette.grey[400]
-	},
 	button: {
 		display: 'none',
 		'& > #shadow': {
@@ -90,14 +103,6 @@ const useStyles = makeStyles((theme: Theme) => ({
 		}
 	},
 	transitionIcon: {
-		pointerEvents: 'none'
-	},
-	final: {
-		strokeWidth: 1,
-		stroke: theme.palette.grey[400],
-		fillOpacity: 0,
-		rx: 4,
-		ry: 4,
 		pointerEvents: 'none'
 	}
 }))
@@ -237,53 +242,16 @@ function State(props: Props) {
 
 	let size = data.size > 18 ? data.size : 18
 	size += 4
-	const initialArrowPath = line(
-		{
-			x: data.position.x,
-			y: data.position.y - size - 50
-		},
-		{
-			x: data.position.x,
-			y: data.position.y - size
-		}
-	)
 
 	return (
 		<g className={classes.root} data-ghost={variant === 'ghost'}>
-			{isInitial && (
-				<React.Fragment>
-					<marker
-						id={'arrowHead_' + data.id}
-						orient="auto"
-						markerWidth="3"
-						markerHeight="6"
-						refX="3"
-						refY="3"
-						className={classes.initialArrowHead}
-					>
-						<path d="M0,0 V6 L3,3 Z" />
-					</marker>
-					<circle
-						className={classes.initialCircle}
-						r={8}
-						cx={data.position.x}
-						cy={data.position.y - size - 50}
-					/>
-					<path
-						className={classes.initialArrow}
-						d={initialArrowPath}
-						markerEnd={'url(#arrowHead_' + data.id + ')'}
-					/>
-				</React.Fragment>
-			)}
-			{isFinal && (
-				<circle
-					className={classes.final}
-					r={size + 4}
-					cx={data.position.x}
-					cy={data.position.y}
-				/>
-			)}
+			<InitialState
+				id={data.id}
+				show={isInitial}
+				position={data.position}
+				size={size}
+			/>
+			<FinalState show={isFinal} position={data.position} size={size} />
 			<circle
 				className={classes.state}
 				// filter={'url(#shadow)'}
