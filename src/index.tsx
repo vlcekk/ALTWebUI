@@ -1,11 +1,15 @@
 import * as React from 'react'
 import * as ReactDOM from 'react-dom'
-import { install } from '@material-ui/styles'
+import { Provider } from 'react-redux'
 
 import App from './components/App'
 import * as serviceWorker from './serviceWorker'
+import store from './store'
 
-install()
-
-ReactDOM.render(<App />, document.getElementById('root') as HTMLElement)
+ReactDOM.render(
+	<Provider store={store}>
+		<App />
+	</Provider>,
+	document.getElementById('root') as HTMLElement
+)
 serviceWorker.register()
