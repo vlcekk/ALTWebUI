@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { useDispatch, useMappedState } from 'redux-react-hook'
 
 import { makeStyles } from '@material-ui/styles'
 import Input from '@material-ui/core/Input'
@@ -11,9 +12,7 @@ import DataContext from '../hooks/DataContext'
 import ToolbarContext from '../hooks/ToolbarContext'
 import { ReactComponent as InitialIcon } from '../icons/state_initial.svg'
 import { ReactComponent as FinalIcon } from '../icons/state_final.svg'
-import { Actions as CanvasActions } from '../state/canvas'
-import { Actions as DataActions } from '../state/data'
-import { Actions as ToolbarActions } from '../state/toolbar'
+import { Actions, State as ReduxState } from '../reducers'
 import ElementButton from './ElementButton'
 
 const useStyles = makeStyles({
@@ -62,24 +61,42 @@ function TextInput() {
 	const [dataState, dataDispatch] = React.useContext(DataContext)
 	const [toolbarState, toolbarDispatch] = React.useContext(ToolbarContext)
 	const classes = useStyles()
+	const dispatch = useDispatch()
 
-	if (!canvasState.selectedState && !canvasState.selectedTransition) {
+	const mapState = React.useCallback(
+		(state: ReduxState) => ({
+			selectedState: state.canvas.selectedState,
+			selectedTransition: state.canvas.selectedTransition,
+			buildState: state.toolbar.buildState,
+			buildTransition: state.toolbar.buildTransition
+		}),
+		[]
+	)
+
+	const {
+		selectedState,
+		selectedTransition,
+		buildState,
+		buildTransition
+	} = useMappedState(mapState)
+
+	if (!selectedState && !selectedTransition) {
 		return null
 	}
 
 	function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
 		const value = e.currentTarget.value
 		e.stopPropagation()
-		toolbarDispatch(ToolbarActions.setInput(value))
-		if (canvasState.selectedState) {
-			dataDispatch(
-				DataActions.updateState(canvasState.selectedState, {
+		dispatch(Actions.setInput(value))
+		if (selectedState) {
+			dispatch(
+				Actions.updateState(selectedState, {
 					name: value
 				})
 			)
 		} else {
-			dataDispatch(
-				DataActions.updateTransition(canvasState.selectedTransition, {
+			dispatch(
+				Actions.updateTransition(selectedTransition, {
 					name: value
 				})
 			)
@@ -91,23 +108,21 @@ function TextInput() {
 	}
 
 	function handleInitialClick() {
-		dataDispatch(DataActions.toggleInitialState(canvasState.selectedState))
+		dispatch(Actions.toggleInitialState(selectedState))
 	}
 
 	function handleFinalClick() {
-		dataDispatch(DataActions.toggleFinalState(canvasState.selectedState))
+		dispatch(Actions.toggleFinalState(selectedState))
 	}
 
 	function handleRemoveClick() {
-		if (canvasState.selectedState) {
-			dataDispatch(DataActions.removeState(canvasState.selectedState))
+		if (selectedState) {
+			dispatch(Actions.removeState(selectedState))
 		} else {
-			dataDispatch(
-				DataActions.removeTransition(canvasState.selectedTransition)
-			)
+			dispatch(Actions.removeTransition(selectedTransition))
 		}
-		canvasDispatch(CanvasActions.deselect())
-		toolbarDispatch(ToolbarActions.reset())
+		dispatch(Actions.deselect())
+		dispatch(Actions.reset())
 	}
 
 	return (
@@ -123,21 +138,19 @@ function TextInput() {
 					autoFocus={true}
 				/>
 			</Paper>
-			{canvasState.selectedState && (
+			{selectedState && (
 				<Paper className={classes.actions}>
 					<ElementButton
 						label="Set as Initial state"
 						selected={dataState.initialStates.includes(
-							canvasState.selectedState
+							selectedState
 						)}
 						onAction={handleInitialClick}
 						Icon={InitialStateIcon}
 					/>
 					<ElementButton
 						label="Set as Final state"
-						selected={dataState.finalStates.includes(
-							canvasState.selectedState
-						)}
+						selected={dataState.finalStates.includes(selectedState)}
 						onAction={handleFinalClick}
 						Icon={FinalStateIcon}
 					/>
@@ -154,4 +167,4 @@ function TextInput() {
 	)
 }
 
-export default React.memo(TextInput, () => true)
+export default TextInput

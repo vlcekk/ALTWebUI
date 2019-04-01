@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { useDispatch, useMappedState } from 'redux-react-hook'
 
 import { makeStyles } from '@material-ui/styles'
 import Paper from '@material-ui/core/Paper'
@@ -11,10 +12,7 @@ import ResetIcon from '@material-ui/icons/Restore'
 import PositionIcon from '@material-ui/icons/GpsFixed'
 import AlgorithmIcon from '@material-ui/icons/Settings'
 
-import DataContext from '../hooks/DataContext'
-import ToolbarContext from '../hooks/ToolbarContext'
-import { Actions as DataActions } from '../state/data'
-import { Actions as ToolbarActions } from '../state/toolbar'
+import { Actions, State as ReduxState } from '../reducers'
 import { downloadData, Variant as ExportVariant } from '../utils/export'
 import { loadData } from '../utils/import'
 import { saveState, loadState, deleteState } from '../utils/persist'
@@ -61,32 +59,42 @@ const useStyles = makeStyles({
 	}
 })
 
-const { reset, set } = DataActions
-const {
-	toggleBuildState,
-	toggleBuildTransition,
-	setErrors,
-	setAlgorithm
-} = ToolbarActions
-
 function Toolbar() {
-	const [dataState, dataDispatch] = React.useContext(DataContext)
-	const [state, dispatch] = React.useContext(ToolbarContext)
 	const fileInput = React.createRef<HTMLInputElement>()
-	const classes = useStyles({})
+	const classes = useStyles()
+	const dispatch = useDispatch()
+
+	const mapState = React.useCallback(
+		(state: ReduxState) => ({
+			data: state.data,
+			algorithm: state.toolbar.algorithm,
+			buildState: state.toolbar.buildState,
+			buildStateType: state.toolbar.buildStateType,
+			buildTransition: state.toolbar.buildTransition
+		}),
+		[]
+	)
+
+	const {
+		data,
+		algorithm,
+		buildState,
+		buildStateType,
+		buildTransition
+	} = useMappedState(mapState)
 
 	const handleToggleBuildState = (
 		type: 'default' | 'initial' | 'final'
 	) => () => {
-		dispatch(toggleBuildState(type))
+		dispatch(Actions.toggleBuildState(type))
 	}
 
 	function handleToggleTrainsition() {
-		dispatch(toggleBuildTransition())
+		dispatch(Actions.toggleBuildTransition())
 	}
 
 	const handleExport = (variant: ExportVariant) => () => {
-		downloadData(dataState, variant)
+		downloadData(data, variant)
 	}
 
 	const handleImport = () => {
@@ -114,10 +122,12 @@ function Toolbar() {
 				const result = loadData(dataString, filename[1])
 
 				let chosenPosition = positionLayer
-				if (state.algorithm === 'force') chosenPosition = positionForce
+				if (algorithm === 'force') chosenPosition = positionForce
 
-				if (result.data) dataDispatch(set(chosenPosition(result.data)))
-				else if (result.errors) dispatch(setErrors(result.errors))
+				if (result.data)
+					dispatch(Actions.set(chosenPosition(result.data)))
+				else if (result.errors)
+					dispatch(Actions.setErrors(result.errors))
 			})
 			reader.readAsText(file, 'utf-8')
 		}
@@ -126,32 +136,32 @@ function Toolbar() {
 
 	function handlePosition() {
 		let chosenPosition = positionLayer
-		if (state.algorithm === 'force') chosenPosition = positionForce
-		dataDispatch(set(chosenPosition(dataState)))
+		if (algorithm === 'force') chosenPosition = positionForce
+		dispatch(Actions.set(chosenPosition(data)))
 	}
 
 	const handleChooseAlg = (variant: 'force' | 'layer') => () => {
-		dispatch(setAlgorithm(variant))
+		dispatch(Actions.setAlgorithm(variant))
 	}
 
 	function handleSave() {
-		saveState(dataState)
+		saveState(data)
 	}
 
 	function handleLoad() {
 		const data = loadState()
 		if (data) {
-			dataDispatch(set(data))
+			dispatch(Actions.set(data))
 		}
 	}
 
 	function handleReset() {
 		deleteState()
-		dataDispatch(reset())
+		dispatch(Actions.reset())
 	}
 
 	function handleToggleHint() {
-		dispatch({ type: 'toggleShowHint' })
+		dispatch(Actions.toggleShowHint())
 	}
 
 	return (
@@ -166,27 +176,19 @@ function Toolbar() {
 			<div className={classes.buttons}>
 				<Paper className={classes.group}>
 					<StateButton
-						selected={
-							state.buildState &&
-							state.buildStateType === 'default'
-						}
+						selected={buildState && buildStateType === 'default'}
 						onAction={handleToggleBuildState('default')}
 					/>
 					<InitialStateButton
-						selected={
-							state.buildState &&
-							state.buildStateType === 'initial'
-						}
+						selected={buildState && buildStateType === 'initial'}
 						onAction={handleToggleBuildState('initial')}
 					/>
 					<FinalStateButton
-						selected={
-							state.buildState && state.buildStateType === 'final'
-						}
+						selected={buildState && buildStateType === 'final'}
 						onAction={handleToggleBuildState('final')}
 					/>
 					<TransitionButton
-						selected={state.buildTransition}
+						selected={buildTransition}
 						onAction={handleToggleTrainsition}
 					/>
 				</Paper>
@@ -204,12 +206,12 @@ function Toolbar() {
 						menuItems={[
 							{
 								label: 'Force-directed',
-								selected: state.algorithm === 'force',
+								selected: algorithm === 'force',
 								onAction: handleChooseAlg('force')
 							},
 							{
 								label: 'Layered',
-								selected: state.algorithm === 'layer',
+								selected: algorithm === 'layer',
 								onAction: handleChooseAlg('layer')
 							}
 						]}

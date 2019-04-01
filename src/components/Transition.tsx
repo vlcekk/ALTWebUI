@@ -1,16 +1,12 @@
 import * as React from 'react'
+import { useDispatch, useMappedState } from 'redux-react-hook'
 
 import { Theme } from '@material-ui/core/styles'
 import { makeStyles } from '@material-ui/styles'
 
-import CanvasContext from '../hooks/CanvasContext'
-import CursorContext from '../hooks/CursorContext'
-import DataContext from '../hooks/DataContext'
-import ToolbarContext from '../hooks/ToolbarContext'
 import Position from '../interfaces/Position'
 import ITransition from '../interfaces/Transition'
-import { Actions as CanvasActions } from '../state/canvas'
-import { Actions as ToolbarActions } from '../state/toolbar'
+import { Actions, State as ReduxState } from '../reducers'
 import { hasTransitionError } from '../utils/errors'
 import {
 	getEdgePoints,
@@ -76,14 +72,24 @@ const useStyles = makeStyles((theme: Theme) => ({
 
 function Transition(props: Props) {
 	const classes = useStyles()
-	const [canvasState, canvasDispatch] = React.useContext(CanvasContext)
-	const { position: cursor } = React.useContext(CursorContext)
-	const [dataState] = React.useContext(DataContext)
-	const [, toolbarDispatch] = React.useContext(ToolbarContext)
+
+	const dispatch = useDispatch()
+
+	const mapState = React.useCallback(
+		(state: ReduxState) => ({
+			cursor: state.canvas.cursor,
+			selectedTransition: state.canvas.selectedTransition,
+			states: state.data.states,
+			transitions: state.data.transitions
+		}),
+		[]
+	)
+
+	const { cursor, selectedTransition, states, transitions } = useMappedState(
+		mapState
+	)
 
 	const { data, variant } = props
-	const { selectedTransition } = canvasState
-	const { states, transitions } = dataState
 	const selected = selectedTransition === data.id
 	const hasError = hasTransitionError(transitions, data)
 
@@ -93,8 +99,8 @@ function Transition(props: Props) {
 
 	function handleClick() {
 		if (variant === 'ghost') return
-		canvasDispatch(CanvasActions.selectTransition(data.id))
-		toolbarDispatch(ToolbarActions.setInput(data.name))
+		dispatch(Actions.selectTransition(data.id))
+		dispatch(Actions.setInput(data.name))
 	}
 
 	const startState = states[data.startState]
@@ -113,7 +119,7 @@ function Transition(props: Props) {
 	}
 	const { startPoint, endPoint } = points
 
-	const hasReverseTransition = Object.values(dataState.transitions).some(
+	const hasReverseTransition = Object.values(transitions).some(
 		t => t.startState === data.endState && t.endState === data.startState
 	)
 

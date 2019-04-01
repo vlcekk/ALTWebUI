@@ -16,7 +16,7 @@ export default function useCursor(): void {
 		[]
 	)
 
-	const { cursor, offset, scale } = useMappedState(mapState)
+	const { offset, scale } = useMappedState(mapState)
 
 	React.useEffect(() => {
 		function handleSetPosition(e: MouseEvent) {
