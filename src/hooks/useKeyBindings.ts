@@ -62,11 +62,10 @@ function useKeyBindings() {
 		}
 
 		function handleContextMenu(e: MouseEvent) {
-			console.log('k')
 			e.preventDefault()
 			e.stopPropagation()
 			dispatch(Actions.deselect())
-			dispatch(Actions.resetInput())
+			dispatch(Actions.reset())
 		}
 
 		document.addEventListener('keydown', handleKey)

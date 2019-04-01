@@ -7,9 +7,6 @@ import Paper from '@material-ui/core/Paper'
 import SvgIcon from '@material-ui/core/SvgIcon'
 import RemoveIcon from '@material-ui/icons/Delete'
 
-import CanvasContext from '../hooks/CanvasContext'
-import DataContext from '../hooks/DataContext'
-import ToolbarContext from '../hooks/ToolbarContext'
 import { ReactComponent as InitialIcon } from '../icons/state_initial.svg'
 import { ReactComponent as FinalIcon } from '../icons/state_final.svg'
 import { Actions, State as ReduxState } from '../reducers'
@@ -57,9 +54,6 @@ const FinalStateIcon = () => (
 )
 
 function TextInput() {
-	const [canvasState, canvasDispatch] = React.useContext(CanvasContext)
-	const [dataState, dataDispatch] = React.useContext(DataContext)
-	const [toolbarState, toolbarDispatch] = React.useContext(ToolbarContext)
 	const classes = useStyles()
 	const dispatch = useDispatch()
 
@@ -67,8 +61,9 @@ function TextInput() {
 		(state: ReduxState) => ({
 			selectedState: state.canvas.selectedState,
 			selectedTransition: state.canvas.selectedTransition,
-			buildState: state.toolbar.buildState,
-			buildTransition: state.toolbar.buildTransition
+			input: state.toolbar.input,
+			initialStates: state.data.initialStates,
+			finalStates: state.data.finalStates
 		}),
 		[]
 	)
@@ -76,8 +71,9 @@ function TextInput() {
 	const {
 		selectedState,
 		selectedTransition,
-		buildState,
-		buildTransition
+		input,
+		initialStates,
+		finalStates
 	} = useMappedState(mapState)
 
 	if (!selectedState && !selectedTransition) {
@@ -132,7 +128,7 @@ function TextInput() {
 					className={classes.input}
 					type="text"
 					onChange={handleChange}
-					value={toolbarState.input}
+					value={input}
 					onMouseDown={handleClick}
 					disableUnderline={true}
 					autoFocus={true}
@@ -142,15 +138,13 @@ function TextInput() {
 				<Paper className={classes.actions}>
 					<ElementButton
 						label="Set as Initial state"
-						selected={dataState.initialStates.includes(
-							selectedState
-						)}
+						selected={initialStates.includes(selectedState)}
 						onAction={handleInitialClick}
 						Icon={InitialStateIcon}
 					/>
 					<ElementButton
 						label="Set as Final state"
-						selected={dataState.finalStates.includes(selectedState)}
+						selected={finalStates.includes(selectedState)}
 						onAction={handleFinalClick}
 						Icon={FinalStateIcon}
 					/>

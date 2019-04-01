@@ -9,13 +9,13 @@ import State from './State'
 
 function GhostStateContainer() {
 	const dispatch = useDispatch()
-	const textRef = useTextSize(Actions.updateGhostState)
 
 	const mapState = React.useCallback(
 		(state: ReduxState) => ({
 			cursor: state.canvas.cursor,
 			scale: state.canvas.scale,
 			offset: state.canvas.offset,
+			stateNameId: state.canvas.stateNameId,
 			show: state.toolbar.buildState,
 			data: state.canvas.ghostState,
 			type: state.toolbar.buildStateType || 'default'
@@ -23,7 +23,16 @@ function GhostStateContainer() {
 		[]
 	)
 
-	const { cursor, scale, offset, show, data, type } = useMappedState(mapState)
+	const {
+		cursor,
+		scale,
+		offset,
+		stateNameId,
+		show,
+		data,
+		type
+	} = useMappedState(mapState)
+	const textRef = useTextSize(data.name, Actions.updateGhostState)
 	React.useLayoutEffect(() => {
 		if (!show) return
 
@@ -38,7 +47,7 @@ function GhostStateContainer() {
 		dispatch(
 			Actions.addState(
 				{
-					name: data.name,
+					name: data.name + stateNameId,
 					position: data.position,
 					size: data.size
 				},
@@ -51,11 +60,15 @@ function GhostStateContainer() {
 	}
 
 	if (!show) return null
+	console.log(show)
 
 	return (
 		<State
 			ref={textRef}
-			data={data}
+			data={{
+				...data,
+				name: data.name + stateNameId
+			}}
 			isInitial={type === 'initial'}
 			isFinal={type === 'final'}
 			onMouseUp={handleMouseUp}

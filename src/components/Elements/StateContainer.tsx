@@ -1,46 +1,25 @@
 import * as React from 'react'
 import { useDispatch, useMappedState } from 'redux-react-hook'
 
-import CursorContext from '../../hooks/CursorContext'
 import useDrag from '../../hooks/useDrag'
 import useTextSize from '../../hooks/useTextSize'
 import Position from '../../interfaces/Position'
-import IState, { StateType } from '../../interfaces/State'
-import { Actions as CanvasActions } from '../../state/canvas'
-import { Actions as DataActions } from '../../state/data'
-import { Actions as ToolbarActions } from '../../state/toolbar'
+import IState from '../../interfaces/State'
 import { hasStateError } from '../../utils/errors'
 
 import { Actions, State as ReduxState } from '../../reducers'
 import State from './State'
-import ITransition from '../../interfaces/Transition'
 
 interface Props {
 	id: string
 }
-interface StateProps {
-	data: IState
-	isSelected: boolean
-	isInitial: boolean
-	isFinal: boolean
-	hasTransitionSelected: boolean
-	hasError: boolean
-	buildTransition: boolean
-	selectedTransition: string
-	ghostTransition: ITransition
-	transitionNameId: number
-}
 
 function StateContainer(props: Props) {
 	const { id } = props
-	const { position: cursor, offset, scale } = React.useContext(CursorContext)
 	const [isDragging, setDragging] = useDrag()
-	const [isMoving, setMoving] = React.useState(false)
 	const dispatch = useDispatch()
-	const handleUpdate = (state: Partial<IState>) => {
+	const handleUpdate = (state: Partial<IState>) =>
 		Actions.updateState(id, state)
-	}
-	// const textRef = useTextSize(handleUpdate)
 
 	const mapState = React.useCallback(
 		(state: ReduxState) => {
@@ -66,7 +45,10 @@ function StateContainer(props: Props) {
 				buildTransition: state.toolbar.buildTransition,
 				selectedTransition: state.canvas.selectedTransition,
 				ghostTransition: state.canvas.ghostTransition,
-				transitionNameId: state.canvas.transitionNameId
+				transitionNameId: state.canvas.transitionNameId,
+				cursor: state.canvas.cursor,
+				offset: state.canvas.offset,
+				scale: state.canvas.scale
 			}
 		},
 		[props.id]
@@ -82,21 +64,25 @@ function StateContainer(props: Props) {
 		buildTransition,
 		selectedTransition,
 		ghostTransition,
-		transitionNameId
+		transitionNameId,
+		cursor,
+		offset,
+		scale
 	} = useMappedState(mapState)
 
+	const textRef = useTextSize(data.name, handleUpdate)
 	React.useLayoutEffect(() => {
+		if (!isDragging) return
+
 		const position: Position = {
 			x: (1 / scale) * (cursor.x - offset.x),
 			y: (1 / scale) * (cursor.y - offset.y)
 		}
-		if (isDragging && isMoving) {
-			dispatch(Actions.updateState(id, { position }))
-		}
-	}, [isDragging, cursor, isMoving])
+		dispatch(Actions.updateState(id, { position }))
+	}, [isDragging, cursor])
 
 	function handleClick() {
-		if (buildTransition) return
+		if (buildTransition || isDragging) return
 		dispatch(Actions.selectState(id))
 		dispatch(Actions.setInput(data.name))
 	}
@@ -105,13 +91,6 @@ function StateContainer(props: Props) {
 		e.preventDefault()
 		if (selectedTransition || buildTransition) return
 		setDragging(true)
-	}
-
-	function handleMouseMove(e: React.MouseEvent<SVGCircleElement>) {
-		e.preventDefault()
-		if (isDragging) {
-			setMoving(true)
-		}
 	}
 
 	function handleMouseUp(e: React.MouseEvent<SVGCircleElement>) {
@@ -134,7 +113,6 @@ function StateContainer(props: Props) {
 			}
 		} else {
 			setDragging(false)
-			setMoving(false)
 		}
 	}
 
@@ -146,7 +124,7 @@ function StateContainer(props: Props) {
 
 	return (
 		<State
-			// ref={textRef}
+			ref={textRef}
 			data={data}
 			isInitial={isInitial}
 			isFinal={isFinal}
@@ -155,7 +133,6 @@ function StateContainer(props: Props) {
 			hasTransitionSelected={hasTransitionSelected}
 			onClick={handleClick}
 			onMouseDown={handleMouseDown}
-			onMouseMove={handleMouseMove}
 			onMouseUp={handleMouseUp}
 		/>
 	)
