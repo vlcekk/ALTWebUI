@@ -1,15 +1,15 @@
 import * as React from 'react'
 import * as ReactDOM from 'react-dom'
-import { Provider } from 'react-redux'
+import { StoreContext } from 'redux-react-hook'
 
 import App from './components/App'
 import * as serviceWorker from './serviceWorker'
 import store from './store'
 
 ReactDOM.render(
-	<Provider store={store}>
+	<StoreContext.Provider value={store}>
 		<App />
-	</Provider>,
+	</StoreContext.Provider>,
 	document.getElementById('root') as HTMLElement
 )
 serviceWorker.register()

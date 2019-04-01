@@ -6,23 +6,18 @@ export default function useDrag(): [
 ] {
 	const [selected, setSelected] = useState(false)
 
-	useEffect(
-		() => {
-			if (selected) {
-				const handleDeselect = () => {
-					setSelected(false)
-				}
+	useEffect(() => {
+		if (!selected) return
 
-				document.addEventListener('mouseup', handleDeselect)
-				return () => {
-					document.removeEventListener('mouseup', handleDeselect)
-				}
-			}
+		const handleDeselect = () => {
+			setSelected(false)
+		}
 
-			return
-		},
-		[selected]
-	)
+		document.addEventListener('mouseup', handleDeselect)
+		return () => {
+			document.removeEventListener('mouseup', handleDeselect)
+		}
+	}, [selected])
 
 	return [selected, setSelected]
 }

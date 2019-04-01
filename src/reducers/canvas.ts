@@ -35,7 +35,7 @@ export interface State {
 export const initialState: State = {
 	cursor: { x: 0, y: 0 },
 	offset: { x: 0, y: 0 },
-	scale: 0,
+	scale: 1,
 	ghostState: {
 		id: 'state',
 		name: 'State',

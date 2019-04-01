@@ -103,7 +103,7 @@ const useStyles = makeStyles((theme: Theme) => ({
 	}
 }))
 
-function State(props: Props) {
+function State(props: Props, textRef: React.Ref<SVGTextElement>) {
 	const {
 		data,
 		hasError,
@@ -118,8 +118,6 @@ function State(props: Props) {
 		onMouseUp
 	} = props
 	const classes = useStyles()
-
-	const textRef = React.createRef<SVGTextElement>()
 
 	const id = 'state_' + data.id
 	let size = data.size > 18 ? data.size : 18
@@ -191,4 +189,19 @@ function State(props: Props) {
 	)
 }
 
-export default State
+export default React.memo(React.forwardRef(State), (prevProps, nextProps) => {
+	if (prevProps.data.name !== nextProps.data.name) {
+		return false
+	}
+	if (prevProps.data.position.x !== nextProps.data.position.x) return false
+	if (prevProps.data.position.y !== nextProps.data.position.y) return false
+	if (prevProps.data.size !== nextProps.data.size) return false
+	if (prevProps.isInitial !== nextProps.isInitial) return false
+	if (prevProps.isFinal !== nextProps.isFinal) return false
+	if (prevProps.isSelected !== nextProps.isSelected) return false
+	if (prevProps.isGhost !== nextProps.isGhost) return false
+	if (prevProps.hasError !== nextProps.hasError) return false
+	if (prevProps.hasTransitionSelected !== nextProps.hasTransitionSelected)
+		return false
+	return true
+})

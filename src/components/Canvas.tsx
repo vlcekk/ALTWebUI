@@ -1,14 +1,12 @@
 import * as React from 'react'
+import { useDispatch, useMappedState } from 'redux-react-hook'
 
 import { makeStyles } from '@material-ui/styles'
 
-import CanvasContext from '../hooks/CanvasContext'
-import CursorContext from '../hooks/CursorContext'
-import DataContext from '../hooks/DataContext'
-import ToolbarContext from '../hooks/ToolbarContext'
+import useCursor from '../hooks/useCursor'
 import useKeyBindings from '../hooks/useKeyBindings'
 import { TransitionMap } from '../interfaces/Data'
-import { Actions as CanvasActions } from '../state/canvas'
+import { Actions, State as ReduxState } from '../reducers'
 import GhostState from './Elements/GhostStateContainer'
 import State from './Elements/StateContainer'
 import Transition from './Transition'
@@ -20,42 +18,57 @@ const useStyles = makeStyles({
 	}
 })
 
-const { useStateNameId, useTransitionNameId } = CanvasActions
-
 function Canvas() {
-	const { offset, scale } = React.useContext(CursorContext)
-	const [canvasState, canvasDispatch] = React.useContext(CanvasContext)
-	const [dataState] = React.useContext(DataContext)
-	const [toolbarState] = React.useContext(ToolbarContext)
-	const classes = useStyles({})
+	const dispatch = useDispatch()
+	const classes = useStyles()
+	useCursor()
 	useKeyBindings()
 
+	const mapState = React.useCallback(
+		(state: ReduxState) => ({
+			offset: state.canvas.offset,
+			scale: state.canvas.scale,
+			ghostState: state.canvas.ghostState,
+			ghostTransition: state.canvas.ghostTransition,
+			stateNameId: state.canvas.stateNameId,
+			transitionNameId: state.canvas.transitionNameId,
+			states: state.data.states,
+			transitions: state.data.transitions,
+			buildState: state.toolbar.buildState,
+			buildTransition: state.toolbar.buildTransition
+		}),
+		[]
+	)
+
 	const {
+		offset,
+		scale,
 		ghostState,
 		ghostTransition,
 		stateNameId,
-		transitionNameId
-	} = canvasState
-	const { states, transitions } = dataState
-	const { buildState, buildTransition } = toolbarState
+		transitionNameId,
+		states,
+		transitions,
+		buildTransition
+	} = useMappedState(mapState)
 
 	const ghostStateName = ghostState.name + stateNameId
 	const ghostTransitionName = ghostTransition.name + transitionNameId
 
 	if (
-		Object.values(dataState.states)
+		Object.values(states)
 			.map(s => s.name)
 			.includes(ghostStateName)
 	) {
-		canvasDispatch(useStateNameId())
+		dispatch(Actions.useStateNameId())
 	}
 
 	if (
-		Object.values(dataState.transitions)
+		Object.values(transitions)
 			.map(s => s.name)
 			.includes(ghostTransitionName)
 	) {
-		canvasDispatch(useTransitionNameId())
+		dispatch(Actions.useTransitionNameId())
 	}
 
 	const groupedTransitions = Object.values(transitions).reduce<TransitionMap>(

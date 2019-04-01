@@ -1,10 +1,9 @@
 import * as React from 'react'
-import { connect, MapStateToProps, MapDispatchToProps } from 'react-redux'
-import { bindActionCreators } from 'redux'
+import { useDispatch, useMappedState } from 'redux-react-hook'
 
-import CanvasContext from '../../hooks/CanvasContext'
 import CursorContext from '../../hooks/CursorContext'
 import useDrag from '../../hooks/useDrag'
+import useTextSize from '../../hooks/useTextSize'
 import Position from '../../interfaces/Position'
 import IState, { StateType } from '../../interfaces/State'
 import { Actions as CanvasActions } from '../../state/canvas'
@@ -12,24 +11,15 @@ import { Actions as DataActions } from '../../state/data'
 import { Actions as ToolbarActions } from '../../state/toolbar'
 import { hasStateError } from '../../utils/errors'
 
-import { State as ReduxState } from '../../reducers'
+import { Actions, State as ReduxState } from '../../reducers'
 import State from './State'
 import ITransition from '../../interfaces/Transition'
 
-const {
-	selectState,
-	useTransitionNameId,
-	updateGhostTransition
-} = CanvasActions
-const { addState, updateState, addTransition } = DataActions
-const { setBuildState, setBuildTransition, setInput } = ToolbarActions
-
 interface Props {
 	id: string
-	type?: StateType
 }
 interface StateProps {
-	data?: IState
+	data: IState
 	isSelected: boolean
 	isInitial: boolean
 	isFinal: boolean
@@ -40,26 +30,60 @@ interface StateProps {
 	ghostTransition: ITransition
 	transitionNameId: number
 }
-interface DispatchProps {
-	selectState: typeof selectState
-	useTransitionNameId: typeof useTransitionNameId
-	updateGhostTransition: typeof updateGhostTransition
-	addState: typeof addState
-	updateState: typeof updateState
-	addTransition: typeof addTransition
-	setBuildState: typeof setBuildState
-	setBuildTransition: typeof setBuildTransition
-	setInput: typeof setInput
-}
 
-function StateContainer(props: Props & StateProps & DispatchProps) {
+function StateContainer(props: Props) {
+	const { id } = props
 	const { position: cursor, offset, scale } = React.useContext(CursorContext)
 	const [isDragging, setDragging] = useDrag()
 	const [isMoving, setMoving] = React.useState(false)
+	const dispatch = useDispatch()
+	const handleUpdate = (state: Partial<IState>) => {
+		Actions.updateState(id, state)
+	}
+	// const textRef = useTextSize(handleUpdate)
 
-	if (!props.data) return null
+	const mapState = React.useCallback(
+		(state: ReduxState) => {
+			const id = props.id
+			let hasTransitionSelected = false
 
-	const textRef = React.createRef<SVGTextElement>()
+			if (!!state.canvas.selectedTransition) {
+				const t =
+					state.data.transitions[state.canvas.selectedTransition]
+				hasTransitionSelected = t.startState === id || t.endState === id
+			}
+
+			return {
+				data: state.data.states[id],
+				isSelected: id === state.canvas.selectedState,
+				isInitial: state.data.initialStates.includes(id),
+				isFinal: state.data.finalStates.includes(id),
+				hasTransitionSelected,
+				hasError: hasStateError(
+					state.data.states,
+					state.data.states[id]
+				),
+				buildTransition: state.toolbar.buildTransition,
+				selectedTransition: state.canvas.selectedTransition,
+				ghostTransition: state.canvas.ghostTransition,
+				transitionNameId: state.canvas.transitionNameId
+			}
+		},
+		[props.id]
+	)
+
+	const {
+		data,
+		isSelected,
+		isInitial,
+		isFinal,
+		hasTransitionSelected,
+		hasError,
+		buildTransition,
+		selectedTransition,
+		ghostTransition,
+		transitionNameId
+	} = useMappedState(mapState)
 
 	React.useLayoutEffect(() => {
 		const position: Position = {
@@ -67,31 +91,19 @@ function StateContainer(props: Props & StateProps & DispatchProps) {
 			y: (1 / scale) * (cursor.y - offset.y)
 		}
 		if (isDragging && isMoving) {
-			if (!props.data) return
-			props.updateState(props.data.id, { ...props.data, position })
+			dispatch(Actions.updateState(id, { position }))
 		}
 	}, [isDragging, cursor, isMoving])
 
-	React.useLayoutEffect(() => {
-		if (textRef.current) {
-			const rect = textRef.current.getBoundingClientRect()
-			let size = rect.width > rect.height ? rect.width : rect.height
-			size = size / 2
-			if (!props.data) return
-			props.updateState(props.data.id, { ...props.data, size })
-		}
-	}, [props.data.name, textRef.current])
-
 	function handleClick() {
-		if (props.buildTransition) return
-		if (!props.data) return
-		props.selectState(props.data.id)
-		props.setInput(props.data.name)
+		if (buildTransition) return
+		dispatch(Actions.selectState(id))
+		dispatch(Actions.setInput(data.name))
 	}
 
 	function handleMouseDown(e: React.MouseEvent<SVGCircleElement>) {
 		e.preventDefault()
-		if (props.selectedTransition || props.buildTransition) return
+		if (selectedTransition || buildTransition) return
 		setDragging(true)
 	}
 
@@ -103,21 +115,22 @@ function StateContainer(props: Props & StateProps & DispatchProps) {
 	}
 
 	function handleMouseUp(e: React.MouseEvent<SVGCircleElement>) {
-		if (props.selectedTransition) return
-		if (!props.data) return
-		if (props.buildTransition) {
-			if (props.ghostTransition.startState) {
-				props.addTransition({
-					...props.ghostTransition,
-					name: props.ghostTransition.name + props.transitionNameId,
-					endState: props.data.id
-				})
+		if (selectedTransition) return
+		if (buildTransition) {
+			if (ghostTransition.startState) {
+				dispatch(
+					Actions.addTransition({
+						...ghostTransition,
+						name: ghostTransition.name + transitionNameId,
+						endState: id
+					})
+				)
 
-				props.useTransitionNameId()
-				props.updateGhostTransition({ startState: '' })
-				props.setBuildTransition(false)
+				dispatch(Actions.useTransitionNameId())
+				dispatch(Actions.updateGhostTransition({ startState: '' }))
+				dispatch(Actions.setBuildTransition(false))
 			} else {
-				props.updateGhostTransition({ startState: props.data.id })
+				dispatch(Actions.updateGhostTransition({ startState: id }))
 			}
 		} else {
 			setDragging(false)
@@ -127,19 +140,19 @@ function StateContainer(props: Props & StateProps & DispatchProps) {
 
 	function handleIconMouseDown(e: React.MouseEvent<SVGCircleElement>) {
 		e.preventDefault()
-		if (!props.data) return
-		props.updateGhostTransition({ startState: props.data.id })
-		props.setBuildTransition(true)
+		dispatch(Actions.updateGhostTransition({ startState: id }))
+		dispatch(Actions.setBuildTransition(true))
 	}
 
 	return (
 		<State
-			data={props.data}
-			isInitial={props.isInitial}
-			isFinal={props.isFinal}
-			isSelected={props.isSelected}
-			hasError={props.hasError}
-			hasTransitionSelected={props.hasTransitionSelected}
+			// ref={textRef}
+			data={data}
+			isInitial={isInitial}
+			isFinal={isFinal}
+			isSelected={isSelected}
+			hasError={hasError}
+			hasTransitionSelected={hasTransitionSelected}
 			onClick={handleClick}
 			onMouseDown={handleMouseDown}
 			onMouseMove={handleMouseMove}
@@ -148,49 +161,4 @@ function StateContainer(props: Props & StateProps & DispatchProps) {
 	)
 }
 
-const mapStateToProps: MapStateToProps<StateProps, Props, ReduxState> = (
-	state,
-	ownProps
-) => {
-	const id = ownProps.id
-	let hasTransitionSelected = false
-
-	if (!!state.canvas.selectedTransition) {
-		const t = state.data.transitions[state.canvas.selectedTransition]
-		hasTransitionSelected = t.startState === id || t.endState === id
-	}
-
-	return {
-		data: state.data.states[id],
-		isSelected: id === state.canvas.selectedState,
-		isInitial: state.data.initialStates.includes(id),
-		isFinal: state.data.finalStates.includes(id),
-		hasTransitionSelected,
-		hasError: hasStateError(state.data.states, state.data.states[id]),
-		buildTransition: state.toolbar.buildTransition,
-		selectedTransition: state.canvas.selectedTransition,
-		ghostTransition: state.canvas.ghostTransition,
-		transitionNameId: state.canvas.transitionNameId
-	}
-}
-
-const mapDispatchToProps: MapDispatchToProps<DispatchProps, Props> = dispatch =>
-	bindActionCreators(
-		{
-			selectState,
-			useTransitionNameId,
-			updateGhostTransition,
-			addState,
-			updateState,
-			addTransition,
-			setBuildState,
-			setBuildTransition,
-			setInput
-		},
-		dispatch
-	)
-
-export default connect(
-	mapStateToProps,
-	mapDispatchToProps
-)(StateContainer)
+export default StateContainer

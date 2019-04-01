@@ -1,26 +1,28 @@
 import * as React from 'react'
+import { useDispatch, useMappedState } from 'redux-react-hook'
 
-import CanvasContext from '../hooks/CanvasContext'
-import DataContext from '../hooks/DataContext'
-import ToolbarContext from '../hooks/ToolbarContext'
-import { Actions as DataActions } from '../state/data'
-import { Actions as ToolbarActions } from '../state/toolbar'
-
-const { removeState, removeTransition } = DataActions
-const {
-	reset: resetToolbar,
-	toggleBuildState,
-	toggleBuildTransition,
-	toggleShowHint
-} = ToolbarActions
+import { Actions, State } from '../reducers'
 
 function useKeyBindings() {
-	const [canvasState, canvasDispatch] = React.useContext(CanvasContext)
-	const [, dataDispatch] = React.useContext(DataContext)
-	const [toolbarState, toolbarDispatch] = React.useContext(ToolbarContext)
+	const dispatch = useDispatch()
 
-	const { selectedState, selectedTransition } = canvasState
-	const { buildState, buildTransition } = toolbarState
+	const mapState = React.useCallback(
+		(state: State) => ({
+			selectedState: state.canvas.selectedState,
+			selectedTransition: state.canvas.selectedTransition,
+			buildState: state.toolbar.buildState,
+			buildTransition: state.toolbar.buildTransition
+		}),
+		[]
+	)
+
+	const {
+		selectedState,
+		selectedTransition,
+		buildState,
+		buildTransition
+	} = useMappedState(mapState)
+
 	const ongoingAction =
 		selectedState || selectedTransition || buildState || buildTransition
 
@@ -28,41 +30,43 @@ function useKeyBindings() {
 		function handleKey(e: KeyboardEvent) {
 			if (e.key === 'Delete') {
 				if (selectedState) {
-					canvasDispatch({ type: 'deselect' })
-					dataDispatch(removeState(selectedState))
+					dispatch(Actions.deselect())
+					dispatch(Actions.removeState(selectedState))
 				} else if (selectedTransition) {
-					canvasDispatch({ type: 'deselect' })
-					dataDispatch(removeTransition(selectedTransition))
+					dispatch(Actions.deselect())
+					dispatch(Actions.removeTransition(selectedTransition))
 				}
 			} else if (e.key === 'Escape' || e.key === 'Enter') {
-				canvasDispatch({ type: 'deselect' })
-				toolbarDispatch(resetToolbar())
+				dispatch(Actions.deselect())
+				dispatch(Actions.reset())
 			} else if (e.key === 's') {
 				if (ongoingAction) return
 				e.preventDefault()
-				toolbarDispatch(toggleBuildState())
+				dispatch(Actions.toggleBuildState())
 			} else if (e.key === 't') {
 				if (ongoingAction) return
 				e.preventDefault()
-				toolbarDispatch(toggleBuildTransition())
+				dispatch(Actions.toggleBuildTransition())
 			} else if (e.key === 'i') {
 				if (ongoingAction) return
 				e.preventDefault()
-				toolbarDispatch(toggleBuildState('initial'))
+				dispatch(Actions.toggleBuildState('initial'))
 			} else if (e.key === 'f') {
 				if (ongoingAction) return
 				e.preventDefault()
-				toolbarDispatch(toggleBuildState('final'))
+				dispatch(Actions.toggleBuildState('final'))
 			} else if (e.key === 'h') {
 				e.preventDefault()
-				toolbarDispatch(toggleShowHint())
+				dispatch(Actions.toggleShowHint())
 			}
 		}
 
 		function handleContextMenu(e: MouseEvent) {
+			console.log('k')
 			e.preventDefault()
-			canvasDispatch({ type: 'deselect' })
-			toolbarDispatch(resetToolbar())
+			e.stopPropagation()
+			dispatch(Actions.deselect())
+			dispatch(Actions.resetInput())
 		}
 
 		document.addEventListener('keydown', handleKey)
