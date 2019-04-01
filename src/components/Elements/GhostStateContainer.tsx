@@ -60,7 +60,6 @@ function GhostStateContainer() {
 	}
 
 	if (!show) return null
-	console.log(show)
 
 	return (
 		<State

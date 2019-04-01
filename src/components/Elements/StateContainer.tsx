@@ -81,47 +81,56 @@ function StateContainer(props: Props) {
 		dispatch(Actions.updateState(id, { position }))
 	}, [isDragging, cursor])
 
-	function handleClick() {
+	const handleClick = React.useCallback(() => {
 		if (buildTransition || isDragging) return
 		dispatch(Actions.selectState(id))
 		dispatch(Actions.setInput(data.name))
-	}
+	}, [data.name])
 
-	function handleMouseDown(e: React.MouseEvent<SVGCircleElement>) {
-		e.preventDefault()
-		if (selectedTransition || buildTransition) return
-		setDragging(true)
-	}
+	const handleMouseDown = React.useCallback(
+		(e: React.MouseEvent<SVGCircleElement>) => {
+			console.log('k')
+			e.preventDefault()
+			if (selectedTransition || buildTransition) return
+			setDragging(true)
+		},
+		[selectedTransition, buildTransition]
+	)
 
-	function handleMouseUp(e: React.MouseEvent<SVGCircleElement>) {
-		if (selectedTransition) return
-		if (buildTransition) {
-			if (ghostTransition.startState) {
-				dispatch(
-					Actions.addTransition({
-						...ghostTransition,
-						name: ghostTransition.name + transitionNameId,
-						endState: id
-					})
-				)
+	const handleMouseUp = React.useCallback(
+		(e: React.MouseEvent<SVGCircleElement>) => {
+			if (selectedTransition) return
+			if (buildTransition) {
+				if (ghostTransition.startState) {
+					dispatch(
+						Actions.addTransition({
+							...ghostTransition,
+							name: ghostTransition.name + transitionNameId,
+							endState: id
+						})
+					)
 
-				dispatch(Actions.useTransitionNameId())
-				dispatch(Actions.updateGhostTransition({ startState: '' }))
-				dispatch(Actions.setBuildTransition(false))
+					dispatch(Actions.useTransitionNameId())
+					dispatch(Actions.updateGhostTransition({ startState: '' }))
+					dispatch(Actions.setBuildTransition(false))
+				} else {
+					dispatch(Actions.updateGhostTransition({ startState: id }))
+				}
 			} else {
-				dispatch(Actions.updateGhostTransition({ startState: id }))
+				setDragging(false)
 			}
-		} else {
-			setDragging(false)
-		}
-	}
+		},
+		[selectedTransition, buildTransition, ghostTransition, transitionNameId]
+	)
 
-	function handleIconMouseDown(e: React.MouseEvent<SVGCircleElement>) {
-		e.preventDefault()
-		dispatch(Actions.updateGhostTransition({ startState: id }))
-		dispatch(Actions.setBuildTransition(true))
-	}
-
+	const handleIconMouseDown = React.useCallback(
+		(e: React.MouseEvent<SVGCircleElement>) => {
+			e.preventDefault()
+			dispatch(Actions.updateGhostTransition({ startState: id }))
+			dispatch(Actions.setBuildTransition(true))
+		},
+		[]
+	)
 	return (
 		<State
 			ref={textRef}

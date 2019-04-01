@@ -124,8 +124,6 @@ function State(props: Props, textRef: React.Ref<SVGTextElement>) {
 	size += 4
 
 	function handleIconMouseDown() {}
-	console.log(textRef)
-	console.log(data.name)
 
 	return (
 		<g id={id} className={classes.root} data-ghost={isGhost}>
