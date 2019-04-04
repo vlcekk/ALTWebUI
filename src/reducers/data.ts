@@ -85,7 +85,10 @@ function reducer(state = initialState, action: Actions): State {
 				...state,
 				states: {
 					...state.states,
-					[id]: Object.assign(state.states[id], s)
+					[id]: {
+						...state.states[id],
+						...s
+					}
 				}
 			}
 		}
@@ -97,7 +100,10 @@ function reducer(state = initialState, action: Actions): State {
 				...state,
 				transitions: {
 					...state.transitions,
-					[id]: Object.assign(state.transitions[id], transition)
+					[id]: {
+						...state.transitions[id],
+						...transition
+					}
 				}
 			}
 		}

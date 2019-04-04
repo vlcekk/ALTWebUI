@@ -1,12 +1,12 @@
 import * as React from 'react'
 
 import { Theme } from '@material-ui/core/styles'
-import TransitionIcon from '@material-ui/icons/ArrowRightAlt'
 import { makeStyles } from '@material-ui/styles'
 
 import IState from '../../interfaces/State'
 import FinalState from './FinalState'
 import InitialState from './InitialState'
+import StateOverlay from './StateOverlay'
 
 interface Props {
 	data: IState
@@ -78,28 +78,6 @@ const useStyles = makeStyles((theme: Theme) => ({
 		fontFamily: 'Roboto',
 		fontSize: 20,
 		pointerEvents: 'none'
-	},
-	overlay: {
-		display: 'none',
-		'& > #shadow': {
-			display: 'none',
-			pointerEvents: 'none'
-		},
-		'&:hover > #shadow': {
-			display: 'block',
-			fill: theme.palette.text.disabled
-		}
-	},
-	transition: {
-		strokeWidth: 1,
-		stroke: theme.palette.grey[400],
-		fill: 'white',
-		'&:hover': {
-			stroke: theme.palette.primary.light
-		}
-	},
-	transitionIcon: {
-		pointerEvents: 'none'
 	}
 }))
 
@@ -122,8 +100,6 @@ function State(props: Props, textRef: React.Ref<SVGTextElement>) {
 	const id = 'state_' + data.id
 	let size = data.size > 18 ? data.size : 18
 	size += 4
-
-	function handleIconMouseDown() {}
 
 	return (
 		<g id={id} className={classes.root} data-ghost={isGhost}>
@@ -161,30 +137,12 @@ function State(props: Props, textRef: React.Ref<SVGTextElement>) {
 			>
 				{data.name}
 			</text>
-
-			<g
-				id="overlay"
-				className={classes.overlay}
-				transform={`translate(${data.position.x}, ${data.position.y -
-					size})`}
-			>
-				<circle id="shadow" r={size + 0.5} cy={size} />
-				<circle
-					className={classes.transition}
-					r={12}
-					onMouseDown={handleIconMouseDown}
-				/>
-				<TransitionIcon
-					width={24}
-					height={24}
-					x={-12}
-					y={-12}
-					color="action"
-					className={classes.transitionIcon}
-					alignmentBaseline="middle"
-					textAnchor="middle"
-				/>
-			</g>
+			<StateOverlay
+				id={data.id}
+				position={data.position}
+				size={data.size}
+				show={isGhost !== true}
+			/>
 		</g>
 	)
 }

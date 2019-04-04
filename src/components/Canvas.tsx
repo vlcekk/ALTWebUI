@@ -108,7 +108,7 @@ function Canvas() {
 				transform={`scale(${scale}), translate(${offset.x *
 					scale}, ${offset.y * scale})`}
 			>
-				<defs>
+				{/* <defs>
 					<filter
 						id="shadow"
 						x="-20%"
@@ -123,7 +123,7 @@ function Canvas() {
 							floodColor="rgba(0,0,0,0.37)"
 						/>
 					</filter>
-				</defs>
+				</defs> */}
 				{buildTransition && (
 					<Transition
 						data={{

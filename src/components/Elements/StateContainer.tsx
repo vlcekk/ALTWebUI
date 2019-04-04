@@ -89,7 +89,6 @@ function StateContainer(props: Props) {
 
 	const handleMouseDown = React.useCallback(
 		(e: React.MouseEvent<SVGCircleElement>) => {
-			console.log('k')
 			e.preventDefault()
 			if (selectedTransition || buildTransition) return
 			setDragging(true)
@@ -123,14 +122,6 @@ function StateContainer(props: Props) {
 		[selectedTransition, buildTransition, ghostTransition, transitionNameId]
 	)
 
-	const handleIconMouseDown = React.useCallback(
-		(e: React.MouseEvent<SVGCircleElement>) => {
-			e.preventDefault()
-			dispatch(Actions.updateGhostTransition({ startState: id }))
-			dispatch(Actions.setBuildTransition(true))
-		},
-		[]
-	)
 	return (
 		<State
 			ref={textRef}

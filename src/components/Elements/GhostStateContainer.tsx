@@ -70,6 +70,7 @@ function GhostStateContainer() {
 			}}
 			isInitial={type === 'initial'}
 			isFinal={type === 'final'}
+			isGhost={true}
 			onMouseUp={handleMouseUp}
 		/>
 	)
