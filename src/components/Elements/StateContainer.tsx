@@ -18,8 +18,10 @@ function StateContainer(props: Props) {
 	const { id } = props
 	const [isDragging, setDragging] = useDrag()
 	const dispatch = useDispatch()
-	const handleUpdate = (state: Partial<IState>) =>
-		Actions.updateState(id, state)
+	const handleUpdate = React.useCallback(
+		(state: Partial<IState>) => Actions.updateState(id, state),
+		[id]
+	)
 
 	const mapState = React.useCallback(
 		(state: ReduxState) => {

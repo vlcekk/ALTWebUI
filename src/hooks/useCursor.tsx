@@ -24,7 +24,10 @@ export default function useCursor(): void {
 				const x = e.movementX
 				const y = e.movementY
 				dispatch(
-					Actions.setOffset({ x: x + offset.x, y: y + offset.y })
+					Actions.setOffset({
+						x: offset.x + x,
+						y: offset.y + y
+					})
 				)
 			} else {
 				const x = e.pageX

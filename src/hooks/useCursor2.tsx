@@ -27,8 +27,14 @@ export default function useCursor(shouldMove: boolean): Position {
 			if (isMoving) {
 				const x = e.movementX
 				const y = e.movementY
+				console.log(x + offset.x)
+				console.log(scale)
+				console.log((x + offset.x) * scale)
 				dispatch(
-					Actions.setOffset({ x: x + offset.x, y: y + offset.y })
+					Actions.setOffset({
+						x: (x + offset.x) * scale,
+						y: (y + offset.y) * scale
+					})
 				)
 			} else {
 				const x = e.pageX
