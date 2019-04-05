@@ -1,8 +1,6 @@
 import * as React from 'react'
 import { useDispatch, useMappedState } from 'redux-react-hook'
 
-import Position from '../../interfaces/Position'
-import ITransition from '../../interfaces/Transition'
 import { Actions, State as ReduxState } from '../../reducers'
 import { getEdgePoints } from '../../utils/positioning'
 import { hasTransitionError } from '../../utils/errors'
@@ -18,7 +16,6 @@ function TransitionContainer(props: Props) {
 
 	const mapState = React.useCallback(
 		(state: ReduxState) => {
-			const id = props.id
 			const transition = state.data.transitions[id]
 
 			const hasReverseTransition = transition
@@ -42,10 +39,7 @@ function TransitionContainer(props: Props) {
 					state.data.transitions,
 					transition
 				),
-				hasReverseTransition,
-				cursor: state.canvas.cursor,
-				offset: state.canvas.offset,
-				scale: state.canvas.scale
+				hasReverseTransition
 			}
 		},
 		[props.id]
@@ -57,10 +51,7 @@ function TransitionContainer(props: Props) {
 		endState,
 		hasReverseTransition,
 		isSelected,
-		hasError,
-		cursor,
-		offset,
-		scale
+		hasError
 	} = useMappedState(mapState)
 
 	if (!startState || !endState) return null
@@ -70,12 +61,14 @@ function TransitionContainer(props: Props) {
 		dispatch(Actions.setInput(data.name))
 	}, [data.id, data.name])
 
+	const points = getEdgePoints(startState, endState)
+
 	return (
 		<Transition
 			data={data}
-			startState={startState}
-			endState={endState}
+			{...points}
 			isSelected={isSelected}
+			isIdentity={data.startState === data.endState}
 			hasReverseTransition={hasReverseTransition}
 			hasError={hasError}
 			onClick={handleClick}

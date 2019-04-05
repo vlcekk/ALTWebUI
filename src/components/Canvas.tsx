@@ -5,11 +5,11 @@ import { makeStyles } from '@material-ui/styles'
 
 import useCursor from '../hooks/useCursor'
 import useKeyBindings from '../hooks/useKeyBindings'
-import { TransitionMap } from '../interfaces/Data'
 import { Actions, State as ReduxState } from '../reducers'
 import GhostState from './Elements/GhostStateContainer'
 import State from './Elements/StateContainer'
-import Transition from './Transition'
+import GhostTransition from './Elements/GhostTransitionContainer'
+import Transition from './Elements/TransitionContainer'
 
 const useStyles = makeStyles({
 	root: {
@@ -33,9 +33,7 @@ function Canvas() {
 			stateNameId: state.canvas.stateNameId,
 			transitionNameId: state.canvas.transitionNameId,
 			states: state.data.states,
-			transitions: state.data.transitions,
-			buildState: state.toolbar.buildState,
-			buildTransition: state.toolbar.buildTransition
+			transitions: state.data.transitions
 		}),
 		[]
 	)
@@ -48,8 +46,7 @@ function Canvas() {
 		stateNameId,
 		transitionNameId,
 		states,
-		transitions,
-		buildTransition
+		transitions
 	} = useMappedState(mapState)
 
 	const ghostStateName = ghostState.name + stateNameId
@@ -71,43 +68,42 @@ function Canvas() {
 		dispatch(Actions.useTransitionNameId())
 	}
 
-	const groupedTransitions = Object.values(transitions).reduce<TransitionMap>(
-		(acc, curr) => {
-			const same = Object.values(transitions).filter(
-				t =>
-					t.startState === curr.startState &&
-					t.endState === curr.endState &&
-					t.id !== curr.id
-			)
-			const inAlready =
-				Object.values(acc).filter(
-					t =>
-						t.startState === curr.startState &&
-						t.endState === curr.endState &&
-						t.id !== curr.id
-				).length !== 0
+	// const groupedTransitions = Object.values(transitions).reduce<TransitionMap>(
+	// 	(acc, curr) => {
+	// 		const same = Object.values(transitions).filter(
+	// 			t =>
+	// 				t.startState === curr.startState &&
+	// 				t.endState === curr.endState &&
+	// 				t.id !== curr.id
+	// 		)
+	// 		const inAlready =
+	// 			Object.values(acc).filter(
+	// 				t =>
+	// 					t.startState === curr.startState &&
+	// 					t.endState === curr.endState &&
+	// 					t.id !== curr.id
+	// 			).length !== 0
 
-			return inAlready
-				? acc
-				: {
-						...acc,
-						[curr.id]: {
-							...curr,
-							name: [curr.name, ...same.map(t => t.name)].join(
-								', '
-							)
-						}
-				  }
-		},
-		{}
-	)
+	// 		return inAlready
+	// 			? acc
+	// 			: {
+	// 					...acc,
+	// 					[curr.id]: {
+	// 						...curr,
+	// 						name: [curr.name, ...same.map(t => t.name)].join(
+	// 							', '
+	// 						)
+	// 					}
+	// 			  }
+	// 	},
+	// 	{}
+	// )
 
+	const translate = `translate(${offset.x * scale}, ${offset.y * scale})`
+	const transform = `scale(${scale}), ${translate}`
 	return (
 		<svg id="canvas" className={classes.root}>
-			<g
-				transform={`scale(${scale}), translate(${offset.x *
-					scale}, ${offset.y * scale})`}
-			>
+			<g transform={transform}>
 				{/* <defs>
 					<filter
 						id="shadow"
@@ -124,17 +120,9 @@ function Canvas() {
 						/>
 					</filter>
 				</defs> */}
-				{buildTransition && (
-					<Transition
-						data={{
-							...ghostTransition,
-							name: ghostTransitionName
-						}}
-						variant="ghost"
-					/>
-				)}
-				{Object.values(groupedTransitions).map(t => (
-					<Transition key={t.id} data={t} />
+				<GhostTransition />
+				{Object.values(transitions).map(t => (
+					<Transition key={t.id} id={t.id} />
 				))}
 				<GhostState />
 				{Object.keys(states).map(id => (

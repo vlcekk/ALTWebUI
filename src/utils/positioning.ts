@@ -64,8 +64,8 @@ function circEdgeOffset(size: number, angle: number) {
 }
 
 interface EdgePoints {
-	startPoint: Position
-	endPoint: Position
+	fromPoint: Position
+	toPoint: Position
 }
 
 export function getEdgePoints(startState: State, endState: State): EdgePoints {
@@ -77,11 +77,11 @@ export function getEdgePoints(startState: State, endState: State): EdgePoints {
 	const angl = angle(startPoint, endPoint)
 
 	return {
-		startPoint: substractOffset(
+		fromPoint: substractOffset(
 			startPoint,
 			circEdgeOffset(startState.size, angl)
 		),
-		endPoint: addOffset(endPoint, circEdgeOffset(endState.size, angl))
+		toPoint: addOffset(endPoint, circEdgeOffset(endState.size, angl))
 	}
 }
 
@@ -95,10 +95,10 @@ export function getEdgePointsCursor(
 	const angl = angle(startPoint, cursor)
 
 	return {
-		startPoint: substractOffset(
+		fromPoint: substractOffset(
 			startPoint,
 			circEdgeOffset(state.size, angl)
 		),
-		endPoint: cursor
+		toPoint: cursor
 	}
 }

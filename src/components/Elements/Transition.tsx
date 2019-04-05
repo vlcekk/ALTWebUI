@@ -4,17 +4,17 @@ import { Theme } from '@material-ui/core/styles'
 import { makeStyles } from '@material-ui/styles'
 
 import Position from '../../interfaces/Position'
-import IState from '../../interfaces/State'
 import ITransition from '../../interfaces/Transition'
-import { curvePoint, middlePoint, getEdgePoints } from '../../utils/positioning'
+import { curvePoint, middlePoint } from '../../utils/positioning'
 import { curve } from '../../utils/svg'
 
 interface Props {
 	data: ITransition
-	startState: IState
-	endState: IState
+	fromPoint: Position
+	toPoint: Position
 	isSelected?: boolean
 	isGhost?: boolean
+	isIdentity?: boolean
 	hasReverseTransition?: boolean
 	hasError?: boolean
 	onClick?: (e: React.MouseEvent<SVGCircleElement, MouseEvent>) => void
@@ -69,39 +69,41 @@ const useStyles = makeStyles((theme: Theme) => ({
 function Transition(props: Props) {
 	const {
 		data,
-		startState,
-		endState,
+		fromPoint,
+		toPoint,
 		hasError,
 		hasReverseTransition,
 		isGhost,
 		isSelected,
+		isIdentity,
 		onClick
 	} = props
 	const classes = useStyles()
 
 	const id = 'transition_' + data.id
-	const points = getEdgePoints(startState, endState)
-	const { startPoint, endPoint } = points
 
 	let path: string
-	if (data.startState === data.endState) {
-		const middle = middlePoint(startPoint, endPoint)
+	if (isIdentity) {
+		const middle = middlePoint(fromPoint, toPoint)
+		console.log(fromPoint)
+		console.log(toPoint)
+		const size = Math.abs(fromPoint.x - toPoint.x)
 		const left: Position = {
-			x: middle.x - (2 * startState.size) / 2,
-			y: middle.y - (4 * startState.size) / 2
+			x: middle.x - (2 * size) / 2,
+			y: middle.y - (4 * size) / 2
 		}
 		const right: Position = {
-			x: middle.x + (2 * startState.size) / 2,
-			y: middle.y - (4 * startState.size) / 2
+			x: middle.x + (2 * size) / 2,
+			y: middle.y - (4 * size) / 2
 		}
-		path = curve(startPoint, endPoint, left, right)
+		path = curve(fromPoint, toPoint, left, right)
 	} else {
 		const curveMiddle = curvePoint(
-			startPoint,
-			endPoint,
+			fromPoint,
+			toPoint,
 			hasReverseTransition ? 1 : 0
 		)
-		path = curve(startPoint, endPoint, curveMiddle, curveMiddle)
+		path = curve(fromPoint, toPoint, curveMiddle, curveMiddle)
 	}
 
 	return (
@@ -158,18 +160,12 @@ function Transition(props: Props) {
 }
 
 export default React.memo(Transition, (prevProps, nextProps) => {
-	if (prevProps.startState.position.x !== nextProps.startState.position.x)
-		return false
-	if (prevProps.startState.position.y !== nextProps.startState.position.y)
-		return false
-	if (prevProps.startState.size !== nextProps.startState.size) return false
-	if (prevProps.endState.position.x !== nextProps.endState.position.x)
-		return false
-	if (prevProps.endState.position.y !== nextProps.endState.position.y)
-		return false
-	if (prevProps.endState.size !== nextProps.endState.size) return false
+	if (prevProps.data.name !== nextProps.data.name) return false
+	if (prevProps.fromPoint.x !== nextProps.fromPoint.x) return false
+	if (prevProps.fromPoint.y !== nextProps.fromPoint.y) return false
+	if (prevProps.toPoint.x !== nextProps.toPoint.x) return false
+	if (prevProps.toPoint.y !== nextProps.toPoint.y) return false
 	if (prevProps.isSelected !== nextProps.isSelected) return false
-	if (prevProps.isGhost !== nextProps.isGhost) return false
 	if (prevProps.hasError !== nextProps.hasError) return false
 	if (prevProps.hasReverseTransition !== nextProps.hasReverseTransition)
 		return false
