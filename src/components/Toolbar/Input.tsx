@@ -136,13 +136,13 @@ function TextInput() {
 				if (selectedState) {
 					dispatch(
 						Actions.updateState(selectedState, {
-							name: value + '\ns'
+							name: value + '\n'
 						})
 					)
 				} else {
 					dispatch(
 						Actions.updateTransition(selectedTransition, {
-							name: value + '\ns'
+							name: value + '\n'
 						})
 					)
 				}

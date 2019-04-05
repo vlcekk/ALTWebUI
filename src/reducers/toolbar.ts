@@ -7,6 +7,7 @@ export const Actions = {
 	setInput: (text: string) => createAction('setInput', text),
 	setAlgorithm: (value: Algorithm) => createAction('setAlgorithm', value),
 	resetInput: () => createAction('resetInput'),
+	addError: (error: string) => createAction('addError', error),
 	setErrors: (errors: string[]) => createAction('setErrors', errors),
 	resetErrors: () => createAction('resetErrors'),
 	toggleBuildState: (stateType?: StateType) =>
@@ -58,6 +59,12 @@ function reducer(state = initialState, action: Actions): State {
 			return {
 				...state,
 				input: ''
+			}
+		}
+		case 'addError': {
+			return {
+				...state,
+				errors: [...state.errors, action.payload]
 			}
 		}
 		case 'setErrors': {
