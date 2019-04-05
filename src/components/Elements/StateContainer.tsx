@@ -4,7 +4,6 @@ import { useDispatch, useMappedState } from 'redux-react-hook'
 import useDrag from '../../hooks/useDrag'
 import usePosition from '../../hooks/usePosition'
 import useTextSize from '../../hooks/useTextSize'
-import Position from '../../interfaces/Position'
 import IState from '../../interfaces/State'
 import { hasStateError } from '../../utils/errors'
 

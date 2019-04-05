@@ -1,9 +1,10 @@
 import * as React from 'react'
+import { useMappedState } from 'redux-react-hook'
 
 import { makeStyles } from '@material-ui/styles'
 import Typography from '@material-ui/core/Typography'
 
-import ToolbarContext from '../hooks/ToolbarContext'
+import { State as ReduxState } from '../reducers'
 
 const useStyles = makeStyles({
 	root: {
@@ -50,15 +51,23 @@ function Code(props: { children: string }) {
 }
 
 function Hint() {
-	const [state] = React.useContext(ToolbarContext)
 	const classes = useStyles()
+	const mapState = React.useCallback(
+		(state: ReduxState) => ({
+			showHint: state.toolbar.showHint,
+			buildState: state.toolbar.buildState,
+			buildTransition: state.toolbar.buildTransition
+		}),
+		[]
+	)
+	const { showHint, buildState, buildTransition } = useMappedState(mapState)
 
-	if (!state.showHint) return null
+	if (!showHint) return null
 
 	let actionText
-	if (state.buildState) {
+	if (buildState) {
 		actionText = 'Drop or click on canvas to place state'
-	} else if (state.buildTransition) {
+	} else if (buildTransition) {
 		actionText = 'Drag or click onto state to place'
 	}
 

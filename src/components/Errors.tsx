@@ -1,14 +1,20 @@
 import React from 'react'
+import { useMappedState } from 'redux-react-hook'
 
-import DataContext from '../hooks/DataContext'
-import ToolbarContext from '../hooks/ToolbarContext'
+import { State as ReduxState } from '../reducers'
 import { getErrors } from '../utils/errors'
 import Error from './Error'
 
 function Errors() {
-	const [state] = React.useContext(DataContext)
-	const [toolbarState] = React.useContext(ToolbarContext)
-	const errors = [...getErrors(state), ...toolbarState.errors]
+	const mapState = React.useCallback(
+		(state: ReduxState) => ({
+			data: state.data,
+			toolbarErrors: state.toolbar.errors
+		}),
+		[]
+	)
+	const { data, toolbarErrors } = useMappedState(mapState)
+	const errors = [...getErrors(data), ...toolbarErrors]
 
 	if (errors.length === 0) return null
 

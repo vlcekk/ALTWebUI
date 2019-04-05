@@ -3,7 +3,6 @@ import { useDispatch, useMappedState } from 'redux-react-hook'
 
 import usePosition from '../../hooks/usePosition'
 import useTextSize from '../../hooks/useTextSize'
-import Position from '../../interfaces/Position'
 
 import { Actions, State as ReduxState } from '../../reducers'
 import State from './State'
