@@ -165,6 +165,7 @@ export default React.memo(Transition, (prevProps, nextProps) => {
 	if (prevProps.toPoint.y !== nextProps.toPoint.y) return false
 	if (prevProps.isSelected !== nextProps.isSelected) return false
 	if (prevProps.hasError !== nextProps.hasError) return false
+	if (prevProps.onClick !== nextProps.onClick) return false
 	if (prevProps.hasReverseTransition !== nextProps.hasReverseTransition)
 		return false
 	return true

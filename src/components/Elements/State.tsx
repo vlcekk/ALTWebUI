@@ -159,6 +159,10 @@ export default React.memo(React.forwardRef(State), (prevProps, nextProps) => {
 	if (prevProps.isSelected !== nextProps.isSelected) return false
 	if (prevProps.isGhost !== nextProps.isGhost) return false
 	if (prevProps.hasError !== nextProps.hasError) return false
+	if (prevProps.onClick !== nextProps.onClick) return false
+	if (prevProps.onMouseDown !== nextProps.onMouseDown) return false
+	if (prevProps.onMouseMove !== nextProps.onMouseMove) return false
+	if (prevProps.onMouseUp !== nextProps.onMouseUp) return false
 	if (prevProps.hasTransitionSelected !== nextProps.hasTransitionSelected)
 		return false
 	return true
