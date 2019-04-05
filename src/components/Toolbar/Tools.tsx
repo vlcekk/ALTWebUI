@@ -3,8 +3,15 @@ import { useDispatch } from 'redux-react-hook'
 
 import Paper from '@material-ui/core/Paper'
 import HelpIcon from '@material-ui/icons/HelpOutline'
-import LoadIcon from '@material-ui/icons/OpenInBrowser'
-import ResetIcon from '@material-ui/icons/Restore'
+import LoadIcon from '@material-ui/icons/FolderOpen'
+import ResetIcon from '@material-ui/icons/Delete'
+import ZoomInIcon from '@material-ui/icons/ZoomIn'
+import ZoomOutIcon from '@material-ui/icons/ZoomOut'
+import MoveIcon from '@material-ui/icons/OpenWith'
+import SelectIcon from '@material-ui/icons/TouchApp'
+import UndoIcon from '@material-ui/icons/Undo'
+import RedoIcon from '@material-ui/icons/Redo'
+import SplashIcon from '@material-ui/icons/Explore'
 import { makeStyles } from '@material-ui/styles'
 
 import { Actions } from '../../reducers'
@@ -65,14 +72,48 @@ function Tools() {
 				<TransitionButton />
 			</Paper>
 			<Paper>
+				<ElementButton
+					Icon={SelectIcon}
+					label="Select"
+					isDisabled={true}
+					onAction={() => {}}
+				/>
+				<ElementButton
+					Icon={MoveIcon}
+					label="Move"
+					isDisabled={true}
+					onAction={() => {}}
+				/>
+				<ElementButton
+					Icon={ZoomInIcon}
+					label="Zoom in"
+					isDisabled={true}
+					onAction={() => {}}
+				/>
+				<ElementButton
+					Icon={ZoomOutIcon}
+					label="Zoom out"
+					isDisabled={true}
+					onAction={() => {}}
+				/>
+			</Paper>
+			<Paper>
 				<PositionButton />
 				<SetAlgorithmButton />
 			</Paper>
 			<Paper>
-				<ImportButton />
-				<ExportButton />
-			</Paper>
-			<Paper>
+				<ElementButton
+					Icon={UndoIcon}
+					label="Undo"
+					isDisabled={true}
+					onAction={() => {}}
+				/>
+				<ElementButton
+					Icon={RedoIcon}
+					label="Redo"
+					isDisabled={true}
+					onAction={() => {}}
+				/>
 				<SaveButton />
 				<ElementButton
 					Icon={LoadIcon}
@@ -88,11 +129,21 @@ function Tools() {
 				/>
 			</Paper>
 			<Paper>
+				<ExportButton />
+				<ImportButton />
+			</Paper>
+			<Paper>
 				<ElementButton
 					Icon={HelpIcon}
 					label="Show hint"
 					selected={false}
 					onAction={handleToggleHint}
+				/>
+				<ElementButton
+					Icon={SplashIcon}
+					label="Show splash screen"
+					isDisabled={true}
+					onAction={() => {}}
 				/>
 			</Paper>
 		</div>

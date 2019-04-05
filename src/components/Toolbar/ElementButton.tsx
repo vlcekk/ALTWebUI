@@ -10,6 +10,7 @@ export interface Props {
 	Icon: React.ComponentType
 	label: string
 	selected?: boolean
+	isDisabled?: boolean
 	onAction?: (e: React.MouseEvent<HTMLButtonElement>) => void
 	event?: 'onClick' | 'onMouseDown'
 	className?: string
@@ -29,8 +30,8 @@ const useStyles = makeStyles((theme: Theme) => ({
 }))
 
 function ElementButton(props: Props) {
-	const { Icon, label, onAction, event, className } = props
-	const classes = useStyles({})
+	const { Icon, label, onAction, event, className, isDisabled } = props
+	const classes = useStyles()
 
 	function handleClick(e: React.MouseEvent<HTMLButtonElement>) {
 		e.stopPropagation()
@@ -58,6 +59,7 @@ function ElementButton(props: Props) {
 				disableRipple={true}
 				disableTouchRipple={true}
 				data-selected={props.selected}
+				disabled={isDisabled}
 			>
 				<Icon />
 			</IconButton>
