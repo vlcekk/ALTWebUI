@@ -18,6 +18,7 @@ export interface Props {
 
 const useStyles = makeStyles((theme: Theme) => ({
 	root: {
+		padding: 8,
 		'&:hover': {
 			color: theme.palette.primary.light,
 			backgroundColor: 'transparent',

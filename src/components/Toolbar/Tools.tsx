@@ -27,17 +27,18 @@ import SaveButton from './SaveButton'
 
 const useStyles = makeStyles({
 	root: {
+		maxHeight: '100%',
+		overflowY: 'auto',
+		paddingRight: 8,
 		'& > *': {
 			marginLeft: 8,
-			marginBottom: 8,
+			marginTop: 8,
 			display: 'flex',
 			flexDirection: 'column'
 		},
-		'& > *:first-child': {
-			marginTop: 8
-		},
+		'& > *:first-child': {},
 		'& > *:last-child': {
-			marginBottom: 0
+			marginBottom: 8
 		}
 	}
 })

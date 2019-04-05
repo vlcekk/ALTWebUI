@@ -14,6 +14,7 @@ const useStyles = makeStyles({
 		display: 'flex',
 		alignItems: 'flex-start',
 		pointerEvents: 'none',
+		height: '100%',
 		'& *': {
 			pointerEvents: 'auto'
 		}
