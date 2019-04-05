@@ -1,7 +1,7 @@
-import { State } from '../state/data'
+import { State } from '../reducers/data'
 
 const STORAGE_KEY = 'statemaker'
-const VERSION = '0.1'
+const VERSION = '0.2'
 
 export function deleteState() {
 	localStorage.removeItem(STORAGE_KEY)

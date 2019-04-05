@@ -17,7 +17,9 @@ function hasSameName(states: DataMap<IState>, state: IState) {
 }
 
 export function hasStateError(states: DataMap<IState>, state: IState) {
-	return hasNoName(state) || hasSameName(states, state)
+	return state !== undefined
+		? hasNoName(state) || hasSameName(states, state)
+		: false
 }
 
 function hasSameNameTransition(
@@ -37,9 +39,10 @@ export function hasTransitionError(
 	transitions: DataMap<ITransition>,
 	transition: ITransition
 ) {
-	return (
-		hasNoName(transition) || hasSameNameTransition(transitions, transition)
-	)
+	return transition !== undefined
+		? hasNoName(transition) ||
+				hasSameNameTransition(transitions, transition)
+		: false
 }
 
 function noNameReducer(map: DataMap<{ name: string }>, name: string) {
