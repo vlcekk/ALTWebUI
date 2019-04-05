@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { useDispatch } from 'redux-react-hook'
+import { useDispatch, useMappedState } from 'redux-react-hook'
 
 import Paper from '@material-ui/core/Paper'
 import HelpIcon from '@material-ui/icons/HelpOutline'
@@ -14,7 +14,7 @@ import RedoIcon from '@material-ui/icons/Redo'
 import SplashIcon from '@material-ui/icons/Explore'
 import { makeStyles } from '@material-ui/styles'
 
-import { Actions } from '../../reducers'
+import { Actions, State as ReduxState } from '../../reducers'
 import { loadState } from '../../utils/persist'
 import ElementButton from './ElementButton'
 import StateButton from './StateButton'
@@ -48,21 +48,43 @@ interface Props {}
 function Tools() {
 	const dispatch = useDispatch()
 	const classes = useStyles()
+	const mapState = React.useCallback(
+		(state: ReduxState) => ({
+			cursorMode: state.canvas.cursorMode
+		}),
+		[]
+	)
+	const { cursorMode } = useMappedState(mapState)
 
-	const handleLoad = () => {
+	const handleSetCursorMode = React.useCallback(
+		(mode: 'select' | 'move') => () => {
+			dispatch(Actions.setCursorMode(mode))
+		},
+		[]
+	)
+
+	const handleZoomIn = React.useCallback(() => {
+		dispatch(Actions.zoomIn())
+	}, [])
+
+	const handleZoomOut = React.useCallback(() => {
+		dispatch(Actions.zoomOut())
+	}, [])
+
+	const handleLoad = React.useCallback(() => {
 		const data = loadState()
 		if (data) {
 			dispatch(Actions.set(data))
 		}
-	}
+	}, [])
 
-	const handleReset = () => {
+	const handleReset = React.useCallback(() => {
 		dispatch(Actions.delete())
-	}
+	}, [])
 
-	const handleToggleHint = () => {
+	const handleToggleHint = React.useCallback(() => {
 		dispatch(Actions.toggleShowHint())
-	}
+	}, [])
 
 	return (
 		<div className={classes.root}>
@@ -76,26 +98,26 @@ function Tools() {
 				<ElementButton
 					Icon={SelectIcon}
 					label="Select"
-					isDisabled={true}
-					onAction={() => {}}
+					selected={cursorMode === 'select'}
+					onAction={handleSetCursorMode('select')}
 				/>
 				<ElementButton
 					Icon={MoveIcon}
 					label="Move"
-					isDisabled={true}
-					onAction={() => {}}
+					selected={cursorMode === 'move'}
+					onAction={handleSetCursorMode('move')}
 				/>
 				<ElementButton
 					Icon={ZoomInIcon}
 					label="Zoom in"
-					isDisabled={true}
-					onAction={() => {}}
+					selected={false}
+					onAction={handleZoomIn}
 				/>
 				<ElementButton
 					Icon={ZoomOutIcon}
 					label="Zoom out"
-					isDisabled={true}
-					onAction={() => {}}
+					selected={false}
+					onAction={handleZoomOut}
 				/>
 			</Paper>
 			<Paper>

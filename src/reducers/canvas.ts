@@ -7,6 +7,10 @@ export const Actions = {
 	setCursor: (value: Position) => createAction('setCursor', value),
 	setOffset: (value: Position) => createAction('setOffset', value),
 	setScale: (value: number) => createAction('setScale', value),
+	setCursorMode: (value: 'select' | 'move') =>
+		createAction('setCursorMode', value),
+	zoomIn: () => createAction('zoomIn'),
+	zoomOut: () => createAction('zoomOut'),
 	deselect: () => createAction('deselect'),
 	updateGhostState: (state: Partial<IState>) =>
 		createAction('updateGhostState', state),
@@ -21,6 +25,7 @@ export const Actions = {
 export type Actions = ActionsUnion<typeof Actions>
 
 export interface State {
+	cursorMode: 'select' | 'move'
 	cursor: Position
 	offset: Position
 	scale: number
@@ -35,6 +40,7 @@ export interface State {
 export const initialState: State = {
 	cursor: { x: 0, y: 0 },
 	offset: { x: 0, y: 0 },
+	cursorMode: 'select',
 	scale: 1,
 	ghostState: {
 		id: 'state',
@@ -75,6 +81,24 @@ function reducer(state = initialState, action: Actions): State {
 			return {
 				...state,
 				scale: action.payload
+			}
+		}
+		case 'setCursorMode': {
+			return {
+				...state,
+				cursorMode: action.payload
+			}
+		}
+		case 'zoomIn': {
+			return {
+				...state,
+				scale: state.scale + 0.25
+			}
+		}
+		case 'zoomOut': {
+			return {
+				...state,
+				scale: state.scale - 0.25
 			}
 		}
 		case 'deselect': {

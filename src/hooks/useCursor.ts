@@ -11,12 +11,13 @@ export default function useCursor(): void {
 		(state: State) => ({
 			cursor: state.canvas.cursor,
 			offset: state.canvas.offset,
-			scale: state.canvas.scale
+			scale: state.canvas.scale,
+			cursorMode: state.canvas.cursorMode
 		}),
 		[]
 	)
 
-	const { offset, scale } = useMappedState(mapState)
+	const { offset, scale, cursorMode } = useMappedState(mapState)
 
 	React.useEffect(() => {
 		function handleSetPosition(e: MouseEvent) {
@@ -37,15 +38,13 @@ export default function useCursor(): void {
 		}
 
 		function handleSetMoving(e: MouseEvent) {
-			if (e.which === 2) {
+			if (e.which === 2 || (cursorMode === 'move' && e.which === 1)) {
 				setMoving(true)
 			}
 		}
 
 		function handleUnsetMoving(e: MouseEvent) {
-			if (e.which === 2) {
-				setMoving(false)
-			}
+			setMoving(false)
 		}
 
 		function handleWheel(e: WheelEvent) {

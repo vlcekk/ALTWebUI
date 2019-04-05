@@ -39,7 +39,8 @@ function TransitionContainer(props: Props) {
 					state.data.transitions,
 					transition
 				),
-				hasReverseTransition
+				hasReverseTransition,
+				cursorMode: state.canvas.cursorMode
 			}
 		},
 		[props.id]
@@ -51,15 +52,17 @@ function TransitionContainer(props: Props) {
 		endState,
 		hasReverseTransition,
 		isSelected,
-		hasError
+		hasError,
+		cursorMode
 	} = useMappedState(mapState)
 
 	if (!startState || !endState) return null
 
 	const handleClick = React.useCallback(() => {
+		if (cursorMode !== 'select') return
 		dispatch(Actions.selectTransition(data.id))
 		dispatch(Actions.setInput(data.name))
-	}, [data.id, data.name])
+	}, [data.id, data.name, cursorMode])
 
 	const points = getEdgePoints(startState, endState)
 

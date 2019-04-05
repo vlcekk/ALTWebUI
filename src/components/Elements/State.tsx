@@ -14,6 +14,7 @@ interface Props {
 	isFinal?: boolean
 	isSelected?: boolean
 	isGhost?: boolean
+	showOverlay?: boolean
 	hasError?: boolean
 	hasTransitionSelected?: boolean
 	onClick?: (e: React.MouseEvent<SVGCircleElement, MouseEvent>) => void
@@ -90,6 +91,7 @@ function State(props: Props, textRef: React.Ref<SVGTextElement>) {
 		isFinal,
 		isGhost,
 		isSelected,
+		showOverlay,
 		onClick,
 		onMouseDown,
 		onMouseMove,
@@ -151,7 +153,7 @@ function State(props: Props, textRef: React.Ref<SVGTextElement>) {
 				id={data.id}
 				position={data.position}
 				size={data.size}
-				show={isGhost !== true}
+				show={showOverlay || false}
 			/>
 		</g>
 	)
@@ -169,6 +171,7 @@ export default React.memo(React.forwardRef(State), (prevProps, nextProps) => {
 	if (prevProps.isSelected !== nextProps.isSelected) return false
 	if (prevProps.isGhost !== nextProps.isGhost) return false
 	if (prevProps.hasError !== nextProps.hasError) return false
+	if (prevProps.showOverlay !== nextProps.showOverlay) return false
 	if (prevProps.onClick !== nextProps.onClick) return false
 	if (prevProps.onMouseDown !== nextProps.onMouseDown) return false
 	if (prevProps.onMouseMove !== nextProps.onMouseMove) return false

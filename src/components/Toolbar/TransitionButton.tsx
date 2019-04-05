@@ -17,6 +17,7 @@ function TransitionButton() {
 	const { selected } = useMappedState(mapState)
 
 	const handleToggleTrainsition = React.useCallback(() => {
+		dispatch(Actions.setCursorMode('select'))
 		dispatch(Actions.toggleBuildTransition())
 	}, [])
 

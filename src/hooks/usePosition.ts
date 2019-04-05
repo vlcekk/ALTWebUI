@@ -14,19 +14,20 @@ export default function usePosition(
 		(state: ReduxState) => ({
 			cursor: state.canvas.cursor,
 			offset: state.canvas.offset,
-			scale: state.canvas.scale
+			scale: state.canvas.scale,
+			cursorMode: state.canvas.cursorMode
 		}),
 		[]
 	)
-	const { cursor, offset, scale } = useMappedState(mapState)
+	const { cursor, offset, scale, cursorMode } = useMappedState(mapState)
 
 	React.useLayoutEffect(() => {
-		if (!allowChange) return
+		if (!allowChange || cursorMode !== 'select') return
 
 		const position: Position = {
 			x: (1 / scale) * (cursor.x - offset.x),
 			y: (1 / scale) * (cursor.y - offset.y)
 		}
 		dispatch(onUpdate({ position }))
-	}, [cursor, allowChange])
+	}, [cursorMode, cursor, allowChange])
 }

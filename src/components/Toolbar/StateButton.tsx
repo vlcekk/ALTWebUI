@@ -28,6 +28,7 @@ function StateButton(props: Props) {
 	const { selected } = useMappedState(mapState)
 
 	const handleToggleBuildState = React.useCallback(() => {
+		dispatch(Actions.setCursorMode('select'))
 		dispatch(Actions.toggleBuildState(variant))
 	}, [])
 

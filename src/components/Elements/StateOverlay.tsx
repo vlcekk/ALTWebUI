@@ -45,13 +45,18 @@ function StateOverlay(props: Props) {
 	const classes = useStyles()
 	const dispatch = useDispatch()
 
-	if (!show) return null
+	const handleIconMouseDown = React.useCallback(
+		(e: React.MouseEvent<SVGCircleElement>) => {
+			e.preventDefault()
+			e.stopPropagation()
+			dispatch(Actions.setCursorMode('select'))
+			dispatch(Actions.updateGhostTransition({ startState: id }))
+			dispatch(Actions.setBuildTransition(true))
+		},
+		[]
+	)
 
-	const handleIconMouseDown = (e: React.MouseEvent<SVGCircleElement>) => {
-		e.preventDefault()
-		dispatch(Actions.updateGhostTransition({ startState: id }))
-		dispatch(Actions.setBuildTransition(true))
-	}
+	if (!show) return null
 
 	return (
 		<g

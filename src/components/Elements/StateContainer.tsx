@@ -48,7 +48,8 @@ function StateContainer(props: Props) {
 				buildTransition: state.toolbar.buildTransition,
 				selectedTransition: state.canvas.selectedTransition,
 				ghostTransition: state.canvas.ghostTransition,
-				transitionNameId: state.canvas.transitionNameId
+				transitionNameId: state.canvas.transitionNameId,
+				cursorMode: state.canvas.cursorMode
 			}
 		},
 		[props.id]
@@ -64,7 +65,8 @@ function StateContainer(props: Props) {
 		buildTransition,
 		selectedTransition,
 		ghostTransition,
-		transitionNameId
+		transitionNameId,
+		cursorMode
 	} = useMappedState(mapState)
 
 	usePosition(isDragging && isMoving, handleUpdate)
@@ -73,23 +75,25 @@ function StateContainer(props: Props) {
 	const handleMouseMove = React.useCallback(
 		(e: React.MouseEvent<SVGCircleElement>) => {
 			e.preventDefault()
+			if (cursorMode !== 'select') return
 			if (isDragging) setMoving(true)
 		},
-		[isDragging]
+		[cursorMode, isDragging]
 	)
 
 	const handleMouseDown = React.useCallback(
 		(e: React.MouseEvent<SVGCircleElement>) => {
 			e.preventDefault()
+			if (cursorMode !== 'select') return
 			if (selectedTransition || buildTransition) return
 			setDragging(true)
 		},
-		[selectedTransition, buildTransition]
+		[cursorMode, selectedTransition, buildTransition]
 	)
 
 	const handleMouseUp = React.useCallback(
 		(e: React.MouseEvent<SVGCircleElement>) => {
-			if (selectedTransition) return
+			if (selectedTransition || cursorMode !== 'select') return
 			if (buildTransition) {
 				if (ghostTransition.startState) {
 					dispatch(
@@ -115,6 +119,7 @@ function StateContainer(props: Props) {
 			}
 		},
 		[
+			cursorMode,
 			isMoving,
 			selectedTransition,
 			buildTransition,
@@ -132,6 +137,7 @@ function StateContainer(props: Props) {
 			isSelected={isSelected}
 			hasError={hasError}
 			hasTransitionSelected={hasTransitionSelected}
+			showOverlay={cursorMode === 'select'}
 			onMouseDown={handleMouseDown}
 			onMouseUp={handleMouseUp}
 			onMouseMove={handleMouseMove}
