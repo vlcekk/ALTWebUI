@@ -17,6 +17,7 @@ interface Props {
 function StateContainer(props: Props) {
 	const { id } = props
 	const [isDragging, setDragging] = useDrag()
+	const [isMoving, setMoving] = React.useState(false)
 	const dispatch = useDispatch()
 	const handleUpdate = React.useCallback(
 		(state: Partial<IState>) => Actions.updateState(id, state),
@@ -66,14 +67,16 @@ function StateContainer(props: Props) {
 		transitionNameId
 	} = useMappedState(mapState)
 
-	usePosition(isDragging, handleUpdate)
+	usePosition(isDragging && isMoving, handleUpdate)
 	const textRef = useTextSize(data.name, handleUpdate)
 
-	const handleClick = React.useCallback(() => {
-		if (buildTransition || isDragging) return
-		dispatch(Actions.selectState(id))
-		dispatch(Actions.setInput(data.name))
-	}, [data.name])
+	const handleMouseMove = React.useCallback(
+		(e: React.MouseEvent<SVGCircleElement>) => {
+			e.preventDefault()
+			if (isDragging) setMoving(true)
+		},
+		[isDragging]
+	)
 
 	const handleMouseDown = React.useCallback(
 		(e: React.MouseEvent<SVGCircleElement>) => {
@@ -103,11 +106,21 @@ function StateContainer(props: Props) {
 				} else {
 					dispatch(Actions.updateGhostTransition({ startState: id }))
 				}
-			} else {
+			} else if (isMoving) {
 				setDragging(false)
+				setMoving(false)
+			} else {
+				dispatch(Actions.selectState(id))
+				dispatch(Actions.setInput(data.name))
 			}
 		},
-		[selectedTransition, buildTransition, ghostTransition, transitionNameId]
+		[
+			isMoving,
+			selectedTransition,
+			buildTransition,
+			ghostTransition,
+			transitionNameId
+		]
 	)
 
 	return (
@@ -119,9 +132,9 @@ function StateContainer(props: Props) {
 			isSelected={isSelected}
 			hasError={hasError}
 			hasTransitionSelected={hasTransitionSelected}
-			onClick={handleClick}
 			onMouseDown={handleMouseDown}
 			onMouseUp={handleMouseUp}
+			onMouseMove={handleMouseMove}
 		/>
 	)
 }
