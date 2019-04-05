@@ -16,9 +16,9 @@ const useStyles = makeStyles({
 	root: {
 		marginTop: 8,
 		marginLeft: 16,
-		paddingTop: 14,
-		paddingBottom: 14,
-		minHeight: 48,
+		paddingTop: 10,
+		paddingBottom: 10,
+		minHeight: 40,
 		display: 'flex',
 		alignItems: 'center'
 	},

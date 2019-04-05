@@ -97,13 +97,13 @@ function Tools() {
 			<Paper>
 				<ElementButton
 					Icon={SelectIcon}
-					label="Select"
+					label="Select mode"
 					selected={cursorMode === 'select'}
 					onAction={handleSetCursorMode('select')}
 				/>
 				<ElementButton
 					Icon={MoveIcon}
-					label="Move"
+					label="Move mode"
 					selected={cursorMode === 'move'}
 					onAction={handleSetCursorMode('move')}
 				/>

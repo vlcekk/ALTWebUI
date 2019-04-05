@@ -346,12 +346,12 @@ Result should be application which enables drawing simple finite state machines,
 -   [ ] Improve curves
 -   [ ] Improve identity curve
 -   [ ] Camera zoom on cursor
--   [ ] Multiline state name
--   [ ] Toolbar camera buttons
+-   [x] Multiline state name
+-   [x] Toolbar camera buttons
 -   [ ] Startup help page
 -   [ ] Improve help background
 -   [ ] Undo - redo
--   [ ] Better iconography
+-   [x] Better iconography
 -   [ ] Show alg on icon
 
 ## About
