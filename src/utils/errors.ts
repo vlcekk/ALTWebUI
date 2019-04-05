@@ -1,6 +1,6 @@
 import IState from '../interfaces/State'
 import ITransition from '../interfaces/Transition'
-import { State } from '../state/data'
+import Data from '../interfaces/Data'
 
 interface DataMap<T> {
 	[key: string]: T
@@ -74,7 +74,7 @@ function sameNameTransitionReducer(map: DataMap<ITransition>) {
 	)
 }
 
-export function getErrors(state: State): string[] {
+export function getErrors(state: Data): string[] {
 	let errors: string[] = []
 
 	errors = [...errors, ...noNameReducer(state.states, 'State')]

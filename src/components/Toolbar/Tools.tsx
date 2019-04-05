@@ -8,7 +8,7 @@ import ResetIcon from '@material-ui/icons/Restore'
 import { makeStyles } from '@material-ui/styles'
 
 import { Actions } from '../../reducers'
-import { loadState, deleteState } from '../../utils/persist'
+import { loadState } from '../../utils/persist'
 import ElementButton from './ElementButton'
 import StateButton from './StateButton'
 import TransitionButton from './TransitionButton'
@@ -49,7 +49,6 @@ function Tools() {
 	}
 
 	const handleReset = () => {
-		deleteState()
 		dispatch(Actions.delete())
 	}
 
