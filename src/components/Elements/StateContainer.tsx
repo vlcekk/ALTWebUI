@@ -2,6 +2,7 @@ import * as React from 'react'
 import { useDispatch, useMappedState } from 'redux-react-hook'
 
 import useDrag from '../../hooks/useDrag'
+import usePosition from '../../hooks/usePosition'
 import useTextSize from '../../hooks/useTextSize'
 import Position from '../../interfaces/Position'
 import IState from '../../interfaces/State'
@@ -47,10 +48,7 @@ function StateContainer(props: Props) {
 				buildTransition: state.toolbar.buildTransition,
 				selectedTransition: state.canvas.selectedTransition,
 				ghostTransition: state.canvas.ghostTransition,
-				transitionNameId: state.canvas.transitionNameId,
-				cursor: state.canvas.cursor,
-				offset: state.canvas.offset,
-				scale: state.canvas.scale
+				transitionNameId: state.canvas.transitionNameId
 			}
 		},
 		[props.id]
@@ -66,22 +64,11 @@ function StateContainer(props: Props) {
 		buildTransition,
 		selectedTransition,
 		ghostTransition,
-		transitionNameId,
-		cursor,
-		offset,
-		scale
+		transitionNameId
 	} = useMappedState(mapState)
 
+	usePosition(isDragging, handleUpdate)
 	const textRef = useTextSize(data.name, handleUpdate)
-	React.useLayoutEffect(() => {
-		if (!isDragging) return
-
-		const position: Position = {
-			x: (1 / scale) * (cursor.x - offset.x),
-			y: (1 / scale) * (cursor.y - offset.y)
-		}
-		dispatch(Actions.updateState(id, { position }))
-	}, [isDragging, cursor])
 
 	const handleClick = React.useCallback(() => {
 		if (buildTransition || isDragging) return

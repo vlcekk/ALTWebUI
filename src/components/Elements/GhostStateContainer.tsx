@@ -1,6 +1,7 @@
 import * as React from 'react'
 import { useDispatch, useMappedState } from 'redux-react-hook'
 
+import usePosition from '../../hooks/usePosition'
 import useTextSize from '../../hooks/useTextSize'
 import Position from '../../interfaces/Position'
 
@@ -12,9 +13,6 @@ function GhostStateContainer() {
 
 	const mapState = React.useCallback(
 		(state: ReduxState) => ({
-			cursor: state.canvas.cursor,
-			scale: state.canvas.scale,
-			offset: state.canvas.offset,
 			stateNameId: state.canvas.stateNameId,
 			show: state.toolbar.buildState,
 			data: state.canvas.ghostState,
@@ -23,25 +21,9 @@ function GhostStateContainer() {
 		[]
 	)
 
-	const {
-		cursor,
-		scale,
-		offset,
-		stateNameId,
-		show,
-		data,
-		type
-	} = useMappedState(mapState)
+	const { stateNameId, show, data, type } = useMappedState(mapState)
+	usePosition(show, Actions.updateGhostState)
 	const textRef = useTextSize(data.name, Actions.updateGhostState)
-	React.useLayoutEffect(() => {
-		if (!show) return
-
-		const position: Position = {
-			x: (1 / scale) * (cursor.x - offset.x),
-			y: (1 / scale) * (cursor.y - offset.y)
-		}
-		dispatch(Actions.updateGhostState({ position }))
-	}, [cursor, show])
 
 	function handleMouseUp(e: React.MouseEvent<SVGCircleElement>) {
 		dispatch(

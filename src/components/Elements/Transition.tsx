@@ -85,8 +85,6 @@ function Transition(props: Props) {
 	let path: string
 	if (isIdentity) {
 		const middle = middlePoint(fromPoint, toPoint)
-		console.log(fromPoint)
-		console.log(toPoint)
 		const size = Math.abs(fromPoint.x - toPoint.x)
 		const left: Position = {
 			x: middle.x - (2 * size) / 2,
