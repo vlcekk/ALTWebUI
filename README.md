@@ -332,17 +332,27 @@ Result should be application which enables drawing simple finite state machines,
 -   ~~[ ] Do separate graph and automata modes~~
 -   [ ] Rework multiple transitions graphics
 -   [ ] Improve showing selected elements
--   [ ] Transition text improvement - follow line
+-   [x] Transition text improvement - follow line
 -   [x] Enter to confirm and deselect
 -   [x] Relation to itself
 -   [x] Relation to itself improve graphics
 -   [x] Decide positioning algorithms (graphviz)
 -   [x] Text export
--   [ ] Moving and zooming camera
+-   [x] Moving and zooming camera
 -   [x] Positioning alg 1
--   [ ] Positioning alg 2
+-   [x] Positioning alg 2
 -   [ ] Positioning alg 3
 -   [ ] Choose doc library
+-   [ ] Improve curves
+-   [ ] Improve identity curve
+-   [ ] Camera zoom on cursor
+-   [ ] Multiline state name
+-   [ ] Toolbar camera buttons
+-   [ ] Startup help page
+-   [ ] Improve help background
+-   [ ] Undo - redo
+-   [ ] Better iconography
+-   [ ] Show alg on icon
 
 ## About
 
