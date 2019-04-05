@@ -16,7 +16,9 @@ const useStyles = makeStyles({
 	root: {
 		marginTop: 8,
 		marginLeft: 16,
-		height: 48,
+		paddingTop: 14,
+		paddingBottom: 14,
+		minHeight: 48,
 		display: 'flex',
 		alignItems: 'center'
 	},
@@ -56,6 +58,7 @@ const FinalStateIcon = () => (
 function TextInput() {
 	const classes = useStyles()
 	const dispatch = useDispatch()
+	const [keyMap, setKeyMap] = React.useState({ shift: false, enter: true })
 
 	const mapState = React.useCallback(
 		(state: ReduxState) => ({
@@ -76,42 +79,45 @@ function TextInput() {
 		finalStates
 	} = useMappedState(mapState)
 
-	if (!selectedState && !selectedTransition) {
-		return null
-	}
+	const handleChange = React.useCallback(
+		(e: React.ChangeEvent<HTMLInputElement>) => {
+			e.stopPropagation()
+			const value = e.currentTarget.value
 
-	function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
-		const value = e.currentTarget.value
-		e.stopPropagation()
-		dispatch(Actions.setInput(value))
-		if (selectedState) {
-			dispatch(
-				Actions.updateState(selectedState, {
-					name: value
-				})
-			)
-		} else {
-			dispatch(
-				Actions.updateTransition(selectedTransition, {
-					name: value
-				})
-			)
-		}
-	}
+			dispatch(Actions.setInput(value))
+			if (selectedState) {
+				dispatch(
+					Actions.updateState(selectedState, {
+						name: value
+					})
+				)
+			} else {
+				dispatch(
+					Actions.updateTransition(selectedTransition, {
+						name: value
+					})
+				)
+			}
+		},
+		[selectedState, selectedTransition]
+	)
 
-	function handleClick(e: React.MouseEvent<HTMLInputElement>) {
-		e.stopPropagation()
-	}
+	const handleClick = React.useCallback(
+		(e: React.MouseEvent<HTMLInputElement>) => {
+			e.stopPropagation()
+		},
+		[]
+	)
 
-	function handleInitialClick() {
+	const handleInitialClick = React.useCallback(() => {
 		dispatch(Actions.toggleInitialState(selectedState))
-	}
+	}, [selectedState])
 
-	function handleFinalClick() {
+	const handleFinalClick = React.useCallback(() => {
 		dispatch(Actions.toggleFinalState(selectedState))
-	}
+	}, [selectedState])
 
-	function handleRemoveClick() {
+	const handleRemoveClick = React.useCallback(() => {
 		if (selectedState) {
 			dispatch(Actions.removeState(selectedState))
 		} else {
@@ -119,6 +125,34 @@ function TextInput() {
 		}
 		dispatch(Actions.deselect())
 		dispatch(Actions.reset())
+	}, [selectedState, selectedTransition])
+
+	const handleKey = React.useCallback(
+		(event: React.KeyboardEvent<HTMLInputElement>) => {
+			if (event.key === 'Enter' && event.shiftKey) {
+				const value = event.currentTarget.value
+
+				dispatch(Actions.setInput(value))
+				if (selectedState) {
+					dispatch(
+						Actions.updateState(selectedState, {
+							name: value + '\ns'
+						})
+					)
+				} else {
+					dispatch(
+						Actions.updateTransition(selectedTransition, {
+							name: value + '\ns'
+						})
+					)
+				}
+			}
+		},
+		[selectedState, selectedTransition]
+	)
+
+	if (!selectedState && !selectedTransition) {
+		return null
 	}
 
 	return (
@@ -128,10 +162,12 @@ function TextInput() {
 					className={classes.input}
 					type="text"
 					onChange={handleChange}
+					onKeyDown={handleKey}
 					value={input}
 					onMouseDown={handleClick}
 					disableUnderline={true}
 					autoFocus={true}
+					multiline={true}
 				/>
 			</Paper>
 			{selectedState && (

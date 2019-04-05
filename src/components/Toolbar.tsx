@@ -12,6 +12,7 @@ const useStyles = makeStyles({
 		left: 0,
 		zIndex: 10,
 		display: 'flex',
+		alignItems: 'flex-start',
 		pointerEvents: 'none',
 		'& *': {
 			pointerEvents: 'auto'
