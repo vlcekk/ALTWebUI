@@ -55,7 +55,7 @@ const useStyles = makeStyles((theme: Theme) => ({
 	},
 	textBckg: {
 		stroke: theme.palette.grey[50],
-		strokeWidth: 2,
+		strokeWidth: 4,
 		fontFamily: 'Roboto',
 		fontSize: 16
 	},
@@ -104,6 +104,33 @@ function Transition(props: Props) {
 		path = curve(fromPoint, toPoint, curveMiddle, curveMiddle)
 	}
 
+	const lines = data.name.split('\n')
+	const textYPosition = (i: number) => i * 20 - ((lines.length - 1) * 20) / 2
+	const text = lines.map((line, i) => (
+		<React.Fragment key={i}>
+			<text className={classes.textBckg} dy={textYPosition(i)}>
+				<textPath
+					xlinkHref={'#path_' + data.id}
+					startOffset="50%"
+					textAnchor="middle"
+					alignmentBaseline="middle"
+				>
+					{line}
+				</textPath>
+			</text>
+			<text className={classes.text} dy={textYPosition(i)}>
+				<textPath
+					xlinkHref={'#path_' + data.id}
+					startOffset={'50%'}
+					textAnchor="middle"
+					alignmentBaseline="middle"
+				>
+					{line}
+				</textPath>
+			</text>
+		</React.Fragment>
+	))
+
 	return (
 		<g
 			id={id}
@@ -132,27 +159,7 @@ function Transition(props: Props) {
 				data-selected={isSelected}
 				markerEnd={'url(#arrowhead_' + data.id + ')'}
 			/>
-
-			<text className={classes.textBckg}>
-				<textPath
-					xlinkHref={'#path_' + data.id}
-					startOffset="50%"
-					textAnchor="middle"
-					alignmentBaseline="middle"
-				>
-					{data.name}
-				</textPath>
-			</text>
-			<text className={classes.text}>
-				<textPath
-					xlinkHref={'#path_' + data.id}
-					startOffset="50%"
-					textAnchor="middle"
-					alignmentBaseline="middle"
-				>
-					{data.name}
-				</textPath>
-			</text>
+			{text}
 		</g>
 	)
 }
