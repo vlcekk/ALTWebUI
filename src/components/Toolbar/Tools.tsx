@@ -86,6 +86,10 @@ function Tools() {
 		dispatch(Actions.toggleShowHint())
 	}, [])
 
+	const handleToggleExplore = React.useCallback(() => {
+		dispatch(Actions.toggleShowExplore())
+	}, [])
+
 	return (
 		<div className={classes.root}>
 			<Paper>
@@ -164,9 +168,8 @@ function Tools() {
 				/>
 				<ElementButton
 					Icon={SplashIcon}
-					label="Show splash screen"
-					isDisabled={true}
-					onAction={() => {}}
+					label="Show explore screen"
+					onAction={handleToggleExplore}
 				/>
 			</Paper>
 		</div>
