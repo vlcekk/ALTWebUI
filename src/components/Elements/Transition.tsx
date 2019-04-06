@@ -5,6 +5,7 @@ import { makeStyles } from '@material-ui/styles'
 
 import Position from '../../interfaces/Position'
 import ITransition from '../../interfaces/Transition'
+import { angle } from '../../utils/positioning'
 import { line, curve, identityCurve } from '../../utils/svg'
 
 interface Props {
@@ -81,13 +82,23 @@ function Transition(props: Props) {
 
 	const id = 'transition_' + data.id
 
+	let fromP = fromPoint
+	let toP = toPoint
+	let mirror = false
+	const a = angle(fromP, toP)
+	if (a < Math.PI / 2 && a > -Math.PI / 2) {
+		mirror = true
+		fromP = toPoint
+		toP = fromPoint
+	}
+
 	let path: string
 	if (isIdentity) {
-		path = identityCurve(fromPoint, toPoint)
+		path = identityCurve(fromP, toP)
 	} else if (hasReverseTransition) {
-		path = curve(fromPoint, toPoint, 1)
+		path = curve(fromP, toP, mirror ? -1 : 1)
 	} else {
-		path = line(fromPoint, toPoint)
+		path = line(fromP, toP)
 	}
 
 	const lines = data.name.split('\n')
@@ -126,7 +137,7 @@ function Transition(props: Props) {
 		>
 			<marker
 				id={'arrowhead_' + data.id}
-				orient="auto"
+				orient="auto-start-reverse"
 				markerWidth="3"
 				markerHeight="6"
 				refX="3"
@@ -143,7 +154,8 @@ function Transition(props: Props) {
 				d={path}
 				data-error={hasError}
 				data-selected={isSelected}
-				markerEnd={'url(#arrowhead_' + data.id + ')'}
+				markerStart={mirror ? 'url(#arrowhead_' + data.id + ')' : ''}
+				markerEnd={!mirror ? 'url(#arrowhead_' + data.id + ')' : ''}
 			/>
 			{text}
 		</g>
