@@ -3,23 +3,39 @@ import State from '../interfaces/State'
 
 export const angle = (start: Position, end: Position) =>
 	Math.atan2(start.y - end.y, start.x - end.x)
+export const getDistance = (start: Position, end: Position) =>
+	Math.hypot(end.x - start.x, end.y - start.y)
 
 export const middlePoint = (start: Position, end: Position): Position => ({
 	x: start.x + (end.x - start.x) / 2,
 	y: start.y + (end.y - start.y) / 2
 })
 
-export const curvePoint = (
+export const linePoint = (
 	start: Position,
 	end: Position,
 	offset: number
 ): Position => {
-	const middle = middlePoint(start, end)
+	const lineAngle = angle(start, end)
+	const distance = getDistance(start, end)
+
+	return {
+		x: start.x - Math.cos(lineAngle) * distance * offset,
+		y: start.y - Math.sin(lineAngle) * distance * offset
+	}
+}
+
+export const curvePoint = (
+	start: Position,
+	end: Position,
+	point: Position,
+	offset: number
+): Position => {
 	const lineAngle = angle(start, end)
 
 	return {
-		x: middle.x + -Math.sin(lineAngle) * offset * 30,
-		y: middle.y + Math.cos(lineAngle) * offset * 30
+		x: point.x + -Math.sin(lineAngle) * offset * 16,
+		y: point.y + Math.cos(lineAngle) * offset * 16
 	}
 }
 

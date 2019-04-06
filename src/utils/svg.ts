@@ -1,22 +1,27 @@
 import Position from '../interfaces/Position'
-import { middlePoint } from './positioning'
+import { middlePoint, linePoint, curvePoint } from './positioning'
 
 export const line = (start: Position, end: Position) =>
 	`M ${start.x} ${start.y} L ${end.x} ${end.y}`
 export const curve = (
-	start: Position,
-	end: Position,
-	p1: Position,
-	p2: Position
-) =>
-	`M ${start.x} ${start.y} C ${p1.x} ${p1.y} ${p2.x} ${p2.y} ${end.x} ${
-		end.y
-	}`
-export const identityCurve = (
 	startPoint: Position,
 	endPoint: Position,
-	size: number
+	offset: number
 ) => {
+	const p1Line = linePoint(startPoint, endPoint, 1 / 3)
+	const p2Line = linePoint(startPoint, endPoint, 2 / 3)
+	const p1Curve = curvePoint(startPoint, endPoint, p1Line, offset)
+	const p2Curve = curvePoint(startPoint, endPoint, p2Line, offset)
+
+	const start = `${startPoint.x} ${startPoint.y}`
+	const end = `${endPoint.x} ${endPoint.y}`
+	const p1 = `${p1Curve.x} ${p1Curve.y}`
+	const p2 = `${p2Curve.x} ${p2Curve.y}`
+
+	return `M ${start} C ${p1} ${p2} ${end}`
+}
+export const identityCurve = (startPoint: Position, endPoint: Position) => {
+	const size = Math.abs(startPoint.x - endPoint.x)
 	const middleP = middlePoint(startPoint, endPoint)
 	const start = `${startPoint.x} ${startPoint.y}`
 	const middle = `${middleP.x} ${middleP.y - size}`

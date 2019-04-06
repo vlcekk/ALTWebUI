@@ -5,8 +5,7 @@ import { makeStyles } from '@material-ui/styles'
 
 import Position from '../../interfaces/Position'
 import ITransition from '../../interfaces/Transition'
-import { curvePoint, middlePoint } from '../../utils/positioning'
-import { curve, identityCurve } from '../../utils/svg'
+import { line, curve, identityCurve } from '../../utils/svg'
 
 interface Props {
 	data: ITransition
@@ -84,15 +83,11 @@ function Transition(props: Props) {
 
 	let path: string
 	if (isIdentity) {
-		const size = Math.abs(fromPoint.x - toPoint.x)
-		path = identityCurve(fromPoint, toPoint, size)
+		path = identityCurve(fromPoint, toPoint)
+	} else if (hasReverseTransition) {
+		path = curve(fromPoint, toPoint, 1)
 	} else {
-		const curveMiddle = curvePoint(
-			fromPoint,
-			toPoint,
-			hasReverseTransition ? 1 : 0
-		)
-		path = curve(fromPoint, toPoint, curveMiddle, curveMiddle)
+		path = line(fromPoint, toPoint)
 	}
 
 	const lines = data.name.split('\n')
