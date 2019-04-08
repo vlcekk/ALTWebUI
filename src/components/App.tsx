@@ -1,7 +1,7 @@
 import * as React from 'react'
 
 import CssBaseline from '@material-ui/core/CssBaseline'
-import { createMuiTheme, MuiThemeProvider } from '@material-ui/core/styles'
+import { createMuiTheme } from '@material-ui/core/styles'
 import { ThemeProvider } from '@material-ui/styles'
 
 import Canvas from './Canvas'
@@ -17,16 +17,14 @@ const theme = createMuiTheme({
 
 function App() {
 	return (
-		<MuiThemeProvider theme={theme}>
-			<ThemeProvider theme={theme}>
-				<CssBaseline />
-				<Errors />
-				<ExploreDialog />
-				<Toolbar />
-				<Hint />
-				<Canvas />
-			</ThemeProvider>
-		</MuiThemeProvider>
+		<ThemeProvider theme={theme}>
+			<CssBaseline />
+			<Errors />
+			<ExploreDialog />
+			<Toolbar />
+			<Hint />
+			<Canvas />
+		</ThemeProvider>
 	)
 }
 

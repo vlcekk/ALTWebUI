@@ -1,5 +1,4 @@
 import * as React from 'react'
-import classnames from 'clsx'
 
 import IconButton from '@material-ui/core/IconButton'
 import Tooltip from '@material-ui/core/Tooltip'
@@ -50,7 +49,7 @@ function ElementButton(props: Props) {
 		}
 	}
 
-	const customClassName = classnames(className, classes.root)
+	const customClassName = className + ' ' + classes.root
 	return (
 		<Tooltip title={label} placement="right">
 			<IconButton
