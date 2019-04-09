@@ -1,6 +1,7 @@
 import { combineReducers } from 'redux'
+import undoable, { StateWithHistory } from 'redux-undo'
 
-import { ActionsUnion, createAction } from '../utils/state'
+import { ActionsUnion } from '../utils/state'
 
 import canvasReducer, {
 	Actions as CanvasActions,
@@ -17,13 +18,13 @@ export type Actions = ActionsUnion<typeof Actions>
 
 export interface State {
 	canvas: CanvasState
-	data: DataState
+	data: StateWithHistory<DataState>
 	toolbar: ToolbarState
 }
 
 const reducer = combineReducers<State>({
 	canvas: canvasReducer,
-	data: dataReducer,
+	data: undoable(dataReducer),
 	toolbar: toolbarReducer
 })
 

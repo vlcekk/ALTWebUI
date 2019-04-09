@@ -14,7 +14,7 @@ function GhostTransitionContainer() {
 				name: transition.name + state.canvas.transitionNameId
 			},
 			startState: transition
-				? state.data.states[transition.startState]
+				? state.data.present.states[transition.startState]
 				: undefined,
 			buildTransition: state.toolbar.buildTransition,
 			cursor: state.canvas.cursor,

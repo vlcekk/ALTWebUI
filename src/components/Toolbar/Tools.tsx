@@ -1,5 +1,6 @@
 import * as React from 'react'
 import { useDispatch, useMappedState } from 'redux-react-hook'
+import { ActionCreators } from 'redux-undo'
 
 import Paper from '@material-ui/core/Paper'
 import HelpIcon from '@material-ui/icons/HelpOutline'
@@ -90,6 +91,14 @@ function Tools() {
 		dispatch(Actions.toggleShowExplore())
 	}, [])
 
+	const handleUndo = React.useCallback(() => {
+		dispatch(ActionCreators.undo())
+	}, [])
+
+	const handleRedo = React.useCallback(() => {
+		dispatch(ActionCreators.redo())
+	}, [])
+
 	return (
 		<div className={classes.root}>
 			<Paper>
@@ -132,14 +141,12 @@ function Tools() {
 				<ElementButton
 					Icon={UndoIcon}
 					label="Undo"
-					isDisabled={true}
-					onAction={() => {}}
+					onAction={handleUndo}
 				/>
 				<ElementButton
 					Icon={RedoIcon}
 					label="Redo"
-					isDisabled={true}
-					onAction={() => {}}
+					onAction={handleRedo}
 				/>
 				<SaveButton />
 				<ElementButton

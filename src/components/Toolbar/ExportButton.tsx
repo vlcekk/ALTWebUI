@@ -11,7 +11,7 @@ function ExportButton() {
 	const dispatch = useDispatch()
 	const mapState = React.useCallback(
 		(state: ReduxState) => ({
-			data: state.data
+			data: state.data.present
 		}),
 		[]
 	)

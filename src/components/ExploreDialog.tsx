@@ -29,7 +29,7 @@ function ExploreDialog() {
 	const mapState = React.useCallback(
 		(state: ReduxState) => ({
 			show: state.toolbar.showExplore,
-			data: state.data
+			data: state.data.present
 		}),
 		[]
 	)

@@ -16,10 +16,10 @@ function TransitionContainer(props: Props) {
 
 	const mapState = React.useCallback(
 		(state: ReduxState) => {
-			const transition = state.data.transitions[id]
+			const transition = state.data.present.transitions[id]
 
 			const hasReverseTransition = transition
-				? Object.values(state.data.transitions).some(
+				? Object.values(state.data.present.transitions).some(
 						t =>
 							t.startState === transition.endState &&
 							t.endState === transition.startState
@@ -30,13 +30,13 @@ function TransitionContainer(props: Props) {
 				data: transition,
 				isSelected: state.canvas.selectedTransition === id,
 				startState: transition
-					? state.data.states[transition.startState]
+					? state.data.present.states[transition.startState]
 					: undefined,
 				endState: transition
-					? state.data.states[transition.endState]
+					? state.data.present.states[transition.endState]
 					: undefined,
 				hasError: hasTransitionError(
-					state.data.transitions,
+					state.data.present.transitions,
 					transition
 				),
 				hasReverseTransition,

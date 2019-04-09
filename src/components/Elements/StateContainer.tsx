@@ -31,19 +31,21 @@ function StateContainer(props: Props) {
 
 			if (!!state.canvas.selectedTransition) {
 				const t =
-					state.data.transitions[state.canvas.selectedTransition]
+					state.data.present.transitions[
+						state.canvas.selectedTransition
+					]
 				hasTransitionSelected = t.startState === id || t.endState === id
 			}
 
 			return {
-				data: state.data.states[id],
+				data: state.data.present.states[id],
 				isSelected: id === state.canvas.selectedState,
-				isInitial: state.data.initialStates.includes(id),
-				isFinal: state.data.finalStates.includes(id),
+				isInitial: state.data.present.initialStates.includes(id),
+				isFinal: state.data.present.finalStates.includes(id),
 				hasTransitionSelected,
 				hasError: hasStateError(
-					state.data.states,
-					state.data.states[id]
+					state.data.present.states,
+					state.data.present.states[id]
 				),
 				buildTransition: state.toolbar.buildTransition,
 				selectedTransition: state.canvas.selectedTransition,

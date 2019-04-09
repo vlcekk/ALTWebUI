@@ -13,7 +13,7 @@ function PositionButton() {
 	const mapState = React.useCallback(
 		(state: ReduxState) => ({
 			algorithm: state.toolbar.algorithm,
-			data: state.data
+			data: state.data.present
 		}),
 		[]
 	)

@@ -8,7 +8,7 @@ import Error from './Error'
 function Errors() {
 	const mapState = React.useCallback(
 		(state: ReduxState) => ({
-			data: state.data,
+			data: state.data.present,
 			toolbarErrors: state.toolbar.errors
 		}),
 		[]

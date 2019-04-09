@@ -10,7 +10,7 @@ import ElementButton from './ElementButton'
 function SaveButton() {
 	const mapState = React.useCallback(
 		(state: ReduxState) => ({
-			data: state.data
+			data: state.data.present
 		}),
 		[]
 	)

@@ -7370,6 +7370,11 @@ redux-react-hook@^3.3.0:
   version "3.3.0"
   resolved "https://registry.yarnpkg.com/redux-react-hook/-/redux-react-hook-3.3.0.tgz#27ebf7f7f9030d5633cd876a7a551c27413b68c0"
 
+redux-undo@^1.0.0-beta9-9-7:
+  version "1.0.0-beta9-9-7"
+  resolved "https://registry.yarnpkg.com/redux-undo/-/redux-undo-1.0.0-beta9-9-7.tgz#fe3baa1b271423d7ddbbfc3a82c71b029a2db8ba"
+  integrity sha1-/juqGycUI9fdu/w6gscbApotuLo=
+
 redux@*, redux@^4.0.0, redux@^4.0.1:
   version "4.0.1"
   resolved "https://registry.yarnpkg.com/redux/-/redux-4.0.1.tgz#436cae6cc40fbe4727689d7c8fae44808f1bfef5"
