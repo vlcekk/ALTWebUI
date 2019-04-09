@@ -3,11 +3,11 @@ import { useDispatch } from 'redux-react-hook'
 
 import IState from '../interfaces/State'
 
-const ref = React.createRef<SVGTextElement>()
 export default function useTextSize(
 	text: string,
 	onUpdate: (state: Partial<IState>) => any
 ): React.RefObject<SVGTextElement> {
+	const ref = React.createRef<SVGTextElement>()
 	const dispatch = useDispatch()
 
 	React.useLayoutEffect(() => {
