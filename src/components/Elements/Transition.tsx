@@ -94,7 +94,8 @@ function Transition(props: Props) {
 
 	let path: string
 	if (isIdentity) {
-		path = identityCurve(fromP, toP)
+		mirror = true
+		path = identityCurve(toP, fromP)
 	} else if (hasReverseTransition) {
 		path = curve(fromP, toP, mirror ? -1 : 1)
 	} else {

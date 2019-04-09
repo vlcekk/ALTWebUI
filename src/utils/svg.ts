@@ -26,8 +26,8 @@ export const identityCurve = (startPoint: Position, endPoint: Position) => {
 	const start = `${startPoint.x} ${startPoint.y}`
 	const middle = `${middleP.x} ${middleP.y - size}`
 	const end = `${endPoint.x} ${endPoint.y}`
-	const left = middleP.x - (5 * size) / 6
-	const right = middleP.x + (5 * size) / 6
+	const left = middleP.x + (5 * size) / 6
+	const right = middleP.x - (5 * size) / 6
 	const p1 = `${left} ${startPoint.y - size / 6}`
 	const p2 = `${left} ${middleP.y - size}`
 	const p3 = `${right} ${middleP.y - size}`
