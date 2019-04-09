@@ -18,12 +18,12 @@ function InitialState(props: Props) {
 	const markerId = 'initial_' + id
 	const path = line(
 		{
-			x: position.x,
-			y: position.y - size - 50
+			x: position.x - size - 50,
+			y: position.y
 		},
 		{
-			x: position.x,
-			y: position.y - size
+			x: position.x - size,
+			y: position.y
 		}
 	)
 
@@ -39,7 +39,7 @@ function InitialState(props: Props) {
 			>
 				<path d="M0,0 V6 L3,3 Z" />
 			</marker>
-			<circle r={8} cx={position.x} cy={position.y - size - 50} />
+			<circle r={8} cx={position.x - size - 50} cy={position.y} />
 			<path d={path} markerEnd={`url(#${markerId})`} />
 		</g>
 	)
