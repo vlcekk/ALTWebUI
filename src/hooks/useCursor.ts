@@ -9,7 +9,6 @@ export default function useCursor(): void {
 
 	const mapState = React.useCallback(
 		(state: State) => ({
-			cursor: state.canvas.cursor,
 			offset: state.canvas.offset,
 			scale: state.canvas.scale,
 			cursorMode: state.canvas.cursorMode
@@ -30,10 +29,6 @@ export default function useCursor(): void {
 						y: offset.y + y
 					})
 				)
-			} else {
-				const x = e.pageX
-				const y = e.pageY
-				dispatch(Actions.setCursor({ x, y }))
 			}
 		}
 
