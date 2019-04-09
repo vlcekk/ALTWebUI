@@ -17,6 +17,7 @@ interface Props {
 	showOverlay?: boolean
 	hasError?: boolean
 	hasTransitionSelected?: boolean
+	buildTransition?: boolean
 	onClick?: (e: React.MouseEvent<SVGCircleElement, MouseEvent>) => void
 	onMouseUp?: (e: React.MouseEvent<SVGCircleElement, MouseEvent>) => void
 	onMouseDown?: (e: React.MouseEvent<SVGCircleElement, MouseEvent>) => void
@@ -177,6 +178,8 @@ export default React.memo(React.forwardRef(State), (prevProps, nextProps) => {
 	if (prevProps.onMouseMove !== nextProps.onMouseMove) return false
 	if (prevProps.onMouseUp !== nextProps.onMouseUp) return false
 	if (prevProps.hasTransitionSelected !== nextProps.hasTransitionSelected)
+		return false
+	if (prevProps.buildTransition !== nextProps.hasTransitionSelected)
 		return false
 	return true
 })
