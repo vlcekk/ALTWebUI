@@ -138,7 +138,10 @@ function StateContainer(props: Props) {
 			hasError={hasError}
 			hasTransitionSelected={hasTransitionSelected}
 			buildTransition={buildTransition}
-			showOverlay={cursorMode === 'select'}
+			showOverlay={
+				cursorMode === 'select' &&
+				(!buildTransition || ghostTransition.startState === id)
+			}
 			onMouseDown={handleMouseDown}
 			onMouseUp={handleMouseUp}
 			onMouseMove={handleMouseMove}
