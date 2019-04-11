@@ -3,7 +3,7 @@ import { useDispatch, useMappedState } from 'redux-react-hook'
 
 import { makeStyles } from '@material-ui/styles'
 
-import useCursor from '../hooks/useCursor'
+import useCanvas from '../hooks/useCursor'
 import useKeyBindings from '../hooks/useKeyBindings'
 import { Actions, State as ReduxState } from '../reducers'
 import GhostState from './Elements/GhostStateContainer'
@@ -21,9 +21,6 @@ const useStyles = makeStyles({
 function Canvas() {
 	const dispatch = useDispatch()
 	const classes = useStyles()
-	useCursor()
-	useKeyBindings()
-
 	const mapState = React.useCallback(
 		(state: ReduxState) => ({
 			offset: state.canvas.offset,
@@ -33,11 +30,14 @@ function Canvas() {
 			stateNameId: state.canvas.stateNameId,
 			transitionNameId: state.canvas.transitionNameId,
 			states: state.data.present.states,
-			transitions: state.data.present.transitions
+			transitions: state.data.present.transitions,
+			buildState: state.toolbar.buildState,
+			buildTransition: state.toolbar.buildTransition,
+			selectedState: !!state.canvas.selectedState,
+			selectedTransition: !!state.canvas.selectedTransition
 		}),
 		[]
 	)
-
 	const {
 		offset,
 		scale,
@@ -48,6 +48,8 @@ function Canvas() {
 		states,
 		transitions
 	} = useMappedState(mapState)
+	useCanvas()
+	useKeyBindings()
 
 	const ghostStateName = ghostState.name + stateNameId
 	const ghostTransitionName = ghostTransition.name + transitionNameId
@@ -68,58 +70,11 @@ function Canvas() {
 		dispatch(Actions.useTransitionNameId())
 	}
 
-	// const groupedTransitions = Object.values(transitions).reduce<TransitionMap>(
-	// 	(acc, curr) => {
-	// 		const same = Object.values(transitions).filter(
-	// 			t =>
-	// 				t.startState === curr.startState &&
-	// 				t.endState === curr.endState &&
-	// 				t.id !== curr.id
-	// 		)
-	// 		const inAlready =
-	// 			Object.values(acc).filter(
-	// 				t =>
-	// 					t.startState === curr.startState &&
-	// 					t.endState === curr.endState &&
-	// 					t.id !== curr.id
-	// 			).length !== 0
-
-	// 		return inAlready
-	// 			? acc
-	// 			: {
-	// 					...acc,
-	// 					[curr.id]: {
-	// 						...curr,
-	// 						name: [curr.name, ...same.map(t => t.name)].join(
-	// 							', '
-	// 						)
-	// 					}
-	// 			  }
-	// 	},
-	// 	{}
-	// )
-
-	const translate = `translate(${offset.x * scale}, ${offset.y * scale})`
+	const translate = `translate(${offset.x}, ${offset.y})`
 	const transform = `scale(${scale}), ${translate}`
 	return (
 		<svg id="canvas" className={classes.root}>
 			<g transform={transform}>
-				{/* <defs>
-					<filter
-						id="shadow"
-						x="-20%"
-						y="-20%"
-						width="200%"
-						height="200%"
-					>
-						<feDropShadow
-							dx="0"
-							dy="1"
-							stdDeviation="1.2"
-							floodColor="rgba(0,0,0,0.37)"
-						/>
-					</filter>
-				</defs> */}
 				<GhostTransition />
 				{Object.values(transitions).map(t => (
 					<Transition key={t.id} id={t.id} />

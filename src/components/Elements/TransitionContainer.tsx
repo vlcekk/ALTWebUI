@@ -1,6 +1,7 @@
 import * as React from 'react'
 import { useDispatch, useMappedState } from 'redux-react-hook'
 
+import usePosition from '../../hooks/usePosition'
 import { Actions, State as ReduxState } from '../../reducers'
 import { getEdgePoints } from '../../utils/positioning'
 import { hasTransitionError } from '../../utils/errors'
@@ -26,21 +27,31 @@ function TransitionContainer(props: Props) {
 				  )
 				: false
 
+			const startState = transition
+				? state.data.present.states[transition.startState]
+				: undefined
+			const endState = transition
+				? state.data.present.states[transition.endState]
+				: undefined
+
+			const useLocalMove = [
+				transition.startState,
+				transition.endState
+			].includes(state.canvas.positioningState)
+
 			return {
 				data: transition,
 				isSelected: state.canvas.selectedTransition === id,
-				startState: transition
-					? state.data.present.states[transition.startState]
-					: undefined,
-				endState: transition
-					? state.data.present.states[transition.endState]
-					: undefined,
+				startState,
+				endState,
 				hasError: hasTransitionError(
 					state.data.present.transitions,
 					transition
 				),
 				hasReverseTransition,
-				cursorMode: state.canvas.cursorMode
+				cursorMode: state.canvas.cursorMode,
+				positioningState: state.canvas.positioningState,
+				useLocalMove
 			}
 		},
 		[props.id]
@@ -53,8 +64,11 @@ function TransitionContainer(props: Props) {
 		hasReverseTransition,
 		isSelected,
 		hasError,
-		cursorMode
+		cursorMode,
+		positioningState,
+		useLocalMove
 	} = useMappedState(mapState)
+	const position = usePosition(useLocalMove)
 
 	if (!startState || !endState) return null
 
@@ -64,6 +78,13 @@ function TransitionContainer(props: Props) {
 		dispatch(Actions.setInput(data.name))
 	}, [data.id, data.name, cursorMode])
 
+	if (useLocalMove) {
+		if (startState.id === positioningState) {
+			startState.position = position
+		} else {
+			endState.position = position
+		}
+	}
 	const points = getEdgePoints(startState, endState)
 
 	return (

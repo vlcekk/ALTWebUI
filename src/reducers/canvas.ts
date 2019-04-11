@@ -9,6 +9,8 @@ export const Actions = {
 	setScale: (value: number) => createAction('setScale', value),
 	setCursorMode: (value: 'select' | 'move') =>
 		createAction('setCursorMode', value),
+	setPositioningState: (id: string) =>
+		createAction('setPositioningState', id),
 	zoomIn: () => createAction('zoomIn'),
 	zoomOut: () => createAction('zoomOut'),
 	deselect: () => createAction('deselect'),
@@ -33,6 +35,7 @@ export interface State {
 	ghostTransition: ITransition
 	selectedState: string
 	selectedTransition: string
+	positioningState: string
 	stateNameId: number
 	transitionNameId: number
 }
@@ -59,6 +62,7 @@ export const initialState: State = {
 	},
 	selectedState: '',
 	selectedTransition: '',
+	positioningState: '',
 	stateNameId: 1,
 	transitionNameId: 1
 }
@@ -87,6 +91,12 @@ function reducer(state = initialState, action: Actions): State {
 			return {
 				...state,
 				cursorMode: action.payload
+			}
+		}
+		case 'setPositioningState': {
+			return {
+				...state,
+				positioningState: action.payload
 			}
 		}
 		case 'zoomIn': {

@@ -71,14 +71,18 @@ function StateContainer(props: Props) {
 		cursorMode
 	} = useMappedState(mapState)
 
-	usePosition(isDragging && isMoving, handleUpdate)
+	const useLocalMove = isDragging && isMoving
+	const position = usePosition(useLocalMove)
 	const textRef = useTextSize(data.name, handleUpdate)
 
 	const handleMouseMove = React.useCallback(
 		(e: React.MouseEvent<SVGCircleElement>) => {
 			e.preventDefault()
 			if (cursorMode !== 'select') return
-			if (isDragging) setMoving(true)
+			if (isDragging) {
+				setMoving(true)
+				dispatch(Actions.setPositioningState(id))
+			}
 		},
 		[cursorMode, isDragging]
 	)
@@ -115,6 +119,8 @@ function StateContainer(props: Props) {
 			} else if (isMoving) {
 				setDragging(false)
 				setMoving(false)
+				dispatch(Actions.setPositioningState(''))
+				dispatch(Actions.updateState(id, { position }))
 			} else {
 				dispatch(Actions.selectState(id))
 				dispatch(Actions.setInput(data.name))
@@ -126,14 +132,15 @@ function StateContainer(props: Props) {
 			selectedTransition,
 			buildTransition,
 			ghostTransition,
-			transitionNameId
+			transitionNameId,
+			position
 		]
 	)
 
 	return (
 		<State
 			ref={textRef}
-			data={data}
+			data={useLocalMove ? { ...data, position } : data}
 			isInitial={isInitial}
 			isFinal={isFinal}
 			isSelected={isSelected}

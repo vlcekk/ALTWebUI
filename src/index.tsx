@@ -5,6 +5,7 @@ import { StoreContext } from 'redux-react-hook'
 import App from './components/App'
 import * as serviceWorker from './serviceWorker'
 import store from './store'
+import globalCursor from './utils/globalCursor'
 
 ReactDOM.render(
 	<StoreContext.Provider value={store}>
@@ -13,3 +14,4 @@ ReactDOM.render(
 	document.getElementById('root') as HTMLElement
 )
 serviceWorker.register()
+globalCursor()

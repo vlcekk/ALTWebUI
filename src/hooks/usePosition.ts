@@ -1,33 +1,32 @@
 import * as React from 'react'
-import { useDispatch, useMappedState } from 'redux-react-hook'
+import { useMappedState } from 'redux-react-hook'
 
+import useCursor from '../hooks/useCursor2'
 import Position from '../interfaces/Position'
-import IState from '../interfaces/State'
 import { State as ReduxState } from '../reducers'
 
-export default function usePosition(
-	allowChange: boolean,
-	onUpdate: (state: Partial<IState>) => any
-): void {
-	const dispatch = useDispatch()
+export default function usePosition(allowChange: boolean): Position {
 	const mapState = React.useCallback(
 		(state: ReduxState) => ({
-			cursor: state.canvas.cursor,
 			offset: state.canvas.offset,
 			scale: state.canvas.scale,
 			cursorMode: state.canvas.cursorMode
 		}),
 		[]
 	)
-	const { cursor, offset, scale, cursorMode } = useMappedState(mapState)
+	const { offset, scale, cursorMode } = useMappedState(mapState)
+	const update = allowChange && cursorMode === 'select'
+	const cursor = useCursor(update)
+	const [position, setPosition] = React.useState<Position>(cursor)
 
 	React.useLayoutEffect(() => {
-		if (!allowChange || cursorMode !== 'select') return
+		if (!update) return
 
-		const position: Position = {
+		setPosition({
 			x: (1 / scale) * (cursor.x - offset.x),
 			y: (1 / scale) * (cursor.y - offset.y)
-		}
-		dispatch(onUpdate({ position }))
-	}, [cursorMode, cursor, allowChange])
+		})
+	}, [update, cursor, scale, offset])
+
+	return position
 }

@@ -1,6 +1,7 @@
 import * as React from 'react'
 import { useMappedState } from 'redux-react-hook'
 
+import usePosition from '../../hooks/usePosition'
 import { State as ReduxState } from '../../reducers'
 import { getEdgePointsCursor } from '../../utils/positioning'
 import Transition from './Transition'
@@ -16,28 +17,16 @@ function GhostTransitionContainer() {
 			startState: transition
 				? state.data.present.states[transition.startState]
 				: undefined,
-			buildTransition: state.toolbar.buildTransition,
-			cursor: state.canvas.cursor,
-			offset: state.canvas.offset,
-			scale: state.canvas.scale
+			buildTransition: state.toolbar.buildTransition
 		}
 	}, [])
 
-	const {
-		data,
-		startState,
-		cursor,
-		offset,
-		scale,
-		buildTransition
-	} = useMappedState(mapState)
+	const { data, startState, buildTransition } = useMappedState(mapState)
 
+	const position = usePosition(buildTransition)
 	if (!startState || !buildTransition) return null
 
-	const points = getEdgePointsCursor(startState, {
-		x: (1 / scale) * (cursor.x - offset.x),
-		y: (1 / scale) * (cursor.y - offset.y)
-	})
+	const points = getEdgePointsCursor(startState, position)
 
 	return <Transition data={data} {...points} isGhost={true} />
 }
