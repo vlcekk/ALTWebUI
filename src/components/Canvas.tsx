@@ -3,7 +3,7 @@ import { useDispatch, useMappedState } from 'redux-react-hook'
 
 import { makeStyles } from '@material-ui/styles'
 
-import useCanvas from '../hooks/useCursor'
+import useCursor from '../hooks/useCursor'
 import useKeyBindings from '../hooks/useKeyBindings'
 import { Actions, State as ReduxState } from '../reducers'
 import GhostState from './Elements/GhostStateContainer'
@@ -21,6 +21,9 @@ const useStyles = makeStyles({
 function Canvas() {
 	const dispatch = useDispatch()
 	const classes = useStyles()
+	useCursor()
+	useKeyBindings()
+
 	const mapState = React.useCallback(
 		(state: ReduxState) => ({
 			offset: state.canvas.offset,
@@ -30,14 +33,11 @@ function Canvas() {
 			stateNameId: state.canvas.stateNameId,
 			transitionNameId: state.canvas.transitionNameId,
 			states: state.data.present.states,
-			transitions: state.data.present.transitions,
-			buildState: state.toolbar.buildState,
-			buildTransition: state.toolbar.buildTransition,
-			selectedState: !!state.canvas.selectedState,
-			selectedTransition: !!state.canvas.selectedTransition
+			transitions: state.data.present.transitions
 		}),
 		[]
 	)
+
 	const {
 		offset,
 		scale,
@@ -46,14 +46,8 @@ function Canvas() {
 		stateNameId,
 		transitionNameId,
 		states,
-		transitions,
-		buildState,
-		buildTransition,
-		selectedState,
-		selectedTransition
+		transitions
 	} = useMappedState(mapState)
-	useCanvas()
-	useKeyBindings()
 
 	const ghostStateName = ghostState.name + stateNameId
 	const ghostTransitionName = ghostTransition.name + transitionNameId
@@ -105,7 +99,7 @@ function Canvas() {
 	// 	{}
 	// )
 
-	const translate = `translate(${offset.x}, ${offset.y})`
+	const translate = `translate(${offset.x * scale}, ${offset.y * scale})`
 	const transform = `scale(${scale}), ${translate}`
 	return (
 		<svg id="canvas" className={classes.root}>

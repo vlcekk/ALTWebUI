@@ -71,8 +71,7 @@ function StateContainer(props: Props) {
 		cursorMode
 	} = useMappedState(mapState)
 
-	const useLocalMove = isDragging && isMoving
-	const position = usePosition(useLocalMove)
+	usePosition(isDragging && isMoving, handleUpdate)
 	const textRef = useTextSize(data.name, handleUpdate)
 
 	const handleMouseMove = React.useCallback(
@@ -116,7 +115,6 @@ function StateContainer(props: Props) {
 			} else if (isMoving) {
 				setDragging(false)
 				setMoving(false)
-				dispatch(Actions.updateState(id, { position }))
 			} else {
 				dispatch(Actions.selectState(id))
 				dispatch(Actions.setInput(data.name))
@@ -128,15 +126,14 @@ function StateContainer(props: Props) {
 			selectedTransition,
 			buildTransition,
 			ghostTransition,
-			transitionNameId,
-			position
+			transitionNameId
 		]
 	)
 
 	return (
 		<State
 			ref={textRef}
-			data={useLocalMove ? { ...data, position } : data}
+			data={data}
 			isInitial={isInitial}
 			isFinal={isFinal}
 			isSelected={isSelected}

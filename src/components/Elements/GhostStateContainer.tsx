@@ -21,7 +21,7 @@ function GhostStateContainer() {
 	)
 
 	const { stateNameId, show, data, type } = useMappedState(mapState)
-	const position = usePosition(show)
+	usePosition(show, Actions.updateGhostState)
 	const textRef = useTextSize(data.name, Actions.updateGhostState)
 
 	function handleMouseUp(e: React.MouseEvent<SVGCircleElement>) {
@@ -29,7 +29,7 @@ function GhostStateContainer() {
 			Actions.addState(
 				{
 					name: data.name + stateNameId,
-					position,
+					position: data.position,
 					size: data.size
 				},
 				type
@@ -47,8 +47,7 @@ function GhostStateContainer() {
 			ref={textRef}
 			data={{
 				...data,
-				name: data.name + stateNameId,
-				position
+				name: data.name + stateNameId
 			}}
 			isInitial={type === 'initial'}
 			isFinal={type === 'final'}
