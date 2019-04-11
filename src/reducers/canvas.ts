@@ -52,7 +52,7 @@ export const initialState: State = {
 			x: 0,
 			y: 0
 		},
-		size: 0
+		size: 29
 	},
 	ghostTransition: {
 		id: 'transition',
