@@ -10,6 +10,7 @@ import { line, curve, identityCurve } from '../../utils/svg'
 
 interface Props {
 	data: ITransition
+	offset?: number
 	fromPoint: Position
 	toPoint: Position
 	isSelected?: boolean
@@ -69,6 +70,7 @@ const useStyles = makeStyles((theme: Theme) => ({
 function Transition(props: Props) {
 	const {
 		data,
+		offset,
 		fromPoint,
 		toPoint,
 		hasError,
@@ -96,10 +98,10 @@ function Transition(props: Props) {
 	if (isIdentity) {
 		mirror = true
 		path = identityCurve(toP, fromP)
-	} else if (hasReverseTransition) {
-		path = curve(fromP, toP, mirror ? -1 : 1)
-	} else {
+	} else if (offset === undefined || offset === 0) {
 		path = line(fromP, toP)
+	} else {
+		path = curve(fromP, toP, (mirror ? -1 : 1) * offset)
 	}
 
 	const lines = data.name.split('\n')
@@ -165,6 +167,7 @@ function Transition(props: Props) {
 
 export default React.memo(Transition, (prevProps, nextProps) => {
 	if (prevProps.data.name !== nextProps.data.name) return false
+	if (prevProps.offset !== nextProps.offset) return false
 	if (prevProps.fromPoint.x !== nextProps.fromPoint.x) return false
 	if (prevProps.fromPoint.y !== nextProps.fromPoint.y) return false
 	if (prevProps.toPoint.x !== nextProps.toPoint.x) return false

@@ -17,33 +17,46 @@ function TransitionContainer(props: Props) {
 
 	const mapState = React.useCallback(
 		(state: ReduxState) => {
+			const states = state.data.present.states
+			const transitions = Object.values(state.data.present.transitions)
 			const transition = state.data.present.transitions[id]
+			const { startState, endState } = transition
 
 			const hasReverseTransition = transition
-				? Object.values(state.data.present.transitions).some(
+				? transitions.some(
 						t =>
-							t.startState === transition.endState &&
-							t.endState === transition.startState
+							t.startState === endState &&
+							t.endState === startState
 				  )
 				: false
 
-			const startState = transition
-				? state.data.present.states[transition.startState]
-				: undefined
-			const endState = transition
-				? state.data.present.states[transition.endState]
-				: undefined
+			const positioningState = state.canvas.positioningState
+			const useLocalMove = [startState, endState].includes(
+				positioningState
+			)
 
-			const useLocalMove = [
-				transition.startState,
-				transition.endState
-			].includes(state.canvas.positioningState)
+			const sameTransitions = [
+				...transitions.filter(
+					t => t.startState === startState && t.endState === endState
+				),
+				...transitions.filter(
+					t => t.startState === endState && t.endState === startState
+				)
+			]
+
+			const offset =
+				sameTransitions.length === 0
+					? 0
+					: sameTransitions.map(t => t.id).indexOf(id) -
+					  Math.floor(sameTransitions.length / 2)
 
 			return {
 				data: transition,
 				isSelected: state.canvas.selectedTransition === id,
-				startState,
-				endState,
+				startState: transition
+					? states[transition.startState]
+					: undefined,
+				endState: transition ? states[transition.endState] : undefined,
 				hasError: hasTransitionError(
 					state.data.present.transitions,
 					transition
@@ -51,7 +64,8 @@ function TransitionContainer(props: Props) {
 				hasReverseTransition,
 				cursorMode: state.canvas.cursorMode,
 				positioningState: state.canvas.positioningState,
-				useLocalMove
+				useLocalMove,
+				offset
 			}
 		},
 		[props.id]
@@ -66,7 +80,8 @@ function TransitionContainer(props: Props) {
 		hasError,
 		cursorMode,
 		positioningState,
-		useLocalMove
+		useLocalMove,
+		offset
 	} = useMappedState(mapState)
 	const position = usePosition(useLocalMove)
 
@@ -90,6 +105,7 @@ function TransitionContainer(props: Props) {
 	return (
 		<Transition
 			data={data}
+			offset={offset}
 			{...points}
 			isSelected={isSelected}
 			isIdentity={data.startState === data.endState}
