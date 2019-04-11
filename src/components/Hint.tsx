@@ -6,6 +6,17 @@ import Typography from '@material-ui/core/Typography'
 
 import { State as ReduxState } from '../reducers'
 
+const text: string[][] = [
+	['Build state', 'S'],
+	['Build initial state', 'I'],
+	['Build final state', 'F'],
+	['Build transition', 'T'],
+	['Toggle hint', 'H'],
+	['Confirm action', 'Enter'],
+	['Cancel action', 'Esc / RightMouse'],
+	['Delete element', 'Del']
+]
+
 const useStyles = makeStyles({
 	root: {
 		position: 'absolute',
@@ -13,8 +24,8 @@ const useStyles = makeStyles({
 		right: 0,
 		zIndex: 8,
 		pointerEvents: 'none',
-		marginRight: 16,
-		marginBottom: 16,
+		marginRight: 8,
+		marginBottom: 8,
 		textAlign: 'right'
 	},
 	action: {
@@ -27,28 +38,36 @@ const useStyles = makeStyles({
 		marginRight: 16,
 		textAlign: 'right'
 	},
-	text: {
-		color: 'rgba(0,0,0,0.2)',
-		fontSize: '1.5rem',
-		lineHeight: '1.5rem',
-		whiteSpace: 'pre-line',
-		marginBottom: 16,
+	shortcuts: {
+		display: 'grid',
+		gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+		justifyItems: 'start',
+		gridGap: '4px 8px',
+		fontSize: '1rem',
+		lineHeight: '1rem',
+		marginBottom: 8,
 		'&:last-child': {
 			marginBottom: 0
 		}
 	},
+	name: {
+		color: 'rgba(0,0,0,0.2)',
+		whiteSpace: 'pre-line',
+		alignSelf: 'center'
+	},
 	code: {
-		color: 'rgba(255,255,255,0.8)',
-		backgroundColor: 'rgba(0,0,0,0.2)',
-		padding: '0 4px',
-		borderRadius: 4
+		justifySelf: 'right',
+		'& > div': {
+			display: 'inline-block',
+			minWidth: 40,
+			textAlign: 'center',
+			color: 'rgba(255,255,255)',
+			backgroundColor: 'rgba(0,0,0,0.2)',
+			padding: '2px 8px',
+			borderRadius: 4
+		}
 	}
 })
-
-function Code(props: { children: string }) {
-	const classes = useStyles()
-	return <span className={classes.code}>{props.children}</span>
-}
 
 function Hint() {
 	const classes = useStyles()
@@ -61,6 +80,19 @@ function Hint() {
 		[]
 	)
 	const { showHint, buildState, buildTransition } = useMappedState(mapState)
+
+	const mapHint = React.useCallback((row: string[], index: number) => {
+		const [name, code] = row
+
+		return (
+			<React.Fragment key={index}>
+				<div className={classes.name}>{name}</div>
+				<div className={classes.code}>
+					<div>{code}</div>
+				</div>
+			</React.Fragment>
+		)
+	}, [])
 
 	if (!showHint) return null
 
@@ -75,37 +107,13 @@ function Hint() {
 		<React.Fragment>
 			{actionText && (
 				<div className={classes.action}>
-					<Typography className={classes.text}>
+					<Typography className={classes.name}>
 						{actionText}
 					</Typography>
 				</div>
 			)}
 			<div className={classes.root}>
-				<Typography className={classes.text}>Shortcuts:</Typography>
-				<Typography className={classes.text}>
-					Build state <Code>S</Code>
-				</Typography>
-				<Typography className={classes.text}>
-					Build initial state <Code>I</Code>
-				</Typography>
-				<Typography className={classes.text}>
-					Build final state <Code>F</Code>
-				</Typography>
-				<Typography className={classes.text}>
-					Build transition <Code>T</Code>
-				</Typography>
-				<Typography className={classes.text}>
-					Toggle hint <Code>H</Code>
-				</Typography>
-				<Typography className={classes.text}>
-					Confirm action <Code>Enter</Code>
-				</Typography>
-				<Typography className={classes.text}>
-					Cancel action <Code>Esc</Code>/<Code>RightMouse</Code>
-				</Typography>
-				<Typography className={classes.text}>
-					Delete element <Code>Del</Code>
-				</Typography>
+				<div className={classes.shortcuts}>{text.map(mapHint)}</div>
 			</div>
 		</React.Fragment>
 	)
