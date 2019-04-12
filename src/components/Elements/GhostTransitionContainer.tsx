@@ -28,7 +28,7 @@ function GhostTransitionContainer() {
 
 	const points = getEdgePointsCursor(startState, position)
 
-	return <Transition data={data} {...points} isGhost={true} />
+	return <Transition data={data} {...points} isGhost={true} offset={0} />
 }
 
 export default GhostTransitionContainer

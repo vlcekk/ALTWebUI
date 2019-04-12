@@ -10,7 +10,7 @@ import { line, curve, identityCurve } from '../../utils/svg'
 
 interface Props {
 	data: ITransition
-	offset?: number
+	offset: number
 	fromPoint: Position
 	toPoint: Position
 	isSelected?: boolean
@@ -97,8 +97,8 @@ function Transition(props: Props) {
 	let path: string
 	if (isIdentity) {
 		mirror = true
-		path = identityCurve(toP, fromP)
-	} else if (offset === undefined || offset === 0) {
+		path = identityCurve(toP, fromP, offset + 1)
+	} else if (offset === 0) {
 		path = line(fromP, toP)
 	} else {
 		path = curve(fromP, toP, (mirror ? -1 : 1) * offset)
@@ -106,30 +106,33 @@ function Transition(props: Props) {
 
 	const lines = data.name.split('\n')
 	const textYPosition = (i: number) => i * 20 - ((lines.length - 1) * 20) / 2
-	const text = lines.map((line, i) => (
-		<React.Fragment key={i}>
-			<text className={classes.textBckg} dy={textYPosition(i)}>
-				<textPath
-					xlinkHref={'#path_' + data.id}
-					startOffset="50%"
-					textAnchor="middle"
-					alignmentBaseline="middle"
-				>
-					{line}
-				</textPath>
-			</text>
-			<text className={classes.text} dy={textYPosition(i)}>
-				<textPath
-					xlinkHref={'#path_' + data.id}
-					startOffset={'50%'}
-					textAnchor="middle"
-					alignmentBaseline="middle"
-				>
-					{line}
-				</textPath>
-			</text>
-		</React.Fragment>
-	))
+	const mapLine = React.useCallback(
+		(line: string, i: number) => (
+			<React.Fragment key={i}>
+				<text className={classes.textBckg} dy={textYPosition(i)}>
+					<textPath
+						xlinkHref={'#path_' + data.id}
+						startOffset="50%"
+						textAnchor="middle"
+						alignmentBaseline="middle"
+					>
+						{line}
+					</textPath>
+				</text>
+				<text className={classes.text} dy={textYPosition(i)}>
+					<textPath
+						xlinkHref={'#path_' + data.id}
+						startOffset={'50%'}
+						textAnchor="middle"
+						alignmentBaseline="middle"
+					>
+						{line}
+					</textPath>
+				</text>
+			</React.Fragment>
+		),
+		[lines]
+	)
 
 	return (
 		<g
@@ -160,7 +163,7 @@ function Transition(props: Props) {
 				markerStart={mirror ? 'url(#arrowhead_' + data.id + ')' : ''}
 				markerEnd={!mirror ? 'url(#arrowhead_' + data.id + ')' : ''}
 			/>
-			{text}
+			{lines.map(mapLine)}
 		</g>
 	)
 }

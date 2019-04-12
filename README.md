@@ -364,7 +364,7 @@ Result should be application which enables drawing simple finite state machines,
 -   [x] Fix undo
 -   [ ] Fix ghost state size
 -   [ ] Make size local? redo, ghost broken
--   [ ] Fix reflexive state overlap
+-   [x] Fix reflexive transition overlap
 -   [ ] Add confirm button
 -   [ ] Check selecting / deselecting
 -   [ ] Add grid

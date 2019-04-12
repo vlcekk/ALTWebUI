@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { batch } from 'react-redux'
 import { useDispatch, useMappedState } from 'redux-react-hook'
 
 import useDrag from '../../hooks/useDrag'
@@ -9,6 +10,12 @@ import { hasStateError } from '../../utils/errors'
 
 import { Actions, State as ReduxState } from '../../reducers'
 import State from './State'
+
+//FIXME: Remove after typings updated
+
+declare module 'react-redux' {
+	export function batch(...args: any): any
+}
 
 interface Props {
 	id: string
@@ -99,31 +106,38 @@ function StateContainer(props: Props) {
 
 	const handleMouseUp = React.useCallback(
 		(e: React.MouseEvent<SVGCircleElement>) => {
-			if (selectedTransition || cursorMode !== 'select') return
+			if (cursorMode !== 'select') return
 			if (buildTransition) {
 				if (ghostTransition.startState) {
-					dispatch(
-						Actions.addTransition({
-							...ghostTransition,
-							name: ghostTransition.name + transitionNameId,
-							endState: id
-						})
-					)
-
-					dispatch(Actions.useTransitionNameId())
-					dispatch(Actions.updateGhostTransition({ startState: '' }))
-					dispatch(Actions.setBuildTransition(false))
+					batch(() => {
+						dispatch(
+							Actions.addTransition({
+								...ghostTransition,
+								name: ghostTransition.name + transitionNameId,
+								endState: id
+							})
+						)
+						dispatch(Actions.useTransitionNameId())
+						dispatch(
+							Actions.updateGhostTransition({ startState: '' })
+						)
+						dispatch(Actions.setBuildTransition(false))
+					})
 				} else {
 					dispatch(Actions.updateGhostTransition({ startState: id }))
 				}
 			} else if (isMoving) {
 				setDragging(false)
 				setMoving(false)
-				dispatch(Actions.setPositioningState(''))
-				dispatch(Actions.updateState(id, { position }))
+				batch(() => {
+					dispatch(Actions.setPositioningState(''))
+					dispatch(Actions.updateState(id, { position }))
+				})
 			} else {
-				dispatch(Actions.selectState(id))
-				dispatch(Actions.setInput(data.name))
+				batch(() => {
+					dispatch(Actions.selectState(id))
+					dispatch(Actions.setInput(data.name))
+				})
 			}
 		},
 		[

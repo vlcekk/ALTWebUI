@@ -20,15 +20,22 @@ export const curve = (
 
 	return `M ${start} C ${p1} ${p2} ${end}`
 }
-export const identityCurve = (startPoint: Position, endPoint: Position) => {
+export const identityCurve = (
+	startPoint: Position,
+	endPoint: Position,
+	offset: number
+) => {
 	const size = Math.abs(startPoint.x - endPoint.x)
 	const middleP = middlePoint(startPoint, endPoint)
+	middleP.y = middleP.y + offset * 16
 	const start = `${startPoint.x} ${startPoint.y}`
 	const middle = `${middleP.x} ${middleP.y - size}`
 	const end = `${endPoint.x} ${endPoint.y}`
-	const left = middleP.x + (5 * size) / 6
-	const right = middleP.x - (5 * size) / 6
-	const p1 = `${left} ${startPoint.y - size / 6}`
+	const left = middleP.x + (5 * size) / 6 - offset * 8
+	const right = middleP.x - (5 * size) / 6 + offset * 8
+	console.log('LEFT', left)
+	console.log('RIGHT', right)
+	const p1 = `${left} ${middleP.y - size / 6}`
 	const p2 = `${left} ${middleP.y - size}`
 	const p3 = `${right} ${middleP.y - size}`
 	const p4 = `${right} ${middleP.y - size / 6}`
