@@ -363,6 +363,7 @@ Result should be application which enables drawing simple finite state machines,
 -   [ ] Refactor validation
 -   [ ] Fix undo
 -   [ ] Fix ghost state size
+-   [ ] Fix reflexive state overlap
 -   [ ] Add confirm button
 -   [ ] Check selecting / deselecting
 -   [ ] Add grid

@@ -2,6 +2,8 @@ import * as React from 'react'
 import { useDispatch, useMappedState } from 'redux-react-hook'
 
 import usePosition from '../../hooks/usePosition'
+import IState from '../../interfaces/State'
+import ITransition from '../../interfaces/Transition'
 import { Actions, State as ReduxState } from '../../reducers'
 import { getEdgePoints } from '../../utils/positioning'
 import { hasTransitionError } from '../../utils/errors'
@@ -11,15 +13,29 @@ interface Props {
 	id: string
 }
 
+interface State {
+	data: ITransition
+	isSelected: boolean
+	startState: IState | undefined
+	endState: IState | undefined
+	hasError: boolean
+	hasReverseTransition: boolean
+	cursorMode: 'select' | 'move'
+	positioningState: string
+	useLocalMove: boolean
+	offset: number
+}
+
 function TransitionContainer(props: Props) {
 	const { id } = props
 	const dispatch = useDispatch()
 
 	const mapState = React.useCallback(
-		(state: ReduxState) => {
+		(state: ReduxState): State | null => {
 			const states = state.data.present.states
 			const transitions = Object.values(state.data.present.transitions)
 			const transition = state.data.present.transitions[id]
+			if (!transition) return null
 			const { startState, endState } = transition
 
 			const hasReverseTransition = transition
@@ -71,6 +87,8 @@ function TransitionContainer(props: Props) {
 		[props.id]
 	)
 
+	const state = useMappedState(mapState)
+	if (!state) return null
 	const {
 		data,
 		startState,
@@ -82,7 +100,7 @@ function TransitionContainer(props: Props) {
 		positioningState,
 		useLocalMove,
 		offset
-	} = useMappedState(mapState)
+	} = state
 	const position = usePosition(useLocalMove)
 
 	if (!startState || !endState) return null
