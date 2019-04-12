@@ -54,6 +54,7 @@ function StateOverlay(props: Props) {
 				dispatch(Actions.setCursorMode('select'))
 				dispatch(Actions.updateGhostTransition({ startState: id }))
 				dispatch(Actions.setBuildTransition(true))
+				dispatch(Actions.selectState(''))
 			})
 		},
 		[]

@@ -348,7 +348,7 @@ Result should be application which enables drawing simple finite state machines,
 -   [x] Undo - redo
 -   [x] Better iconography
 -   [ ] Positioning alg 3
--   [ ] Improve showing selected elements
+-   [x] Improve showing selected elements
 -   [ ] Add documantation
 -   [ ] Add tests
 -   [ ] Camera zoom on cursor
@@ -357,7 +357,7 @@ Result should be application which enables drawing simple finite state machines,
 -   [ ] Add shortcuts to hint
 -   [ ] Add interactive hint
 -   [ ] Complete explore
--   [ ] Refactor positioning
+-   [ ] Refactor positionings
 -   [ ] Refactor import
 -   [ ] Refactor export
 -   [ ] Refactor validation
@@ -366,7 +366,7 @@ Result should be application which enables drawing simple finite state machines,
 -   [ ] Make size local? redo, ghost broken
 -   [x] Fix reflexive transition overlap
 -   [ ] Add confirm button
--   [ ] Check selecting / deselecting
+-   [x] Check selecting / deselecting
 -   [ ] Add grid
 
 ## About
