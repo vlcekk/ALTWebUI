@@ -329,9 +329,7 @@ Result should be application which enables drawing simple finite state machines,
 
 ## Todo
 
--   ~~[ ] Do separate graph and automata modes~~
--   [ ] Rework multiple transitions graphics
--   [ ] Improve showing selected elements
+-   [x] Rework multiple transitions graphics
 -   [x] Transition text improvement - follow line
 -   [x] Enter to confirm and deselect
 -   [x] Relation to itself
@@ -341,18 +339,33 @@ Result should be application which enables drawing simple finite state machines,
 -   [x] Moving and zooming camera
 -   [x] Positioning alg 1
 -   [x] Positioning alg 2
--   [ ] Positioning alg 3
--   [ ] Choose doc library
--   [ ] Improve curves
--   [ ] Improve identity curve
--   [ ] Camera zoom on cursor
+-   [x] Improve curves
+-   [x] Improve identity curve
 -   [x] Multiline state name
 -   [x] Toolbar camera buttons
--   [ ] Startup help page
--   [ ] Improve help background
--   [ ] Undo - redo
+-   [x] Startup help page
+-   [x] Improve help background
+-   [x] Undo - redo
 -   [x] Better iconography
+-   [ ] Positioning alg 3
+-   [ ] Improve showing selected elements
+-   [ ] Add documantation
+-   [ ] Add tests
+-   [ ] Camera zoom on cursor
 -   [ ] Show alg on icon
+-   [ ] Add shortcuts
+-   [ ] Add shortcuts to hint
+-   [ ] Add interactive hint
+-   [ ] Complete explore
+-   [ ] Refactor positioning
+-   [ ] Refactor import
+-   [ ] Refactor export
+-   [ ] Refactor validation
+-   [ ] Fix undo
+-   [ ] Fix ghost state size
+-   [ ] Add confirm button
+-   [ ] Check selecting / deselecting
+-   [ ] Add grid
 
 ## About
 
