@@ -33,8 +33,6 @@ export const identityCurve = (
 	const end = `${endPoint.x} ${endPoint.y}`
 	const left = middleP.x + (5 * size) / 6 - offset * 8
 	const right = middleP.x - (5 * size) / 6 + offset * 8
-	console.log('LEFT', left)
-	console.log('RIGHT', right)
 	const p1 = `${left} ${middleP.y - size / 6}`
 	const p2 = `${left} ${middleP.y - size}`
 	const p3 = `${right} ${middleP.y - size}`

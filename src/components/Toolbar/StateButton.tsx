@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { batch } from 'react-redux'
 import { useDispatch, useMappedState } from 'redux-react-hook'
 
 import SvgIcon from '@material-ui/core/SvgIcon'
@@ -28,8 +29,10 @@ function StateButton(props: Props) {
 	const { selected } = useMappedState(mapState)
 
 	const handleToggleBuildState = React.useCallback(() => {
-		dispatch(Actions.setCursorMode('select'))
-		dispatch(Actions.toggleBuildState(variant))
+		batch(() => {
+			dispatch(Actions.setCursorMode('select'))
+			dispatch(Actions.toggleBuildState(variant))
+		})
 	}, [])
 
 	let Icon = StateIcon

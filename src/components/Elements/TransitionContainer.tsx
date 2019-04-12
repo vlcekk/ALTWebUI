@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { batch } from 'react-redux'
 import { useDispatch, useMappedState } from 'redux-react-hook'
 
 import usePosition from '../../hooks/usePosition'
@@ -107,8 +108,10 @@ function TransitionContainer(props: Props) {
 
 	const handleClick = React.useCallback(() => {
 		if (cursorMode !== 'select') return
-		dispatch(Actions.selectTransition(data.id))
-		dispatch(Actions.setInput(data.name))
+		batch(() => {
+			dispatch(Actions.selectTransition(data.id))
+			dispatch(Actions.setInput(data.name))
+		})
 	}, [data.id, data.name, cursorMode])
 
 	if (useLocalMove) {

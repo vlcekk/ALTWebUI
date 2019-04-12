@@ -1,17 +1,17 @@
-import { useState, useEffect } from 'react'
+import * as React from 'react'
 
 export default function useDrag(): [
 	boolean,
 	React.Dispatch<React.SetStateAction<boolean>>
 ] {
-	const [selected, setSelected] = useState(false)
+	const [selected, setSelected] = React.useState(false)
 
-	useEffect(() => {
+	const handleDeselect = React.useCallback(() => {
+		setSelected(false)
+	}, [])
+
+	React.useLayoutEffect(() => {
 		if (!selected) return
-
-		const handleDeselect = () => {
-			setSelected(false)
-		}
 
 		document.addEventListener('mouseup', handleDeselect)
 		return () => {

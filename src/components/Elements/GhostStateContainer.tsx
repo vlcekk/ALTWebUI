@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { batch } from 'react-redux'
 import { useDispatch, useMappedState } from 'redux-react-hook'
 
 import usePosition from '../../hooks/usePosition'
@@ -25,19 +26,20 @@ function GhostStateContainer() {
 	const textRef = useTextSize(data.name, Actions.updateGhostState)
 
 	const handleMouseUp = React.useCallback(() => {
-		dispatch(
-			Actions.addState(
-				{
-					name: data.name + stateNameId,
-					position,
-					size: data.size
-				},
-				type
+		batch(() => {
+			dispatch(
+				Actions.addState(
+					{
+						name: data.name + stateNameId,
+						position,
+						size: data.size
+					},
+					type
+				)
 			)
-		)
-
-		dispatch(Actions.useStateNameId())
-		dispatch(Actions.setBuildState(false))
+			dispatch(Actions.useStateNameId())
+			dispatch(Actions.setBuildState(false))
+		})
 	}, [position])
 
 	if (!show) return null

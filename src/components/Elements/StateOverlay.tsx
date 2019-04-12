@@ -1,4 +1,5 @@
 import React from 'react'
+import { batch } from 'react-redux'
 import { useDispatch } from 'redux-react-hook'
 
 import { Theme } from '@material-ui/core/styles'
@@ -49,9 +50,11 @@ function StateOverlay(props: Props) {
 		(e: React.MouseEvent<SVGCircleElement>) => {
 			e.preventDefault()
 			e.stopPropagation()
-			dispatch(Actions.setCursorMode('select'))
-			dispatch(Actions.updateGhostTransition({ startState: id }))
-			dispatch(Actions.setBuildTransition(true))
+			batch(() => {
+				dispatch(Actions.setCursorMode('select'))
+				dispatch(Actions.updateGhostTransition({ startState: id }))
+				dispatch(Actions.setBuildTransition(true))
+			})
 		},
 		[]
 	)

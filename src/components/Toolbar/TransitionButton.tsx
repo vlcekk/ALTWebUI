@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { batch } from 'react-redux'
 import { useDispatch, useMappedState } from 'redux-react-hook'
 
 import TransitionIcon from '@material-ui/icons/ArrowRightAlt'
@@ -17,8 +18,10 @@ function TransitionButton() {
 	const { selected } = useMappedState(mapState)
 
 	const handleToggleTrainsition = React.useCallback(() => {
-		dispatch(Actions.setCursorMode('select'))
-		dispatch(Actions.toggleBuildTransition())
+		batch(() => {
+			dispatch(Actions.setCursorMode('select'))
+			dispatch(Actions.toggleBuildTransition())
+		})
 	}, [])
 
 	return (

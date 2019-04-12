@@ -107,11 +107,14 @@ function State(props: Props, textRef: React.Ref<SVGTextElement>) {
 	const lines = data.name.split('\n')
 	const textYPosition = (i: number) =>
 		i * 20 - ((lines.length - 1) * 20) / 2 + 6
-	const text = lines.map((line, i) => (
-		<tspan key={i} x={0} y={textYPosition(i) + 'px'}>
-			{line}
-		</tspan>
-	))
+	const mapLine = React.useCallback(
+		(line: string, i: number) => (
+			<tspan key={i} x={0} y={textYPosition(i) + 'px'}>
+				{line}
+			</tspan>
+		),
+		[lines]
+	)
 
 	return (
 		<g id={id} className={classes.root} data-ghost={isGhost}>
@@ -148,7 +151,7 @@ function State(props: Props, textRef: React.Ref<SVGTextElement>) {
 				textAnchor="middle"
 				transform={`translate(${data.position.x},${data.position.y})`}
 			>
-				{text}
+				{lines.map(mapLine)}
 			</text>
 			<StateOverlay
 				id={data.id}

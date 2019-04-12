@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { batch } from 'react-redux'
 import { useDispatch, useMappedState } from 'redux-react-hook'
 
 import { makeStyles } from '@material-ui/styles'
@@ -84,20 +85,22 @@ function TextInput() {
 			e.stopPropagation()
 			const value = e.currentTarget.value
 
-			dispatch(Actions.setInput(value))
-			if (selectedState) {
-				dispatch(
-					Actions.updateState(selectedState, {
-						name: value
-					})
-				)
-			} else {
-				dispatch(
-					Actions.updateTransition(selectedTransition, {
-						name: value
-					})
-				)
-			}
+			batch(() => {
+				dispatch(Actions.setInput(value))
+				if (selectedState) {
+					dispatch(
+						Actions.updateState(selectedState, {
+							name: value
+						})
+					)
+				} else {
+					dispatch(
+						Actions.updateTransition(selectedTransition, {
+							name: value
+						})
+					)
+				}
+			})
 		},
 		[selectedState, selectedTransition]
 	)
@@ -118,13 +121,15 @@ function TextInput() {
 	}, [selectedState])
 
 	const handleRemoveClick = React.useCallback(() => {
-		if (selectedState) {
-			dispatch(Actions.removeState(selectedState))
-		} else {
-			dispatch(Actions.removeTransition(selectedTransition))
-		}
-		dispatch(Actions.deselect())
-		dispatch(Actions.reset())
+		batch(() => {
+			if (selectedState) {
+				dispatch(Actions.removeState(selectedState))
+			} else {
+				dispatch(Actions.removeTransition(selectedTransition))
+			}
+			dispatch(Actions.deselect())
+			dispatch(Actions.reset())
+		})
 	}, [selectedState, selectedTransition])
 
 	const handleKey = React.useCallback(
@@ -132,20 +137,22 @@ function TextInput() {
 			if (event.key === 'Enter' && event.shiftKey) {
 				const value = event.currentTarget.value
 
-				dispatch(Actions.setInput(value))
-				if (selectedState) {
-					dispatch(
-						Actions.updateState(selectedState, {
-							name: value + '\n'
-						})
-					)
-				} else {
-					dispatch(
-						Actions.updateTransition(selectedTransition, {
-							name: value + '\n'
-						})
-					)
-				}
+				batch(() => {
+					dispatch(Actions.setInput(value))
+					if (selectedState) {
+						dispatch(
+							Actions.updateState(selectedState, {
+								name: value + '\n'
+							})
+						)
+					} else {
+						dispatch(
+							Actions.updateTransition(selectedTransition, {
+								name: value + '\n'
+							})
+						)
+					}
+				})
 			}
 		},
 		[selectedState, selectedTransition]

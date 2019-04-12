@@ -1,60 +1,29 @@
 import * as React from 'react'
-import { useDispatch, useMappedState } from 'redux-react-hook'
 
-import { Actions, State } from '../reducers'
+import Position from '../interfaces/Position'
 
-export default function useCursor(): void {
-	const [isMoving, setMoving] = React.useState(false)
-	const dispatch = useDispatch()
+export default function useCursor(shouldMove: boolean): Position {
+	const [position, setPosition] = React.useState<Position>({
+		x: window.clientX,
+		y: window.clientY
+	})
 
-	const mapState = React.useCallback(
-		(state: State) => ({
-			offset: state.canvas.offset,
-			scale: state.canvas.scale,
-			cursorMode: state.canvas.cursorMode
-		}),
-		[]
-	)
+	const handleSetPosition = React.useCallback((e: MouseEvent) => {
+		const x = e.clientX
+		const y = e.clientY
+		setPosition({ x, y })
+	}, [])
 
-	const { offset, scale, cursorMode } = useMappedState(mapState)
+	React.useLayoutEffect(() => {
+		if (!shouldMove) return
 
-	React.useEffect(() => {
-		function handleSetPosition(e: MouseEvent) {
-			if (isMoving) {
-				const x = e.movementX
-				const y = e.movementY
-				dispatch(
-					Actions.setOffset({
-						x: offset.x + x,
-						y: offset.y + y
-					})
-				)
-			}
-		}
-
-		function handleSetMoving(e: MouseEvent) {
-			if (e.which === 2 || (cursorMode === 'move' && e.which === 1)) {
-				setMoving(true)
-			}
-		}
-
-		function handleUnsetMoving(e: MouseEvent) {
-			setMoving(false)
-		}
-
-		function handleWheel(e: WheelEvent) {
-			dispatch(Actions.setScale(scale + (5 * Math.sign(e.deltaY)) / 100))
-		}
+		setPosition({ x: window.clientX, y: window.clientY })
 
 		document.addEventListener('mousemove', handleSetPosition)
-		document.addEventListener('mousedown', handleSetMoving)
-		document.addEventListener('mouseup', handleUnsetMoving)
-		document.addEventListener('wheel', handleWheel)
 		return () => {
 			document.removeEventListener('mousemove', handleSetPosition)
-			document.removeEventListener('mousedown', handleSetMoving)
-			document.removeEventListener('mouseup', handleUnsetMoving)
-			document.removeEventListener('wheel', handleWheel)
 		}
-	})
+	}, [shouldMove])
+
+	return position
 }

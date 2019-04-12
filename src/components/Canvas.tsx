@@ -3,7 +3,7 @@ import { useDispatch, useMappedState } from 'redux-react-hook'
 
 import { makeStyles } from '@material-ui/styles'
 
-import useCanvas from '../hooks/useCursor'
+import useCanvas from '../hooks/useCanvas'
 import useKeyBindings from '../hooks/useKeyBindings'
 import { Actions, State as ReduxState } from '../reducers'
 import GhostState from './Elements/GhostStateContainer'

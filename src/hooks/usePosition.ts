@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { useMappedState } from 'redux-react-hook'
 
-import useCursor from '../hooks/useCursor2'
+import useCursor from '../hooks/useCursor'
 import Position from '../interfaces/Position'
 import { State as ReduxState } from '../reducers'
 

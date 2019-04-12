@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { batch } from 'react-redux'
 import { useDispatch, useMappedState } from 'redux-react-hook'
 
 import { Actions, State } from '../reducers'
@@ -26,19 +27,25 @@ function useKeyBindings() {
 	const ongoingAction =
 		selectedState || selectedTransition || buildState || buildTransition
 
-	React.useEffect(() => {
-		function handleKey(e: KeyboardEvent) {
+	const handleKey = React.useCallback(
+		(e: KeyboardEvent) => {
 			if (e.key === 'Delete') {
 				if (selectedState) {
-					dispatch(Actions.deselect())
-					dispatch(Actions.removeState(selectedState))
+					batch(() => {
+						dispatch(Actions.deselect())
+						dispatch(Actions.removeState(selectedState))
+					})
 				} else if (selectedTransition) {
-					dispatch(Actions.deselect())
-					dispatch(Actions.removeTransition(selectedTransition))
+					batch(() => {
+						dispatch(Actions.deselect())
+						dispatch(Actions.removeTransition(selectedTransition))
+					})
 				}
 			} else if (e.key === 'Escape' || e.key === 'Enter') {
-				dispatch(Actions.deselect())
-				dispatch(Actions.reset())
+				batch(() => {
+					dispatch(Actions.deselect())
+					dispatch(Actions.reset())
+				})
 			} else if (e.key === 's') {
 				if (ongoingAction) return
 				e.preventDefault()
@@ -59,15 +66,20 @@ function useKeyBindings() {
 				e.preventDefault()
 				dispatch(Actions.toggleShowHint())
 			}
-		}
+		},
+		[selectedState, selectedTransition, ongoingAction]
+	)
 
-		function handleContextMenu(e: MouseEvent) {
-			e.preventDefault()
-			e.stopPropagation()
+	const handleContextMenu = React.useCallback((e: MouseEvent) => {
+		e.preventDefault()
+		e.stopPropagation()
+		batch(() => {
 			dispatch(Actions.deselect())
 			dispatch(Actions.reset())
-		}
+		})
+	}, [])
 
+	React.useLayoutEffect(() => {
 		document.addEventListener('keydown', handleKey)
 		document.addEventListener('contextmenu', handleContextMenu)
 		return () => {
