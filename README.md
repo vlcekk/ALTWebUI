@@ -361,8 +361,9 @@ Result should be application which enables drawing simple finite state machines,
 -   [ ] Refactor import
 -   [ ] Refactor export
 -   [ ] Refactor validation
--   [ ] Fix undo
+-   [x] Fix undo
 -   [ ] Fix ghost state size
+-   [ ] Make size local? redo, ghost broken
 -   [ ] Fix reflexive state overlap
 -   [ ] Add confirm button
 -   [ ] Check selecting / deselecting

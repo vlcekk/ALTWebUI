@@ -73,7 +73,7 @@ function StateContainer(props: Props) {
 
 	const useLocalMove = isDragging && isMoving
 	const position = usePosition(useLocalMove)
-	const textRef = useTextSize(data.name, handleUpdate)
+	const textRef = useTextSize(data.name, handleUpdate, false)
 
 	const handleMouseMove = React.useCallback(
 		(e: React.MouseEvent<SVGCircleElement>) => {
