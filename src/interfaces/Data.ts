@@ -1,13 +1,9 @@
+import Map from './Map'
 import State from './State'
 import Transition from './Transition'
 
-export interface StateMap {
-	[key: string]: State
-}
-
-export interface TransitionMap {
-	[key: string]: Transition
-}
+export type StateMap = Map<State>
+export type TransitionMap = Map<Transition>
 
 export default interface Data {
 	initialStates: string[]

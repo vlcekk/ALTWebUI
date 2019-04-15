@@ -1,10 +1,36 @@
 import uuid from 'uuid'
 
 import Data, { StateMap } from '../../interfaces/Data'
-import Graph, { Edge, Vertex, VertexMap, Layer } from '../../interfaces/Graph'
-import Position from '../../interfaces/Position'
+import TGraph, {
+	Edge as TEdge,
+	Vertex as TVertex,
+	VertexMap as TVertexMap
+} from '../../interfaces/Graph'
 import { toGraph, createVertex } from '../graph'
 import { getTextSize } from '../textSize'
+
+interface Vertex extends TVertex {
+	index: number
+	layer: number
+	size: number
+	medianCrossing: number
+	isMarked: boolean
+	isTemp: boolean
+}
+
+interface Edge extends TEdge {
+	makesCycle: boolean
+}
+
+type VertexMap = TVertexMap<Vertex>
+interface Graph extends TGraph<Vertex, Edge> {
+	layers: string[][]
+}
+
+const addLayers = (graph: TGraph<Vertex, Edge>): Graph => ({
+	...graph,
+	layers: []
+})
 
 const medianSort = (a: Vertex, b: Vertex) =>
 	a.medianCrossing !== undefined && b.medianCrossing !== undefined
@@ -97,7 +123,7 @@ function removeSpanningEdges(graph: Graph): Graph {
 					const layer = fromState.layer + i + 1
 					tempVertices = [
 						...tempVertices.slice(0, tempVertices.length - 1),
-						createVertex({ id, layer, isTemp: true }),
+						createVertex<Vertex>({ id, layer, isTemp: true }),
 						tempVertices[tempVertices.length - 1]
 					]
 					graph.layers[layer] = [...graph.layers[layer], id]
@@ -112,6 +138,7 @@ function removeSpanningEdges(graph: Graph): Graph {
 						id: uuid.v4(),
 						from: fromTemp.id,
 						to: toTemp.id,
+						name: 'temp',
 						makesCycle: false
 					}
 				]
@@ -338,8 +365,8 @@ function assignPosition(graph: Graph, data: Data): Data {
 	}
 }
 
-export default function position(data: Data) {
-	let graph = toGraph(data)
+const position = (data: Data) => {
+	let graph = addLayers(toGraph<Vertex, Edge>(data))
 
 	graph = markCycles(graph)
 	graph = assignLayers(graph)
@@ -348,3 +375,5 @@ export default function position(data: Data) {
 
 	return positionedData
 }
+
+export default position
