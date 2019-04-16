@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { batch } from 'react-redux'
 import { useDispatch, useMappedState } from 'redux-react-hook'
 import { ActionCreators } from 'redux-undo'
 
@@ -80,7 +81,10 @@ function Tools() {
 	}, [])
 
 	const handleReset = React.useCallback(() => {
-		dispatch(Actions.delete())
+		batch(() => {
+			dispatch(Actions.delete())
+			dispatch(Actions.deselect())
+		})
 	}, [])
 
 	const handleToggleHint = React.useCallback(() => {
