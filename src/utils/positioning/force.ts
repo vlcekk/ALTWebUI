@@ -1,4 +1,4 @@
-import { reduce, compose, assocPath } from 'ramda'
+import { reduce, compose, lensPath, merge, set, assoc, map } from 'ramda'
 
 import Data, { StateMap } from '../../interfaces/Data'
 import TGraph, {
@@ -18,6 +18,7 @@ import {
 } from '../graph'
 import * as PositionOp from '../position'
 import { getTextSize } from '../textSize'
+import lensProp from 'ramda/es/lensProp'
 
 const WIDTH = document.documentElement.clientWidth * 0.5
 const HEIGHT = document.documentElement.clientHeight * 0.5
@@ -30,6 +31,9 @@ type VertexMap = TVertexMap<Vertex>
 type Graph = TGraph<Vertex, Edge>
 type VertexReducer<T> = TVertexReducer<T, Vertex>
 type EdgeReducer<T> = TEdgeReducer<T, Edge>
+
+const posLens = (id: string) => lensPath([id, 'position'])
+const disLens = (id: string) => lensPath([id, 'displacement'])
 
 const getArea = (): number => WIDTH * HEIGHT
 const fk = (area: number, verticeCount: number): number =>
@@ -48,13 +52,19 @@ const displace = (disp: Position, temp: number): Position =>
 	)
 const cool = (x: number): number => x * 0.9
 
-const setPosition = (v: Vertex, position: Position) =>
-	assocPath<Position, VertexMap>([v.id, 'position'], position)
-const setDisplacement = (v: Vertex, displacement: Position) =>
-	assocPath<Position, VertexMap>([v.id, 'displacement'], displacement)
+type VertexSetterFn<T> = (
+	v: Vertex,
+	value: T
+) => (vertices: VertexMap) => VertexMap
+const setPosition: VertexSetterFn<Position> = (v, position) => vertices =>
+	set(posLens(v.id), position, vertices)
+const setDisplacement: VertexSetterFn<Position> = (v, displace) => vertices =>
+	set(disLens(v.id), displace, vertices)
 
-const setRandomPosition: VertexReducer<VertexMap> = (acc, curr) =>
-	setPosition(curr, PositionOp.random({ x: WIDTH, y: HEIGHT }))(acc)
+const setRandomPosition = assoc(
+	'position',
+	PositionOp.random({ x: WIDTH, y: HEIGHT })
+)
 
 const repulseFromOthers = (k: number, position: Position) => (
 	acc: Position,
@@ -65,39 +75,41 @@ const repulseFromOthers = (k: number, position: Position) => (
 	return PositionOp.add(acc, repulse(difference, distance, k))
 }
 
-const calculateRepulsiveForces: (
-	k: number,
-	others: Vertex[]
-) => VertexReducer<VertexMap> = (k, others) => (acc, curr) =>
-	setDisplacement(
-		curr,
-		others
-			.filter(v => v.id !== curr.id)
+type RepulseFn = (
+	k: number
+) => (vertices: Vertex[]) => (vertex: Vertex) => Vertex
+const calculateRepulsiveForces: RepulseFn = k => vertices => vertex =>
+	assoc(
+		'displacement',
+		vertices
+			.filter(v => v.id !== vertex.id)
 			.map(v => v.position)
-			.reduce<Position>(repulseFromOthers(k, curr.position), {
+			.reduce<Position>(repulseFromOthers(k, vertex.position), {
 				x: 0,
 				y: 0
-			})
-	)(acc)
+			}),
+		vertex
+	)
 
-const calculateAttractingForces: (k: number) => EdgeReducer<VertexMap> = k => (
-	acc,
-	curr
-) => {
-	const from = acc[curr.from]
-	const to = acc[curr.to]
+type AttractFn = (k: number) => EdgeReducer<Vertex[]>
+const calculateAttractingForces: AttractFn = k => (acc, curr) => {
+	const from = acc.find(v => v.id === curr.from)
+	const to = acc.find(v => v.id === curr.to)
+
+	if (!from || !to) return acc
 
 	const difference = PositionOp.substract(from.position, to.position)
 	const distance = PositionOp.distance(difference)
 	const attraction = attract(difference, distance, k)
 
-	return compose(
-		setDisplacement(
-			from,
-			PositionOp.substract(from.displacement, attraction)
-		),
-		setDisplacement(to, PositionOp.add(to.displacement, attraction))
-	)(acc)
+	return acc
+	// return compose(
+	// 	setDisplacement(
+	// 		from,
+	// 		PositionOp.substract(from.displacement, attraction)
+	// 	),
+	// 	setDisplacement(to, PositionOp.add(to.displacement, attraction))
+	// )(acc)
 }
 
 const limitDisplacement: (
@@ -126,41 +138,25 @@ const toData = (data: Data, graph: Graph): Data => ({
 
 export default function position(data: Data) {
 	let graph = toGraph<Vertex, Edge>(data)
-	graph = compose<Graph, Vertex[], VertexMap, Graph>(
-		assocVertices(graph),
-		reduce<Vertex, VertexMap>(setRandomPosition, {}),
-		getVertices
-	)(graph)
-
 	const k = fk(getArea(), Object.keys(graph.vertices).length)
+
+	let vertices = Object.values(graph.vertices)
+	vertices = map(setRandomPosition, vertices)
+	console.log(vertices)
 
 	let temperature = WIDTH / 10
 	for (let i = 0; i < 50; i++) {
-		graph = compose<Graph, Vertex[], VertexMap, Graph>(
-			assocVertices(graph),
-			reduce<Vertex, VertexMap>(
-				calculateRepulsiveForces(k, getVertices(graph)),
-				{}
-			),
-			getVertices
-		)(graph)
-
-		graph = compose<Edge[], VertexMap, Graph>(
-			assocVertices(graph),
-			reduce<Edge, VertexMap>(
-				calculateAttractingForces(k),
-				graph.vertices
-			)
-		)(graph.edges)
-
-		graph = compose<Graph, Vertex[], VertexMap, Graph>(
-			assocVertices(graph),
-			reduce<Vertex, VertexMap>(limitDisplacement(k), {}),
-			getVertices
-		)(graph)
+		vertices = map(calculateRepulsiveForces(k)(vertices), vertices)
+		vertices = reduce(calculateAttractingForces(k), vertices, graph.edges)
+		// vertices = reduce(
+		// 	limitDisplacement(k),
+		// 	vertices,
+		// 	Object.values(vertices)
+		// )
 
 		temperature = cool(temperature)
 	}
 
+	// graph.vertices = vertices
 	return toData(data, graph)
 }
