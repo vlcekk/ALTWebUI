@@ -1,4 +1,4 @@
-import { reduce, compose } from 'ramda'
+import { reduce, compose, assocPath } from 'ramda'
 
 import Data, { StateMap } from '../../interfaces/Data'
 import TGraph, {
@@ -48,13 +48,13 @@ const displace = (disp: Position, temp: number): Position =>
 	)
 const cool = (x: number): number => x * 0.9
 
-const setRandomPosition: VertexReducer<VertexMap> = (acc, curr) => ({
-	...acc,
-	[curr.id]: {
-		...curr,
-		position: PositionOp.random({ x: WIDTH, y: HEIGHT })
-	}
-})
+const setPosition = (v: Vertex, position: Position) =>
+	assocPath<Position, VertexMap>([v.id, 'position'], position)
+const setDisplacement = (v: Vertex, displacement: Position) =>
+	assocPath<Position, VertexMap>([v.id, 'displacement'], displacement)
+
+const setRandomPosition: VertexReducer<VertexMap> = (acc, curr) =>
+	setPosition(curr, PositionOp.random({ x: WIDTH, y: HEIGHT }))(acc)
 
 const repulseFromOthers = (k: number, position: Position) => (
 	acc: Position,
@@ -69,16 +69,16 @@ const calculateRepulsiveForces: (
 	k: number,
 	others: Vertex[]
 ) => VertexReducer<VertexMap> = (k, others) => (acc, curr) =>
-	assocVertex<Vertex>({
-		...curr,
-		displacement: others
+	setDisplacement(
+		curr,
+		others
 			.filter(v => v.id !== curr.id)
 			.map(v => v.position)
 			.reduce<Position>(repulseFromOthers(k, curr.position), {
 				x: 0,
 				y: 0
 			})
-	})(acc)
+	)(acc)
 
 const calculateAttractingForces: (k: number) => EdgeReducer<VertexMap> = k => (
 	acc,
@@ -92,27 +92,21 @@ const calculateAttractingForces: (k: number) => EdgeReducer<VertexMap> = k => (
 	const attraction = attract(difference, distance, k)
 
 	return compose(
-		assocVertex<Vertex>({
-			...from,
-			displacement: PositionOp.substract(from.displacement, attraction)
-		}),
-		assocVertex<Vertex>({
-			...to,
-			displacement: PositionOp.add(to.displacement, attraction)
-		})
+		setDisplacement(
+			from,
+			PositionOp.substract(from.displacement, attraction)
+		),
+		setDisplacement(to, PositionOp.add(to.displacement, attraction))
 	)(acc)
 }
 
 const limitDisplacement: (
 	temperature: number
 ) => VertexReducer<VertexMap> = temperature => (acc, curr) =>
-	assocVertex<Vertex>({
-		...curr,
-		position: PositionOp.add(
-			curr.position,
-			displace(curr.displacement, temperature)
-		)
-	})(acc)
+	setPosition(
+		curr,
+		PositionOp.add(curr.position, displace(curr.displacement, temperature))
+	)(acc)
 
 const toData = (data: Data, graph: Graph): Data => ({
 	...data,
