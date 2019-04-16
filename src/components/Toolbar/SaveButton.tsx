@@ -1,13 +1,14 @@
 import * as React from 'react'
-import { useMappedState } from 'redux-react-hook'
+import { useMappedState, useDispatch } from 'redux-react-hook'
 
 import SaveIcon from '@material-ui/icons/Save'
 
-import { State as ReduxState } from '../../reducers'
+import { State as ReduxState, Actions } from '../../reducers'
 import { saveState } from '../../utils/persist'
 import ElementButton from './ElementButton'
 
 function SaveButton() {
+	const dispatch = useDispatch()
 	const mapState = React.useCallback(
 		(state: ReduxState) => ({
 			data: state.data.present
@@ -18,6 +19,7 @@ function SaveButton() {
 
 	const handleSave = React.useCallback(() => {
 		saveState(data)
+		dispatch(Actions.setConfirmText('Automata saved'))
 	}, [data])
 
 	return (

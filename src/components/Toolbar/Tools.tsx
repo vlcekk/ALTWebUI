@@ -76,7 +76,10 @@ function Tools() {
 	const handleLoad = React.useCallback(() => {
 		const data = loadState()
 		if (data) {
-			dispatch(Actions.set(data))
+			batch(() => {
+				dispatch(Actions.set(data))
+				dispatch(Actions.setConfirmText('Automata loaded'))
+			})
 		}
 	}, [])
 

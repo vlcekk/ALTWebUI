@@ -18,7 +18,8 @@ export const Actions = {
 		createAction('setBuildTransition', value),
 	toggleShowHint: () => createAction('toggleShowHint'),
 	toggleShowExplore: () => createAction('toggleShowExplore'),
-	reset: () => createAction('reset')
+	reset: () => createAction('reset'),
+	setConfirmText: (value: string) => createAction('setConfirmText', value)
 }
 
 export type Actions = ActionsUnion<typeof Actions>
@@ -32,6 +33,7 @@ export interface State {
 	showHint: boolean
 	showExplore: boolean | undefined
 	algorithm: Algorithm
+	confirmText: string
 }
 
 export const initialState: State = {
@@ -41,7 +43,8 @@ export const initialState: State = {
 	buildTransition: false,
 	showHint: true,
 	showExplore: undefined,
-	algorithm: 'layer'
+	algorithm: 'layer',
+	confirmText: ''
 }
 
 function reducer(state = initialState, action: Actions): State {
@@ -126,6 +129,12 @@ function reducer(state = initialState, action: Actions): State {
 				buildTransition: false,
 				input: '',
 				errors: []
+			}
+		}
+		case 'setConfirmText': {
+			return {
+				...state,
+				confirmText: action.payload
 			}
 		}
 		default:

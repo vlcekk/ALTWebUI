@@ -9,7 +9,6 @@ import CloseIcon from '@material-ui/icons/Close'
 
 const useStyles = makeStyles((theme: Theme) => ({
 	root: {
-		marginTop: 8,
 		backgroundColor: theme.palette.error.main
 	},
 	close: {
