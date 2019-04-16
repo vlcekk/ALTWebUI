@@ -41,7 +41,10 @@ function StateContainer(props: Props) {
 					state.data.present.transitions[
 						state.canvas.selectedTransition
 					]
-				hasTransitionSelected = t.startState === id || t.endState === id
+				if (t) {
+					hasTransitionSelected =
+						t.startState === id || t.endState === id
+				}
 			}
 
 			return {
