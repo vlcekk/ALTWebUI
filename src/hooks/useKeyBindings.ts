@@ -79,12 +79,24 @@ function useKeyBindings() {
 		})
 	}, [])
 
+	const handleClick = React.useCallback((e: MouseEvent) => {
+		console.log('o')
+		e.preventDefault()
+		e.stopPropagation()
+		batch(() => {
+			dispatch(Actions.deselect())
+			dispatch(Actions.reset())
+		})
+	}, [])
+
 	React.useLayoutEffect(() => {
 		document.addEventListener('keydown', handleKey)
 		document.addEventListener('contextmenu', handleContextMenu)
+		document.addEventListener('click', handleClick)
 		return () => {
 			document.removeEventListener('keydown', handleKey)
 			document.removeEventListener('contextmenu', handleContextMenu)
+			document.removeEventListener('click', handleClick)
 		}
 	})
 }

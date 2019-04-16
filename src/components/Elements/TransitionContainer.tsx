@@ -106,13 +106,17 @@ function TransitionContainer(props: Props) {
 
 	if (!startState || !endState) return null
 
-	const handleClick = React.useCallback(() => {
-		if (cursorMode !== 'select') return
-		batch(() => {
-			dispatch(Actions.selectTransition(data.id))
-			dispatch(Actions.setInput(data.name))
-		})
-	}, [data.id, data.name, cursorMode])
+	const handleClick = React.useCallback(
+		(e: React.MouseEvent<SVGGElement>) => {
+			e.nativeEvent.stopImmediatePropagation()
+			if (cursorMode !== 'select') return
+			batch(() => {
+				dispatch(Actions.selectTransition(data.id))
+				dispatch(Actions.setInput(data.name))
+			})
+		},
+		[data.id, data.name, cursorMode]
+	)
 
 	if (useLocalMove) {
 		if (startState.id === positioningState) {

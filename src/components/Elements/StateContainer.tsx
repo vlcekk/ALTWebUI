@@ -85,6 +85,13 @@ function StateContainer(props: Props) {
 	const position = usePosition(useLocalMove)
 	const textRef = useTextSize(data.name, handleUpdate, false)
 
+	const handleClick = React.useCallback(
+		(e: React.MouseEvent<SVGCircleElement>) => {
+			e.nativeEvent.stopImmediatePropagation()
+		},
+		[]
+	)
+
 	const handleMouseMove = React.useCallback(
 		(e: React.MouseEvent<SVGCircleElement>) => {
 			e.preventDefault()
@@ -100,6 +107,7 @@ function StateContainer(props: Props) {
 	const handleMouseDown = React.useCallback(
 		(e: React.MouseEvent<SVGCircleElement>) => {
 			e.preventDefault()
+			e.nativeEvent.stopImmediatePropagation()
 			if (cursorMode !== 'select') return
 			if (selectedTransition || buildTransition) return
 			setDragging(true)
@@ -171,6 +179,7 @@ function StateContainer(props: Props) {
 			onMouseDown={handleMouseDown}
 			onMouseUp={handleMouseUp}
 			onMouseMove={handleMouseMove}
+			onClick={handleClick}
 		/>
 	)
 }

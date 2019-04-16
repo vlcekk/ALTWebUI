@@ -18,7 +18,7 @@ interface Props {
 	isIdentity?: boolean
 	hasReverseTransition?: boolean
 	hasError?: boolean
-	onClick?: (e: React.MouseEvent<SVGCircleElement, MouseEvent>) => void
+	onClick?: (e: React.MouseEvent<SVGGElement, MouseEvent>) => void
 }
 
 const useStyles = makeStyles((theme: Theme) => ({

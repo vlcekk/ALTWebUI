@@ -46,6 +46,13 @@ function StateOverlay(props: Props) {
 	const classes = useStyles()
 	const dispatch = useDispatch()
 
+	const handleIconClick = React.useCallback(
+		(e: React.MouseEvent<SVGCircleElement>) => {
+			e.nativeEvent.stopImmediatePropagation()
+		},
+		[]
+	)
+
 	const handleIconMouseDown = React.useCallback(
 		(e: React.MouseEvent<SVGCircleElement>) => {
 			e.preventDefault()
@@ -73,6 +80,7 @@ function StateOverlay(props: Props) {
 				className={classes.transition}
 				r={12}
 				onMouseDown={handleIconMouseDown}
+				onClick={handleIconClick}
 			/>
 			<TransitionIcon
 				width={24}
