@@ -28,7 +28,7 @@ function PositionButton() {
 	return (
 		<ElementButton
 			Icon={PositionIcon}
-			label="Position"
+			label="Auto-position"
 			onAction={handlePosition}
 		/>
 	)

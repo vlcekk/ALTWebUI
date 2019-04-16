@@ -74,7 +74,7 @@ function ImportButton() {
 			/>
 			<ElementButton
 				Icon={ImportIcon}
-				label="Import"
+				label="Import from file"
 				onAction={handleImport}
 			/>
 		</React.Fragment>

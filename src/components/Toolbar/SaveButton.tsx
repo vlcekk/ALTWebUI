@@ -20,7 +20,13 @@ function SaveButton() {
 		saveState(data)
 	}, [data])
 
-	return <ElementButton Icon={SaveIcon} label="Save" onAction={handleSave} />
+	return (
+		<ElementButton
+			Icon={SaveIcon}
+			label="Save to memory"
+			onAction={handleSave}
+		/>
+	)
 }
 
 export default SaveButton

@@ -26,7 +26,7 @@ function SetAlgorithmButton() {
 	return (
 		<MenuButton
 			Icon={AlgorithmIcon}
-			label="Choose algorithm"
+			label="Choose positioning algorithm"
 			selected={false}
 			menuItems={[
 				{

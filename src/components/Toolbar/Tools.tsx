@@ -155,13 +155,13 @@ function Tools() {
 				<SaveButton />
 				<ElementButton
 					Icon={LoadIcon}
-					label="Load"
+					label="Load from memory"
 					selected={false}
 					onAction={handleLoad}
 				/>
 				<ElementButton
 					Icon={ResetIcon}
-					label="Reset"
+					label="Reset canvas"
 					selected={false}
 					onAction={handleReset}
 				/>

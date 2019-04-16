@@ -36,13 +36,13 @@ function StateButton(props: Props) {
 	}, [])
 
 	let Icon = StateIcon
-	let label = 'State'
+	let label = ' Add State'
 	if (variant === 'initial') {
 		Icon = InitialStateIcon
-		label = 'Initial State'
+		label = ' Add Initial State'
 	} else if (variant === 'final') {
 		Icon = FinalStateIcon
-		label = 'Final State'
+		label = ' Add Final State'
 	}
 
 	return (

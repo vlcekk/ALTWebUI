@@ -27,7 +27,7 @@ function TransitionButton() {
 	return (
 		<ElementButton
 			Icon={TransitionIcon}
-			label="Transition"
+			label="Add Transition"
 			selected={selected}
 			onAction={handleToggleTrainsition}
 		/>

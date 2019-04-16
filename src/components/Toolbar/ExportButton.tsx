@@ -48,7 +48,7 @@ function ExportButton() {
 	return (
 		<MenuButton
 			Icon={ExportIcon}
-			label="Export"
+			label="Export to file"
 			selected={false}
 			menuItems={[
 				{
