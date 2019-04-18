@@ -29,7 +29,7 @@ export function getExploreValue(): boolean {
 		const parsed: { show: boolean } = JSON.parse(storage)
 		return parsed.show
 	}
-	return false
+	return true
 }
 
 export function toggleExplore() {

@@ -95,7 +95,7 @@ function Tools() {
 	}, [])
 
 	const handleToggleExplore = React.useCallback(() => {
-		dispatch(Actions.toggleShowExplore())
+		dispatch(Actions.setShowExplore(true))
 	}, [])
 
 	const handleUndo = React.useCallback(() => {

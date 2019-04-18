@@ -9,18 +9,59 @@ import DialogActions from '@material-ui/core/DialogActions'
 import DialogContent from '@material-ui/core/DialogContent'
 import DialogContentText from '@material-ui/core/DialogContentText'
 import DialogTitle from '@material-ui/core/DialogTitle'
+import Divider from '@material-ui/core/Divider'
+import SvgIcon from '@material-ui/core/SvgIcon'
 import { Theme } from '@material-ui/core/styles'
 import { makeStyles } from '@material-ui/styles'
+import Transition from '@material-ui/icons/ArrowRightAlt'
+import Position from '@material-ui/icons/GpsFixed'
+import Algorithm from '@material-ui/icons/Settings'
+import Save from '@material-ui/icons/Save'
+import Load from '@material-ui/icons/FolderOpen'
+import Import from '@material-ui/icons/CloudUpload'
+import Export from '@material-ui/icons/CloudDownload'
 
+import { ReactComponent as StateIcon } from '../icons/state.svg'
+import { ReactComponent as InitialStateIcon } from '../icons/state_initial.svg'
+import { ReactComponent as FinalStateIcon } from '../icons/state_final.svg'
 import { Actions, State as ReduxState } from '../reducers'
 import { getExploreValue, toggleExplore } from '../utils/persist'
 
 const useStyles = makeStyles((theme: Theme) => ({
-	root: {},
+	root: {
+		'& > *': {
+			marginBottom: 16
+		},
+		'& > *:last-child': {
+			marginBottom: 0
+		},
+		'& > p > svg': {
+			verticalAlign: 'bottom'
+		}
+	},
 	actions: {
-		justifyContent: 'space-between'
+		justifyContent: 'space-between',
+		'& > *:first-child': {
+			marginLeft: 8
+		}
 	}
 }))
+
+const State = () => (
+	<SvgIcon>
+		<StateIcon />
+	</SvgIcon>
+)
+const InitialState = () => (
+	<SvgIcon>
+		<InitialStateIcon />
+	</SvgIcon>
+)
+const FinalState = () => (
+	<SvgIcon>
+		<FinalStateIcon />
+	</SvgIcon>
+)
 
 function ExploreDialog() {
 	const showStorage = React.useMemo(() => getExploreValue(), [])
@@ -36,35 +77,65 @@ function ExploreDialog() {
 	const { show } = useMappedState(mapState)
 	const classes = useStyles()
 
+	React.useEffect(() => {
+		dispatch(Actions.setShowExplore(showStorage))
+	}, [])
+
 	const handleClose = React.useCallback(() => {
-		dispatch(Actions.toggleShowExplore())
-	}, [show])
+		dispatch(Actions.setShowExplore(false))
+	}, [])
 
 	const handleDisable = React.useCallback(() => {
 		setToggle(toggleExplore())
 	}, [])
 
 	return (
-		<Dialog
-			open={show === true || (show === undefined && showStorage)}
-			onClose={handleClose}
-		>
+		<Dialog open={show} onClose={handleClose}>
 			<DialogTitle>Welcome to statemaker</DialogTitle>
-			<DialogContent>
+			<DialogContent className={classes.root}>
 				<DialogContentText>
-					To subscribe to this website, please enter your email
-					address here. We will send updates occasionally.
+					Statemaker allows you to draw state machine easily with drag
+					and drop.
+				</DialogContentText>
+				<Divider />
+				<DialogContentText>
+					Select elements from the toolbar and drag them onto the
+					canvas.
+				</DialogContentText>
+				<DialogContentText>
+					You can build states {<State />}, initial states{' '}
+					{<InitialState />} and also final states {<FinalState />}.
+				</DialogContentText>
+				<DialogContentText>
+					To draw a transition {<Transition />} between states hover
+					over the start state and drag it onto the end state. Or
+					choose Add transition from the toolbar.
+				</DialogContentText>
+				<Divider />
+				<DialogContentText>
+					You can automatically position {<Position />} created
+					machine with multiple different algorithms from the
+					selection {<Algorithm />}.
+				</DialogContentText>
+				<Divider />
+				<DialogContentText>
+					You can also save {<Save />} and load {<Load />} machine to
+					the browser memory.
+				</DialogContentText>
+				<DialogContentText>
+					Or you can import {<Import />} and export {<Export />}{' '}
+					machine using multiple file formats.
+				</DialogContentText>
+				<Divider />
+				<DialogContentText>
+					There are keybindings to help you with your drawing. The
+					list is displayed on the bottom right corner of the screen.
 				</DialogContentText>
 			</DialogContent>
 			<DialogActions className={classes.actions}>
 				<FormControlLabel
-					control={
-						<Checkbox
-							checked={toggle}
-							onChange={handleDisable}
-							color="default"
-						/>
-					}
+					control={<Checkbox checked={toggle} color="default" />}
+					onClick={handleDisable}
 					label="Show at startup"
 				/>
 				<Button onClick={handleClose} color="primary">
