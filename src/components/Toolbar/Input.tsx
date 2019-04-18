@@ -83,6 +83,7 @@ function TextInput() {
 	const handleChange = React.useCallback(
 		(e: React.ChangeEvent<HTMLInputElement>) => {
 			e.stopPropagation()
+			e.nativeEvent.stopImmediatePropagation()
 			const value = e.currentTarget.value
 
 			batch(() => {
@@ -108,29 +109,42 @@ function TextInput() {
 	const handleClick = React.useCallback(
 		(e: React.MouseEvent<HTMLInputElement>) => {
 			e.stopPropagation()
+			e.nativeEvent.stopImmediatePropagation()
 		},
 		[]
 	)
 
-	const handleInitialClick = React.useCallback(() => {
-		dispatch(Actions.toggleInitialState(selectedState))
-	}, [selectedState])
+	const handleInitialClick = React.useCallback(
+		(e: React.MouseEvent<HTMLButtonElement>) => {
+			e.nativeEvent.stopImmediatePropagation()
+			dispatch(Actions.toggleInitialState(selectedState))
+		},
+		[selectedState]
+	)
 
-	const handleFinalClick = React.useCallback(() => {
-		dispatch(Actions.toggleFinalState(selectedState))
-	}, [selectedState])
+	const handleFinalClick = React.useCallback(
+		(e: React.MouseEvent<HTMLButtonElement>) => {
+			e.nativeEvent.stopImmediatePropagation()
+			dispatch(Actions.toggleFinalState(selectedState))
+		},
+		[selectedState]
+	)
 
-	const handleRemoveClick = React.useCallback(() => {
-		batch(() => {
-			if (selectedState) {
-				dispatch(Actions.removeState(selectedState))
-			} else {
-				dispatch(Actions.removeTransition(selectedTransition))
-			}
-			dispatch(Actions.deselect())
-			dispatch(Actions.reset())
-		})
-	}, [selectedState, selectedTransition])
+	const handleRemoveClick = React.useCallback(
+		(e: React.MouseEvent<HTMLButtonElement>) => {
+			e.nativeEvent.stopImmediatePropagation()
+			batch(() => {
+				if (selectedState) {
+					dispatch(Actions.removeState(selectedState))
+				} else {
+					dispatch(Actions.removeTransition(selectedTransition))
+				}
+				dispatch(Actions.deselect())
+				dispatch(Actions.reset())
+			})
+		},
+		[selectedState, selectedTransition]
+	)
 
 	const handleKey = React.useCallback(
 		(event: React.KeyboardEvent<HTMLInputElement>) => {
@@ -171,7 +185,7 @@ function TextInput() {
 					onChange={handleChange}
 					onKeyDown={handleKey}
 					value={input}
-					onMouseDown={handleClick}
+					onClick={handleClick}
 					disableUnderline={true}
 					autoFocus={true}
 					multiline={true}
