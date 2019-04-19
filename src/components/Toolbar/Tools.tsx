@@ -14,6 +14,7 @@ import SelectIcon from '@material-ui/icons/TouchApp'
 import UndoIcon from '@material-ui/icons/Undo'
 import RedoIcon from '@material-ui/icons/Redo'
 import SplashIcon from '@material-ui/icons/Explore'
+import GridIcon from '@material-ui/icons/GridOn'
 import { makeStyles } from '@material-ui/styles'
 
 import { Actions, State as ReduxState } from '../../reducers'
@@ -52,11 +53,12 @@ function Tools() {
 	const classes = useStyles()
 	const mapState = React.useCallback(
 		(state: ReduxState) => ({
-			cursorMode: state.canvas.cursorMode
+			cursorMode: state.canvas.cursorMode,
+			grid: state.toolbar.grid
 		}),
 		[]
 	)
-	const { cursorMode } = useMappedState(mapState)
+	const { cursorMode, grid } = useMappedState(mapState)
 
 	const handleSetCursorMode = React.useCallback(
 		(mode: 'select' | 'move') => () => {
@@ -88,6 +90,10 @@ function Tools() {
 			dispatch(Actions.delete())
 			dispatch(Actions.deselect())
 		})
+	}, [])
+
+	const handleToggleGrid = React.useCallback(() => {
+		dispatch(Actions.toggleGrid())
 	}, [])
 
 	const handleToggleHint = React.useCallback(() => {
@@ -138,6 +144,12 @@ function Tools() {
 					label="Zoom out"
 					selected={false}
 					onAction={handleZoomOut}
+				/>
+				<ElementButton
+					Icon={GridIcon}
+					label="Toggle grid"
+					selected={grid}
+					onAction={handleToggleGrid}
 				/>
 			</Paper>
 			<Paper>

@@ -21,7 +21,7 @@ export const Actions = {
 	setShowExplore: (value: boolean) => createAction('setShowExplore', value),
 	reset: () => createAction('reset'),
 	setConfirmText: (value: string) => createAction('setConfirmText', value),
-	setGrid: (value: boolean) => createAction('setGrid', value),
+	toggleGrid: () => createAction('toggleGrid'),
 	setMouseMode: (value: MouseMode) => createAction('setMouseMode', value)
 }
 
@@ -150,10 +150,10 @@ function reducer(state = initialState, action: Actions): State {
 				mouseMode: action.payload
 			}
 		}
-		case 'setGrid': {
+		case 'toggleGrid': {
 			return {
 				...state,
-				grid: action.payload
+				grid: !state.grid
 			}
 		}
 		default:

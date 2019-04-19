@@ -81,6 +81,9 @@ function useKeyBindings() {
 			} else if (e.key === 'p') {
 				e.preventDefault()
 				dispatch(Actions.position(algorithm))
+			} else if (e.key === 'g') {
+				e.preventDefault()
+				dispatch(Actions.toggleGrid())
 			} else if (e.key === 'Shift') {
 				e.preventDefault()
 				dispatch(Actions.setMouseMode('horizontal'))
