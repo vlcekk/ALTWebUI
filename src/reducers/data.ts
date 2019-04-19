@@ -5,6 +5,10 @@ import Position from '../interfaces/Position'
 import IState, { StateType } from '../interfaces/State'
 import ITransition from '../interfaces/Transition'
 import { ActionsUnion, createAction } from '../utils/state'
+import positionForce from '../utils/positioning/force'
+import positionLayer from '../utils/positioning/layered'
+
+type PositionAlg = 'force' | 'layer'
 
 export const Actions = {
 	addState: (
@@ -25,6 +29,7 @@ export const Actions = {
 	toggleInitialState: (id: string) => createAction('toggleInitialState', id),
 	toggleFinalState: (id: string) => createAction('toggleFinalState', id),
 	set: (data: Data) => createAction('set', data),
+	position: (type: PositionAlg) => createAction('position', type),
 	delete: () => createAction('delete')
 }
 
@@ -154,6 +159,11 @@ function reducer(state = initialState, action: Actions): State {
 		}
 		case 'set': {
 			return action.payload
+		}
+		case 'position': {
+			let alg = positionLayer
+			if (action.payload === 'force') alg = positionForce
+			return alg(state)
 		}
 		case 'delete': {
 			return initialState

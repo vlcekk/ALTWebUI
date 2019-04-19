@@ -356,7 +356,7 @@ Result should be application which enables drawing simple finite state machines,
 -   [ ] Add shortcuts
 -   [ ] Add shortcuts to hint
 -   [ ] Add interactive hint
--   [ ] Complete explore
+-   [x] Complete explore
 -   [ ] Refactor positionings
 -   [ ] Refactor import
 -   [ ] Refactor export
@@ -368,6 +368,7 @@ Result should be application which enables drawing simple finite state machines,
 -   [ ] Add confirm button
 -   [x] Check selecting / deselecting
 -   [ ] Add grid
+-   [ ] Fix delete key
 
 ## About
 
