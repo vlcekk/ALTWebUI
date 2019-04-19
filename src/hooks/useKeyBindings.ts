@@ -114,8 +114,6 @@ function useKeyBindings() {
 	}, [])
 
 	const handleClick = React.useCallback((e: MouseEvent) => {
-		e.preventDefault()
-		e.stopPropagation()
 		batch(() => {
 			dispatch(Actions.deselect())
 			dispatch(Actions.reset())
