@@ -101,8 +101,6 @@ function State(props: Props, textRef: React.Ref<SVGTextElement>) {
 	const classes = useStyles()
 
 	const id = 'state_' + data.id
-	let size = data.size > 18 ? data.size : 18
-	size += 4
 
 	const lines = data.name.split('\n')
 	const textYPosition = (i: number) =>
@@ -122,16 +120,16 @@ function State(props: Props, textRef: React.Ref<SVGTextElement>) {
 				id={data.id}
 				show={isInitial || false}
 				position={data.position}
-				size={size}
+				size={data.size}
 			/>
 			<FinalState
 				show={isFinal || false}
 				position={data.position}
-				size={size}
+				size={data.size}
 			/>
 			<circle
 				className={classes.state}
-				r={size}
+				r={data.size}
 				cx={data.position.x}
 				cy={data.position.y}
 				onClick={onClick}

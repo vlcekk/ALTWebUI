@@ -8,6 +8,7 @@ import TGraph, {
 } from '../../interfaces/Graph'
 import { toGraph, createVertex } from '../graph'
 import { getTextSize } from '../textSize'
+import map from 'ramda/es/map'
 
 interface Vertex extends TVertex {
 	index: number
@@ -16,6 +17,7 @@ interface Vertex extends TVertex {
 	medianCrossing: number
 	isMarked: boolean
 	isTemp: boolean
+	isInitial: boolean
 }
 
 interface Edge extends TEdge {
@@ -61,8 +63,8 @@ function dfsMarkEdges(graph: Graph, vertex: Vertex): Graph {
 	const newGraph = outEdges.reduce<Graph>(
 		(acc, curr) =>
 			acc.vertices[curr.to].isMarked
-				? setEdgeMakesCycle(graph, curr)
-				: dfsMarkEdges(acc, graph.vertices[curr.to]),
+				? setEdgeMakesCycle(acc, curr)
+				: dfsMarkEdges(acc, acc.vertices[curr.to]),
 		graph
 	)
 	newGraph.vertices[vertex.id].isMarked = false
@@ -115,12 +117,13 @@ function removeSpanningEdges(graph: Graph): Graph {
 
 		const layerDiff = Math.abs(toState.layer - fromState.layer)
 		if (layerDiff > 1) {
+			const initLayer = Math.min(toState.layer, fromState.layer)
 			let tempEdges: Edge[] = []
 			let tempVertices: Vertex[] = [fromState, toState]
 			for (const i of Array.from(Array(layerDiff).keys())) {
 				if (i !== layerDiff - 1) {
 					const id = uuid.v4()
-					const layer = fromState.layer + i + 1
+					const layer = initLayer + i + 1
 					tempVertices = [
 						...tempVertices.slice(0, tempVertices.length - 1),
 						createVertex<Vertex>({ id, layer, isTemp: true }),
@@ -280,10 +283,17 @@ function transposeLayer(graph: Graph): Graph {
 }
 
 function markCycles(graph: Graph): Graph {
-	graph = Object.values(graph.vertices).reduce<Graph>(
-		(acc, curr) => dfsMarkEdges(acc, acc.vertices[curr.id]),
-		graph
-	)
+	graph = Object.values(graph.vertices)
+		.sort((a, b) =>
+			a.isInitial === b.isInitial ? 0 : a.isInitial ? -1 : 1
+		)
+		.reduce<Graph>(
+			(acc, curr) =>
+				acc.vertices[curr.id].isMarked === undefined
+					? dfsMarkEdges(acc, acc.vertices[curr.id])
+					: acc,
+			graph
+		)
 	return graph
 }
 function assignLayers(graph: Graph): Graph {
@@ -303,32 +313,41 @@ function orderVertices(graph: Graph): Graph {
 }
 function assignPosition(graph: Graph, data: Data): Data {
 	const middle = document.body.clientWidth / 2
+	const TEMP_SIZE = 18
 
 	const layers = graph.layers
 		.map(layer =>
 			layer
 				.map(id => graph.vertices[id])
-				.map(v => ({ ...v, size: getTextSize(v.name) }))
+				.map(v => ({
+					...v,
+					size: v.isTemp ? TEMP_SIZE : getTextSize(v.name)
+				}))
 		)
 		.map(layer => {
-			const left = layer.slice(0, Math.floor(layer.length / 2)).reverse()
-			const right = layer.slice(
-				Math.floor(layer.length / 2),
-				layer.length
-			)
-			let cursor = middle
-			for (const v of right) {
-				v.index = cursor
-				cursor += (v.isTemp ? 0 : v.size) + 40
-			}
-			const prevSize = right[0] || right[0].isTemp ? 0 : right[0].size
-			cursor = middle - prevSize - 80
-			for (const v of left) {
-				v.index = cursor
-				cursor -= (v.isTemp ? 0 : v.size) + 40
-			}
+			let cursor = 0
+			return layer
+				.map((vertex, index) => {
+					if (index === 0) {
+						cursor = 0
+					} else {
+						const prev = layer[index - 1]
+						cursor = vertex.size + prev.size + cursor + 40
+					}
 
-			return [...left.reverse(), ...right]
+					return {
+						...vertex,
+						index: cursor
+					}
+				})
+				.map((v, _, arr) => {
+					const lastCursor =
+						arr.length === 0 ? 0 : arr[arr.length - 1].index
+					return {
+						...v,
+						index: v.index + middle - lastCursor / 2
+					}
+				})
 		})
 
 	let verticalPosition = 100
@@ -350,15 +369,15 @@ function assignPosition(graph: Graph, data: Data): Data {
 						...acc,
 						[currState.id]: {
 							...currState,
-							size: curr.size / 2,
+							size: curr.size,
 							position: {
 								x: curr.index,
-								y: verticalPosition + maxLayerSize / 2
+								y: verticalPosition + maxLayerSize
 							}
 						}
 					}
 				}, {})
-				verticalPosition += maxLayerSize + 80
+				verticalPosition += maxLayerSize + 120
 				return states
 			})
 			.reduce<StateMap>((acc, curr) => ({ ...acc, ...curr }), {})
@@ -367,6 +386,10 @@ function assignPosition(graph: Graph, data: Data): Data {
 
 const position = (data: Data) => {
 	let graph = addLayers(toGraph<Vertex, Edge>(data))
+
+	for (const initial of data.initialStates) {
+		graph.vertices[initial].isInitial = true
+	}
 
 	graph = markCycles(graph)
 	graph = assignLayers(graph)

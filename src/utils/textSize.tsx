@@ -15,8 +15,12 @@ export function getTextSize(text: string): number {
 	textEl.setAttributeNS(null, 'font-size', '20')
 	textEl.setAttributeNS(null, 'visibility', 'none')
 
-	const size = textEl.getBBox()
+	const bounds = textEl.getBBox()
 	root.removeChild(textEl)
+	let size = Math.sqrt(Math.pow(bounds.width, 2) + Math.pow(bounds.height, 2))
+	size /= 2
+	size = Math.max(18, size)
+	size += 4
 
-	return Math.sqrt(Math.pow(size.width, 2) + Math.pow(size.height, 2)) / 2
+	return size
 }
