@@ -18,5 +18,5 @@ export function getTextSize(text: string): number {
 	const size = textEl.getBBox()
 	root.removeChild(textEl)
 
-	return Math.max(size.height, size.width)
+	return Math.sqrt(Math.pow(size.width, 2) + Math.pow(size.height, 2)) / 2
 }

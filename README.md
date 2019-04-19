@@ -353,8 +353,8 @@ Result should be application which enables drawing simple finite state machines,
 -   [ ] Add tests
 -   [ ] Camera zoom on cursor
 -   [ ] Show alg on icon
--   [ ] Add shortcuts
--   [ ] Add shortcuts to hint
+-   [x] Add shortcuts
+-   [x] Add shortcuts to hint
 -   [ ] Add interactive hint
 -   [x] Complete explore
 -   [ ] Refactor positionings
@@ -367,7 +367,7 @@ Result should be application which enables drawing simple finite state machines,
 -   [x] Fix reflexive transition overlap
 -   [ ] Add confirm button
 -   [x] Check selecting / deselecting
--   [ ] Add grid
+-   [x] Add grid
 -   [ ] Fix delete key
 
 ## About

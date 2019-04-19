@@ -8,7 +8,8 @@ export default function useTextSize(
 	onUpdate: (state: Partial<IState>) => any,
 	runOnInit = true
 ): React.RefObject<SVGTextElement> {
-	const ref = React.createRef<SVGTextElement>()
+	const [ref] = React.useState(React.createRef<SVGTextElement>())
+	const [prevText, setPrevText] = React.useState(text)
 	const dispatch = useDispatch()
 
 	const firstUpdate = React.useRef(true)
@@ -17,14 +18,15 @@ export default function useTextSize(
 			firstUpdate.current = false
 			return
 		}
-		if (!ref.current) return
+		if (!ref.current || prevText === text) return
 
+		setPrevText(text)
 		const rect = ref.current.getBoundingClientRect()
-		let size = rect.width > rect.height ? rect.width : rect.height
-		size = size / 2
+		let size = Math.sqrt(Math.pow(rect.width, 2) + Math.pow(rect.height, 2))
+		size /= 2
 
 		dispatch(onUpdate({ size }))
-	}, [ref.current, text])
+	}, [ref.current, text, prevText])
 
 	return ref
 }
