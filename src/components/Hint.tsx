@@ -12,9 +12,15 @@ const text: string[][] = [
 	['Build final state', 'F'],
 	['Build transition', 'T'],
 	['Toggle hint', 'H'],
+	['Toggle grid', 'G'],
+	['Select mode', 'L'],
+	['Move mode', 'M'],
+	['Position machine', 'P'],
+	['Delete element', 'Del'],
 	['Confirm action', 'Enter'],
-	['Cancel action', 'Esc / RightMouse'],
-	['Delete element', 'Del']
+	['Cancel action', 'Esc'],
+	['Horizontal positioning', 'Hold Shift'],
+	['Vertical positioning', 'Hold Alt']
 ]
 
 const useStyles = makeStyles({
