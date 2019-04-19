@@ -2,6 +2,7 @@ import { StateType } from '../interfaces/State'
 import { ActionsUnion, createAction } from '../utils/state'
 
 type Algorithm = 'force' | 'layer'
+type MouseMode = 'vertical' | 'horizontal' | 'default'
 
 export const Actions = {
 	setInput: (text: string) => createAction('setInput', text),
@@ -19,7 +20,9 @@ export const Actions = {
 	toggleShowHint: () => createAction('toggleShowHint'),
 	setShowExplore: (value: boolean) => createAction('setShowExplore', value),
 	reset: () => createAction('reset'),
-	setConfirmText: (value: string) => createAction('setConfirmText', value)
+	setConfirmText: (value: string) => createAction('setConfirmText', value),
+	setGrid: (value: boolean) => createAction('setGrid', value),
+	setMouseMode: (value: MouseMode) => createAction('setMouseMode', value)
 }
 
 export type Actions = ActionsUnion<typeof Actions>
@@ -34,6 +37,8 @@ export interface State {
 	showExplore: boolean
 	algorithm: Algorithm
 	confirmText: string
+	grid: boolean
+	mouseMode: MouseMode
 }
 
 export const initialState: State = {
@@ -44,7 +49,9 @@ export const initialState: State = {
 	showHint: true,
 	showExplore: false,
 	algorithm: 'layer',
-	confirmText: ''
+	confirmText: '',
+	grid: false,
+	mouseMode: 'default'
 }
 
 function reducer(state = initialState, action: Actions): State {
@@ -135,6 +142,18 @@ function reducer(state = initialState, action: Actions): State {
 			return {
 				...state,
 				confirmText: action.payload
+			}
+		}
+		case 'setMouseMode': {
+			return {
+				...state,
+				mouseMode: action.payload
+			}
+		}
+		case 'setGrid': {
+			return {
+				...state,
+				grid: action.payload
 			}
 		}
 		default:

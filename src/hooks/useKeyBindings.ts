@@ -10,6 +10,7 @@ function useKeyBindings() {
 	const mapState = React.useCallback(
 		(state: State) => ({
 			algorithm: state.toolbar.algorithm,
+			mouseMode: state.toolbar.mouseMode,
 			selectedState: state.canvas.selectedState,
 			selectedTransition: state.canvas.selectedTransition,
 			buildState: state.toolbar.buildState,
@@ -20,6 +21,7 @@ function useKeyBindings() {
 
 	const {
 		algorithm,
+		mouseMode,
 		selectedState,
 		selectedTransition,
 		buildState,
@@ -79,9 +81,24 @@ function useKeyBindings() {
 			} else if (e.key === 'p') {
 				e.preventDefault()
 				dispatch(Actions.position(algorithm))
+			} else if (e.key === 'Shift') {
+				e.preventDefault()
+				dispatch(Actions.setMouseMode('horizontal'))
+			} else if (e.key === 'Alt') {
+				e.preventDefault()
+				dispatch(Actions.setMouseMode('vertical'))
 			}
 		},
 		[algorithm, selectedState, selectedTransition, ongoingAction]
+	)
+
+	const handleKeyUp = React.useCallback(
+		(e: KeyboardEvent) => {
+			if (mouseMode !== 'default') {
+				dispatch(Actions.setMouseMode('default'))
+			}
+		},
+		[mouseMode]
 	)
 
 	const handleContextMenu = React.useCallback((e: MouseEvent) => {
@@ -104,10 +121,12 @@ function useKeyBindings() {
 
 	React.useLayoutEffect(() => {
 		document.addEventListener('keydown', handleKey)
+		document.addEventListener('keyup', handleKeyUp)
 		document.addEventListener('contextmenu', handleContextMenu)
 		document.addEventListener('click', handleClick)
 		return () => {
 			document.removeEventListener('keydown', handleKey)
+			document.removeEventListener('keyup', handleKeyUp)
 			document.removeEventListener('contextmenu', handleContextMenu)
 			document.removeEventListener('click', handleClick)
 		}
