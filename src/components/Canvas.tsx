@@ -99,31 +99,6 @@ function Canvas() {
 	return (
 		<svg id="canvas" className={classes.root}>
 			<g transform={transform}>
-				<rect
-					width="100%"
-					height="100%"
-					fill="none"
-					stroke="blue"
-					strokeWidth={2}
-				/>
-				<rect
-					width="50%"
-					height="50%"
-					x={document.body.clientWidth / 4}
-					y={document.body.clientHeight / 4}
-					fill="none"
-					stroke="blue"
-					strokeWidth={2}
-				/>
-				<rect
-					width="10%"
-					height="10%"
-					x={document.body.clientWidth / 2}
-					y={document.body.clientHeight / 2}
-					fill="none"
-					stroke="blue"
-					strokeWidth={2}
-				/>
 				<defs className={classes.gridPattern}>
 					<pattern
 						id="smallGridPattern"
