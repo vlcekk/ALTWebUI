@@ -1,18 +1,21 @@
-import Position from '../interfaces/Position'
+import Position, { zoom } from '../interfaces/Position'
 import IState from '../interfaces/State'
 import ITransition from '../interfaces/Transition'
 import { ActionsUnion, createAction } from '../utils/state'
+import { round as roundNum } from '../utils/number'
+
+const WIDTH = document.documentElement.clientWidth
+const HEIGHT = document.documentElement.clientHeight
 
 export const Actions = {
 	setCursor: (value: Position) => createAction('setCursor', value),
 	setOffset: (value: Position) => createAction('setOffset', value),
-	setScale: (value: number) => createAction('setScale', value),
 	setCursorMode: (value: 'select' | 'move') =>
 		createAction('setCursorMode', value),
 	setPositioningState: (id: string) =>
 		createAction('setPositioningState', id),
-	zoomIn: () => createAction('zoomIn'),
-	zoomOut: () => createAction('zoomOut'),
+	zoom: (factor: number, to?: Position) =>
+		createAction('zoom', { factor, to }),
 	deselect: () => createAction('deselect'),
 	updateGhostState: (state: Partial<IState>) =>
 		createAction('updateGhostState', state),
@@ -78,13 +81,7 @@ function reducer(state = initialState, action: Actions): State {
 		case 'setOffset': {
 			return {
 				...state,
-				offset: action.payload
-			}
-		}
-		case 'setScale': {
-			return {
-				...state,
-				scale: action.payload
+				offset: { ...action.payload }
 			}
 		}
 		case 'setCursorMode': {
@@ -99,16 +96,22 @@ function reducer(state = initialState, action: Actions): State {
 				positioningState: action.payload
 			}
 		}
-		case 'zoomIn': {
+		case 'zoom': {
+			const newScale = state.scale + action.payload.factor
+			if (newScale > 3 || newScale < 0.25) return state
+			const to = action.payload.to || { x: WIDTH / 2, y: HEIGHT / 2 }
+
+			const newOffset = zoom(
+				to,
+				state.offset,
+				state.scale,
+				action.payload.factor
+			)
+
 			return {
 				...state,
-				scale: state.scale + 0.25
-			}
-		}
-		case 'zoomOut': {
-			return {
-				...state,
-				scale: state.scale - 0.25
+				scale: roundNum(newScale),
+				offset: { ...newOffset }
 			}
 		}
 		case 'deselect': {

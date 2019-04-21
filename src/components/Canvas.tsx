@@ -94,11 +94,36 @@ function Canvas() {
 	const gridHeight = document.body.clientHeight * 100 * -0.5
 	const gridTransform = `translate(${gridWidth}, ${gridHeight})`
 
-	const translate = `translate(${offset.x}, ${offset.y})`
+	const translate = `translate(${offset.x / scale}, ${offset.y / scale})`
 	const transform = `scale(${scale}), ${translate}`
 	return (
 		<svg id="canvas" className={classes.root}>
 			<g transform={transform}>
+				<rect
+					width="100%"
+					height="100%"
+					fill="none"
+					stroke="blue"
+					strokeWidth={2}
+				/>
+				<rect
+					width="50%"
+					height="50%"
+					x={document.body.clientWidth / 4}
+					y={document.body.clientHeight / 4}
+					fill="none"
+					stroke="blue"
+					strokeWidth={2}
+				/>
+				<rect
+					width="10%"
+					height="10%"
+					x={document.body.clientWidth / 2}
+					y={document.body.clientHeight / 2}
+					fill="none"
+					stroke="blue"
+					strokeWidth={2}
+				/>
 				<defs className={classes.gridPattern}>
 					<pattern
 						id="smallGridPattern"

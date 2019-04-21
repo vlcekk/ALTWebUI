@@ -68,11 +68,11 @@ function Tools() {
 	)
 
 	const handleZoomIn = React.useCallback(() => {
-		dispatch(Actions.zoomIn())
+		dispatch(Actions.zoom(0.25))
 	}, [])
 
 	const handleZoomOut = React.useCallback(() => {
-		dispatch(Actions.zoomOut())
+		dispatch(Actions.zoom(-0.25))
 	}, [])
 
 	const handleLoad = React.useCallback(() => {
