@@ -6,7 +6,7 @@ import { Theme } from '@material-ui/core/styles'
 import TransitionIcon from '@material-ui/icons/ArrowRightAlt'
 import { makeStyles } from '@material-ui/styles'
 
-import Position from '../../interfaces/Position'
+import Position, { round } from '../../interfaces/Position'
 import { Actions } from '../../reducers'
 
 interface Props {
@@ -69,11 +69,12 @@ function StateOverlay(props: Props) {
 
 	if (!show) return null
 
+	const edgePosition = round({ x: position.x, y: position.y - size })
 	return (
 		<g
 			id="overlay"
 			className={classes.root}
-			transform={`translate(${position.x}, ${position.y - size})`}
+			transform={`translate(${edgePosition.x}, ${edgePosition.y})`}
 		>
 			<circle id="overlay_shadow" r={size + 3} cy={size} />
 			<circle

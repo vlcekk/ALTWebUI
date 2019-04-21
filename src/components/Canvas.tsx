@@ -5,6 +5,7 @@ import { makeStyles } from '@material-ui/styles'
 
 import useCanvas from '../hooks/useCanvas'
 import useKeyBindings from '../hooks/useKeyBindings'
+import { divideByX, round } from '../interfaces/Position'
 import { Actions, State as ReduxState } from '../reducers'
 import GhostState from './Elements/GhostStateContainer'
 import State from './Elements/StateContainer'
@@ -94,7 +95,8 @@ function Canvas() {
 	const gridHeight = document.body.clientHeight * 100 * -0.5
 	const gridTransform = `translate(${gridWidth}, ${gridHeight})`
 
-	const translate = `translate(${offset.x / scale}, ${offset.y / scale})`
+	const scaledOffset = round(divideByX(offset, scale))
+	const translate = `translate(${scaledOffset.x}, ${scaledOffset.y})`
 	const transform = `scale(${scale}), ${translate}`
 	return (
 		<svg id="canvas" className={classes.root}>

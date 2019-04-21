@@ -1,4 +1,4 @@
-import Position from '../interfaces/Position'
+import Position, { round } from '../interfaces/Position'
 import State from '../interfaces/State'
 
 export const angle = (start: Position, end: Position) =>
@@ -93,11 +93,10 @@ export function getEdgePoints(startState: State, endState: State): EdgePoints {
 	const angl = angle(startPoint, endPoint)
 
 	return {
-		fromPoint: substractOffset(
-			startPoint,
-			circEdgeOffset(startState.size, angl)
+		fromPoint: round(
+			substractOffset(startPoint, circEdgeOffset(startState.size, angl))
 		),
-		toPoint: addOffset(endPoint, circEdgeOffset(endState.size, angl))
+		toPoint: round(addOffset(endPoint, circEdgeOffset(endState.size, angl)))
 	}
 }
 
@@ -111,10 +110,9 @@ export function getEdgePointsCursor(
 	const angl = angle(startPoint, cursor)
 
 	return {
-		fromPoint: substractOffset(
-			startPoint,
-			circEdgeOffset(state.size, angl)
+		fromPoint: round(
+			substractOffset(startPoint, circEdgeOffset(state.size, angl))
 		),
-		toPoint: cursor
+		toPoint: round(cursor)
 	}
 }

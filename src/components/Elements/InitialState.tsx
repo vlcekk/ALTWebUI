@@ -1,6 +1,6 @@
 import React from 'react'
 
-import Position from '../../interfaces/Position'
+import Position, { round } from '../../interfaces/Position'
 import { line } from '../../utils/svg'
 
 interface Props {
@@ -22,11 +22,12 @@ function InitialState(props: Props) {
 			y: position.y
 		},
 		{
-			x: position.x - size,
+			x: position.x - size - 4,
 			y: position.y
 		}
 	)
 
+	const edgePosition = round({ x: position.x - size - 50, y: position.y })
 	return (
 		<g id="initial">
 			<marker
@@ -39,7 +40,7 @@ function InitialState(props: Props) {
 			>
 				<path d="M0,0 V6 L3,3 Z" />
 			</marker>
-			<circle r={8} cx={position.x - size - 50} cy={position.y} />
+			<circle r={8} cx={edgePosition.x} cy={edgePosition.y} />
 			<path d={path} markerEnd={`url(#${markerId})`} />
 		</g>
 	)
