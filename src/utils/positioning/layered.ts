@@ -15,6 +15,7 @@ interface Vertex extends TVertex {
 	layer: number
 	size: number
 	medianCrossing: number
+	priority: number
 	isMarked: boolean
 	isTemp: boolean
 	isInitial: boolean
@@ -321,12 +322,26 @@ function assignPosition(graph: Graph, data: Data): Data {
 				.map(id => graph.vertices[id])
 				.map(v => ({
 					...v,
-					size: v.isTemp ? TEMP_SIZE : getTextSize(v.name)
+					size: v.isTemp ? TEMP_SIZE : getTextSize(v.name),
+					priority:
+						graph.edges.filter(
+							e =>
+								(e.from === v.id &&
+									graph.vertices[e.to].isTemp) ||
+								(e.to === v.id && graph.vertices[e.from].isTemp)
+						).length + (v.isTemp ? 2 : 0)
 				}))
 		)
 		.map(layer => {
 			let cursor = 0
-			return layer
+
+			let sorted = layer.sort((a, b) => a.priority - b.priority).reverse()
+
+			sorted = sorted.reduce<Vertex[]>((acc, curr, i) => {
+				return i % 2 === 0 ? [...acc, curr] : [curr, ...acc]
+			}, [])
+
+			return sorted
 				.map((vertex, index) => {
 					if (index === 0) {
 						cursor = 0
