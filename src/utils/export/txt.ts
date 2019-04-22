@@ -1,6 +1,6 @@
-import Data from '../../interfaces/Data'
+import { ExportFn } from './'
 
-function exportData(data: Data) {
+const exportData: ExportFn = data => {
 	const outputArr: string[][] = [
 		Object.values(data.states).map(s => s.name),
 		data.initialStates.map(s => {

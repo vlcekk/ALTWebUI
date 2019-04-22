@@ -4,11 +4,11 @@ import Data, { StateMap } from '../../interfaces/Data'
 import TGraph, {
 	Edge as TEdge,
 	Vertex as TVertex,
-	VertexMap as TVertexMap
+	VertexMap as TVertexMap,
+	toGraph,
+	createVertex
 } from '../../interfaces/Graph'
-import { toGraph, createVertex } from '../graph'
 import { getTextSize } from '../textSize'
-import map from 'ramda/es/map'
 
 interface Vertex extends TVertex {
 	index: number

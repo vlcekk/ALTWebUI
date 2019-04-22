@@ -3,6 +3,7 @@ import { middlePoint, linePoint, curvePoint } from './positioning'
 
 export const line = (start: Position, end: Position) =>
 	`M ${start.x} ${start.y} L ${end.x} ${end.y}`
+
 export const curve = (
 	startPoint: Position,
 	endPoint: Position,
@@ -20,6 +21,7 @@ export const curve = (
 
 	return `M ${start} C ${p1} ${p2} ${end}`
 }
+
 export const identityCurve = (
 	startPoint: Position,
 	endPoint: Position,

@@ -103,15 +103,17 @@ function State(props: Props, textRef: React.Ref<SVGTextElement>) {
 	const id = 'state_' + data.id
 
 	const lines = data.name.split('\n')
-	const textYPosition = (i: number) =>
-		i * 20 - ((lines.length - 1) * 20) / 2 + 6
+	const textYPosition = React.useCallback(
+		(i: number) => i * 20 - ((lines.length - 1) * 20) / 2 + 6,
+		[lines]
+	)
 	const mapLine = React.useCallback(
 		(line: string, i: number) => (
 			<tspan key={i} x={0} y={textYPosition(i) + 'px'}>
 				{line}
 			</tspan>
 		),
-		[lines]
+		[textYPosition]
 	)
 
 	return (

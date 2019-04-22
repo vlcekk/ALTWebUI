@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { useMappedState } from 'redux-react-hook'
 
-import Position from '../interfaces/Position'
+import Position, { toPosition } from '../interfaces/Position'
 import { State as ReduxState } from '../reducers'
 
 const GRID_SIZE = 25
@@ -20,20 +20,19 @@ export default function useCursor(shouldMove: boolean): Position {
 		[]
 	)
 	const { mouseMode, gridOn } = useMappedState(mapState)
-	const [position, setPosition] = React.useState<Position>({
-		x: window.clientX,
-		y: window.clientY
-	})
+	const [position, setPosition] = React.useState<Position>(
+		toPosition(window.clientX, window.clientY)
+	)
 
 	const handleSetPosition = React.useCallback(
 		(original: Position) => (e: MouseEvent) => {
-			let current = { x: original.x, y: original.y }
+			let current = toPosition(original.x, original.y)
 			if (mouseMode === 'horizontal') {
 				current.x = e.clientX
 			} else if (mouseMode === 'vertical') {
 				current.y = e.clientY
 			} else {
-				current = { x: e.clientX, y: e.clientY }
+				current = toPosition(e.clientX, e.clientY)
 			}
 
 			if (gridOn) {
@@ -48,10 +47,7 @@ export default function useCursor(shouldMove: boolean): Position {
 	React.useLayoutEffect(() => {
 		if (!shouldMove) return
 
-		let current: Position = {
-			x: window.clientX,
-			y: window.clientY
-		}
+		let current = toPosition(window.clientX, window.clientY)
 		if (gridOn) {
 			current = roundPosition(current)
 		}

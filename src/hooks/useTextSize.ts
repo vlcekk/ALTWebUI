@@ -2,6 +2,7 @@ import * as React from 'react'
 import { useDispatch } from 'redux-react-hook'
 
 import IState from '../interfaces/State'
+import { getSizeFromRef } from '../utils/size'
 
 export default function useTextSize(
 	text: string,
@@ -22,14 +23,7 @@ export default function useTextSize(
 			return
 
 		setPrevText(text)
-		const bounds = ref.current.getBBox()
-		let size = Math.sqrt(
-			Math.pow(bounds.width, 2) + Math.pow(bounds.height, 2)
-		)
-		size /= 2
-		size = Math.max(18, size)
-		size += 4
-
+		const size = getSizeFromRef(ref.current)
 		dispatch(onUpdate({ size }))
 	}, [ref.current, text, prevText])
 

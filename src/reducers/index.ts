@@ -1,7 +1,7 @@
 import { combineReducers } from 'redux'
 import undoable, { StateWithHistory } from 'redux-undo'
 
-import { ActionsUnion } from '../utils/state'
+import { ActionsUnion } from '../utils/redux'
 
 import canvasReducer, {
 	Actions as CanvasActions,

@@ -10,9 +10,15 @@ type MonoNumOperator = (a: Position) => number
 type Operator = (a: Position, b: Position) => Position
 type NumOperator = (a: Position, b: number) => Position
 
+// MATH OPERATIONS
+
 export const add: Operator = (a, b) => ({
 	x: a.x + b.x,
 	y: a.y + b.y
+})
+export const addX: NumOperator = (a, x) => ({
+	x: a.x + x,
+	y: a.y + x
 })
 export const substract: Operator = (a, b) => ({
 	x: a.x - b.x,
@@ -46,28 +52,43 @@ export const absolute: MonoOperator = a => ({
 	x: Math.abs(a.x),
 	y: Math.abs(a.y)
 })
-export const min: NumOperator = (a, x) => ({
+export const minX: NumOperator = (a, x) => ({
 	x: Math.min(a.x, x),
 	y: Math.min(a.y, x)
 })
-export const max: NumOperator = (a, x) => ({
+export const min: Operator = (a, b) => ({
+	x: Math.min(a.x, b.x),
+	y: Math.min(a.y, b.y)
+})
+export const maxX: NumOperator = (a, x) => ({
 	x: Math.max(a.x, x),
 	y: Math.max(a.y, x)
 })
+export const max: Operator = (a, b) => ({
+	x: Math.max(a.x, b.x),
+	y: Math.max(a.y, b.y)
+})
 export const distance: MonoNumOperator = a =>
 	Math.sqrt(Math.pow(a.x, 2) + Math.pow(a.y, 2))
-export const random: MonoOperator = bounds => ({
-	x: Math.random() * bounds.x + bounds.x / 2,
-	y: Math.random() * bounds.y + bounds.y / 2
-})
-export const toBounds: Operator = (bounds, a) => ({
-	x: Math.min(bounds.x - bounds.x * 0.1, Math.max(0 + bounds.x * 0.1, a.x)),
-	y: Math.min(bounds.y - bounds.y * 0.1, Math.max(0 + bounds.y * 0.1, a.y))
-})
+
 export const round: MonoOperator = (a, prec: number = 2) => ({
-	x: roundNum(a.x),
-	y: roundNum(a.y)
+	x: roundNum(a.x, prec),
+	y: roundNum(a.y, prec)
 })
+
+// HELPERS
+
+export const toPosition = (x: number, y: number): Position => ({ x, y })
+
+export const random: MonoOperator = bounds =>
+	multiplyByX(add(bounds, divideByX(bounds, 2)), Math.random())
+
+export const toBounds: Operator = (bounds, a) =>
+	min(
+		substract(bounds, multiplyByX(bounds, 0.1)),
+		max(add(multiplyByX(bounds, 0.1), { x: 0, y: 0 }), a)
+	)
+
 export const zoom = (
 	to: Position,
 	offset: Position,
@@ -76,7 +97,7 @@ export const zoom = (
 ): Position => {
 	const newScale = scale + factor
 	const change = newScale - scale
-	let newOffset = multiplyByX(to, -change)
-	newOffset = add(newOffset, offset)
-	return round(newOffset)
+	return round(add(multiplyByX(to, -change), offset))
 }
+export const normalize = (a: Position, offset: Position, scale: number) =>
+	multiplyByX(substract(a, offset), 1 / scale)

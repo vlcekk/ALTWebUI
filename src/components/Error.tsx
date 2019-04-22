@@ -25,16 +25,22 @@ function Error(props: Props) {
 	const classes = useStyles()
 	const { errors } = props
 
-	function handleClose(_: React.MouseEvent<HTMLElement>, reason?: string) {
-		if (reason === 'clickaway') return
-		setOpen(false)
-	}
+	const handleClose = React.useCallback(
+		(_: React.MouseEvent<HTMLElement>, reason?: string) => {
+			if (reason === 'clickaway') return
+			setOpen(false)
+		},
+		[]
+	)
 
 	React.useEffect(() => {
 		if (errors.length !== 0) setOpen(true)
 	}, [errors])
 
-	const content = errors.map((e, id) => <div key={id}>{e}</div>)
+	const mapContent = React.useCallback(
+		(e: string, id: number) => <div key={id}>{e}</div>,
+		[]
+	)
 
 	return (
 		<Snackbar
@@ -47,7 +53,7 @@ function Error(props: Props) {
 		>
 			<SnackbarContent
 				className={classes.root}
-				message={content}
+				message={errors.map(mapContent)}
 				action={
 					<IconButton
 						color="inherit"

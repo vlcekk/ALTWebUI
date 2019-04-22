@@ -4,21 +4,15 @@ import Data, { StateMap } from '../../interfaces/Data'
 import TGraph, {
 	Vertex as TVertex,
 	VertexMap as TVertexMap,
-	Edge
-} from '../../interfaces/Graph'
-import Position from '../../interfaces/Position'
-import State from '../../interfaces/State'
-import {
+	Edge,
 	toGraph,
-	assocVertex,
-	assocVertices,
 	getVertices,
 	VertexReducer as TVertexReducer,
 	EdgeReducer as TEdgeReducer
-} from '../graph'
-import * as PositionOp from '../position'
+} from '../../interfaces/Graph'
+import Position, * as PositionOp from '../../interfaces/Position'
+import State from '../../interfaces/State'
 import { getTextSize } from '../textSize'
-import lensProp from 'ramda/es/lensProp'
 
 const WIDTH = document.documentElement.clientWidth * 0.5
 const HEIGHT = document.documentElement.clientHeight * 0.5
@@ -48,7 +42,7 @@ const attract = (diff: Position, dist: number, k: number): Position =>
 const displace = (disp: Position, temp: number): Position =>
 	PositionOp.multiply(
 		PositionOp.divide(disp, PositionOp.absolute(disp)),
-		PositionOp.min(PositionOp.absolute(disp), temp)
+		PositionOp.minX(PositionOp.absolute(disp), temp)
 	)
 const cool = (x: number): number => x * 0.9
 

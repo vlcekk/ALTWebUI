@@ -5,7 +5,7 @@ import { makeStyles } from '@material-ui/styles'
 
 import Position from '../../interfaces/Position'
 import ITransition from '../../interfaces/Transition'
-import { angle } from '../../utils/positioning'
+import { getAngle } from '../../utils/positioning'
 import { line, curve, identityCurve } from '../../utils/svg'
 
 interface Props {
@@ -87,8 +87,8 @@ function Transition(props: Props) {
 	let fromP = fromPoint
 	let toP = toPoint
 	let mirror = false
-	const a = angle(fromP, toP)
-	if (a < Math.PI / 2 && a > -Math.PI / 2) {
+	const angle = getAngle(fromP, toP)
+	if (angle < Math.PI / 2 && angle > -Math.PI / 2) {
 		mirror = true
 		fromP = toPoint
 		toP = fromPoint

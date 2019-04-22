@@ -27,28 +27,37 @@ function MenuButton(props: Props) {
 	const classes = useStyles()
 	const { menuItems } = props
 
-	const handleOpen = (event: React.MouseEvent<HTMLButtonElement>) => {
-		setAnchorEl(event.currentTarget)
-	}
+	const handleOpen = React.useCallback(
+		(event: React.MouseEvent<HTMLButtonElement>) => {
+			setAnchorEl(event.currentTarget)
+		},
+		[]
+	)
 
-	const handleClose = () => {
+	const handleClose = React.useCallback(() => {
 		setAnchorEl(null)
-	}
+	}, [])
 
-	const handleAction = (action: () => void) => () => {
-		action()
-		handleClose()
-	}
+	const handleAction = React.useCallback(
+		(action: () => void) => () => {
+			action()
+			setAnchorEl(null)
+		},
+		[]
+	)
 
-	const mapMenuItem = (i: IMenuItem) => (
-		<MenuItem
-			key={i.label}
-			onClick={handleAction(i.onAction)}
-			dense={true}
-			selected={i.selected}
-		>
-			{i.label}
-		</MenuItem>
+	const mapMenuItem = React.useCallback(
+		(i: IMenuItem) => (
+			<MenuItem
+				key={i.label}
+				onClick={handleAction(i.onAction)}
+				dense={true}
+				selected={i.selected}
+			>
+				{i.label}
+			</MenuItem>
+		),
+		[]
 	)
 
 	return (

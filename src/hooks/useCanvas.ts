@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { useDispatch, useMappedState } from 'redux-react-hook'
 
-import Position from '../interfaces/Position'
+import Position, { toPosition, add } from '../interfaces/Position'
 import { Actions, State } from '../reducers'
 
 export default function useCanvas(): void {
@@ -22,14 +22,8 @@ export default function useCanvas(): void {
 	const handleSetPosition = React.useCallback(
 		(e: MouseEvent) => {
 			if (isMoving) {
-				const x = e.movementX
-				const y = e.movementY
-				dispatch(
-					Actions.setOffset({
-						x: offset.x + x,
-						y: offset.y + y
-					})
-				)
+				const mouse = toPosition(e.movementX, e.movementY)
+				dispatch(Actions.setOffset(add(offset, mouse)))
 			}
 		},
 		[isMoving, offset]
@@ -50,7 +44,7 @@ export default function useCanvas(): void {
 
 	const handleWheel = React.useCallback(
 		(e: WheelEvent) => {
-			const mouse: Position = { x: e.clientX, y: e.clientY }
+			const mouse = toPosition(e.clientX, e.clientY)
 			const factor = 0.05 * Math.sign(e.deltaY)
 
 			dispatch(Actions.zoom(factor, mouse))

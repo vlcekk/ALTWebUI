@@ -33,7 +33,7 @@ function StateButton(props: Props) {
 			dispatch(Actions.setCursorMode('select'))
 			dispatch(Actions.toggleBuildState(variant))
 		})
-	}, [])
+	}, [variant])
 
 	let Icon = StateIcon
 	let label = ' Add State'

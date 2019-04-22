@@ -1,4 +1,4 @@
-import Data from '../../interfaces/Data'
+import { ExportFn } from './'
 
 interface ExportState {
 	initial: boolean
@@ -18,7 +18,7 @@ interface ExportData {
 	states: ExportStateMap
 }
 
-function exportData(data: Data) {
+const exportData: ExportFn = data => {
 	let output: ExportData = {
 		type: 'FA',
 		transitionNames: Object.values(data.transitions).reduce(

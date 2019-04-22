@@ -35,10 +35,6 @@ function ExportButton() {
 					)
 				)
 			} else {
-				console.log([
-					...Object.values(data.states).map(s => s.name),
-					...Object.values(data.transitions).map(t => t.name)
-				])
 				downloadData(data, variant)
 			}
 		},

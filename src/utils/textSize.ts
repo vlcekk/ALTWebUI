@@ -1,3 +1,5 @@
+import { getSizeFromRef } from './size'
+
 export function getTextSize(text: string): number {
 	const root = document.getElementById('canvas')
 	if (!root) return 0
@@ -15,12 +17,5 @@ export function getTextSize(text: string): number {
 	textEl.setAttributeNS(null, 'font-size', '20')
 	textEl.setAttributeNS(null, 'visibility', 'none')
 
-	const bounds = textEl.getBBox()
-	root.removeChild(textEl)
-	let size = Math.sqrt(Math.pow(bounds.width, 2) + Math.pow(bounds.height, 2))
-	size /= 2
-	size = Math.max(18, size)
-	size += 4
-
-	return size
+	return getSizeFromRef(textEl)
 }

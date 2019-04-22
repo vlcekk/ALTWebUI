@@ -1,4 +1,4 @@
-import Data from '../../interfaces/Data'
+import { ExportFn } from './'
 
 interface ExportData {
 	id: string
@@ -10,7 +10,7 @@ interface ExportData {
 	}
 }
 
-function exportData(data: Data) {
+const exportData: ExportFn = data => {
 	let output: ExportData = {
 		id: 'statemaker',
 		initial:
@@ -45,6 +45,7 @@ function exportData(data: Data) {
 			}
 		}
 	}, output)
+
 	return JSON.stringify(output, null, 4)
 }
 

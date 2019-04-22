@@ -1,7 +1,14 @@
 import React from 'react'
 
-import Position, { round } from '../../interfaces/Position'
+import Position, {
+	round,
+	substract,
+	toPosition
+} from '../../interfaces/Position'
 import { line } from '../../utils/svg'
+
+const BEGIN = -50
+const END = -4
 
 interface Props {
 	id: string
@@ -16,18 +23,12 @@ function InitialState(props: Props) {
 	if (!show) return null
 
 	const markerId = 'initial_' + id
-	const path = line(
-		{
-			x: position.x - size - 50,
-			y: position.y
-		},
-		{
-			x: position.x - size - 4,
-			y: position.y
-		}
-	)
 
-	const edgePosition = round({ x: position.x - size - 50, y: position.y })
+	const begin = toPosition(size - BEGIN, 0)
+	const end = toPosition(size - END, 0)
+
+	const path = line(substract(position, begin), substract(position, end))
+	const edgePosition = round(substract(position, begin))
 	return (
 		<g id="initial">
 			<marker

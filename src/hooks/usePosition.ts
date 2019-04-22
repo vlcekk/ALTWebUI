@@ -2,7 +2,7 @@ import * as React from 'react'
 import { useMappedState } from 'redux-react-hook'
 
 import useCursor from '../hooks/useCursor'
-import Position, { round } from '../interfaces/Position'
+import Position, { round, normalize } from '../interfaces/Position'
 import { State as ReduxState } from '../reducers'
 
 export default function usePosition(allowChange: boolean): Position {
@@ -22,10 +22,7 @@ export default function usePosition(allowChange: boolean): Position {
 	React.useLayoutEffect(() => {
 		if (!update) return
 
-		setPosition({
-			x: (1 / scale) * (cursor.x - offset.x),
-			y: (1 / scale) * (cursor.y - offset.y)
-		})
+		setPosition(normalize(cursor, offset, scale))
 	}, [update, cursor, scale, offset])
 
 	return round(position)

@@ -1,5 +1,5 @@
 import { StateType } from '../interfaces/State'
-import { ActionsUnion, createAction } from '../utils/state'
+import { ActionsUnion, createAction } from '../utils/redux'
 
 type Algorithm = 'force' | 'layer'
 type MouseMode = 'vertical' | 'horizontal' | 'default'

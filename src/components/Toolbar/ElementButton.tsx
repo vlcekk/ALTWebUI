@@ -5,6 +5,11 @@ import Tooltip from '@material-ui/core/Tooltip'
 import { Theme } from '@material-ui/core/styles'
 import { makeStyles } from '@material-ui/styles'
 
+type HandlerKey = 'onMouseDown' | 'onClick'
+type Handler = {
+	[key in HandlerKey]?: (e: React.MouseEvent<HTMLButtonElement>) => void
+}
+
 export interface Props {
 	Icon: React.ComponentType
 	label: string
@@ -33,20 +38,19 @@ function ElementButton(props: Props) {
 	const { Icon, label, onAction, event, className, isDisabled } = props
 	const classes = useStyles()
 
-	function handleClick(e: React.MouseEvent<HTMLButtonElement>) {
-		e.stopPropagation()
-		e.preventDefault()
-		if ((!event || event === 'onClick') && onAction) {
-			onAction(e)
-		}
-	}
+	const handleAction = React.useCallback(
+		(e: React.MouseEvent<HTMLButtonElement>) => {
+			e.stopPropagation()
+			e.preventDefault()
+			if (onAction) {
+				onAction(e)
+			}
+		},
+		[onAction]
+	)
 
-	function handleMouseDown(e: React.MouseEvent<HTMLButtonElement>) {
-		e.stopPropagation()
-		e.preventDefault()
-		if (event === 'onMouseDown' && onAction) {
-			onAction(e)
-		}
+	const handler: Handler = {
+		[event === 'onMouseDown' ? 'onMouseDown' : 'onClick']: handleAction
 	}
 
 	const customClassName = className + ' ' + classes.root
@@ -54,12 +58,11 @@ function ElementButton(props: Props) {
 		<Tooltip title={label} placement="right">
 			<IconButton
 				className={customClassName}
-				onClick={handleClick}
-				onMouseDown={handleMouseDown}
 				disableRipple={true}
 				disableTouchRipple={true}
 				data-selected={props.selected}
 				disabled={isDisabled}
+				{...handler}
 			>
 				<Icon />
 			</IconButton>

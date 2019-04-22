@@ -1,23 +1,23 @@
-import Data from '../interfaces/Data'
-import Import from '../interfaces/Import'
-import JSONBASIC from './import/json'
-import JSONXSTATE from './import/json-xstate'
-import TXT from './import/txt'
-import TXTFIT from './import/txt-fit'
-import position from './positioning/layered'
+import Data from '../../interfaces/Data'
+import JSONBASIC from './json'
+import JSONXSTATE from './json-xstate'
+import TXT from './txt'
+import TXTFIT from './txt-fit'
 
-import validateData from './validation/data'
-import validateJSONBASIC from './validation/json'
-import validateJSONXSTATE from './validation/json-xstate'
-import validateTXT from './validation/txt'
-import validateTXTFIT from './validation/txt-fit'
+import validateData from '../validation/data'
+import validateJSONBASIC from '../validation/json'
+import validateJSONXSTATE from '../validation/json-xstate'
+import validateTXT from '../validation/txt'
+import validateTXTFIT from '../validation/txt-fit'
+
+export type ImportFn = (data: string) => Data
 
 export type Variant = 'json' | 'json-xstate' | 'txt' | 'txt-fit'
 
 type ReturnType = { data?: Data; errors?: string[] }
 export function loadData(data: string, filetype: string): ReturnType {
 	let variant: Variant | undefined
-	let importType: Import
+	let importType: ImportFn
 	let errors: string[] = []
 
 	if (filetype === 'json') {

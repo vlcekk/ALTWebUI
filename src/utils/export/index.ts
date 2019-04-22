@@ -1,16 +1,17 @@
 import { saveAs } from 'file-saver'
 
-import Data from '../interfaces/Data'
-import Export from '../interfaces/Export'
-import JSON from './export/json'
-import JSONXSTATE from './export/json-xstate'
-import TXT from './export/txt'
-import TXTFIT from './export/txt-fit'
+import Data from '../../interfaces/Data'
+import JSON from './json'
+import JSONXSTATE from './json-xstate'
+import TXT from './txt'
+import TXTFIT from './txt-fit'
+
+export type ExportFn = (data: Data) => string
 
 export type Variant = 'json' | 'json-xstate' | 'txt' | 'txt-fit'
 
 export function downloadData(data: Data, variant: Variant) {
-	let exportType: Export
+	let exportType: ExportFn
 	let metaType: 'application/json' | 'text/plain'
 	let fileType: 'json' | 'txt'
 	switch (variant) {

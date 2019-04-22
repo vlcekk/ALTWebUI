@@ -1,7 +1,7 @@
 import Position, { zoom } from '../interfaces/Position'
 import IState from '../interfaces/State'
 import ITransition from '../interfaces/Transition'
-import { ActionsUnion, createAction } from '../utils/state'
+import { ActionsUnion, createAction } from '../utils/redux'
 import { round as roundNum } from '../utils/number'
 
 const WIDTH = document.documentElement.clientWidth

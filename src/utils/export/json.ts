@@ -1,4 +1,4 @@
-import Data from '../../interfaces/Data'
+import { ExportFn } from './'
 
 interface ExportData {
 	initial: string[]
@@ -10,7 +10,7 @@ interface ExportData {
 	}
 }
 
-function exportData(data: Data) {
+const exportData: ExportFn = data => {
 	let output: ExportData = {
 		initial: data.initialStates.map(s => data.states[s].name),
 		final: data.finalStates.map(s => data.states[s].name),
