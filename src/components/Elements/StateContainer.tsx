@@ -11,12 +11,6 @@ import { hasStateError } from '../../utils/errors'
 import { Actions, State as ReduxState } from '../../reducers'
 import State from './State'
 
-//FIXME: Remove after typings updated
-
-declare module 'react-redux' {
-	export function batch(...args: any): any
-}
-
 interface Props {
 	id: string
 }
