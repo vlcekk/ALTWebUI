@@ -73,7 +73,7 @@ function StateOverlay(props: Props) {
 
 	if (!show) return null
 
-	const edgePosition = round(substract(position, toPosition(0, -size)))
+	const edgePosition = round(substract(position, toPosition(0, size)))
 	return (
 		<g
 			id="overlay"
