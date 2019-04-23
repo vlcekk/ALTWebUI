@@ -1,6 +1,7 @@
 import * as React from 'react'
 import { batch } from 'react-redux'
 import { useDispatch, useMappedState } from 'redux-react-hook'
+import { ActionCreators } from 'redux-undo'
 
 import { Actions, State } from '../reducers'
 
@@ -28,71 +29,110 @@ function useKeyBindings() {
 		buildTransition
 	} = useMappedState(mapState)
 
+	const handleDelete = React.useCallback(() => {
+		if (selectedState) {
+			batch(() => {
+				dispatch(Actions.deselect())
+				dispatch(Actions.removeState(selectedState))
+			})
+		} else if (selectedTransition) {
+			batch(() => {
+				dispatch(Actions.deselect())
+				dispatch(Actions.removeTransition(selectedTransition))
+			})
+		}
+	}, [selectedState, selectedTransition])
+
+	const handleDeselect = React.useCallback(() => {
+		batch(() => {
+			dispatch(Actions.deselect())
+			dispatch(Actions.reset())
+		})
+	}, [])
+
 	const ongoingAction =
 		selectedState || selectedTransition || buildState || buildTransition
+	const handleBuild = React.useCallback(
+		(
+			variant: 'default' | 'initial' | 'final' | 'transition',
+			e: KeyboardEvent
+		) => {
+			if (ongoingAction) return
+			e.preventDefault()
+
+			if (variant === 'transition') {
+				dispatch(Actions.toggleBuildTransition())
+			} else {
+				dispatch(Actions.toggleBuildState(variant))
+			}
+		},
+		[ongoingAction]
+	)
 
 	const handleKey = React.useCallback(
 		(e: KeyboardEvent) => {
-			if (e.key === 'Delete') {
-				if (selectedState) {
+			switch (e.key) {
+				case 'Delete':
+					handleDelete()
+					break
+				case 'Escape':
+				case 'Enter':
+					handleDeselect()
+					break
+				case 's':
+					handleBuild('default', e)
+					break
+				case 'i':
+					handleBuild('initial', e)
+					break
+				case 'f':
+					handleBuild('final', e)
+					break
+				case 't':
+					handleBuild('transition', e)
+					break
+				case 'h':
+					e.preventDefault()
+					dispatch(Actions.toggleShowHint())
+					break
+				case 'm':
+					e.preventDefault()
 					batch(() => {
 						dispatch(Actions.deselect())
-						dispatch(Actions.removeState(selectedState))
+						dispatch(Actions.setCursorMode('move'))
 					})
-				} else if (selectedTransition) {
-					batch(() => {
-						dispatch(Actions.deselect())
-						dispatch(Actions.removeTransition(selectedTransition))
-					})
-				}
-			} else if (e.key === 'Escape' || e.key === 'Enter') {
-				batch(() => {
-					dispatch(Actions.deselect())
-					dispatch(Actions.reset())
-				})
-			} else if (e.key === 's') {
-				if (ongoingAction) return
-				e.preventDefault()
-				dispatch(Actions.toggleBuildState())
-			} else if (e.key === 't') {
-				if (ongoingAction) return
-				e.preventDefault()
-				dispatch(Actions.toggleBuildTransition())
-			} else if (e.key === 'i') {
-				if (ongoingAction) return
-				e.preventDefault()
-				dispatch(Actions.toggleBuildState('initial'))
-			} else if (e.key === 'f') {
-				if (ongoingAction) return
-				e.preventDefault()
-				dispatch(Actions.toggleBuildState('final'))
-			} else if (e.key === 'h') {
-				e.preventDefault()
-				dispatch(Actions.toggleShowHint())
-			} else if (e.key === 'm') {
-				e.preventDefault()
-				batch(() => {
-					dispatch(Actions.deselect())
-					dispatch(Actions.setCursorMode('move'))
-				})
-			} else if (e.key === 'l') {
-				e.preventDefault()
-				dispatch(Actions.setCursorMode('select'))
-			} else if (e.key === 'p') {
-				e.preventDefault()
-				dispatch(Actions.position(algorithm))
-			} else if (e.key === 'g') {
-				e.preventDefault()
-				dispatch(Actions.toggleGrid())
-			} else if (e.key === 'Shift') {
-				e.preventDefault()
-				dispatch(Actions.setMouseMode('horizontal'))
-			} else if (e.key === 'Alt') {
-				e.preventDefault()
-				dispatch(Actions.setMouseMode('vertical'))
+					break
+				case 'l':
+					e.preventDefault()
+					dispatch(Actions.setCursorMode('select'))
+					break
+				case 'p':
+					e.preventDefault()
+					dispatch(Actions.position(algorithm))
+					break
+				case 'g':
+					e.preventDefault()
+					dispatch(Actions.toggleGrid())
+					break
+				case 'Shift':
+					e.preventDefault()
+					dispatch(Actions.setMouseMode('horizontal'))
+					break
+				case 'Alt':
+					e.preventDefault()
+					dispatch(Actions.setMouseMode('vertical'))
+					break
+				case 'z':
+					if (!e.ctrlKey) break
+					dispatch(ActionCreators.undo())
+					break
+				case 'y':
+					if (!e.ctrlKey) break
+					dispatch(ActionCreators.redo())
+					break
 			}
 		},
-		[algorithm, selectedState, selectedTransition, ongoingAction]
+		[algorithm, handleDelete, handleDeselect, handleBuild]
 	)
 
 	const handleKeyUp = React.useCallback(
@@ -107,31 +147,21 @@ function useKeyBindings() {
 	const handleContextMenu = React.useCallback((e: MouseEvent) => {
 		e.preventDefault()
 		e.stopPropagation()
-		batch(() => {
-			dispatch(Actions.deselect())
-			dispatch(Actions.reset())
-		})
-	}, [])
-
-	const handleClick = React.useCallback((e: MouseEvent) => {
-		batch(() => {
-			dispatch(Actions.deselect())
-			dispatch(Actions.reset())
-		})
+		handleDeselect()
 	}, [])
 
 	React.useLayoutEffect(() => {
 		document.addEventListener('keydown', handleKey)
 		document.addEventListener('keyup', handleKeyUp)
 		document.addEventListener('contextmenu', handleContextMenu)
-		document.addEventListener('click', handleClick)
+		document.addEventListener('click', handleDeselect)
 		return () => {
 			document.removeEventListener('keydown', handleKey)
 			document.removeEventListener('keyup', handleKeyUp)
 			document.removeEventListener('contextmenu', handleContextMenu)
-			document.removeEventListener('click', handleClick)
+			document.removeEventListener('click', handleDeselect)
 		}
-	})
+	}, [handleKey, handleKeyUp, handleContextMenu, handleDeselect])
 }
 
 export default useKeyBindings
