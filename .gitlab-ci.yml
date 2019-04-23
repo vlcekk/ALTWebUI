@@ -4,19 +4,24 @@ stages:
     - test
     - deploy
 
-before_script: yarn install
+before_script:
+    - yarn install
 
 test:
-    script: yarn test
+    script:
+        - yarn test
 
 pages:
     stage: deploy
     cache:
-        paths: node_modules/
+        paths:
+            - node_modules/
     script:
         - yarn build
         - rm -rf public
         - mv build public
     artifacts:
-        paths: public
-    only: master
+        paths:
+            - public
+    only:
+        - master
