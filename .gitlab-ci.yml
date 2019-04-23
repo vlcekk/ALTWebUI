@@ -2,7 +2,7 @@ image: node:latest
 
 cache:
     paths:
-        - public/
+        - build/
         - node_modules/
         - .yarn
 
