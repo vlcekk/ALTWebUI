@@ -1,23 +1,42 @@
-image: node
+image: node:latest
+
+cache:
+    paths:
+        - public/
+        - node_modules/
+        - .yarn
 
 stages:
+    - build
     - test
     - deploy
 
-before_script:
-    - yarn install
-
-test:
-    script:
-        - yarn test
-
-pages:
-    stage: deploy
-    cache:
-        paths:
-            - node_modules/
+Build:
+    stage: build
+    before_script:
+        - yarn config set cache-folder .yarn
+        - yarn install
     script:
         - yarn build
+    tags:
+        - node
+
+Test:
+    stage: test
+    before_script:
+        - yarn config set cache-folder .yarn
+        - yarn install
+    script:
+        - yarn test
+    tags:
+        - node
+
+Pages:
+    stage: deploy
+    before_script:
+        - yarn config set cache-folder .yarn
+        - yarn install
+    script:
         - rm -rf public
         - mv build public
     artifacts:
@@ -25,3 +44,5 @@ pages:
             - public
     only:
         - master
+    tags:
+        - node
