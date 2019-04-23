@@ -101,3 +101,13 @@ export const zoom = (
 }
 export const normalize = (a: Position, offset: Position, scale: number) =>
 	multiplyByX(substract(a, offset), 1 / scale)
+
+/**
+ * Snaps position to the closest point on the grid of size
+ *
+ * @param {Position} position - Current position
+ * @param {number} gridSize - Size of the grid
+ * @return {Position} Snapped position
+ */
+export const snap: NumOperator = (position, gridSize) =>
+	multiplyByX(round(divideByX(position, gridSize), 0), gridSize)

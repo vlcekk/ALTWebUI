@@ -1,15 +1,10 @@
 import * as React from 'react'
 import { useMappedState } from 'redux-react-hook'
 
-import Position, { toPosition } from '../interfaces/Position'
+import Position, { toPosition, snap } from '../interfaces/Position'
 import { State as ReduxState } from '../reducers'
 
 const GRID_SIZE = 25
-
-const roundPosition = (position: Position) => ({
-	x: Math.round(position.x / GRID_SIZE) * GRID_SIZE,
-	y: Math.round(position.y / GRID_SIZE) * GRID_SIZE
-})
 
 export default function useCursor(shouldMove: boolean): Position {
 	const mapState = React.useCallback(
@@ -36,7 +31,7 @@ export default function useCursor(shouldMove: boolean): Position {
 			}
 
 			if (gridOn) {
-				current = roundPosition(current)
+				current = snap(current, GRID_SIZE)
 			}
 
 			setPosition(current)
@@ -49,7 +44,7 @@ export default function useCursor(shouldMove: boolean): Position {
 
 		let current = toPosition(window.clientX, window.clientY)
 		if (gridOn) {
-			current = roundPosition(current)
+			current = snap(current, GRID_SIZE)
 		}
 		setPosition(current)
 		const onSetPosition = handleSetPosition(current)
