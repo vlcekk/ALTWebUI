@@ -71,7 +71,7 @@ export const max: Operator = (a, b) => ({
 export const distance: MonoNumOperator = a =>
 	Math.sqrt(Math.pow(a.x, 2) + Math.pow(a.y, 2))
 
-export const round: MonoOperator = (a, prec: number = 2) => ({
+export const round = (a: Position, prec: number = 2): Position => ({
 	x: roundNum(a.x, prec),
 	y: roundNum(a.y, prec)
 })
@@ -86,7 +86,7 @@ export const random: MonoOperator = bounds =>
 export const toBounds: Operator = (bounds, a) =>
 	min(
 		substract(bounds, multiplyByX(bounds, 0.1)),
-		max(add(multiplyByX(bounds, 0.1), { x: 0, y: 0 }), a)
+		max(add(multiplyByX(bounds, 0.1), toPosition(0, 0)), a)
 	)
 
 export const zoom = (
