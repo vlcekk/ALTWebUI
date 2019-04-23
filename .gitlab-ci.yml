@@ -18,8 +18,6 @@ Build:
         - yarn install
     script:
         - yarn build
-    tags:
-        - node
 
 Test:
     stage: test
@@ -28,8 +26,6 @@ Test:
         - yarn install
     script:
         - yarn test
-    tags:
-        - node
 
 Pages:
     stage: deploy
@@ -44,5 +40,3 @@ Pages:
             - public
     only:
         - master
-    tags:
-        - node
