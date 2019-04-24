@@ -350,8 +350,8 @@ Result should be application which enables drawing simple finite state machines,
 -   [ ] Positioning alg 3
 -   [x] Improve showing selected elements
 -   [ ] Add documantation
--   [ ] Add tests
--   [ ] Camera zoom on cursor
+-   [x] Add tests
+-   [x] Camera zoom on cursor
 -   [ ] Show alg on icon
 -   [x] Add shortcuts
 -   [x] Add shortcuts to hint
@@ -362,13 +362,16 @@ Result should be application which enables drawing simple finite state machines,
 -   [ ] Refactor export
 -   [ ] Refactor validation
 -   [x] Fix undo
--   [ ] Fix ghost state size
+-   [x] Fix ghost state size
 -   [ ] Make size local? redo, ghost broken
 -   [x] Fix reflexive transition overlap
 -   [ ] Add confirm button
 -   [x] Check selecting / deselecting
 -   [x] Add grid
 -   [ ] Fix delete key
+-   [ ] Test algs
+-   [ ] Test elements
+-   [ ] Test import
 
 ## About
 

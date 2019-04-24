@@ -2,7 +2,7 @@ import { assoc } from 'ramda'
 
 import Data from './Data'
 import Map from './Map'
-import Position from './Position'
+import Position, { toPosition } from './Position'
 import State from './State'
 import Transition from './Transition'
 
@@ -36,16 +36,36 @@ export const createVertex = <V extends Vertex>(data: Partial<V>): V => {
 	return Object.assign({}, defaults, data) as V
 }
 
+export const updateVertex = <V extends Vertex>(data: Partial<V>) => (
+	vertex: V
+): V => ({
+	...vertex,
+	...data
+})
+
+export const toMap = <T extends { id: string }>(arr: T[]) =>
+	arr.reduce<Map<T>>((acc, curr) => ({ ...acc, [curr.id]: curr }), {})
+export const toArray = <T extends { id: string }>(map: Map<T>) =>
+	Object.values(map)
+export const mapMap = <T extends { id: string }>(
+	fn: (a: T) => T,
+	map: Map<T>
+) =>
+	toArray(map).reduce<Map<T>>(
+		(acc, curr) => ({ ...acc, [curr.id]: fn(curr) }),
+		{}
+	)
+
 const reduceStates = <V extends Vertex>(
 	acc: VertexMap<V>,
 	curr: State
 ): VertexMap<V> => ({
 	...acc,
-	[curr.id]: createVertex<V>({
+	[curr.id]: {
 		id: curr.id,
 		name: curr.name,
 		position: curr.position
-	} as V)
+	} as V
 })
 
 const mapTransitions = <E extends Edge>(t: Transition): E =>

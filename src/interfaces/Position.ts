@@ -81,7 +81,10 @@ export const round = (a: Position, prec: number = 2): Position => ({
 export const toPosition = (x: number, y: number): Position => ({ x, y })
 
 export const random: MonoOperator = bounds =>
-	multiplyByX(add(bounds, divideByX(bounds, 2)), Math.random())
+	add(
+		multiply(bounds, toPosition(Math.random(), Math.random())),
+		divideByX(bounds, 2)
+	)
 
 export const toBounds: Operator = (bounds, a) =>
 	min(
