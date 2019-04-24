@@ -98,7 +98,7 @@ function reducer(state = initialState, action: Actions): State {
 		}
 		case 'zoom': {
 			const newScale = state.scale + action.payload.factor
-			if (newScale > 3 || newScale < 0.25) return state
+			if (newScale > 3 || newScale < 0.15) return state
 			const to = action.payload.to || { x: WIDTH / 2, y: HEIGHT / 2 }
 
 			const newOffset = zoom(
