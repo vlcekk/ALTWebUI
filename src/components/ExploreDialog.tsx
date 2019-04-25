@@ -86,6 +86,7 @@ function ExploreDialog() {
 	}, [])
 
 	const handleDisable = React.useCallback(() => {
+		console.log('e')
 		setToggle(toggleExplore())
 	}, [])
 
@@ -134,8 +135,13 @@ function ExploreDialog() {
 			</DialogContent>
 			<DialogActions className={classes.actions}>
 				<FormControlLabel
-					control={<Checkbox checked={toggle} color="default" />}
-					onClick={handleDisable}
+					control={
+						<Checkbox
+							onClick={handleDisable}
+							checked={toggle}
+							color="default"
+						/>
+					}
 					label="Show at startup"
 				/>
 				<Button onClick={handleClose} color="primary">

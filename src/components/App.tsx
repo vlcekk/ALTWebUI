@@ -19,13 +19,13 @@ const theme = createMuiTheme({
 function App() {
 	return (
 		<ThemeProvider theme={theme}>
+			<Hint />
 			<CssBaseline />
 			<Confirm />
 			<Errors />
 			<ExploreDialog />
-			<Toolbar />
-			<Hint />
 			<Canvas />
+			<Toolbar />
 		</ThemeProvider>
 	)
 }
