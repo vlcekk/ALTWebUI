@@ -368,7 +368,7 @@ Result should be application which enables drawing simple finite state machines,
 -   [ ] Add confirm button
 -   [x] Check selecting / deselecting
 -   [x] Add grid
--   [ ] Fix delete key
+-   [x] Fix delete key
 -   [ ] Test algs
 -   [ ] Test elements
 -   [ ] Test import

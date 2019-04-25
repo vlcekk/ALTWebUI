@@ -24,8 +24,8 @@ function App() {
 			<Confirm />
 			<Errors />
 			<ExploreDialog />
-			<Canvas />
 			<Toolbar />
+			<Canvas />
 		</ThemeProvider>
 	)
 }

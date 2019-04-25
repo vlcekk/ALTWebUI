@@ -148,6 +148,8 @@ function TextInput() {
 
 	const handleKey = React.useCallback(
 		(event: React.KeyboardEvent<HTMLInputElement>) => {
+			event.stopPropagation()
+			event.nativeEvent.stopImmediatePropagation()
 			if (event.key === 'Enter' && event.shiftKey) {
 				const value = event.currentTarget.value
 
