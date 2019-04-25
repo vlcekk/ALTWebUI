@@ -67,12 +67,11 @@ test('distance of (-3, 4) equals 5', () => {
 test('round to 3 dec of (1.43231, 1.89984) equals (1.43, 1.9)', () => {
 	expect(Op.round(e, 3)).toEqual(Op.toPosition(1.432, 1.9))
 })
-
 test('creates Position object', () => {
 	expect(Op.toPosition(1, 2)).toEqual(<Position>{ x: 1, y: 2 })
 })
-test('random(0.5) within bounds (800, 400) centering equals (600, 300)', () => {
-	expect(Op.random(bounds)).toEqual(Op.toPosition(600, 300))
+test('random(0.5) within bounds (800, 400) centering equals (800, 400)', () => {
+	expect(Op.random(bounds)).toEqual(Op.toPosition(800, 400))
 })
 test('contain (234, -234) within bounds (800, 400) equals (234, 40)', () => {
 	expect(Op.toBounds(bounds, Op.toPosition(234, -234))).toEqual(
