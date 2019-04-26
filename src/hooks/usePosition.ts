@@ -15,7 +15,7 @@ export default function usePosition(allowChange: boolean): Position {
 		[]
 	)
 	const { offset, scale, cursorMode } = useMappedState(mapState)
-	const update = allowChange && cursorMode === 'select'
+	const update = allowChange
 	const cursor = useCursor(update)
 	const [position, setPosition] = React.useState<Position>(cursor)
 
