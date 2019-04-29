@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { useDispatch, useMappedState } from 'redux-react-hook'
+import { useActions, useSelector } from 'react-redux'
 
 import ImportIcon from '@material-ui/icons/CloudUpload'
 
@@ -10,21 +10,20 @@ import positionLayer from '../../utils/positioning/layered'
 import ElementButton from './ElementButton'
 
 function ImportButton() {
-	const dispatch = useDispatch()
+	const actions = useActions(Actions, [])
 	const fileInput = React.createRef<HTMLInputElement>()
-	const mapState = React.useCallback(
+	const { algorithm } = useSelector(
 		(state: ReduxState) => ({
 			algorithm: state.toolbar.algorithm
 		}),
 		[]
 	)
-	const { algorithm } = useMappedState(mapState)
 
 	const handleImport = React.useCallback(() => {
 		if (fileInput && fileInput.current) {
 			fileInput.current.click()
 		}
-	}, [fileInput, fileInput.current])
+	}, [fileInput])
 
 	const handleLoadFile = React.useCallback(
 		(e: React.ChangeEvent<HTMLInputElement>) => {
@@ -49,16 +48,17 @@ function ImportButton() {
 					if (algorithm === 'force') chosenPosition = positionForce
 
 					if (result.data) {
-						dispatch(Actions.set(chosenPosition(result.data)))
-						dispatch(Actions.setConfirmText('Automata imported'))
-					} else if (result.errors)
-						dispatch(Actions.setErrors(result.errors))
+						actions.set(chosenPosition(result.data))
+						actions.setConfirmText('Automata imported')
+					} else if (result.errors) {
+						actions.setErrors(result.errors)
+					}
 				})
 				reader.readAsText(file, 'utf-8')
 			}
 			e.target.value = ''
 		},
-		[algorithm]
+		[actions, algorithm]
 	)
 
 	return (

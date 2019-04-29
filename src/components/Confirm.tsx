@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { useMappedState, useDispatch } from 'redux-react-hook'
+import { useActions, useSelector } from 'react-redux'
 
 import { makeStyles } from '@material-ui/styles'
 import Snackbar from '@material-ui/core/Snackbar'
@@ -23,24 +23,23 @@ interface Props {
 function Confirm() {
 	const [open, setOpen] = React.useState(false)
 	const classes = useStyles()
-	const dispatch = useDispatch()
-	const mapState = React.useCallback(
+	const actions = useActions(Actions, [])
+	const { text } = useSelector(
 		(state: ReduxState) => ({
 			text: state.toolbar.confirmText
 		}),
 		[]
 	)
-	const { text } = useMappedState(mapState)
 
 	const handleClose = React.useCallback(
 		(_: React.MouseEvent<HTMLElement>, reason?: string) => {
 			if (reason === 'clickaway') return
 			setOpen(false)
 			setTimeout(() => {
-				dispatch(Actions.setConfirmText(''))
+				actions.setConfirmText('')
 			}, 1000)
 		},
-		[]
+		[actions]
 	)
 
 	React.useEffect(() => {

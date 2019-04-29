@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { useMappedState } from 'redux-react-hook'
+import { useSelector } from 'react-redux'
 
 import Position, { toPosition, snap } from '../interfaces/Position'
 import { State as ReduxState } from '../reducers'
@@ -7,14 +7,13 @@ import { State as ReduxState } from '../reducers'
 const GRID_SIZE = 25
 
 export default function useCursor(shouldMove: boolean): Position {
-	const mapState = React.useCallback(
+	const { mouseMode, gridOn } = useSelector(
 		(state: ReduxState) => ({
 			mouseMode: state.toolbar.mouseMode,
 			gridOn: state.toolbar.grid
 		}),
 		[]
 	)
-	const { mouseMode, gridOn } = useMappedState(mapState)
 	const [position, setPosition] = React.useState<Position>(
 		toPosition(window.clientX, window.clientY)
 	)
@@ -53,7 +52,7 @@ export default function useCursor(shouldMove: boolean): Position {
 		return () => {
 			document.removeEventListener('mousemove', onSetPosition)
 		}
-	}, [handleSetPosition, shouldMove])
+	}, [handleSetPosition, shouldMove, gridOn])
 
 	return position
 }

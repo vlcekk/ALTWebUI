@@ -1,14 +1,14 @@
 import * as React from 'react'
-import { batch } from 'react-redux'
-import { useDispatch, useMappedState } from 'redux-react-hook'
+import { batch, useActions, useSelector, useDispatch } from 'react-redux'
 import { ActionCreators } from 'redux-undo'
 
 import { Actions, State } from '../reducers'
 
 function useKeyBindings() {
 	const dispatch = useDispatch()
+	const actions = useActions(Actions, [])
 
-	const mapState = React.useCallback(
+	const state = useSelector(
 		(state: State) => ({
 			algorithm: state.toolbar.algorithm,
 			mouseMode: state.toolbar.mouseMode,
@@ -27,28 +27,28 @@ function useKeyBindings() {
 		selectedTransition,
 		buildState,
 		buildTransition
-	} = useMappedState(mapState)
+	} = state
 
 	const handleDelete = React.useCallback(() => {
 		if (selectedState) {
 			batch(() => {
-				dispatch(Actions.deselect())
-				dispatch(Actions.removeState(selectedState))
+				actions.deselect()
+				actions.removeState(selectedState)
 			})
 		} else if (selectedTransition) {
 			batch(() => {
-				dispatch(Actions.deselect())
-				dispatch(Actions.removeTransition(selectedTransition))
+				actions.deselect()
+				actions.removeTransition(selectedTransition)
 			})
 		}
-	}, [selectedState, selectedTransition])
+	}, [actions, selectedState, selectedTransition])
 
 	const handleDeselect = React.useCallback(() => {
 		batch(() => {
-			dispatch(Actions.deselect())
-			dispatch(Actions.reset())
+			actions.deselect()
+			actions.reset()
 		})
-	}, [])
+	}, [actions])
 
 	const ongoingAction =
 		selectedState || selectedTransition || buildState || buildTransition
@@ -61,12 +61,12 @@ function useKeyBindings() {
 			e.preventDefault()
 
 			if (variant === 'transition') {
-				dispatch(Actions.toggleBuildTransition())
+				actions.toggleBuildTransition()
 			} else {
-				dispatch(Actions.toggleBuildState(variant))
+				actions.toggleBuildState(variant)
 			}
 		},
-		[ongoingAction]
+		[actions, ongoingAction]
 	)
 
 	const handleKey = React.useCallback(
@@ -93,34 +93,34 @@ function useKeyBindings() {
 					break
 				case 'h':
 					e.preventDefault()
-					dispatch(Actions.toggleShowHint())
+					actions.toggleShowHint()
 					break
 				case 'm':
 					e.preventDefault()
 					batch(() => {
-						dispatch(Actions.deselect())
-						dispatch(Actions.setCursorMode('move'))
+						actions.deselect()
+						actions.setCursorMode('move')
 					})
 					break
 				case 'l':
 					e.preventDefault()
-					dispatch(Actions.setCursorMode('select'))
+					actions.setCursorMode('select')
 					break
 				case 'p':
 					e.preventDefault()
-					dispatch(Actions.position(algorithm))
+					actions.position(algorithm)
 					break
 				case 'g':
 					e.preventDefault()
-					dispatch(Actions.toggleGrid())
+					actions.toggleGrid()
 					break
 				case 'Shift':
 					e.preventDefault()
-					dispatch(Actions.setMouseMode('horizontal'))
+					actions.setMouseMode('horizontal')
 					break
 				case 'Alt':
 					e.preventDefault()
-					dispatch(Actions.setMouseMode('vertical'))
+					actions.setMouseMode('vertical')
 					break
 				case 'z':
 					if (!e.ctrlKey) break
@@ -130,25 +130,36 @@ function useKeyBindings() {
 					if (!e.ctrlKey) break
 					dispatch(ActionCreators.redo())
 					break
+				default:
 			}
 		},
-		[algorithm, handleDelete, handleDeselect, handleBuild]
+		[
+			actions,
+			dispatch,
+			algorithm,
+			handleDelete,
+			handleDeselect,
+			handleBuild
+		]
 	)
 
 	const handleKeyUp = React.useCallback(
 		(e: KeyboardEvent) => {
 			if (mouseMode !== 'default') {
-				dispatch(Actions.setMouseMode('default'))
+				actions.setMouseMode('default')
 			}
 		},
-		[mouseMode]
+		[actions, mouseMode]
 	)
 
-	const handleContextMenu = React.useCallback((e: MouseEvent) => {
-		e.preventDefault()
-		e.stopPropagation()
-		handleDeselect()
-	}, [])
+	const handleContextMenu = React.useCallback(
+		(e: MouseEvent) => {
+			e.preventDefault()
+			e.stopPropagation()
+			handleDeselect()
+		},
+		[handleDeselect]
+	)
 
 	React.useLayoutEffect(() => {
 		document.addEventListener('keydown', handleKey)

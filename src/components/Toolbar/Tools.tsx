@@ -1,6 +1,5 @@
 import * as React from 'react'
-import { batch } from 'react-redux'
-import { useDispatch, useMappedState } from 'redux-react-hook'
+import { batch, useActions, useSelector, useDispatch } from 'react-redux'
 import { ActionCreators } from 'redux-undo'
 
 import Paper from '@material-ui/core/Paper'
@@ -49,68 +48,68 @@ const useStyles = makeStyles({
 interface Props {}
 
 function Tools() {
+	const actions = useActions(Actions, [])
 	const dispatch = useDispatch()
 	const classes = useStyles()
-	const mapState = React.useCallback(
+	const { cursorMode, grid } = useSelector(
 		(state: ReduxState) => ({
 			cursorMode: state.canvas.cursorMode,
 			grid: state.toolbar.grid
 		}),
 		[]
 	)
-	const { cursorMode, grid } = useMappedState(mapState)
 
 	const handleSetCursorMode = React.useCallback(
 		(mode: 'select' | 'move') => () => {
-			dispatch(Actions.setCursorMode(mode))
+			actions.setCursorMode(mode)
 		},
-		[]
+		[actions]
 	)
 
 	const handleZoomIn = React.useCallback(() => {
-		dispatch(Actions.zoom(0.25))
-	}, [])
+		actions.zoom(0.25)
+	}, [actions])
 
 	const handleZoomOut = React.useCallback(() => {
-		dispatch(Actions.zoom(-0.25))
-	}, [])
+		actions.zoom(-0.25)
+	}, [actions])
 
 	const handleLoad = React.useCallback(() => {
 		const data = loadState()
 		if (data) {
 			batch(() => {
-				dispatch(Actions.set(data))
-				dispatch(Actions.setConfirmText('Automata loaded'))
+				actions.set(data)
+				actions.setConfirmText('Automata loaded')
 			})
 		}
-	}, [])
+	}, [actions])
 
 	const handleReset = React.useCallback(() => {
 		batch(() => {
-			dispatch(Actions.delete())
-			dispatch(Actions.deselect())
+			actions.delete()
+			actions.deselect()
 		})
-	}, [])
+	}, [actions])
 
 	const handleToggleGrid = React.useCallback(() => {
-		dispatch(Actions.toggleGrid())
-	}, [])
+		actions.toggleGrid()
+	}, [actions])
 
 	const handleToggleHint = React.useCallback(() => {
-		dispatch(Actions.toggleShowHint())
-	}, [])
+		actions.toggleShowHint()
+	}, [actions])
 
 	const handleToggleExplore = React.useCallback(() => {
-		dispatch(Actions.setShowExplore(true))
-	}, [])
+		actions.setShowExplore(true)
+	}, [actions])
 
 	const handleUndo = React.useCallback(() => {
 		dispatch(ActionCreators.undo())
-	}, [])
+	}, [dispatch])
 
 	const handleRedo = React.useCallback(() => {
 		dispatch(ActionCreators.redo())
-	}, [])
+	}, [dispatch])
 
 	return (
 		<div className={classes.root}>

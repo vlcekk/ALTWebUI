@@ -1,32 +1,29 @@
 import * as React from 'react'
-import { useDispatch, useMappedState } from 'redux-react-hook'
+import { useActions, useSelector } from 'react-redux'
 
-import Position, { toPosition, add } from '../interfaces/Position'
+import { toPosition, add } from '../interfaces/Position'
 import { Actions, State } from '../reducers'
 
 export default function useCanvas(): void {
 	const [isMoving, setMoving] = React.useState(false)
-	const dispatch = useDispatch()
+	const actions = useActions(Actions, [])
 
-	const mapState = React.useCallback(
+	const { offset, cursorMode } = useSelector(
 		(state: State) => ({
 			offset: state.canvas.offset,
-			scale: state.canvas.scale,
 			cursorMode: state.canvas.cursorMode
 		}),
 		[]
 	)
 
-	const { offset, scale, cursorMode } = useMappedState(mapState)
-
 	const handleSetPosition = React.useCallback(
 		(e: MouseEvent) => {
 			if (isMoving) {
 				const mouse = toPosition(e.movementX, e.movementY)
-				dispatch(Actions.setOffset(add(offset, mouse)))
+				actions.setOffset(add(offset, mouse))
 			}
 		},
-		[isMoving, offset]
+		[actions, isMoving, offset]
 	)
 
 	const handleSetMoving = React.useCallback(
@@ -47,9 +44,9 @@ export default function useCanvas(): void {
 			const mouse = toPosition(e.clientX, e.clientY)
 			const factor = 0.05 * Math.sign(e.deltaY)
 
-			dispatch(Actions.zoom(factor, mouse))
+			actions.zoom(factor, mouse)
 		},
-		[offset, scale]
+		[actions]
 	)
 
 	React.useLayoutEffect(() => {

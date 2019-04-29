@@ -57,7 +57,7 @@ function MenuButton(props: Props) {
 				{i.label}
 			</MenuItem>
 		),
-		[]
+		[handleAction]
 	)
 
 	return (

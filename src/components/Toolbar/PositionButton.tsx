@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { useDispatch, useMappedState } from 'redux-react-hook'
+import { useActions, useSelector } from 'react-redux'
 
 import PositionIcon from '@material-ui/icons/GpsFixed'
 
@@ -7,18 +7,17 @@ import { Actions, State as ReduxState } from '../../reducers'
 import ElementButton from './ElementButton'
 
 function PositionButton() {
-	const dispatch = useDispatch()
-	const mapState = React.useCallback(
+	const [autoPosition] = useActions([Actions.position], [])
+	const { algorithm } = useSelector(
 		(state: ReduxState) => ({
 			algorithm: state.toolbar.algorithm
 		}),
 		[]
 	)
-	const { algorithm } = useMappedState(mapState)
 
 	const handlePosition = React.useCallback(() => {
-		dispatch(Actions.position(algorithm))
-	}, [algorithm])
+		autoPosition(algorithm)
+	}, [autoPosition, algorithm])
 
 	return (
 		<ElementButton

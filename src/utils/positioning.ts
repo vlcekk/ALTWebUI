@@ -1,7 +1,6 @@
 import Position, {
 	round,
 	add,
-	addX,
 	substract,
 	divideByX,
 	multiplyByX,

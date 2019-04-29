@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { useDispatch, useMappedState } from 'redux-react-hook'
+import { useActions, useSelector } from 'react-redux'
 
 import AlgorithmIcon from '@material-ui/icons/Settings'
 
@@ -7,20 +7,19 @@ import { Actions, State as ReduxState } from '../../reducers'
 import MenuButton from './MenuButton'
 
 function SetAlgorithmButton() {
-	const dispatch = useDispatch()
-	const mapState = React.useCallback(
+	const [setAlgorithm] = useActions([Actions.setAlgorithm], [])
+	const { algorithm } = useSelector(
 		(state: ReduxState) => ({
 			algorithm: state.toolbar.algorithm
 		}),
 		[]
 	)
-	const { algorithm } = useMappedState(mapState)
 
 	const handleChooseAlg = React.useCallback(
 		(variant: 'force' | 'layer') => () => {
-			dispatch(Actions.setAlgorithm(variant))
+			setAlgorithm(variant)
 		},
-		[algorithm]
+		[setAlgorithm]
 	)
 
 	return (

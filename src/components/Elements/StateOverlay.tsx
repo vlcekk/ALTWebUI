@@ -1,6 +1,5 @@
 import React from 'react'
-import { batch } from 'react-redux'
-import { useDispatch } from 'redux-react-hook'
+import { batch, useActions } from 'react-redux'
 
 import { Theme } from '@material-ui/core/styles'
 import TransitionIcon from '@material-ui/icons/ArrowRightAlt'
@@ -48,7 +47,7 @@ const useStyles = makeStyles((theme: Theme) => ({
 function StateOverlay(props: Props) {
 	const { id, show, position, size } = props
 	const classes = useStyles()
-	const dispatch = useDispatch()
+	const actions = useActions(Actions, [])
 
 	const handleIconClick = React.useCallback(
 		(e: React.MouseEvent<SVGCircleElement>) => {
@@ -62,13 +61,13 @@ function StateOverlay(props: Props) {
 			e.preventDefault()
 			e.stopPropagation()
 			batch(() => {
-				dispatch(Actions.setCursorMode('select'))
-				dispatch(Actions.updateGhostTransition({ startState: id }))
-				dispatch(Actions.setBuildTransition(true))
-				dispatch(Actions.selectState(''))
+				actions.setCursorMode('select')
+				actions.updateGhostTransition({ startState: id })
+				actions.setBuildTransition(true)
+				actions.selectState('')
 			})
 		},
-		[]
+		[actions, id]
 	)
 
 	if (!show) return null

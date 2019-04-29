@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { useMappedState } from 'redux-react-hook'
+import { useSelector } from 'react-redux'
 
 import { makeStyles } from '@material-ui/styles'
 import Typography from '@material-ui/core/Typography'
@@ -79,7 +79,7 @@ const useStyles = makeStyles({
 
 function Hint() {
 	const classes = useStyles()
-	const mapState = React.useCallback(
+	const { showHint, buildState, buildTransition } = useSelector(
 		(state: ReduxState) => ({
 			showHint: state.toolbar.showHint,
 			buildState: state.toolbar.buildState,
@@ -87,20 +87,22 @@ function Hint() {
 		}),
 		[]
 	)
-	const { showHint, buildState, buildTransition } = useMappedState(mapState)
 
-	const mapHint = React.useCallback((row: string[], index: number) => {
-		const [name, code] = row
+	const mapHint = React.useCallback(
+		(row: string[], index: number) => {
+			const [name, code] = row
 
-		return (
-			<React.Fragment key={index}>
-				<div className={classes.name}>{name}</div>
-				<div className={classes.code}>
-					<div>{code}</div>
-				</div>
-			</React.Fragment>
-		)
-	}, [])
+			return (
+				<React.Fragment key={index}>
+					<div className={classes.name}>{name}</div>
+					<div className={classes.code}>
+						<div>{code}</div>
+					</div>
+				</React.Fragment>
+			)
+		},
+		[classes]
+	)
 
 	if (!showHint) return null
 

@@ -1,6 +1,5 @@
 import * as React from 'react'
-import { batch } from 'react-redux'
-import { useDispatch, useMappedState } from 'redux-react-hook'
+import { batch, useActions, useSelector } from 'react-redux'
 
 import usePosition from '../../hooks/usePosition'
 import IState from '../../interfaces/State'
@@ -29,10 +28,15 @@ interface State {
 
 function TransitionContainer(props: Props) {
 	const { id } = props
-	const dispatch = useDispatch()
-
-	const mapState = React.useCallback(
-		(state: ReduxState): State | null => {
+	const actions = useActions(
+		{
+			selectTransition: Actions.selectTransition,
+			setInput: Actions.setInput
+		},
+		[]
+	)
+	const state = useSelector(
+		(state: ReduxState) => {
 			const states = state.data.present.states
 			const transitions = Object.values(state.data.present.transitions)
 			const transition = state.data.present.transitions[id]
@@ -88,7 +92,22 @@ function TransitionContainer(props: Props) {
 		[props.id]
 	)
 
-	const state = useMappedState(mapState)
+	const position = usePosition(state ? state.useLocalMove : true)
+	// FIXME: fix
+	const idTmp = state ? state.data.id : ''
+	const name = state ? state.data.name : ''
+	const cursorModeTmp = state ? state.cursorMode : 'select'
+	const handleClick = React.useCallback(
+		(e: React.MouseEvent<SVGGElement>) => {
+			e.nativeEvent.stopImmediatePropagation()
+			if (cursorModeTmp !== 'select') return
+			batch(() => {
+				actions.selectTransition(idTmp)
+				actions.setInput(name)
+			})
+		},
+		[actions, idTmp, name, cursorModeTmp]
+	)
 	if (!state) return null
 	const {
 		data,
@@ -97,26 +116,12 @@ function TransitionContainer(props: Props) {
 		hasReverseTransition,
 		isSelected,
 		hasError,
-		cursorMode,
 		positioningState,
 		useLocalMove,
 		offset
 	} = state
-	const position = usePosition(useLocalMove)
 
 	if (!startState || !endState) return null
-
-	const handleClick = React.useCallback(
-		(e: React.MouseEvent<SVGGElement>) => {
-			e.nativeEvent.stopImmediatePropagation()
-			if (cursorMode !== 'select') return
-			batch(() => {
-				dispatch(Actions.selectTransition(data.id))
-				dispatch(Actions.setInput(data.name))
-			})
-		},
-		[data.id, data.name, cursorMode]
-	)
 
 	if (useLocalMove) {
 		if (startState.id === positioningState) {

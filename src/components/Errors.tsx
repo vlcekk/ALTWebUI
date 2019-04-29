@@ -1,12 +1,12 @@
 import React from 'react'
-import { useMappedState } from 'redux-react-hook'
+import { useSelector } from 'react-redux'
 
 import { State as ReduxState } from '../reducers'
 import { getErrors } from '../utils/errors'
 import Error from './Error'
 
 function Errors() {
-	const mapState = React.useCallback(
+	const { canvas, data, toolbarErrors } = useSelector(
 		(state: ReduxState) => ({
 			canvas: state.canvas,
 			data: state.data.present,
@@ -14,7 +14,6 @@ function Errors() {
 		}),
 		[]
 	)
-	const { canvas, data, toolbarErrors } = useMappedState(mapState)
 	const errors = [...getErrors(data, canvas), ...toolbarErrors]
 
 	if (errors.length === 0) return null

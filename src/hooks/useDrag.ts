@@ -17,7 +17,7 @@ export default function useDrag(): [
 		return () => {
 			document.removeEventListener('mouseup', handleDeselect)
 		}
-	}, [selected])
+	}, [handleDeselect, selected])
 
 	return [selected, setSelected]
 }

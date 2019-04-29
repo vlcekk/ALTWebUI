@@ -1,20 +1,18 @@
 import * as React from 'react'
-import { useMappedState } from 'redux-react-hook'
+import { useSelector } from 'react-redux'
 
 import useCursor from '../hooks/useCursor'
 import Position, { round, normalize } from '../interfaces/Position'
 import { State as ReduxState } from '../reducers'
 
 export default function usePosition(allowChange: boolean): Position {
-	const mapState = React.useCallback(
+	const { offset, scale } = useSelector(
 		(state: ReduxState) => ({
 			offset: state.canvas.offset,
-			scale: state.canvas.scale,
-			cursorMode: state.canvas.cursorMode
+			scale: state.canvas.scale
 		}),
 		[]
 	)
-	const { offset, scale, cursorMode } = useMappedState(mapState)
 	const update = allowChange
 	const cursor = useCursor(update)
 	const [position, setPosition] = React.useState<Position>(cursor)

@@ -63,10 +63,10 @@ const addLayers = (graph: TGraph<Vertex, Edge>): Graph => ({
 	layers: []
 })
 
-const medianSort = (a: Vertex, b: Vertex) =>
-	a.medianCrossing !== undefined && b.medianCrossing !== undefined
-		? a.medianCrossing - b.medianCrossing
-		: 0
+// const medianSort = (a: Vertex, b: Vertex) =>
+// 	a.medianCrossing !== undefined && b.medianCrossing !== undefined
+// 		? a.medianCrossing - b.medianCrossing
+// 		: 0
 
 const markCycleEdge = (id: string): EdgeReducer<Edge[]> => (acc, curr) => [
 	...acc,

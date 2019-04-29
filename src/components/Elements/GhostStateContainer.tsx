@@ -1,6 +1,5 @@
 import * as React from 'react'
-import { batch } from 'react-redux'
-import { useDispatch, useMappedState } from 'redux-react-hook'
+import { batch, useActions, useSelector } from 'react-redux'
 
 import usePosition from '../../hooks/usePosition'
 import useTextSize from '../../hooks/useTextSize'
@@ -9,9 +8,9 @@ import { Actions, State as ReduxState } from '../../reducers'
 import State from './State'
 
 function GhostStateContainer() {
-	const dispatch = useDispatch()
+	const actions = useActions(Actions, [])
 
-	const mapState = React.useCallback(
+	const { stateNameId, show, data, type } = useSelector(
 		(state: ReduxState) => ({
 			stateNameId: state.canvas.stateNameId,
 			show: state.toolbar.buildState,
@@ -21,26 +20,24 @@ function GhostStateContainer() {
 		[]
 	)
 
-	const { stateNameId, show, data, type } = useMappedState(mapState)
 	const position = usePosition(show)
-	const textRef = useTextSize(data.name, Actions.updateGhostState)
+	const textRef = useTextSize(data.name, actions.updateGhostState)
 
 	const handleMouseUp = React.useCallback(() => {
 		batch(() => {
-			dispatch(
-				Actions.addState(
-					{
-						name: data.name + stateNameId,
-						position,
-						size: data.size
-					},
-					type
-				)
+			actions.addState(
+				{
+					name: data.name + stateNameId,
+					position,
+					size: data.size
+				},
+				type
 			)
-			dispatch(Actions.useStateNameId())
-			dispatch(Actions.setBuildState(false))
+
+			actions.useStateNameId()
+			actions.setBuildState(false)
 		})
-	}, [position])
+	}, [actions, position, stateNameId, type, data.name, data.size])
 
 	if (!show) return null
 

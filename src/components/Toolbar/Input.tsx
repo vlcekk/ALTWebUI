@@ -1,6 +1,5 @@
 import * as React from 'react'
-import { batch } from 'react-redux'
-import { useDispatch, useMappedState } from 'redux-react-hook'
+import { batch, useActions, useSelector } from 'react-redux'
 
 import { makeStyles } from '@material-ui/styles'
 import Input from '@material-ui/core/Input'
@@ -58,10 +57,9 @@ const FinalStateIcon = () => (
 
 function TextInput() {
 	const classes = useStyles()
-	const dispatch = useDispatch()
-	const [keyMap, setKeyMap] = React.useState({ shift: false, enter: true })
+	const actions = useActions(Actions, [])
 
-	const mapState = React.useCallback(
+	const state = useSelector(
 		(state: ReduxState) => ({
 			selectedState: state.canvas.selectedState,
 			selectedTransition: state.canvas.selectedTransition,
@@ -78,7 +76,7 @@ function TextInput() {
 		input,
 		initialStates,
 		finalStates
-	} = useMappedState(mapState)
+	} = state
 
 	const handleChange = React.useCallback(
 		(e: React.ChangeEvent<HTMLInputElement>) => {
@@ -87,23 +85,19 @@ function TextInput() {
 			const value = e.currentTarget.value
 
 			batch(() => {
-				dispatch(Actions.setInput(value))
+				actions.setInput(value)
 				if (selectedState) {
-					dispatch(
-						Actions.updateState(selectedState, {
-							name: value
-						})
-					)
+					actions.updateState(selectedState, {
+						name: value
+					})
 				} else {
-					dispatch(
-						Actions.updateTransition(selectedTransition, {
-							name: value
-						})
-					)
+					actions.updateTransition(selectedTransition, {
+						name: value
+					})
 				}
 			})
 		},
-		[selectedState, selectedTransition]
+		[actions, selectedState, selectedTransition]
 	)
 
 	const handleClick = React.useCallback(
@@ -117,17 +111,17 @@ function TextInput() {
 	const handleInitialClick = React.useCallback(
 		(e: React.MouseEvent<HTMLButtonElement>) => {
 			e.nativeEvent.stopImmediatePropagation()
-			dispatch(Actions.toggleInitialState(selectedState))
+			actions.toggleInitialState(selectedState)
 		},
-		[selectedState]
+		[actions, selectedState]
 	)
 
 	const handleFinalClick = React.useCallback(
 		(e: React.MouseEvent<HTMLButtonElement>) => {
 			e.nativeEvent.stopImmediatePropagation()
-			dispatch(Actions.toggleFinalState(selectedState))
+			actions.toggleFinalState(selectedState)
 		},
-		[selectedState]
+		[actions, selectedState]
 	)
 
 	const handleRemoveClick = React.useCallback(
@@ -135,15 +129,15 @@ function TextInput() {
 			e.nativeEvent.stopImmediatePropagation()
 			batch(() => {
 				if (selectedState) {
-					dispatch(Actions.removeState(selectedState))
+					actions.removeState(selectedState)
 				} else {
-					dispatch(Actions.removeTransition(selectedTransition))
+					actions.removeTransition(selectedTransition)
 				}
-				dispatch(Actions.deselect())
-				dispatch(Actions.reset())
+				actions.deselect()
+				actions.reset()
 			})
 		},
-		[selectedState, selectedTransition]
+		[actions, selectedState, selectedTransition]
 	)
 
 	const handleKey = React.useCallback(
@@ -154,24 +148,20 @@ function TextInput() {
 				const value = event.currentTarget.value
 
 				batch(() => {
-					dispatch(Actions.setInput(value))
+					actions.setInput(value)
 					if (selectedState) {
-						dispatch(
-							Actions.updateState(selectedState, {
-								name: value + '\n'
-							})
-						)
+						actions.updateState(selectedState, {
+							name: value + '\n'
+						})
 					} else {
-						dispatch(
-							Actions.updateTransition(selectedTransition, {
-								name: value + '\n'
-							})
-						)
+						actions.updateTransition(selectedTransition, {
+							name: value + '\n'
+						})
 					}
 				})
 			}
 		},
-		[selectedState, selectedTransition]
+		[actions, selectedState, selectedTransition]
 	)
 
 	if (!selectedState && !selectedTransition) {

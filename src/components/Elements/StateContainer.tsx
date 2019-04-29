@@ -1,6 +1,5 @@
 import * as React from 'react'
-import { batch } from 'react-redux'
-import { useDispatch, useMappedState } from 'redux-react-hook'
+import { batch, useActions, useSelector } from 'react-redux'
 
 import useDrag from '../../hooks/useDrag'
 import usePosition from '../../hooks/usePosition'
@@ -19,13 +18,13 @@ function StateContainer(props: Props) {
 	const { id } = props
 	const [isDragging, setDragging] = useDrag()
 	const [isMoving, setMoving] = React.useState(false)
-	const dispatch = useDispatch()
+	const actions = useActions(Actions, [])
 	const handleUpdate = React.useCallback(
-		(state: Partial<IState>) => Actions.updateState(id, state),
-		[id]
+		(state: Partial<IState>) => actions.updateState(id, state),
+		[actions, id]
 	)
 
-	const mapState = React.useCallback(
+	const state = useSelector(
 		(state: ReduxState) => {
 			const id = props.id
 			let hasTransitionSelected = false
@@ -73,7 +72,7 @@ function StateContainer(props: Props) {
 		ghostTransition,
 		transitionNameId,
 		cursorMode
-	} = useMappedState(mapState)
+	} = state
 
 	const useLocalMove = isDragging && isMoving
 	const position = usePosition(useLocalMove)
@@ -92,10 +91,10 @@ function StateContainer(props: Props) {
 			if (cursorMode !== 'select') return
 			if (isDragging) {
 				setMoving(true)
-				dispatch(Actions.setPositioningState(id))
+				actions.setPositioningState(id)
 			}
 		},
-		[cursorMode, isDragging]
+		[actions, id, cursorMode, isDragging]
 	)
 
 	const handleMouseDown = React.useCallback(
@@ -106,7 +105,7 @@ function StateContainer(props: Props) {
 			if (selectedTransition || buildTransition) return
 			setDragging(true)
 		},
-		[cursorMode, selectedTransition, buildTransition]
+		[setDragging, cursorMode, selectedTransition, buildTransition]
 	)
 
 	const handleMouseUp = React.useCallback(
@@ -115,40 +114,41 @@ function StateContainer(props: Props) {
 			if (buildTransition) {
 				if (ghostTransition.startState) {
 					batch(() => {
-						dispatch(
-							Actions.addTransition({
-								...ghostTransition,
-								name: ghostTransition.name + transitionNameId,
-								endState: id
-							})
-						)
-						dispatch(Actions.useTransitionNameId())
-						dispatch(
-							Actions.updateGhostTransition({ startState: '' })
-						)
-						dispatch(Actions.setBuildTransition(false))
+						actions.addTransition({
+							...ghostTransition,
+							name: ghostTransition.name + transitionNameId,
+							endState: id
+						})
+
+						actions.useTransitionNameId()
+						actions.updateGhostTransition({ startState: '' })
+
+						actions.setBuildTransition(false)
 					})
 				} else {
-					dispatch(Actions.updateGhostTransition({ startState: id }))
+					actions.updateGhostTransition({ startState: id })
 				}
 			} else if (isMoving) {
 				setDragging(false)
 				setMoving(false)
 				batch(() => {
-					dispatch(Actions.setPositioningState(''))
-					dispatch(Actions.updateState(id, { position }))
+					actions.setPositioningState('')
+					actions.updateState(id, { position })
 				})
 			} else {
 				batch(() => {
-					dispatch(Actions.selectState(id))
-					dispatch(Actions.setInput(data.name))
+					actions.selectState(id)
+					actions.setInput(data.name)
 				})
 			}
 		},
 		[
+			id,
+			data.name,
+			actions,
 			cursorMode,
 			isMoving,
-			selectedTransition,
+			setDragging,
 			buildTransition,
 			ghostTransition,
 			transitionNameId,

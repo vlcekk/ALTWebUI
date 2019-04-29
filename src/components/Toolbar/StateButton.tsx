@@ -1,6 +1,5 @@
 import * as React from 'react'
-import { batch } from 'react-redux'
-import { useDispatch, useMappedState } from 'redux-react-hook'
+import { batch, useActions, useSelector } from 'react-redux'
 
 import SvgIcon from '@material-ui/core/SvgIcon'
 
@@ -17,8 +16,8 @@ interface Props {
 
 function StateButton(props: Props) {
 	const { variant } = props
-	const dispatch = useDispatch()
-	const mapState = React.useCallback(
+	const actions = useActions(Actions, [])
+	const { selected } = useSelector(
 		(state: ReduxState) => ({
 			selected:
 				state.toolbar.buildState &&
@@ -26,14 +25,13 @@ function StateButton(props: Props) {
 		}),
 		[]
 	)
-	const { selected } = useMappedState(mapState)
 
 	const handleToggleBuildState = React.useCallback(() => {
 		batch(() => {
-			dispatch(Actions.setCursorMode('select'))
-			dispatch(Actions.toggleBuildState(variant))
+			actions.setCursorMode('select')
+			actions.toggleBuildState(variant)
 		})
-	}, [variant])
+	}, [actions, variant])
 
 	let Icon = StateIcon
 	let label = ' Add State'

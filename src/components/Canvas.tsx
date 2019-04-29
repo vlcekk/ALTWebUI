@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { useDispatch, useMappedState } from 'redux-react-hook'
+import { useActions, useSelector } from 'react-redux'
 
 import { makeStyles } from '@material-ui/styles'
 
@@ -38,9 +38,9 @@ const useStyles = makeStyles({
 })
 
 function Canvas() {
-	const dispatch = useDispatch()
+	const actions = useActions(Actions, [])
 	const classes = useStyles()
-	const mapState = React.useCallback(
+	const state = useSelector(
 		(state: ReduxState) => ({
 			showGrid: state.toolbar.grid,
 			offset: state.canvas.offset,
@@ -68,7 +68,7 @@ function Canvas() {
 		states,
 		transitions,
 		showGrid
-	} = useMappedState(mapState)
+	} = state
 	useCanvas()
 	useKeyBindings()
 
@@ -80,7 +80,7 @@ function Canvas() {
 			.map(s => s.name)
 			.includes(ghostStateName)
 	) {
-		dispatch(Actions.useStateNameId())
+		actions.useStateNameId()
 	}
 
 	if (
@@ -88,7 +88,7 @@ function Canvas() {
 			.map(s => s.name)
 			.includes(ghostTransitionName)
 	) {
-		dispatch(Actions.useTransitionNameId())
+		actions.useTransitionNameId()
 	}
 
 	const gridWidth = document.body.clientWidth * 100 * -0.5

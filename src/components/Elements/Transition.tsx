@@ -74,7 +74,6 @@ function Transition(props: Props) {
 		fromPoint,
 		toPoint,
 		hasError,
-		hasReverseTransition,
 		isGhost,
 		isSelected,
 		isIdentity,
@@ -105,7 +104,10 @@ function Transition(props: Props) {
 	}
 
 	const lines = data.name.split('\n')
-	const textYPosition = (i: number) => i * 20 - ((lines.length - 1) * 20) / 2
+	const textYPosition = React.useCallback(
+		(i: number) => i * 20 - ((lines.length - 1) * 20) / 2,
+		[lines]
+	)
 	const mapLine = React.useCallback(
 		(line: string, i: number) => (
 			<React.Fragment key={i}>
@@ -131,7 +133,7 @@ function Transition(props: Props) {
 				</text>
 			</React.Fragment>
 		),
-		[lines]
+		[classes, data.id, textYPosition]
 	)
 
 	return (

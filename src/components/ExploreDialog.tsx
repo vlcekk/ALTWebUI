@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { useDispatch, useMappedState } from 'redux-react-hook'
+import { useActions, useSelector } from 'react-redux'
 
 import Button from '@material-ui/core/Button'
 import Checkbox from '@material-ui/core/Checkbox'
@@ -66,27 +66,25 @@ const FinalState = () => (
 function ExploreDialog() {
 	const showStorage = React.useMemo(() => getExploreValue(), [])
 	const [toggle, setToggle] = React.useState(showStorage)
-	const dispatch = useDispatch()
-	const mapState = React.useCallback(
+	const actions = useActions(Actions, [])
+	const { show } = useSelector(
 		(state: ReduxState) => ({
 			show: state.toolbar.showExplore,
 			data: state.data.present
 		}),
 		[]
 	)
-	const { show } = useMappedState(mapState)
 	const classes = useStyles()
 
 	React.useEffect(() => {
-		dispatch(Actions.setShowExplore(showStorage))
-	}, [])
+		actions.setShowExplore(showStorage)
+	}, [actions, showStorage])
 
 	const handleClose = React.useCallback(() => {
-		dispatch(Actions.setShowExplore(false))
-	}, [])
+		actions.setShowExplore(false)
+	}, [actions])
 
 	const handleDisable = React.useCallback(() => {
-		console.log('e')
 		setToggle(toggleExplore())
 	}, [])
 
