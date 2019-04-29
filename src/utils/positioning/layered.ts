@@ -127,7 +127,12 @@ function removeSpanningEdges(graph: Graph): Graph {
 					const layer = initLayer + i + 1
 					tempVertices = [
 						...tempVertices.slice(0, tempVertices.length - 1),
-						createVertex<Vertex>({ id, layer, isTemp: true }),
+						createVertex<Vertex>({
+							id,
+							name: fromState.name + '->' + toState.name,
+							layer,
+							isTemp: true
+						}),
 						tempVertices[tempVertices.length - 1]
 					]
 					graph.layers[layer] = [...graph.layers[layer], id]
@@ -332,22 +337,79 @@ function assignPosition(graph: Graph, data: Data): Data {
 						).length + (v.isTemp ? 2 : 0)
 				}))
 		)
-		.map(layer => {
+		.reduce<Vertex[][]>((accLayer, layer, layerIndex) => {
 			let cursor = 0
 
-			let sorted = layer.sort((a, b) => a.priority - b.priority).reverse()
+			let sorted = layer
+				.slice()
+				.sort((a, b) => b.priority - a.priority)
+				.map(v => v.id)
 
-			sorted = sorted.reduce<Vertex[]>((acc, curr, i) => {
-				return i % 2 === 0 ? [...acc, curr] : [curr, ...acc]
-			}, [])
+			return [
+				...accLayer,
+				sorted.map((id, index) => {
+					const vertexId = layer.findIndex(v => v.id === id)
+					const vertex = layer[vertexId]!
 
-			return sorted
-				.map((vertex, index) => {
-					if (index === 0) {
-						cursor = 0
+					if (index === 0 && layerIndex === 0) {
+						cursor = middle
 					} else {
-						const prev = layer[index - 1]
-						cursor = vertex.size + prev.size + cursor + 40
+						const fromPos = graph.edges
+							.filter(e => e.to === vertex.id)
+							.map(e => graph.vertices[e.from])
+							.filter(v => v.layer === index - 1)
+							.filter(v => v.index !== undefined)
+							.map(v => v.index)
+
+						const center =
+							fromPos === undefined || fromPos.length === 0
+								? middle
+								: fromPos.reduce((acc, curr) => acc + curr, 0) /
+								  fromPos.length
+
+						// const prev = accLayer[layerIndex].slice(0, vertexId)
+						// const next = accLayer[layerIndex].slice(
+						// 	vertexId + 1,
+						// 	layer.length
+						// )
+						const prev: Vertex[] = []
+						const next: Vertex[] = []
+						const possible = vertex.size * 2 + 20
+						const nearestLeft = prev
+							.reverse()
+							.reduce<undefined | number>(
+								(acc, curr) =>
+									acc !== undefined ? acc : curr.index,
+								undefined
+							)
+						const nearestRight = next.reduce<undefined | number>(
+							(acc, curr) =>
+								acc !== undefined ? acc : curr.index,
+							undefined
+						)
+						console.log(vertex.name)
+						console.log(prev.map(v => v.index))
+						console.log(next.map(v => v.index))
+
+						if (
+							nearestRight &&
+							nearestLeft &&
+							center + possible / 2 < nearestRight &&
+							center - possible / 2 > nearestLeft
+						) {
+							cursor = center
+						} else if (
+							nearestRight &&
+							center + possible / 2 < nearestRight
+						) {
+							cursor = nearestLeft! + center - possible / 2
+						} else if (
+							nearestLeft &&
+							center - possible / 2 > nearestLeft
+						) {
+							cursor = nearestRight! + center + possible / 2
+						}
+						cursor = 0
 					}
 
 					return {
@@ -355,15 +417,16 @@ function assignPosition(graph: Graph, data: Data): Data {
 						index: cursor
 					}
 				})
-				.map((v, _, arr) => {
-					const lastCursor =
-						arr.length === 0 ? 0 : arr[arr.length - 1].index
-					return {
-						...v,
-						index: v.index + middle - lastCursor / 2
-					}
-				})
-		})
+			]
+			// .map((v, _, arr) => {
+			// 	const lastCursor =
+			// 		arr.length === 0 ? 0 : arr[arr.length - 1].index
+			// 	return {
+			// 		...v,
+			// 		index: v.index + middle - lastCursor / 2
+			// 	}
+			// })
+		}, [])
 
 	let verticalPosition = 100
 	let maxLayerSize = 0
