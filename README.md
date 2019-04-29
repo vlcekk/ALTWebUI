@@ -352,7 +352,7 @@ Result should be application which enables drawing simple finite state machines,
 -   [ ] Add documantation
 -   [x] Add tests
 -   [x] Camera zoom on cursor
--   [ ] Show alg on icon
+-   [x] Show alg on icon
 -   [x] Add shortcuts
 -   [x] Add shortcuts to hint
 -   [ ] Add interactive hint
