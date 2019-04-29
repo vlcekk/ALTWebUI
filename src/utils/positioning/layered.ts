@@ -10,7 +10,8 @@ import TGraph, {
 	EdgeReducer as TEdgeReducer,
 	toGraph,
 	baseVertex,
-	createVertex as createBaseVertex,
+	baseEdge,
+	createElement,
 	updateElement
 } from '../../interfaces/Graph'
 import { getTextSize } from '../textSize'
@@ -49,7 +50,13 @@ const DEFAULT_V: Vertex = {
 	isMarked: false,
 	isTemp: false
 }
-const createVertex = createBaseVertex(DEFAULT_V)
+
+const DEFAULT_E: Edge = {
+	...baseEdge,
+	makesCycle: false
+}
+const createVertex = createElement(DEFAULT_V)
+const createEdge = createElement(DEFAULT_E)
 
 const addLayers = (graph: TGraph<Vertex, Edge>): Graph => ({
 	...graph,
@@ -472,7 +479,7 @@ function assignPosition(graph: Graph, data: Data): Data {
 }
 
 const position = (data: Data) => {
-	let graph = addLayers(toGraph<Vertex, Edge>(DEFAULT_V)(data))
+	let graph = addLayers(toGraph<Vertex, Edge>(DEFAULT_V, DEFAULT_E)(data))
 
 	for (const initial of data.initialStates) {
 		graph.vertices[initial].isInitial = true

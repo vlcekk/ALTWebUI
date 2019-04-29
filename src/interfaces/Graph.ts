@@ -27,26 +27,33 @@ export default interface Graph<V extends Vertex, E extends Edge> {
 
 // HELPERS
 
-export const createVertex = <V extends Vertex>(defaults: V) => (
-	data: Partial<V>
-): V => ({ ...defaults, ...data })
-export const baseVertex = createVertex({
-	id: uuid.v4(),
-	name: 'temp',
-	position: toPosition(0, 0)
-})({})
-
+export const createElement = <T>(defaults: T) => (data: Partial<T>): T => ({
+	...defaults,
+	...data
+})
 export const updateElement = <T>(data: Partial<T>) => (el: T): T => ({
 	...el,
 	...data
 })
+
+export const baseVertex = createElement<Vertex>({
+	id: uuid.v4(),
+	name: 'tempV',
+	position: toPosition(0, 0)
+})({})
+export const baseEdge = createElement<Edge>({
+	id: uuid.v4(),
+	name: 'tempE',
+	from: '',
+	to: ''
+})({})
 
 export const setEdges = <
 	E extends Edge,
 	G extends Graph<V, E>,
 	V extends Vertex
 >(
-	edges: E
+	edges: E[]
 ) => (graph: G): G => ({
 	...graph,
 	edges
@@ -80,19 +87,21 @@ const reduceStates = <V extends Vertex>(defaultV: V) => (
 	}
 })
 
-const mapTransitions = <E extends Edge>(t: Transition): E =>
+const mapTransitions = <E extends Edge>(defaultE: E) => (t: Transition): E =>
 	({
+		...defaultE,
 		id: t.id,
 		from: t.startState,
 		to: t.endState,
 		name: t.name
 	} as E)
 
-export const toGraph = <V extends Vertex, E extends Edge>(defaultV: V) => (
-	data: Data
-): Graph<V, E> => ({
+export const toGraph = <V extends Vertex, E extends Edge>(
+	defaultV: V,
+	defaultE: E
+) => (data: Data): Graph<V, E> => ({
 	vertices: Object.values(data.states).reduce(reduceStates(defaultV), {}),
-	edges: Object.values(data.transitions).map<E>(mapTransitions)
+	edges: Object.values(data.transitions).map<E>(mapTransitions(defaultE))
 })
 
 export type EdgeReducer<T, E extends Edge> = (acc: T, curr: E) => T

@@ -7,7 +7,7 @@ import TGraph, {
 	VertexReducer as TVertexReducer,
 	EdgeReducer as TEdgeReducer,
 	baseVertex,
-	createVertex as createBaseVertex,
+	baseEdge,
 	updateElement,
 	toArray,
 	mapMap
@@ -28,6 +28,7 @@ const DEFAULT_V: Vertex = {
 	...baseVertex,
 	displacement: PosOp.toPosition(0, 0)
 }
+const DEFAULT_E: Edge = baseEdge
 
 type VertexMap = TVertexMap<Vertex>
 type Graph = TGraph<Vertex, Edge>
@@ -122,7 +123,7 @@ function toData(data: Data, graph: Graph): Data {
 }
 
 export default function position(data: Data) {
-	let graph = toGraph<Vertex, Edge>(DEFAULT_V)(data)
+	let graph = toGraph<Vertex, Edge>(DEFAULT_V, DEFAULT_E)(data)
 	const k = fk(getArea(), Object.keys(graph.vertices).length)
 
 	let vertices = mapMap(

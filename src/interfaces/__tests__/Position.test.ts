@@ -88,3 +88,6 @@ test('normalize (100, -200) with offset (-10, 20) and scale 0.5 equals (220, -44
 		Op.normalize(Op.toPosition(100, -200), Op.toPosition(-10, 20), 0.5)
 	).toEqual(Op.toPosition(220, -440))
 })
+test('snap (-3, 4) to 10 gridsize equals (0, 0)', () => {
+	expect(Op.snap(d, 10)).toEqual(Op.toPosition(-0, 0))
+})
