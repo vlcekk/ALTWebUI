@@ -6,7 +6,9 @@ import TGraph, {
 	toGraph,
 	VertexReducer as TVertexReducer,
 	EdgeReducer as TEdgeReducer,
-	updateVertex,
+	baseVertex,
+	createVertex as createBaseVertex,
+	updateElement,
 	toArray,
 	mapMap
 } from '../../interfaces/Graph'
@@ -21,6 +23,10 @@ const ITERATIONS = 200
 
 interface Vertex extends TVertex {
 	displacement: Position
+}
+const DEFAULT_V: Vertex = {
+	...baseVertex,
+	displacement: PosOp.toPosition(0, 0)
 }
 
 type VertexMap = TVertexMap<Vertex>
@@ -45,9 +51,9 @@ const displace = (disp: Position, temp: number): Position =>
 	)
 const cool = (x: number): number => x * COOLING
 
-const setPosition = (position: Position) => updateVertex<Vertex>({ position })
+const setPosition = (position: Position) => updateElement<Vertex>({ position })
 const setDisplacement = (displacement: Position) =>
-	updateVertex<Vertex>({ displacement })
+	updateElement<Vertex>({ displacement })
 
 const repulseFromOthers = (k: number, position: Position) => (
 	acc: Position,
@@ -116,7 +122,7 @@ function toData(data: Data, graph: Graph): Data {
 }
 
 export default function position(data: Data) {
-	let graph = toGraph<Vertex, Edge>(data)
+	let graph = toGraph<Vertex, Edge>(DEFAULT_V)(data)
 	const k = fk(getArea(), Object.keys(graph.vertices).length)
 
 	let vertices = mapMap(
@@ -130,8 +136,6 @@ export default function position(data: Data) {
 			calculateRepulsiveForces(k)(toArray(vertices)),
 			vertices
 		)
-		console.log(temperature)
-		console.log(toArray(vertices).map(v => v.displacement))
 		vertices = graph.edges.reduce(calculateAttractingForces(k), vertices)
 		vertices = mapMap(limitDisplacement(temperature), vertices)
 

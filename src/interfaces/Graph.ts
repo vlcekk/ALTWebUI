@@ -1,4 +1,4 @@
-import { assoc } from 'ramda'
+import uuid from 'uuid'
 
 import Data from './Data'
 import Map from './Map'
@@ -27,20 +27,29 @@ export default interface Graph<V extends Vertex, E extends Edge> {
 
 // HELPERS
 
-export const createVertex = <V extends Vertex>(data: Partial<V>): V => {
-	const defaults: Partial<Vertex> = {
-		name: '',
-		position: { x: 0, y: 0 }
-	}
+export const createVertex = <V extends Vertex>(defaults: V) => (
+	data: Partial<V>
+): V => ({ ...defaults, ...data })
+export const baseVertex = createVertex({
+	id: uuid.v4(),
+	name: 'temp',
+	position: toPosition(0, 0)
+})({})
 
-	return Object.assign({}, defaults, data) as V
-}
-
-export const updateVertex = <V extends Vertex>(data: Partial<V>) => (
-	vertex: V
-): V => ({
-	...vertex,
+export const updateElement = <T>(data: Partial<T>) => (el: T): T => ({
+	...el,
 	...data
+})
+
+export const setEdges = <
+	E extends Edge,
+	G extends Graph<V, E>,
+	V extends Vertex
+>(
+	edges: E
+) => (graph: G): G => ({
+	...graph,
+	edges
 })
 
 export const toMap = <T extends { id: string }>(arr: T[]) =>
@@ -56,16 +65,19 @@ export const mapMap = <T extends { id: string }>(
 		{}
 	)
 
-const reduceStates = <V extends Vertex>(
+const reduceStates = <V extends Vertex>(defaultV: V) => (
 	acc: VertexMap<V>,
 	curr: State
 ): VertexMap<V> => ({
 	...acc,
 	[curr.id]: {
-		id: curr.id,
-		name: curr.name,
-		position: curr.position
-	} as V
+		...defaultV,
+		...{
+			id: curr.id,
+			name: curr.name,
+			position: curr.position
+		}
+	}
 })
 
 const mapTransitions = <E extends Edge>(t: Transition): E =>
@@ -76,38 +88,12 @@ const mapTransitions = <E extends Edge>(t: Transition): E =>
 		name: t.name
 	} as E)
 
-export const toGraph = <V extends Vertex, E extends Edge>(
+export const toGraph = <V extends Vertex, E extends Edge>(defaultV: V) => (
 	data: Data
 ): Graph<V, E> => ({
-	vertices: Object.values(data.states).reduce(reduceStates, {}),
+	vertices: Object.values(data.states).reduce(reduceStates(defaultV), {}),
 	edges: Object.values(data.transitions).map<E>(mapTransitions)
 })
-
-export const getVertices = <
-	G extends Graph<V, E>,
-	V extends Vertex,
-	E extends Edge
->(
-	graph: G
-): V[] => Object.values(graph.vertices)
-
-export const assocEdges = <
-	G extends Graph<V, E>,
-	V extends Vertex,
-	E extends Edge
->(
-	graph: G
-) => (edges: E[]): G => assoc('edges', edges, graph)
-export const assocVertices = <
-	G extends Graph<V, E>,
-	V extends Vertex,
-	E extends Edge
->(
-	graph: G
-) => (vertices: VertexMap<V>): G => assoc('vertices', vertices, graph)
-export const assocVertex = <V extends Vertex>(vertex: V) => (
-	vertices: VertexMap<V>
-): VertexMap<V> => assoc(vertex.id, vertex, vertices)
 
 export type EdgeReducer<T, E extends Edge> = (acc: T, curr: E) => T
 export type VertexReducer<T, V extends Vertex> = (acc: T, curr: V) => T

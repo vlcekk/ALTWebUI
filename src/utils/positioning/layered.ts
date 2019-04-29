@@ -1,12 +1,17 @@
 import uuid from 'uuid'
 
 import Data, { StateMap } from '../../interfaces/Data'
+import Map from '../../interfaces/Map'
 import TGraph, {
 	Edge as TEdge,
 	Vertex as TVertex,
 	VertexMap as TVertexMap,
+	VertexReducer as TVertexReducer,
+	EdgeReducer as TEdgeReducer,
 	toGraph,
-	createVertex
+	baseVertex,
+	createVertex as createBaseVertex,
+	updateElement
 } from '../../interfaces/Graph'
 import { getTextSize } from '../textSize'
 
@@ -16,9 +21,9 @@ interface Vertex extends TVertex {
 	size: number
 	medianCrossing: number
 	priority: number
+	isInitial: boolean
 	isMarked: boolean
 	isTemp: boolean
-	isInitial: boolean
 }
 
 interface Edge extends TEdge {
@@ -29,6 +34,22 @@ type VertexMap = TVertexMap<Vertex>
 interface Graph extends TGraph<Vertex, Edge> {
 	layers: string[][]
 }
+type VertexReducer<T> = TVertexReducer<T, Vertex>
+type EdgeReducer<T> = TEdgeReducer<T, Edge>
+type MedianMap = Map<number>
+
+const DEFAULT_V: Vertex = {
+	...baseVertex,
+	index: 0,
+	layer: 0,
+	size: 0,
+	medianCrossing: 0,
+	priority: 0,
+	isInitial: false,
+	isMarked: false,
+	isTemp: false
+}
+const createVertex = createBaseVertex(DEFAULT_V)
 
 const addLayers = (graph: TGraph<Vertex, Edge>): Graph => ({
 	...graph,
@@ -40,21 +61,15 @@ const medianSort = (a: Vertex, b: Vertex) =>
 		? a.medianCrossing - b.medianCrossing
 		: 0
 
-function setEdgeMakesCycle(graph: Graph, edge: Edge): Graph {
-	graph.edges = graph.edges.reduce<Edge[]>(
-		(acc, curr) => [
-			...acc,
-			curr.id === edge.id
-				? {
-						...curr,
-						makesCycle: true
-				  }
-				: curr
-		],
-		[]
-	)
-	return graph
-}
+const markCycleEdge = (id: string): EdgeReducer<Edge[]> => (acc, curr) => [
+	...acc,
+	updateElement<Edge>({ makesCycle: curr.id === id })(curr)
+]
+
+const setEdgeMakesCycle = (graph: Graph, edge: Edge): Graph => ({
+	...graph,
+	edges: graph.edges.reduce<Edge[]>(markCycleEdge(edge.id), [])
+})
 
 function dfsMarkEdges(graph: Graph, vertex: Vertex): Graph {
 	if (vertex.isMarked) return graph
@@ -72,10 +87,8 @@ function dfsMarkEdges(graph: Graph, vertex: Vertex): Graph {
 	return newGraph
 }
 
-function getInitialStates(edges: Edge[], vertices: string[]) {
-	const fromStates = edges.map(e => e.to)
-	return vertices.filter(v => !fromStates.includes(v))
-}
+const getInitialStates = (edges: Edge[], vertices: string[]) =>
+	vertices.filter(v => !edges.map(e => e.to).includes(v))
 
 function topologicalSort(graph: Graph): Graph {
 	let edges = graph.edges.reduce<Edge[]>(
@@ -127,8 +140,7 @@ function removeSpanningEdges(graph: Graph): Graph {
 					const layer = initLayer + i + 1
 					tempVertices = [
 						...tempVertices.slice(0, tempVertices.length - 1),
-						createVertex<Vertex>({
-							id,
+						createVertex({
 							name: fromState.name + '->' + toState.name,
 							layer,
 							isTemp: true
@@ -212,9 +224,6 @@ function countGraphCrossings(graph: Graph) {
 	)
 }
 
-interface MedianMap {
-	[key: string]: number
-}
 function assignMedian(graph: Graph): Graph {
 	const medians = graph.layers.map((layer, i) =>
 		i === 0
@@ -302,10 +311,9 @@ function markCycles(graph: Graph): Graph {
 		)
 	return graph
 }
-function assignLayers(graph: Graph): Graph {
-	const sorted = topologicalSort(graph)
-	return sorted
-}
+
+const assignLayers = (graph: Graph): Graph => topologicalSort(graph)
+
 function orderVertices(graph: Graph): Graph {
 	graph = removeSpanningEdges(graph)
 	for (let i = 0; i < 24; i++) {
@@ -317,6 +325,7 @@ function orderVertices(graph: Graph): Graph {
 	}
 	return graph
 }
+
 function assignPosition(graph: Graph, data: Data): Data {
 	const middle = document.body.clientWidth / 2
 	const TEMP_SIZE = 18
@@ -463,7 +472,7 @@ function assignPosition(graph: Graph, data: Data): Data {
 }
 
 const position = (data: Data) => {
-	let graph = addLayers(toGraph<Vertex, Edge>(data))
+	let graph = addLayers(toGraph<Vertex, Edge>(DEFAULT_V)(data))
 
 	for (const initial of data.initialStates) {
 		graph.vertices[initial].isInitial = true
