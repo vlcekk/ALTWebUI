@@ -9,9 +9,13 @@ import {
 
 function validate(data: any) {
 	const keys = ['id', 'initial', 'states']
+	let errors = [...hasProperties(keys)(data)]
+	if (errors.length > 0) return errors
+
 	const stateNames = Object.keys(data.states)
 	const states = Object.values(data.states)
-	const errors = [
+	errors = [
+		...errors,
 		...hasProperties(keys)(data),
 		...unidentKeys(keys)(data),
 		...validateType(data.id, ['string']).map(e => 'Id name error: ' + e),
