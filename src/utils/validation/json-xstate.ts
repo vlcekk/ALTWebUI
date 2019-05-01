@@ -22,7 +22,6 @@ function validate(data: any) {
 		...validateType(data.initial, ['string']).map(
 			e => 'Initial state name error: ' + e
 		),
-		...validateTypesName(stateNames).map(e => 'State name error: ' + e),
 		...validateTypesData(states).map(e => 'State error: ' + e),
 		...validateProp(states, v => v, hasProperties(['on'])).map(
 			e => 'State error: ' + e
@@ -33,15 +32,6 @@ function validate(data: any) {
 		...validateProp(states, Object.values, validateTypesData).map(
 			e => 'Transitions error: ' + e
 		),
-		...validateProp(
-			states,
-			prop =>
-				Object.values(prop).reduce(
-					(acc, v) => [...acc, ...Object.keys(v)],
-					[]
-				),
-			validateTypesName
-		).map(e => 'Transition name error: ' + e),
 		...validateProp(
 			states,
 			prop =>

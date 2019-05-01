@@ -3,18 +3,16 @@ import validate from '../json'
 const data: any = {
 	initial: ['a', {}],
 	final: ['b', {}],
-	states: [
-		{
-			a: {},
-			b: {
-				'1': 'a'
-			},
-			c: {
-				'1': {}
-			},
-			x: 'k'
-		}
-	],
+	states: {
+		a: {},
+		b: {
+			'1': 'a'
+		},
+		c: {
+			'1': {}
+		},
+		x: 'k'
+	},
 	test: {}
 }
 
@@ -31,8 +29,7 @@ test('expect get correct errors', () => {
 		'Unidentified key: test',
 		'Initial state error: [object Object] is not string or number',
 		'Final state error: [object Object] is not string or number',
-		'Transition error: [object Object] is not string or number',
-		'Transition error: [object Object] is not string or number',
+		'State error: k is not object',
 		'Transition error: [object Object] is not string or number'
 	])
 })
