@@ -39,7 +39,7 @@ export const updateElement = <T>(data: Partial<T>) => (el: T): T => ({
 export const baseVertex = createElement<Vertex>({
 	id: uuid.v4(),
 	name: 'tempV',
-	position: toPosition(0, 0)
+	position: { x: undefined, y: undefined } as any
 })({})
 export const baseEdge = createElement<Edge>({
 	id: uuid.v4(),

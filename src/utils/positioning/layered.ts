@@ -1,3 +1,5 @@
+import uuid from 'uuid'
+
 import Data, { StateMap } from '../../interfaces/Data'
 import Map from '../../interfaces/Map'
 import TGraph, {
@@ -40,12 +42,13 @@ type EdgeReducer<T> = TEdgeReducer<T, Edge>
 type MedianMap = Map<number>
 
 const MIDDLE = document.body.clientWidth / 2
-const GAP_X = 40
+const GAP_X = 20
+const GAP_Y = 60
 const DEFAULT_V: Vertex = {
 	...baseVertex,
 	index: 0,
 	layer: 0,
-	size: 0,
+	size: 20,
 	medianCrossing: 0,
 	priority: 0,
 	isInitial: false,
@@ -109,9 +112,6 @@ function topologicalSort(graph: Graph): Graph {
 	let vertices = Object.keys(graph.vertices)
 	let initial = getInitialStates(edges, vertices)
 	let layerIndex = 0
-	console.log(graph.edges)
-	console.log(edges)
-	console.log(initial)
 
 	while (initial.length > 0) {
 		for (const v of initial) {
@@ -150,8 +150,10 @@ function removeSpanningEdges(graph: Graph): Graph {
 			let tempVertices: Vertex[] = [fromState, toState]
 			for (const i of Array.from(Array(layerDiff).keys())) {
 				if (i !== layerDiff - 1) {
+					const id = uuid.v4()
 					const layer = initLayer + i + 1
 					const newVertex = createVertex({
+						id,
 						name: fromState.name + '->' + toState.name,
 						layer,
 						isTemp: true
@@ -167,9 +169,11 @@ function removeSpanningEdges(graph: Graph): Graph {
 				const fromTemp = tempVertices[i]
 				const toTemp = tempVertices[i + 1]
 
+				const id = uuid.v4()
 				tempEdges = [
 					...tempEdges,
 					createEdge({
+						id,
 						from: fromTemp.id,
 						to: toTemp.id,
 						name: fromTemp.name + '->' + toTemp.name
@@ -376,32 +380,44 @@ const getCenterOfPositions = (positions: number[]) =>
 	positions.length === 0
 		? MIDDLE
 		: positions.reduce((acc, curr) => acc + curr, 0) / positions.length
-const getFirstPosition = (vertices: Vertex[]) =>
-	vertices.reduce<undefined | number>(
-		(acc, curr) => (acc !== undefined ? acc : curr.position.x),
+const getFirstPosition = (vertices: Vertex[], reverse: boolean = false) => {
+	const arr = reverse ? vertices.slice().reverse() : vertices
+
+	return arr.reduce<undefined | number>(
+		(acc, curr) =>
+			acc !== undefined
+				? acc
+				: curr.position.x === undefined
+				? undefined
+				: curr.position.x + curr.size * (reverse ? 1 : -1),
 		undefined
 	)
+}
 const addPosition = (position: number) => (vertex: Vertex) =>
 	updateElement<Vertex>({
-		position: { ...vertex.position, x: vertex.position.x + position }
+		position: {
+			...vertex.position,
+			x:
+				vertex.position.x === undefined
+					? undefined
+					: vertex.position.x + position
+		} as any
 	})(vertex)
-const getXPositionFromPrevLayer = (
-	graph: Graph,
-	prevLayer: VertexMap,
-	layerIndex: number
-) => (acc: Vertex[], id: string, index: number) => {
+const getXPositionFromPrevLayer = (graph: Graph, prevLayer: VertexMap) => (
+	acc: Vertex[],
+	id: string
+) => {
 	const vertexId = acc.findIndex(v => v.id === id)
 	const vertex = acc[vertexId]
-	console.log(vertex.name)
 
 	const fromPos = getFromVerticesXPositions(graph.edges, prevLayer, vertex)
 	const center = getCenterOfPositions(fromPos)
 
 	let prev = acc.slice(0, vertexId)
 	let next = acc.slice(vertexId + 1, acc.length)
-	const nearestLeft = getFirstPosition(prev.slice().reverse())
+	const nearestLeft = getFirstPosition(prev, true)
 	const nearestRight = getFirstPosition(next)
-	const possible = vertex.size + 20
+	const possible = vertex.size + GAP_X
 
 	let position: number = 0
 	if (nearestLeft && nearestRight) {
@@ -410,10 +426,6 @@ const getXPositionFromPrevLayer = (
 			center - possible > nearestLeft
 		) {
 			position = center
-		} else if (center + possible < nearestRight) {
-			position = nearestLeft + (center - possible)
-		} else if (center - possible > nearestLeft) {
-			position = nearestRight + center + possible
 		} else {
 			prev = prev.map(addPosition(-possible))
 			next = next.map(addPosition(possible))
@@ -472,7 +484,7 @@ const assignVertexXPosition = (graph: Graph) => (
 		return [
 			...acc,
 			currSorted.reduce<Vertex[]>(
-				getXPositionFromPrevLayer(graph, toMap(acc[index - 1]), index),
+				getXPositionFromPrevLayer(graph, toMap(acc[index - 1])),
 				curr
 			)
 		]
@@ -480,43 +492,47 @@ const assignVertexXPosition = (graph: Graph) => (
 }
 
 function assignPosition(graph: Graph, data: Data): Data {
+	let verticalPosition = 100
 	const layers = graph.layers
 		.map(getLayerVertices(graph))
 		.map(assignVertexSize(graph))
 		.map(assignVertexPriority(graph))
 		.reduce<Vertex[][]>(assignVertexXPosition(graph), [])
+		.map((layer: Vertex[]) => {
+			const newLayer = layer.map(vertex => {
+				return updateElement<Vertex>({
+					position: {
+						...vertex.position,
+						y: verticalPosition
+					}
+				})(vertex)
+			})
+			const maxSize = layer.reduce<number>(
+				(acc, curr) => (curr.size > acc ? curr.size : acc),
+				0
+			)
+			verticalPosition += 2 * maxSize + GAP_Y
+			return newLayer
+		})
 
-	let verticalPosition = 100
-	let maxLayerSize = 0
 	return {
 		...data,
-		states: layers
-			.map(layer => {
-				maxLayerSize = layer.reduce<number>(
-					(acc, curr) => (curr.size > acc ? curr.size : acc),
-					0
+		states: layers.reduce<StateMap>(
+			(acc, curr) => ({
+				...acc,
+				...curr.reduce<StateMap>(
+					(acc, curr) =>
+						curr.isTemp
+							? acc
+							: {
+									...acc,
+									[curr.id]: curr
+							  },
+					{}
 				)
-
-				const states = layer.reduce<StateMap>((acc, curr) => {
-					const currState = data.states[curr.id]
-					if (!currState) return acc
-
-					return {
-						...acc,
-						[currState.id]: {
-							...currState,
-							size: curr.size,
-							position: {
-								x: curr.position.x,
-								y: verticalPosition + maxLayerSize
-							}
-						}
-					}
-				}, {})
-				verticalPosition += maxLayerSize + 120
-				return states
-			})
-			.reduce<StateMap>((acc, curr) => ({ ...acc, ...curr }), {})
+			}),
+			{}
+		)
 	}
 }
 
