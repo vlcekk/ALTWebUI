@@ -7,8 +7,9 @@ import ITransition from '../interfaces/Transition'
 import { ActionsUnion, createAction } from '../utils/redux'
 import positionForce from '../utils/positioning/force'
 import positionLayer from '../utils/positioning/layered'
+import positionLayerOld from '../utils/positioning/layeredOld'
 
-type PositionAlg = 'force' | 'layer'
+type PositionAlg = 'force' | 'layer' | 'layer-old'
 
 export const Actions = {
 	addState: (
@@ -166,6 +167,7 @@ function reducer(state = initialState, action: Actions): State {
 		case 'position': {
 			let alg = positionLayer
 			if (action.payload === 'force') alg = positionForce
+			else if (action.payload === 'layer-old') alg = positionLayerOld
 			return alg(state)
 		}
 		case 'delete': {

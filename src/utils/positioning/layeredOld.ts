@@ -1,0 +1,411 @@
+import uuid from 'uuid'
+
+import Data, { StateMap } from '../../interfaces/Data'
+import State from '../../interfaces/State'
+import Transition from '../../interfaces/Transition'
+import Map from '../../interfaces/Map'
+import { getTextSize } from '../textSize'
+
+interface Vertex {
+	id: string
+	name: string
+	layer: number
+	size: number
+	medianCrossing: number
+	isMarked: boolean
+	isTemp: boolean
+	position: number
+}
+
+export interface Edge {
+	id: string
+	from: string
+	to: string
+	makesCycle: boolean
+}
+interface Graph {
+	vertices: Map<Vertex>
+	edges: Edge[]
+	layers: string[][]
+}
+
+const medianSort = (a: Vertex, b: Vertex) =>
+	a.medianCrossing !== undefined && b.medianCrossing !== undefined
+		? a.medianCrossing - b.medianCrossing
+		: 0
+
+function setEdgeMakesCycle(graph: Graph, edge: Edge): Graph {
+	graph.edges = graph.edges.reduce<Edge[]>(
+		(acc, curr) => [
+			...acc,
+			curr.id === edge.id
+				? {
+						...curr,
+						makesCycle: true
+				  }
+				: curr
+		],
+		[]
+	)
+	return graph
+}
+
+function dfsMarkEdges(graph: Graph, vertex: Vertex): Graph {
+	if (vertex.isMarked) return graph
+	graph.vertices[vertex.id].isMarked = true
+
+	const outEdges = graph.edges.filter(e => e.from === vertex.id)
+	const newGraph = outEdges.reduce<Graph>(
+		(acc, curr) =>
+			acc.vertices[curr.to].isMarked
+				? setEdgeMakesCycle(graph, curr)
+				: dfsMarkEdges(acc, graph.vertices[curr.to]),
+		graph
+	)
+	newGraph.vertices[vertex.id].isMarked = false
+	return newGraph
+}
+
+function getInitialStates(edges: Edge[], vertices: string[]) {
+	const fromStates = edges.map(e => e.to)
+	return vertices.filter(v => !fromStates.includes(v))
+}
+
+function topologicalSort(graph: Graph): Graph {
+	let edges = graph.edges.reduce<Edge[]>(
+		(acc, curr) => (curr.makesCycle ? acc : [...acc, curr]),
+		[]
+	)
+	let vertices = Object.keys(graph.vertices)
+	let initial = getInitialStates(edges, vertices)
+	let layerIndex = 0
+
+	while (initial.length > 0) {
+		for (const v of initial) {
+			if (graph.vertices[v] === undefined) continue
+			const layer = graph.layers[layerIndex] || []
+			graph.layers[layerIndex] = [...layer, v]
+			graph.vertices[v].layer = layerIndex
+		}
+
+		vertices = vertices.filter(v => !initial.includes(v))
+		edges = edges.filter(e => !initial.includes(e.from))
+		initial = getInitialStates(edges, vertices)
+		layerIndex++
+	}
+
+	return graph
+}
+
+function removeSpanningEdges(graph: Graph): Graph {
+	graph.edges = graph.edges.reduce<Edge[]>((acc, curr) => {
+		const fromState = graph.vertices[curr.from]
+		const toState = graph.vertices[curr.to]
+
+		if (
+			!fromState ||
+			fromState.layer === undefined ||
+			!toState ||
+			toState.layer === undefined
+		)
+			return acc
+
+		const layerDiff = Math.abs(toState.layer - fromState.layer)
+		if (layerDiff > 1) {
+			let tempEdges: Edge[] = []
+			let tempVertices: Vertex[] = [fromState, toState]
+			for (const i of Array.from(Array(layerDiff).keys())) {
+				if (i !== layerDiff - 1) {
+					const id = uuid.v4()
+					const layer = fromState.layer + i + 1
+					tempVertices = [
+						...tempVertices.slice(0, tempVertices.length - 1),
+						{
+							id,
+							isTemp: true,
+							isMarked: false,
+							layer: layer,
+							medianCrossing: 0,
+							size: 0,
+							name: 'tmp',
+							position: 0
+						},
+						tempVertices[tempVertices.length - 1]
+					]
+					graph.layers[layer] = [...graph.layers[layer], id]
+				}
+
+				const fromTemp = tempVertices[i]
+				const toTemp = tempVertices[i + 1]
+
+				tempEdges = [
+					...tempEdges,
+					{
+						id: uuid.v4(),
+						from: fromTemp.id,
+						to: toTemp.id,
+						makesCycle: false
+					}
+				]
+			}
+			graph.vertices = {
+				...graph.vertices,
+				...tempVertices.reduce<Map<Vertex>>(
+					(acc, curr) => ({ ...acc, [curr.id]: curr }),
+					{}
+				)
+			}
+			return [...acc, ...tempEdges]
+		} else {
+			return [...acc, curr]
+		}
+	}, [])
+
+	return graph
+}
+
+function getVertexPositions(
+	graph: Graph,
+	vertex: string,
+	layer: number
+): number[] {
+	return graph.edges
+		.filter(e => e.to === vertex)
+		.map(e => graph.vertices[e.from])
+		.filter(v => v.layer === layer)
+		.map(v => graph.layers[layer].indexOf(v.id))
+		.sort((a, b) => a - b)
+}
+
+function getLayerPositions(graph: Graph, layer: number) {
+	return graph.edges
+		.filter(e => graph.vertices[e.from].layer === layer)
+		.map(e =>
+			[graph.vertices[e.from], graph.vertices[e.to]].map(v =>
+				graph.layers[v.layer].findIndex(id => id === v.id)
+			)
+		)
+}
+
+function countGraphCrossings(graph: Graph) {
+	const layers = Array.from(Array(graph.layers.length).keys()).map(i =>
+		getLayerPositions(graph, i)
+	)
+	return layers.reduce(
+		(count, layer) =>
+			count +
+			layer.reduce(
+				(layerCount, pair) =>
+					layerCount +
+					layer.filter(
+						tmpPair =>
+							(pair[0] < tmpPair[0] && pair[1] > tmpPair[1]) ||
+							(pair[0] > tmpPair[0] && pair[1] < tmpPair[1])
+					).length,
+				0
+			),
+		0
+	)
+}
+
+interface MedianMap {
+	[key: string]: number
+}
+function assignMedian(graph: Graph): Graph {
+	const medians = graph.layers.map((layer, i) =>
+		i === 0
+			? layer.reduce<MedianMap>(
+					(acc, curr, id) => ({ ...acc, [curr]: id }),
+					{}
+			  )
+			: layer.reduce<MedianMap>((acc, curr, id) => {
+					const fromMedians = getVertexPositions(graph, curr, i - 1)
+					const length = fromMedians.length
+					const median = Math.floor((length + 1) / 2)
+					const medianValue =
+						length === 0 ? 0 : fromMedians[median - 1]
+					return { ...acc, [curr]: medianValue }
+			  }, {})
+	)
+	graph.layers = graph.layers.map((layer, i) =>
+		layer.sort((a, b) => medians[i][a] - medians[i][b])
+	)
+	return graph
+}
+
+function countLayerCrossings(left: number[], right: number[]): number {
+	return left.reduce<number>(
+		(acc, curr) => acc + right.filter(e => e < curr).length,
+		0
+	)
+}
+
+function countCrossings(graph: Graph, left: string, right: string) {
+	const layer = graph.vertices[left].layer
+
+	const positionsTopL = getVertexPositions(graph, left, layer - 1)
+	const positionsBottomL = getVertexPositions(graph, left, layer + 1)
+
+	const positionsTopR = getVertexPositions(graph, right, layer - 1)
+	const positionsBottomR = getVertexPositions(graph, right, layer + 1)
+
+	return (
+		countLayerCrossings(positionsTopL, positionsTopR) +
+		countLayerCrossings(positionsBottomL, positionsBottomR)
+	)
+}
+
+function transposeLayer(graph: Graph): Graph {
+	let improved = true
+
+	while (improved) {
+		improved = false
+		graph.layers = graph.layers.map((layer, index) => {
+			for (let i = 0; i < layer.length - 2; i++) {
+				const curr = layer[i]
+				const next = layer[i + 1]
+				if (
+					countCrossings(graph, curr, next) >
+					countCrossings(graph, next, curr)
+				) {
+					improved = true
+					layer = [
+						...layer.slice(0, i),
+						next,
+						curr,
+						...layer.slice(i + 2, layer.length)
+					]
+				}
+			}
+			return layer
+		})
+	}
+
+	return graph
+}
+
+function markCycles(graph: Graph): Graph {
+	graph = Object.values(graph.vertices).reduce<Graph>(
+		(acc, curr) => dfsMarkEdges(acc, acc.vertices[curr.id]),
+		graph
+	)
+	return graph
+}
+function assignLayers(graph: Graph): Graph {
+	const sorted = topologicalSort(graph)
+	return sorted
+}
+function orderVertices(graph: Graph): Graph {
+	graph = removeSpanningEdges(graph)
+	for (let i = 0; i < 24; i++) {
+		let newGraph = assignMedian(Object.assign({}, graph))
+		newGraph = transposeLayer(newGraph)
+		if (countGraphCrossings(graph) > countGraphCrossings(newGraph)) {
+			graph = newGraph
+		}
+	}
+	return graph
+}
+function assignPosition(graph: Graph, data: Data): Data {
+	const middle = document.body.clientWidth / 2
+
+	const layers = graph.layers
+		.map(layer =>
+			layer
+				.map(id => graph.vertices[id])
+				.map(v => ({ ...v, size: getTextSize(v.name) }))
+		)
+		.map(layer => {
+			const left = layer.slice(0, Math.floor(layer.length / 2)).reverse()
+			const right = layer.slice(
+				Math.floor(layer.length / 2),
+				layer.length
+			)
+			let cursor = middle
+			for (const v of right) {
+				v.position = cursor
+				cursor += (v.isTemp ? 0 : v.size) + 40
+			}
+			const prevSize = right[0] || right[0].isTemp ? 0 : right[0].size
+			cursor = middle - prevSize - 80
+			for (const v of left) {
+				v.position = cursor
+				cursor -= (v.isTemp ? 0 : v.size) + 40
+			}
+
+			return [...left.reverse(), ...right]
+		})
+
+	let verticalPosition = 100
+	let maxLayerSize = 0
+	return {
+		...data,
+		states: layers
+			.map(layer => {
+				maxLayerSize = layer.reduce<number>(
+					(acc, curr) => (curr.size > acc ? curr.size : acc),
+					0
+				)
+
+				const states = layer.reduce<StateMap>((acc, curr) => {
+					const currState = data.states[curr.id]
+					if (!currState) return acc
+
+					return {
+						...acc,
+						[currState.id]: {
+							...currState,
+							size: curr.size,
+							position: {
+								x: curr.position,
+								y: verticalPosition + maxLayerSize
+							}
+						}
+					}
+				}, {})
+				verticalPosition += maxLayerSize + 80
+				return states
+			})
+			.reduce<StateMap>((acc, curr) => ({ ...acc, ...curr }), {})
+	}
+}
+
+const reduceStates = (acc: Map<Vertex>, curr: State): Map<Vertex> => ({
+	...acc,
+	[curr.id]: {
+		id: curr.id,
+		name: curr.name,
+		position: 0,
+		layer: 0,
+		size: curr.size,
+		medianCrossing: 0,
+		isMarked: false,
+		isTemp: false
+	}
+})
+
+const mapTransitions = (t: Transition): Edge =>
+	({
+		id: t.id,
+		from: t.startState,
+		to: t.endState,
+		name: t.name,
+		makesCycle: false
+	} as Edge)
+
+export const toGraph = (data: Data): Graph => ({
+	vertices: Object.values(data.states).reduce<Map<Vertex>>(reduceStates, {}),
+	edges: Object.values(data.transitions).map<Edge>(mapTransitions),
+	layers: []
+})
+
+export default function position(data: Data) {
+	let graph = toGraph(data)
+
+	graph = markCycles(graph)
+	graph = assignLayers(graph)
+	graph = orderVertices(graph)
+	const positionedData = assignPosition(graph, data)
+
+	return positionedData
+}
