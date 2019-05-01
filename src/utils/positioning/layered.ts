@@ -1,5 +1,3 @@
-import uuid from 'uuid'
-
 import Data, { StateMap } from '../../interfaces/Data'
 import Map from '../../interfaces/Map'
 import TGraph, {
@@ -12,7 +10,8 @@ import TGraph, {
 	baseVertex,
 	baseEdge,
 	createElement,
-	updateElement
+	updateElement,
+	toMap
 } from '../../interfaces/Graph'
 import { getTextSize } from '../textSize'
 
@@ -23,6 +22,7 @@ interface Vertex extends TVertex {
 	medianCrossing: number
 	priority: number
 	isInitial: boolean
+	isVisited: boolean
 	isMarked: boolean
 	isTemp: boolean
 }
@@ -39,6 +39,8 @@ type VertexReducer<T> = TVertexReducer<T, Vertex>
 type EdgeReducer<T> = TEdgeReducer<T, Edge>
 type MedianMap = Map<number>
 
+const MIDDLE = document.body.clientWidth / 2
+const GAP_X = 40
 const DEFAULT_V: Vertex = {
 	...baseVertex,
 	index: 0,
@@ -48,6 +50,7 @@ const DEFAULT_V: Vertex = {
 	priority: 0,
 	isInitial: false,
 	isMarked: false,
+	isVisited: false,
 	isTemp: false
 }
 
@@ -70,7 +73,7 @@ const addLayers = (graph: TGraph<Vertex, Edge>): Graph => ({
 
 const markCycleEdge = (id: string): EdgeReducer<Edge[]> => (acc, curr) => [
 	...acc,
-	updateElement<Edge>({ makesCycle: curr.id === id })(curr)
+	curr.id === id ? updateElement<Edge>({ makesCycle: true })(curr) : curr
 ]
 
 const setEdgeMakesCycle = (graph: Graph, edge: Edge): Graph => ({
@@ -79,7 +82,8 @@ const setEdgeMakesCycle = (graph: Graph, edge: Edge): Graph => ({
 })
 
 function dfsMarkEdges(graph: Graph, vertex: Vertex): Graph {
-	if (vertex.isMarked) return graph
+	if (vertex.isVisited) return graph
+	graph.vertices[vertex.id].isVisited = true
 	graph.vertices[vertex.id].isMarked = true
 
 	const outEdges = graph.edges.filter(e => e.from === vertex.id)
@@ -105,6 +109,9 @@ function topologicalSort(graph: Graph): Graph {
 	let vertices = Object.keys(graph.vertices)
 	let initial = getInitialStates(edges, vertices)
 	let layerIndex = 0
+	console.log(graph.edges)
+	console.log(edges)
+	console.log(initial)
 
 	while (initial.length > 0) {
 		for (const v of initial) {
@@ -143,18 +150,18 @@ function removeSpanningEdges(graph: Graph): Graph {
 			let tempVertices: Vertex[] = [fromState, toState]
 			for (const i of Array.from(Array(layerDiff).keys())) {
 				if (i !== layerDiff - 1) {
-					const id = uuid.v4()
 					const layer = initLayer + i + 1
+					const newVertex = createVertex({
+						name: fromState.name + '->' + toState.name,
+						layer,
+						isTemp: true
+					})
 					tempVertices = [
 						...tempVertices.slice(0, tempVertices.length - 1),
-						createVertex({
-							name: fromState.name + '->' + toState.name,
-							layer,
-							isTemp: true
-						}),
+						newVertex,
 						tempVertices[tempVertices.length - 1]
 					]
-					graph.layers[layer] = [...graph.layers[layer], id]
+					graph.layers[layer] = [...graph.layers[layer], newVertex.id]
 				}
 
 				const fromTemp = tempVertices[i]
@@ -162,13 +169,11 @@ function removeSpanningEdges(graph: Graph): Graph {
 
 				tempEdges = [
 					...tempEdges,
-					{
-						id: uuid.v4(),
+					createEdge({
 						from: fromTemp.id,
 						to: toTemp.id,
-						name: 'temp',
-						makesCycle: false
-					}
+						name: fromTemp.name + '->' + toTemp.name
+					})
 				]
 			}
 			graph.vertices = {
@@ -311,7 +316,7 @@ function markCycles(graph: Graph): Graph {
 		)
 		.reduce<Graph>(
 			(acc, curr) =>
-				acc.vertices[curr.id].isMarked === undefined
+				!acc.vertices[curr.id].isVisited
 					? dfsMarkEdges(acc, acc.vertices[curr.id])
 					: acc,
 			graph
@@ -333,116 +338,153 @@ function orderVertices(graph: Graph): Graph {
 	return graph
 }
 
+const getLayerVertices = (graph: Graph) => (layer: string[]) =>
+	layer.map(id => graph.vertices[id])
+
+const TEMP_SIZE = 18
+const assignVertexSize = (graph: Graph) => (layer: Vertex[]) =>
+	layer.map(v =>
+		updateElement<Vertex>({
+			size: v.isTemp ? TEMP_SIZE : getTextSize(v.name)
+		})(v)
+	)
+const getTempEdgesOfVertex = (graph: Graph) => (vertex: Vertex) =>
+	graph.edges.filter(
+		e =>
+			(e.from === vertex.id && graph.vertices[e.to].isTemp) ||
+			(e.to === vertex.id && graph.vertices[e.from].isTemp)
+	)
+const assignVertexPriority = (graph: Graph) => (layer: Vertex[]) =>
+	layer.map(v =>
+		updateElement<Vertex>({
+			priority: getTempEdgesOfVertex(graph)(v).length + (v.isTemp ? 2 : 0)
+		})(v)
+	)
+
+const getFromVerticesXPositions = (
+	edges: Edge[],
+	prevLayer: VertexMap,
+	vertex: Vertex
+) => {
+	return edges
+		.filter(e => e.to === vertex.id)
+		.map(e => prevLayer[e.from])
+		.filter(v => v !== undefined)
+		.map(v => v.position.x)
+}
+const getCenterOfPositions = (positions: number[]) =>
+	positions.length === 0
+		? MIDDLE
+		: positions.reduce((acc, curr) => acc + curr, 0) / positions.length
+const getFirstPosition = (vertices: Vertex[]) =>
+	vertices.reduce<undefined | number>(
+		(acc, curr) => (acc !== undefined ? acc : curr.position.x),
+		undefined
+	)
+const addPosition = (position: number) => (vertex: Vertex) =>
+	updateElement<Vertex>({
+		position: { ...vertex.position, x: vertex.position.x + position }
+	})(vertex)
+const getXPositionFromPrevLayer = (
+	graph: Graph,
+	prevLayer: VertexMap,
+	layerIndex: number
+) => (acc: Vertex[], id: string, index: number) => {
+	const vertexId = acc.findIndex(v => v.id === id)
+	const vertex = acc[vertexId]
+	console.log(vertex.name)
+
+	const fromPos = getFromVerticesXPositions(graph.edges, prevLayer, vertex)
+	const center = getCenterOfPositions(fromPos)
+
+	let prev = acc.slice(0, vertexId)
+	let next = acc.slice(vertexId + 1, acc.length)
+	const nearestLeft = getFirstPosition(prev.slice().reverse())
+	const nearestRight = getFirstPosition(next)
+	const possible = vertex.size + 20
+
+	let position: number = 0
+	if (nearestLeft && nearestRight) {
+		if (
+			center + possible < nearestRight &&
+			center - possible > nearestLeft
+		) {
+			position = center
+		} else if (center + possible < nearestRight) {
+			position = nearestLeft + (center - possible)
+		} else if (center - possible > nearestLeft) {
+			position = nearestRight + center + possible
+		} else {
+			prev = prev.map(addPosition(-possible))
+			next = next.map(addPosition(possible))
+			position = (nearestLeft + nearestRight) / 2
+		}
+	} else if (nearestLeft) {
+		if (center - possible > nearestLeft) {
+			position = center
+		} else {
+			position = nearestLeft + possible
+		}
+	} else if (nearestRight) {
+		if (center + possible < nearestRight) {
+			position = center
+		} else {
+			position = nearestRight - possible
+		}
+	} else {
+		position = center
+	}
+
+	return [
+		...prev,
+		updateElement<Vertex>({
+			position: { ...vertex.position, x: position }
+		})(vertex),
+		...next
+	]
+}
+const assignVertexXPosition = (graph: Graph) => (
+	acc: Vertex[][],
+	curr: Vertex[],
+	index: number
+) => {
+	if (index === 0) {
+		let cursor = 0
+		const layer = curr.map(v => {
+			v.position.x = cursor
+			cursor = v.size * 2 + GAP_X
+			return v
+		})
+		const offset = MIDDLE - (cursor - GAP_X) / 2
+		return [
+			layer.map(v =>
+				updateElement<Vertex>({
+					position: { x: v.position.x + offset, y: v.position.y }
+				})(v)
+			)
+		]
+	} else {
+		const currSorted = curr
+			.slice()
+			.sort((a, b) => b.priority - a.priority)
+			.map(v => v.id)
+
+		return [
+			...acc,
+			currSorted.reduce<Vertex[]>(
+				getXPositionFromPrevLayer(graph, toMap(acc[index - 1]), index),
+				curr
+			)
+		]
+	}
+}
+
 function assignPosition(graph: Graph, data: Data): Data {
-	const middle = document.body.clientWidth / 2
-	const TEMP_SIZE = 18
-
 	const layers = graph.layers
-		.map(layer =>
-			layer
-				.map(id => graph.vertices[id])
-				.map(v => ({
-					...v,
-					size: v.isTemp ? TEMP_SIZE : getTextSize(v.name),
-					priority:
-						graph.edges.filter(
-							e =>
-								(e.from === v.id &&
-									graph.vertices[e.to].isTemp) ||
-								(e.to === v.id && graph.vertices[e.from].isTemp)
-						).length + (v.isTemp ? 2 : 0)
-				}))
-		)
-		.reduce<Vertex[][]>((accLayer, layer, layerIndex) => {
-			let cursor = 0
-
-			let sorted = layer
-				.slice()
-				.sort((a, b) => b.priority - a.priority)
-				.map(v => v.id)
-
-			return [
-				...accLayer,
-				sorted.map((id, index) => {
-					const vertexId = layer.findIndex(v => v.id === id)
-					const vertex = layer[vertexId]!
-
-					if (index === 0 && layerIndex === 0) {
-						cursor = middle
-					} else {
-						const fromPos = graph.edges
-							.filter(e => e.to === vertex.id)
-							.map(e => graph.vertices[e.from])
-							.filter(v => v.layer === index - 1)
-							.filter(v => v.index !== undefined)
-							.map(v => v.index)
-
-						const center =
-							fromPos === undefined || fromPos.length === 0
-								? middle
-								: fromPos.reduce((acc, curr) => acc + curr, 0) /
-								  fromPos.length
-
-						// const prev = accLayer[layerIndex].slice(0, vertexId)
-						// const next = accLayer[layerIndex].slice(
-						// 	vertexId + 1,
-						// 	layer.length
-						// )
-						const prev: Vertex[] = []
-						const next: Vertex[] = []
-						const possible = vertex.size * 2 + 20
-						const nearestLeft = prev
-							.reverse()
-							.reduce<undefined | number>(
-								(acc, curr) =>
-									acc !== undefined ? acc : curr.index,
-								undefined
-							)
-						const nearestRight = next.reduce<undefined | number>(
-							(acc, curr) =>
-								acc !== undefined ? acc : curr.index,
-							undefined
-						)
-						console.log(vertex.name)
-						console.log(prev.map(v => v.index))
-						console.log(next.map(v => v.index))
-
-						if (
-							nearestRight &&
-							nearestLeft &&
-							center + possible / 2 < nearestRight &&
-							center - possible / 2 > nearestLeft
-						) {
-							cursor = center
-						} else if (
-							nearestRight &&
-							center + possible / 2 < nearestRight
-						) {
-							cursor = nearestLeft! + center - possible / 2
-						} else if (
-							nearestLeft &&
-							center - possible / 2 > nearestLeft
-						) {
-							cursor = nearestRight! + center + possible / 2
-						}
-						cursor = 0
-					}
-
-					return {
-						...vertex,
-						index: cursor
-					}
-				})
-			]
-			// .map((v, _, arr) => {
-			// 	const lastCursor =
-			// 		arr.length === 0 ? 0 : arr[arr.length - 1].index
-			// 	return {
-			// 		...v,
-			// 		index: v.index + middle - lastCursor / 2
-			// 	}
-			// })
-		}, [])
+		.map(getLayerVertices(graph))
+		.map(assignVertexSize(graph))
+		.map(assignVertexPriority(graph))
+		.reduce<Vertex[][]>(assignVertexXPosition(graph), [])
 
 	let verticalPosition = 100
 	let maxLayerSize = 0
@@ -465,7 +507,7 @@ function assignPosition(graph: Graph, data: Data): Data {
 							...currState,
 							size: curr.size,
 							position: {
-								x: curr.index,
+								x: curr.position.x,
 								y: verticalPosition + maxLayerSize
 							}
 						}
@@ -482,6 +524,7 @@ const position = (data: Data) => {
 	let graph = addLayers(toGraph<Vertex, Edge>(DEFAULT_V, DEFAULT_E)(data))
 
 	for (const initial of data.initialStates) {
+		if (!graph.vertices[initial]) continue
 		graph.vertices[initial].isInitial = true
 	}
 

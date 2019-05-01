@@ -82,7 +82,7 @@ const reduceStates = <V extends Vertex>(defaultV: V) => (
 		...{
 			id: curr.id,
 			name: curr.name,
-			position: curr.position
+			position: { x: undefined, y: undefined }
 		}
 	}
 })

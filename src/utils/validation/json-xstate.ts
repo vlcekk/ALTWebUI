@@ -12,7 +12,6 @@ function validate(data: any) {
 	let errors = [...hasProperties(keys)(data)]
 	if (errors.length > 0) return errors
 
-	const stateNames = Object.keys(data.states)
 	const states = Object.values(data.states)
 	errors = [
 		...errors,

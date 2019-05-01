@@ -158,7 +158,10 @@ function reducer(state = initialState, action: Actions): State {
 			}
 		}
 		case 'set': {
-			return action.payload
+			return {
+				...initialState,
+				...action.payload
+			}
 		}
 		case 'position': {
 			let alg = positionLayer
