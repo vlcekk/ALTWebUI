@@ -18,10 +18,8 @@ import TGraph, {
 import { getTextSize } from '../textSize'
 
 interface Vertex extends TVertex {
-	index: number
 	layer: number
 	size: number
-	medianCrossing: number
 	priority: number
 	isInitial: boolean
 	isVisited: boolean
@@ -46,10 +44,8 @@ const GAP_X = 20
 const GAP_Y = 60
 const DEFAULT_V: Vertex = {
 	...baseVertex,
-	index: 0,
 	layer: 0,
 	size: 20,
-	medianCrossing: 0,
 	priority: 0,
 	isInitial: false,
 	isMarked: false,
@@ -68,11 +64,6 @@ const addLayers = (graph: TGraph<Vertex, Edge>): Graph => ({
 	...graph,
 	layers: []
 })
-
-// const medianSort = (a: Vertex, b: Vertex) =>
-// 	a.medianCrossing !== undefined && b.medianCrossing !== undefined
-// 		? a.medianCrossing - b.medianCrossing
-// 		: 0
 
 const markCycleEdge = (id: string): EdgeReducer<Edge[]> => (acc, curr) => [
 	...acc,
