@@ -1,4 +1,4 @@
-import { ExportFn } from './'
+import { ExportFn } from '../../interfaces/Transformations'
 
 const exportData: ExportFn = data => {
 	const outputArr: string[][] = [

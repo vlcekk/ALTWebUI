@@ -63,8 +63,14 @@ export const toMap = <T extends { id: string }>(arr: T[]) =>
 	arr.reduce<Map<T>>((acc, curr) => ({ ...acc, [curr.id]: curr }), {})
 export const toArray = <T extends { id: string }>(map: Map<T>) =>
 	Object.values(map)
-export const mapMap = <T extends { id: string }>(
-	fn: (a: T) => T,
+export const mapMap = <T extends { id: string }>(fn: (a: T) => T) => (
+	map: Map<T>
+) =>
+	toArray(map).reduce<Map<T>>(
+		(acc, curr) => ({ ...acc, [curr.id]: fn(curr) }),
+		{}
+	)
+export const reduceMap = <T extends { id: string }>(fn: (a: T) => T) => (
 	map: Map<T>
 ) =>
 	toArray(map).reduce<Map<T>>(

@@ -6,8 +6,9 @@ import {
 	validateTypesData,
 	validateProp
 } from '../validation'
+import { ValidateFn } from '../../interfaces/Transformations'
 
-function validate(data: any) {
+const validate: ValidateFn<any> = data => {
 	const keys = ['id', 'initial', 'states']
 	let errors = [...hasProperties(keys)(data)]
 	if (errors.length > 0) return errors

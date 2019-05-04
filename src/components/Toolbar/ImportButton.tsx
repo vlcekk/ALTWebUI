@@ -33,16 +33,13 @@ function ImportButton() {
 				const reader = new FileReader()
 
 				const filename = file.name.split('.')
-				if (
-					filename.length !== 2 ||
-					!['json', 'txt'].includes(filename[1])
-				) {
-					return
-				}
 
 				reader.addEventListener('loadend', () => {
 					const dataString = reader.result as string
-					const result = loadData(dataString, filename[1])
+					const result = loadData(
+						dataString,
+						filename[filename.length - 1]
+					)
 
 					let chosenPosition = positionLayer
 					if (algorithm === 'force') chosenPosition = positionForce

@@ -1,4 +1,4 @@
-import { ExportFn } from './'
+import { ExportFn } from '../../interfaces/Transformations'
 
 interface ExportState {
 	initial: boolean

@@ -1,4 +1,4 @@
-import { ExportFn } from './'
+import { ExportFn } from '../../interfaces/Transformations'
 
 interface ExportData {
 	initial: string[]

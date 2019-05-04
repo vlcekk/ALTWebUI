@@ -15,6 +15,7 @@ import TGraph, {
 	updateElement,
 	toMap
 } from '../../interfaces/Graph'
+import { PositionFn } from '../../interfaces/Transformations'
 import { getTextSize } from '../textSize'
 
 interface Vertex extends TVertex {
@@ -527,14 +528,26 @@ function assignPosition(graph: Graph, data: Data): Data {
 	}
 }
 
-const position = (data: Data) => {
-	let graph = addLayers(toGraph<Vertex, Edge>(DEFAULT_V, DEFAULT_E)(data))
-
-	for (const initial of data.initialStates) {
-		if (!graph.vertices[initial]) continue
-		graph.vertices[initial].isInitial = true
+const setInitialVertices = (initialIds: string[]) => (graph: Graph): Graph => ({
+	...graph,
+	vertices: {
+		...graph.vertices,
+		...initialIds.reduce<VertexMap>(
+			(acc, curr) => ({
+				...acc,
+				[curr]: {
+					...graph.vertices[curr],
+					isInitial: true
+				}
+			}),
+			{}
+		)
 	}
+})
 
+const position: PositionFn = data => {
+	let graph = addLayers(toGraph<Vertex, Edge>(DEFAULT_V, DEFAULT_E)(data))
+	graph = setInitialVertices(data.initialStates)(graph)
 	graph = markCycles(graph)
 	graph = assignLayers(graph)
 	graph = orderVertices(graph)

@@ -1,4 +1,6 @@
 import Data from '../../interfaces/Data'
+import FileVariant from '../../interfaces/FileVariant'
+import { ImportFn } from '../../interfaces/Transformations'
 import JSONBASIC from './json'
 import JSONXSTATE from './json-xstate'
 import TXT from './txt'
@@ -10,14 +12,10 @@ import validateJSONXSTATE from '../validation/json-xstate'
 import validateTXT from '../validation/txt'
 import validateTXTFIT from '../validation/txt-fit'
 
-export type ImportFn = (data: string) => Data
+type VariantData = { variant?: FileVariant; errors: string[] }
 
-export type Variant = 'json' | 'json-xstate' | 'txt' | 'txt-fit'
-
-type ReturnType = { data?: Data; errors?: string[] }
-export function loadData(data: string, filetype: string): ReturnType {
-	let variant: Variant | undefined
-	let importType: ImportFn
+const getVariant = (data: string, filetype: string): VariantData => {
+	let variant: FileVariant
 	let errors: string[] = []
 
 	if (filetype === 'json') {
@@ -42,12 +40,35 @@ export function loadData(data: string, filetype: string): ReturnType {
 			errors = [...errors, ...validateTXT(arr)]
 		}
 	} else {
-		console.log('Wrong filetype')
+		return {
+			errors: ['Imported file has wrong extension']
+		}
 	}
 
-	if (errors.length > 0) return { errors }
+	return {
+		variant,
+		errors
+	}
+}
 
-	switch (variant) {
+type ReturnType = { data?: Data; errors?: string[] }
+export function loadData(data: string, filetype: string): ReturnType {
+	let importType: ImportFn
+
+	let variantData: VariantData
+	try {
+		variantData = getVariant(data, filetype)
+	} catch {
+		return {
+			errors: ['Error while importing data']
+		}
+	}
+
+	if (variantData.errors.length > 0) {
+		return { errors: variantData.errors }
+	}
+
+	switch (variantData.variant) {
 		case 'json':
 			importType = JSONBASIC
 			break
@@ -67,7 +88,7 @@ export function loadData(data: string, filetype: string): ReturnType {
 
 	const importedData = importType(data)
 
-	errors = [...errors, ...validateData(importedData)]
+	const errors = [...variantData.errors, ...validateData(importedData)]
 	if (errors.length > 0) return { errors }
 
 	return { data: importedData }

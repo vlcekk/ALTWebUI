@@ -1,7 +1,8 @@
 import { existsInArr, hasEmptyString } from '../validation'
 import Data from '../../interfaces/Data'
+import { ValidateFn } from '../../interfaces/Transformations'
 
-function validate(data: Data) {
+const validate: ValidateFn<Data> = data => {
 	const stateIds = Object.keys(data.states)
 	const states = Object.values(data.states)
 	const transitions = Object.values(data.transitions)

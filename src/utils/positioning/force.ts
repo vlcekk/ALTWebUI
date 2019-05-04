@@ -14,6 +14,7 @@ import TGraph, {
 } from '../../interfaces/Graph'
 import Position, * as PosOp from '../../interfaces/Position'
 import State from '../../interfaces/State'
+import { PositionFn } from '../../interfaces/Transformations'
 import { getTextSize } from '../textSize'
 
 const WIDTH = document.documentElement.clientWidth * 0.5
@@ -122,23 +123,21 @@ function toData(data: Data, graph: Graph): Data {
 	}
 }
 
-export default function position(data: Data) {
+const position: PositionFn = data => {
 	let graph = toGraph<Vertex, Edge>(DEFAULT_V, DEFAULT_E)(data)
 	const k = fk(getArea(), Object.keys(graph.vertices).length)
 
 	let vertices = mapMap(
-		v => setPosition(PosOp.random(PosOp.toPosition(WIDTH, HEIGHT)))(v),
-		graph.vertices
-	)
+		setPosition(PosOp.random(PosOp.toPosition(WIDTH, HEIGHT)))
+	)(graph.vertices)
 
 	let temperature = WIDTH / 5
 	for (let i = 0; i < ITERATIONS; i++) {
-		vertices = mapMap(
-			calculateRepulsiveForces(k)(toArray(vertices)),
+		vertices = mapMap(calculateRepulsiveForces(k)(toArray(vertices)))(
 			vertices
 		)
 		vertices = graph.edges.reduce(calculateAttractingForces(k), vertices)
-		vertices = mapMap(limitDisplacement(temperature), vertices)
+		vertices = mapMap(limitDisplacement(temperature))(vertices)
 
 		temperature = cool(temperature)
 	}
@@ -146,3 +145,5 @@ export default function position(data: Data) {
 	graph.vertices = vertices
 	return toData(data, graph)
 }
+
+export default position

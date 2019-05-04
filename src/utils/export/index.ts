@@ -1,12 +1,11 @@
 import { saveAs } from 'file-saver'
 
 import Data from '../../interfaces/Data'
+import { ExportFn } from '../../interfaces/Transformations'
 import JSON from './json'
 import JSONXSTATE from './json-xstate'
 import TXT from './txt'
 import TXTFIT from './txt-fit'
-
-export type ExportFn = (data: Data) => string
 
 export type Variant = 'json' | 'json-xstate' | 'txt' | 'txt-fit'
 

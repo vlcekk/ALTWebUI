@@ -1,6 +1,7 @@
 import { validateTypesName, validateStringArr } from '../validation'
+import { ValidateFn } from '../../interfaces/Transformations'
 
-function validate(data: string[][]) {
+const validate: ValidateFn<any> = data => {
 	let errors: string[] = []
 
 	if (data.length < 3) {
