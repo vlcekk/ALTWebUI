@@ -127,11 +127,11 @@ const position: PositionFn = data => {
 	let graph = toGraph<Vertex, Edge>(DEFAULT_V, DEFAULT_E)(data)
 	const k = fk(getArea(), Object.keys(graph.vertices).length)
 
-	let vertices = mapMap(
-		setPosition(PosOp.random(PosOp.toPosition(WIDTH, HEIGHT)))
+	let vertices = mapMap<Vertex>(v =>
+		setPosition(PosOp.random(PosOp.toPosition(WIDTH, HEIGHT)))(v)
 	)(graph.vertices)
 
-	let temperature = WIDTH / 5
+	let temperature = Math.min(WIDTH, HEIGHT) / 8
 	for (let i = 0; i < ITERATIONS; i++) {
 		vertices = mapMap(calculateRepulsiveForces(k)(toArray(vertices)))(
 			vertices
