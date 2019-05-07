@@ -24,6 +24,7 @@ interface Props {
 	onMouseMove?: (e: React.MouseEvent<SVGCircleElement, MouseEvent>) => void
 }
 
+const noneString: 'none' = 'none'
 const useStyles = makeStyles((theme: Theme) => ({
 	root: {
 		cursor: 'pointer',
@@ -40,7 +41,7 @@ const useStyles = makeStyles((theme: Theme) => ({
 				fillOpacity: 0,
 				rx: 4,
 				ry: 4,
-				pointerEvents: 'none'
+				pointerEvents: noneString
 			}
 		},
 		'& > #initial': {
@@ -79,7 +80,7 @@ const useStyles = makeStyles((theme: Theme) => ({
 		fill: theme.palette.text.primary,
 		fontFamily: 'Roboto',
 		fontSize: 20,
-		pointerEvents: 'none'
+		pointerEvents: noneString
 	}
 }))
 

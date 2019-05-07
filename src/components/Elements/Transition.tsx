@@ -21,11 +21,12 @@ interface Props {
 	onClick?: (e: React.MouseEvent<SVGGElement, MouseEvent>) => void
 }
 
+const noneString: 'none' = 'none'
 const useStyles = makeStyles((theme: Theme) => ({
 	root: {
 		cursor: 'pointer',
 		'&[data-ghost="true"]': {
-			pointerEvents: 'none'
+			pointerEvents: noneString
 		},
 		'&:hover > path': {
 			stroke: theme.palette.primary.light

@@ -154,7 +154,9 @@ test('converts map to arr', () => {
 	).toEqual([{ id: 'test1' }, { id: 'test2', name: 'Test' }])
 })
 test('maps over map', () => {
-	expect(mapMap(v => ({ ...v, test: 2 }), vertices1)).toEqual(vertices2)
+	expect(mapMap<Vertex>(v => ({ ...v, test: 2 }))(vertices1)).toEqual(
+		vertices2
+	)
 })
 test('generates graph from data', () => {
 	expect(toGraph(defaultVertex, defaultEdge)(data)).toEqual(graph)

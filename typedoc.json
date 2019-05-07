@@ -1,0 +1,6 @@
+{
+	"name": "Statemaker Documentation",
+	"mode": "modules",
+	"out": "docs",
+	"exclude": "**/*+(.test|.mock).ts"
+}

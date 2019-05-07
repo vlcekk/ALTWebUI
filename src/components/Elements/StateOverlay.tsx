@@ -19,12 +19,13 @@ interface Props {
 	size: number
 }
 
+const noneString: 'none' = 'none'
 const useStyles = makeStyles((theme: Theme) => ({
 	root: {
 		display: 'none',
 		'& > #overlay_shadow': {
 			display: 'none',
-			pointerEvents: 'none'
+			pointerEvents: noneString
 		},
 		'&:hover > #overlay_shadow': {
 			display: 'block',
@@ -40,7 +41,7 @@ const useStyles = makeStyles((theme: Theme) => ({
 		}
 	},
 	transitionIcon: {
-		pointerEvents: 'none'
+		pointerEvents: noneString
 	}
 }))
 

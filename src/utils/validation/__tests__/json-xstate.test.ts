@@ -10,6 +10,7 @@ const data: any = {
 		},
 		d: {
 			on: { '1': 'a' },
+			// @ts-ignore
 			on: { '2': {} },
 			off: {}
 		},
