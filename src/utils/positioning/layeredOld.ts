@@ -28,12 +28,6 @@ interface Graph {
 	edges: Edge[]
 	layers: string[][]
 }
-
-const medianSort = (a: Vertex, b: Vertex) =>
-	a.medianCrossing !== undefined && b.medianCrossing !== undefined
-		? a.medianCrossing - b.medianCrossing
-		: 0
-
 function setEdgeMakesCycle(graph: Graph, edge: Edge): Graph {
 	graph.edges = graph.edges.reduce<Edge[]>(
 		(acc, curr) => [
@@ -88,7 +82,9 @@ function topologicalSort(graph: Graph): Graph {
 			graph.vertices[v].layer = layerIndex
 		}
 
+		// eslint-disable-next-line no-loop-func
 		vertices = vertices.filter(v => !initial.includes(v))
+		// eslint-disable-next-line no-loop-func
 		edges = edges.filter(e => !initial.includes(e.from))
 		initial = getInitialStates(edges, vertices)
 		layerIndex++
@@ -260,6 +256,7 @@ function transposeLayer(graph: Graph): Graph {
 
 	while (improved) {
 		improved = false
+		// eslint-disable-next-line no-loop-func
 		graph.layers = graph.layers.map((layer, index) => {
 			for (let i = 0; i < layer.length - 2; i++) {
 				const curr = layer[i]

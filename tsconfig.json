@@ -16,5 +16,6 @@
 		"jsx": "preserve",
 		"types": ["jest"]
 	},
-	"include": ["src"]
+	"include": ["src"],
+	"exclude": ["**/__mocks__"]
 }

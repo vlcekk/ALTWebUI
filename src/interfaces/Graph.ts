@@ -2,7 +2,7 @@ import uuid from 'uuid'
 
 import Data from './Data'
 import Map from './Map'
-import Position, { toPosition } from './Position'
+import Position from './Position'
 import State from './State'
 import Transition from './Transition'
 

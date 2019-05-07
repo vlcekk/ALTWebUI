@@ -1,4 +1,4 @@
-const uuid = jest.genMockFromModule('uuid')
+const uuid = jest.genMockFromModule<{ v4: () => string }>('uuid')
 
 let id = 1
 function getid() {
