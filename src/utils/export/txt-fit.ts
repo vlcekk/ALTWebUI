@@ -44,8 +44,6 @@ const exportData: ExportFn = data => {
 		if (!state) continue
 
 		const name = state.name
-		if (!output.states[name]) continue
-
 		output.states[name].initial = true
 	}
 
@@ -54,8 +52,6 @@ const exportData: ExportFn = data => {
 		if (!state) continue
 
 		const name = state.name
-		if (!output.states[name]) continue
-
 		output.states[name].final = true
 	}
 
@@ -65,7 +61,6 @@ const exportData: ExportFn = data => {
 		if (!startState || !endState) continue
 
 		const name = startState.name
-		if (!output.states[name]) continue
 
 		const transitions = output.states[name].transitions
 		output.states[name].transitions = {

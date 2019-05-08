@@ -7,16 +7,28 @@ import Position, {
 } from '../../interfaces/Position'
 import { line } from '../../utils/svg'
 
+// Where the initial arrow starts on x
 const BEGIN = -50
+// Where the initial arrow ends on x
 const END = -4
 
 interface Props {
+	// Parent state's id
 	id: string
+	// Show the element
 	show: boolean
+	// Position of base state
 	position: Position
+	// Size of base state
 	size: number
 }
 
+/**
+ * Represents the arrow pointing to the initial state
+ *
+ * @param {Props} props
+ * @returns
+ */
 function InitialState(props: Props) {
 	const { id, show, position, size } = props
 
@@ -27,6 +39,7 @@ function InitialState(props: Props) {
 	const begin = toPosition(size - BEGIN, 0)
 	const end = toPosition(size - END, 0)
 
+	// Draw line from start of arrow to the end
 	const path = line(substract(position, begin), substract(position, end))
 	const edgePosition = round(substract(position, begin))
 	return (

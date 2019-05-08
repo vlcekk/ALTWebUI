@@ -9,14 +9,18 @@ import InitialState from './InitialState'
 import StateOverlay from './StateOverlay'
 
 interface Props {
+	// State element data
 	data: IState
 	isInitial?: boolean
 	isFinal?: boolean
 	isSelected?: boolean
 	isGhost?: boolean
+	// Show tool overlay
 	showOverlay?: boolean
 	hasError?: boolean
+	// Some transition from or to this state is selected
 	hasTransitionSelected?: boolean
+	// New transition from this state is being built
 	buildTransition?: boolean
 	onClick?: (e: React.MouseEvent<SVGCircleElement, MouseEvent>) => void
 	onMouseUp?: (e: React.MouseEvent<SVGCircleElement, MouseEvent>) => void
@@ -84,6 +88,13 @@ const useStyles = makeStyles((theme: Theme) => ({
 	}
 }))
 
+/**
+ * Represents the state element in state machine
+ *
+ * @param {Props} props
+ * @param {React.Ref<SVGTextElement>} textRef Reference to the name of state used to calculate the state size
+ * @returns
+ */
 function State(props: Props, textRef: React.Ref<SVGTextElement>) {
 	const {
 		data,
@@ -103,11 +114,14 @@ function State(props: Props, textRef: React.Ref<SVGTextElement>) {
 
 	const id = 'state_' + data.id
 
+	// Split name to array of lines
 	const lines = data.name.split('\n')
+	// Calculates the y position of each line, so the lines are not showing over each other
 	const textYPosition = React.useCallback(
 		(i: number) => i * 20 - ((lines.length - 1) * 20) / 2 + 6,
 		[lines]
 	)
+	// Put each line in separate tspan element
 	const mapLine = React.useCallback(
 		(line: string, i: number) => (
 			<tspan key={i} x={0} y={textYPosition(i) + 'px'}>

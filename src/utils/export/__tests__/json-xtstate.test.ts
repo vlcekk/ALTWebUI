@@ -103,6 +103,33 @@ export const file: string = `{
     }
 }`
 
+export const file2: string = `{
+    \"id\": "statemaker",
+    \"initial\": "",
+    \"states\": {
+        \"s1\": {
+            "on": {
+                \"t1\": \"s2\",
+                \"t2\": \"s1\"
+            }
+        },
+        \"s2\": {
+            "on": {
+                \"t3\": \"s3\"
+            }
+        },
+        \"s3\": {
+            "on": {}
+        },
+        \"s4\": {
+            "on": {
+                \"t4\": \"s1\"
+            }
+        }
+    }
+}`
+
 test('expect convert data to json-xstate', () => {
 	expect(exportData(data)).toEqual(file)
+	expect(exportData({ ...data, initialStates: [] })).toEqual(file2)
 })

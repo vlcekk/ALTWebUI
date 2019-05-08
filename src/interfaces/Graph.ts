@@ -70,13 +70,6 @@ export const mapMap = <T extends { id: string }>(fn: (a: T) => T) => (
 		(acc, curr) => ({ ...acc, [curr.id]: fn(curr) }),
 		{}
 	)
-export const reduceMap = <T extends { id: string }>(fn: (a: T) => T) => (
-	map: Map<T>
-) =>
-	toArray(map).reduce<Map<T>>(
-		(acc, curr) => ({ ...acc, [curr.id]: fn(curr) }),
-		{}
-	)
 
 const reduceStates = <V extends Vertex>(defaultV: V) => (
 	acc: VertexMap<V>,

@@ -63,6 +63,18 @@ const transition4: Transition = {
 	startState: '4',
 	endState: '1'
 }
+const transition5: Transition = {
+	id: '9',
+	name: 't5',
+	startState: '4',
+	endState: '1a'
+}
+const transition6: Transition = {
+	id: '10',
+	name: 't4',
+	startState: '4',
+	endState: '2'
+}
 const transitionMap: TransitionMap = {
 	5: transition1,
 	6: transition2,
@@ -83,6 +95,24 @@ export const file: string = `FA	t1	t2	t3	t4
 s3	-	-	-	-
 s4	-	-	-	s1`
 
+export const file2: string = `FA	t1	t2	t3	t4	t5
+>s1	s2	s1	-	-	-
+<s2	-	-	s3	-	-
+s3	-	-	-	-	-
+s4	-	-	-	s1|s2	-`
+
 test('expect convert data to txt-fit', () => {
 	expect(exportData(data)).toEqual(file)
+	expect(
+		exportData({
+			...data,
+			initialStates: ['1', 's'],
+			finalStates: ['2', 's'],
+			transitions: {
+				...data.transitions,
+				9: transition5,
+				10: transition6
+			}
+		})
+	).toEqual(file2)
 })
