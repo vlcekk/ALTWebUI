@@ -3,6 +3,7 @@ import { batch, useActions, useSelector, useDispatch } from 'react-redux'
 import { ActionCreators } from 'redux-undo'
 
 import Paper from '@material-ui/core/Paper'
+import { Theme } from '@material-ui/core/styles'
 import HelpIcon from '@material-ui/icons/HelpOutline'
 import LoadIcon from '@material-ui/icons/FolderOpen'
 import ResetIcon from '@material-ui/icons/Delete'
@@ -27,7 +28,7 @@ import ImportButton from './ImportButton'
 import ExportButton from './ExportButton'
 import SaveButton from './SaveButton'
 
-const useStyles = makeStyles({
+const useStyles = makeStyles((theme: Theme) => ({
 	root: {
 		maxHeight: '100%',
 		overflowY: 'auto',
@@ -36,14 +37,39 @@ const useStyles = makeStyles({
 			marginLeft: 8,
 			marginTop: 8,
 			display: 'flex',
-			flexDirection: 'column'
+			flexDirection: 'column',
+			overflow: 'hidden',
+			'& > button': {
+				borderRadius: 0,
+				color: 'rgba(0, 0, 0, 0.54)',
+				'&:hover': {
+					color: theme.palette.primary.light,
+					backgroundColor: 'transparent'
+				},
+				'&[data-selected="true"]': {
+					color: theme.palette.primary.main
+				}
+			}
 		},
 		'& > *:first-child': {},
 		'& > *:last-child': {
 			marginBottom: 8
 		}
+	},
+	main: {
+		backgroundColor: theme.palette.primary.main,
+		'& > button': {
+			color: 'rgba(255, 255, 255, 0.84)',
+			'&:hover': {
+				color: theme.palette.primary.contrastText
+			},
+			'&[data-selected="true"]': {
+				color: 'rgba(255, 255, 255, 0.84)',
+				backgroundColor: theme.palette.primary.light
+			}
+		}
 	}
-})
+}))
 
 interface Props {}
 
@@ -113,7 +139,7 @@ function Tools() {
 
 	return (
 		<div className={classes.root}>
-			<Paper>
+			<Paper className={classes.main}>
 				<StateButton variant="default" />
 				<StateButton variant="initial" />
 				<StateButton variant="final" />

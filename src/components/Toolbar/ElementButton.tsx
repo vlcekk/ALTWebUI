@@ -22,15 +22,7 @@ export interface Props {
 
 const useStyles = makeStyles((theme: Theme) => ({
 	root: {
-		padding: 8,
-		'&:hover': {
-			color: theme.palette.primary.light,
-			backgroundColor: 'transparent',
-			opacity: 0.8
-		},
-		'&[data-selected="true"]': {
-			color: theme.palette.primary.main
-		}
+		padding: 8
 	}
 }))
 
@@ -58,6 +50,7 @@ function ElementButton(props: Props) {
 		<Tooltip title={label} placement="right">
 			<IconButton
 				className={customClassName}
+				color="inherit"
 				disableRipple={true}
 				disableTouchRipple={true}
 				data-selected={props.selected}
