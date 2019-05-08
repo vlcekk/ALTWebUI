@@ -39,7 +39,8 @@ const useStyles = makeStyles({
 	actions: {
 		marginTop: 8,
 		marginLeft: 16,
-		alignSelf: 'flex-start'
+		alignSelf: 'flex-start',
+		color: 'rgba(0, 0, 0, 0.54)'
 	}
 })
 

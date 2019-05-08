@@ -21,8 +21,10 @@ const text: string[][] = [
 	['Cancel action', 'Esc'],
 	['Horizontal positioning', 'Hold Shift'],
 	['Vertical positioning', 'Hold Alt'],
-	['Undo', 'Shift + Z'],
-	['Redo', 'Shift + Y']
+	['Undo', 'Ctrl + Z'],
+	['Redo', 'Ctrl + Y'],
+	['Save', 'Ctrl + S'],
+	['Load', 'Ctrl + O']
 ]
 
 const useStyles = makeStyles({
