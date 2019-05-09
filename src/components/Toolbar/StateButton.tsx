@@ -52,6 +52,7 @@ function StateButton(props: Props) {
 			)}
 			label={label}
 			onAction={handleToggleBuildState}
+			event="onMouseDown"
 			selected={selected}
 		/>
 	)

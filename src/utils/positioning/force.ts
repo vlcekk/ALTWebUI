@@ -21,6 +21,7 @@ const WIDTH = document.documentElement.clientWidth * 0.5
 const HEIGHT = document.documentElement.clientHeight * 0.5
 const COOLING = 0.97
 const ITERATIONS = 200
+const INITIAL_TEMP = Math.min(WIDTH, HEIGHT) / 8
 
 interface Vertex extends TVertex {
 	displacement: Position
@@ -131,7 +132,7 @@ const position: PositionFn = data => {
 		setPosition(PosOp.random(PosOp.toPosition(WIDTH, HEIGHT)))(v)
 	)(graph.vertices)
 
-	let temperature = Math.min(WIDTH, HEIGHT) / 8
+	let temperature = INITIAL_TEMP
 	for (let i = 0; i < ITERATIONS; i++) {
 		vertices = mapMap(calculateRepulsiveForces(k)(toArray(vertices)))(
 			vertices

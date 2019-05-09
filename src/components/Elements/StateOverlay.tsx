@@ -1,5 +1,5 @@
 import React from 'react'
-import { batch, useActions } from 'react-redux'
+import { batch, useActions, useSelector } from 'react-redux'
 
 import { Theme } from '@material-ui/core/styles'
 import TransitionIcon from '@material-ui/icons/ArrowRightAlt'
@@ -10,7 +10,7 @@ import Position, {
 	substract,
 	toPosition
 } from '../../interfaces/Position'
-import { Actions } from '../../reducers'
+import { Actions, State as ReduxState } from '../../reducers'
 
 interface Props {
 	id: string
@@ -49,6 +49,12 @@ function StateOverlay(props: Props) {
 	const { id, show, position, size } = props
 	const classes = useStyles()
 	const actions = useActions(Actions, [])
+	const { transitionName } = useSelector(
+		({ canvas: { ghostTransition, transitionNameId } }: ReduxState) => ({
+			transitionName: ghostTransition.name + transitionNameId
+		}),
+		[]
+	)
 
 	const handleIconClick = React.useCallback(
 		(e: React.MouseEvent<SVGCircleElement>) => {
@@ -62,13 +68,29 @@ function StateOverlay(props: Props) {
 			e.preventDefault()
 			e.stopPropagation()
 			batch(() => {
-				actions.setCursorMode('select')
 				actions.updateGhostTransition({ startState: id })
 				actions.setBuildTransition(true)
 				actions.selectState('')
 			})
 		},
 		[actions, id]
+	)
+
+	const handleIconDoubleClick = React.useCallback(
+		(e: React.MouseEvent<SVGCircleElement>) => {
+			e.preventDefault()
+			e.stopPropagation()
+			batch(() => {
+				actions.addTransition({
+					name: transitionName,
+					startState: id,
+					endState: id
+				})
+				actions.useTransitionNameId()
+				actions.setBuildTransition(false)
+			})
+		},
+		[actions, id, transitionName]
 	)
 
 	if (!show) return null
@@ -86,6 +108,7 @@ function StateOverlay(props: Props) {
 				r={12}
 				onMouseDown={handleIconMouseDown}
 				onClick={handleIconClick}
+				onDoubleClick={handleIconDoubleClick}
 			/>
 			<TransitionIcon
 				width={24}
