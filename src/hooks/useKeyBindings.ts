@@ -2,6 +2,7 @@ import * as React from 'react'
 import { batch, useActions, useSelector, useDispatch } from 'react-redux'
 import { ActionCreators } from 'redux-undo'
 
+import { saveState, loadState } from '../utils/persist'
 import { Actions, State } from '../reducers'
 
 function useKeyBindings() {
@@ -15,7 +16,8 @@ function useKeyBindings() {
 			selectedState: state.canvas.selectedState,
 			selectedTransition: state.canvas.selectedTransition,
 			buildState: state.toolbar.buildState,
-			buildTransition: state.toolbar.buildTransition
+			buildTransition: state.toolbar.buildTransition,
+			data: state.data.present
 		}),
 		[]
 	)
@@ -26,7 +28,8 @@ function useKeyBindings() {
 		selectedState,
 		selectedTransition,
 		buildState,
-		buildTransition
+		buildTransition,
+		data
 	} = state
 
 	const handleDelete = React.useCallback(() => {
@@ -69,24 +72,51 @@ function useKeyBindings() {
 		[actions, ongoingAction]
 	)
 
+	const handleLoad = React.useCallback(() => {
+		const data = loadState()
+		if (data) {
+			batch(() => {
+				actions.set(data)
+				actions.setConfirmText('Automata loaded')
+			})
+		}
+	}, [actions])
+
+	const handleSave = React.useCallback(() => {
+		saveState(data)
+		actions.setConfirmText('Automata saved')
+	}, [actions, data])
+
 	const handleKey = React.useCallback(
 		(e: KeyboardEvent) => {
 			switch (e.key) {
 				case 'Delete':
-					handleDelete()
+					if (e.ctrlKey) handleDelete()
 					break
 				case 'Escape':
 				case 'Enter':
 					handleDeselect()
 					break
 				case 's':
-					handleBuild('default', e)
+					if (e.ctrlKey) {
+						e.preventDefault()
+						handleSave()
+					} else {
+						handleBuild('default', e)
+					}
 					break
 				case 'i':
-					handleBuild('initial', e)
+					if (e.ctrlKey && selectedState)
+						actions.toggleInitialState(selectedState)
+					else handleBuild('initial', e)
 					break
 				case 'f':
-					handleBuild('final', e)
+					if (e.ctrlKey && selectedState) {
+						e.preventDefault()
+						actions.toggleFinalState(selectedState)
+					} else {
+						handleBuild('final', e)
+					}
 					break
 				case 't':
 					handleBuild('transition', e)
@@ -123,12 +153,16 @@ function useKeyBindings() {
 					actions.setMouseMode('vertical')
 					break
 				case 'z':
-					if (!e.ctrlKey) break
-					dispatch(ActionCreators.undo())
+					if (e.ctrlKey) dispatch(ActionCreators.undo())
 					break
 				case 'y':
-					if (!e.ctrlKey) break
-					dispatch(ActionCreators.redo())
+					if (e.ctrlKey) dispatch(ActionCreators.redo())
+					break
+				case 'o':
+					if (e.ctrlKey) {
+						e.preventDefault()
+						handleLoad()
+					}
 					break
 				default:
 			}
@@ -139,7 +173,10 @@ function useKeyBindings() {
 			algorithm,
 			handleDelete,
 			handleDeselect,
-			handleBuild
+			handleBuild,
+			handleLoad,
+			handleSave,
+			selectedState
 		]
 	)
 
@@ -161,18 +198,26 @@ function useKeyBindings() {
 		[handleDeselect]
 	)
 
+	const handleWheel = React.useCallback((e: MouseEvent) => {
+		if (e.ctrlKey) {
+			e.preventDefault()
+		}
+	}, [])
+
 	React.useLayoutEffect(() => {
 		document.addEventListener('keydown', handleKey)
 		document.addEventListener('keyup', handleKeyUp)
 		document.addEventListener('contextmenu', handleContextMenu)
+		document.addEventListener('wheel', handleWheel, { passive: false })
 		document.addEventListener('click', handleDeselect)
 		return () => {
 			document.removeEventListener('keydown', handleKey)
 			document.removeEventListener('keyup', handleKeyUp)
 			document.removeEventListener('contextmenu', handleContextMenu)
+			document.removeEventListener('wheel', handleWheel)
 			document.removeEventListener('click', handleDeselect)
 		}
-	}, [handleKey, handleKeyUp, handleContextMenu, handleDeselect])
+	}, [handleKey, handleKeyUp, handleContextMenu, handleDeselect, handleWheel])
 }
 
 export default useKeyBindings
