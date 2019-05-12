@@ -20,7 +20,7 @@ export const addX: NumOperator = (a, x) => ({
 	x: a.x + x,
 	y: a.y + x
 })
-export const substract: Operator = (a, b) => ({
+export const subtract: Operator = (a, b) => ({
 	x: a.x - b.x,
 	y: a.y - b.y
 })
@@ -88,7 +88,7 @@ export const random: MonoOperator = bounds =>
 
 export const toBounds: Operator = (bounds, a) =>
 	min(
-		substract(bounds, multiplyByX(bounds, 0.1)),
+		subtract(bounds, multiplyByX(bounds, 0.1)),
 		max(add(multiplyByX(bounds, 0.1), toPosition(0, 0)), a)
 	)
 
@@ -103,7 +103,7 @@ export const zoom = (
 	return round(add(multiplyByX(to, -change), offset))
 }
 export const normalize = (a: Position, offset: Position, scale: number) =>
-	multiplyByX(substract(a, offset), 1 / scale)
+	multiplyByX(subtract(a, offset), 1 / scale)
 
 /**
  * Snaps position to the closest point on the grid of size

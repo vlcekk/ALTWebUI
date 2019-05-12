@@ -17,11 +17,11 @@ import State from '../../interfaces/State'
 import { PositionFn } from '../../interfaces/Transformations'
 import { getTextSize } from '../textSize'
 
-const WIDTH = document.documentElement.clientWidth * 0.5
-const HEIGHT = document.documentElement.clientHeight * 0.5
+const WIDTH = document.documentElement.clientWidth * 0.4
+const HEIGHT = document.documentElement.clientHeight * 0.4
 const COOLING = 0.97
 const ITERATIONS = 200
-const INITIAL_TEMP = Math.min(WIDTH, HEIGHT) / 8
+const INITIAL_TEMP = Math.min(WIDTH, HEIGHT) / 4
 
 interface Vertex extends TVertex {
 	displacement: Position
@@ -62,7 +62,7 @@ const repulseFromOthers = (k: number, position: Position) => (
 	acc: Position,
 	curr: Position
 ): Position => {
-	const difference = PosOp.substract(position, curr)
+	const difference = PosOp.subtract(position, curr)
 	const distance = PosOp.distance(difference)
 	return PosOp.add(acc, repulse(difference, distance, k))
 }
@@ -88,14 +88,14 @@ const calculateAttractingForces: AttractFn = k => (acc, curr) => {
 
 	if (!from || !to) return acc
 
-	const difference = PosOp.substract(from.position, to.position)
+	const difference = PosOp.subtract(from.position, to.position)
 	const distance = PosOp.distance(difference)
 	const attraction = attract(difference, distance, k)
 
 	return {
 		...acc,
 		[curr.from]: setDisplacement(
-			PosOp.substract(from.displacement, attraction)
+			PosOp.subtract(from.displacement, attraction)
 		)(from),
 		[curr.to]: setDisplacement(PosOp.add(to.displacement, attraction))(to)
 	}

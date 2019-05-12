@@ -1,11 +1,16 @@
+import { toPosition, distance } from '../interfaces/Position'
+
+const MIN_STATE_SIZE = 20
+const BORDER_OFFSET = 4
+
 export const getSizeFromRef = (el: SVGTextElement): number => {
-	if (!el) return 20
+	if (!el) return MIN_STATE_SIZE
 
 	const bounds = el.getBBox()
-	let size = Math.sqrt(Math.pow(bounds.width, 2) + Math.pow(bounds.height, 2))
-	size /= 2
-	size = Math.max(18, size)
-	size += 4
+	let size = distance(toPosition(bounds.width, bounds.height))
+	size /= 2 // Get radius
+	size = Math.max(MIN_STATE_SIZE, size)
+	size += BORDER_OFFSET
 
 	return size
 }

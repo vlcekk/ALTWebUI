@@ -56,6 +56,8 @@ function TransitionContainer(props: Props) {
 				positioningState
 			)
 
+			// Array of transitions going between the same states as this transitions
+			// [...from -> to, ...to -> from]
 			const sameTransitions = [
 				...transitions.filter(
 					t => t.startState === startState && t.endState === endState
@@ -65,6 +67,7 @@ function TransitionContainer(props: Props) {
 				)
 			]
 
+			// Index of current transition on the array
 			const offset =
 				sameTransitions.length === 0
 					? 0

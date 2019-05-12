@@ -4,13 +4,17 @@ import { middlePoint, linePoint, curvePoint } from './positioning'
 export const line = (start: Position, end: Position) =>
 	`M ${start.x} ${start.y} L ${end.x} ${end.y}`
 
+// Creates bezier curve between points start and end
+// Curve can have offset from center, which makes it more round outwards
 export const curve = (
 	startPoint: Position,
 	endPoint: Position,
 	offset: number
 ) => {
+	// Find points on the 1/3 and 2/3 of the line
 	const p1Line = linePoint(startPoint, endPoint, 1 / 3)
 	const p2Line = linePoint(startPoint, endPoint, 2 / 3)
+	// Get points on the perpendicular of current line using offset to calculate distance
 	const p1Curve = curvePoint(startPoint, endPoint, p1Line, offset)
 	const p2Curve = curvePoint(startPoint, endPoint, p2Line, offset)
 
@@ -19,6 +23,7 @@ export const curve = (
 	const p1 = `${p1Curve.x} ${p1Curve.y}`
 	const p2 = `${p2Curve.x} ${p2Curve.y}`
 
+	// SVG path
 	return `M ${start} C ${p1} ${p2} ${end}`
 }
 

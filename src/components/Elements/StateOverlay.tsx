@@ -7,7 +7,7 @@ import { makeStyles } from '@material-ui/styles'
 
 import Position, {
 	round,
-	substract,
+	subtract,
 	toPosition
 } from '../../interfaces/Position'
 import { Actions, State as ReduxState } from '../../reducers'
@@ -95,7 +95,7 @@ function StateOverlay(props: Props) {
 
 	if (!show) return null
 
-	const edgePosition = round(substract(position, toPosition(0, size)))
+	const edgePosition = round(subtract(position, toPosition(0, size)))
 	return (
 		<g
 			id="overlay"

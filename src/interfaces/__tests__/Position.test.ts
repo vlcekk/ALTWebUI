@@ -20,7 +20,7 @@ test('(1, 2) + 3 equals (4, 5)', () => {
 	expect(Op.addX(a, 3)).toEqual(Op.toPosition(4, 5))
 })
 test('(1, 2) - (2, 3) equals (-1, -1)', () => {
-	expect(Op.substract(a, b)).toEqual(Op.toPosition(-1, -1))
+	expect(Op.subtract(a, b)).toEqual(Op.toPosition(-1, -1))
 })
 test('(1, 2) * (2, 3) equals (2, 6)', () => {
 	expect(Op.multiply(a, b)).toEqual(Op.toPosition(2, 6))

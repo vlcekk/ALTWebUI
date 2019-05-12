@@ -2,7 +2,7 @@ import React from 'react'
 
 import Position, {
 	round,
-	substract,
+	subtract,
 	toPosition
 } from '../../interfaces/Position'
 import { line } from '../../utils/svg'
@@ -40,8 +40,8 @@ function InitialState(props: Props) {
 	const end = toPosition(size - END, 0)
 
 	// Draw line from start of arrow to the end
-	const path = line(substract(position, begin), substract(position, end))
-	const edgePosition = round(substract(position, begin))
+	const path = line(subtract(position, begin), subtract(position, end))
+	const edgePosition = round(subtract(position, begin))
 	return (
 		<g id="initial">
 			<marker
