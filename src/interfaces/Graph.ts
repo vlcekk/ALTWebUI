@@ -1,5 +1,6 @@
 import uuid from 'uuid'
 
+import { getTextSize } from '../utils/textSize'
 import Data from './Data'
 import Map from './Map'
 import Position from './Position'
@@ -101,6 +102,27 @@ export const toGraph = <V extends Vertex, E extends Edge>(
 ) => (data: Data): Graph<V, E> => ({
 	vertices: Object.values(data.states).reduce(reduceStates(defaultV), {}),
 	edges: Object.values(data.transitions).map<E>(mapTransitions(defaultE))
+})
+
+export const toData = <V extends Vertex, E extends Edge>(
+	data: Data,
+	graph: Graph<V, E>
+): Data => ({
+	...data,
+	states: Object.values(graph.vertices).reduce<Map<State>>(
+		(acc, curr) =>
+			data.states[curr.id]
+				? {
+						...acc,
+						[curr.id]: {
+							...data.states[curr.id],
+							position: curr.position,
+							size: getTextSize(curr.name)
+						} as State
+				  }
+				: acc,
+		{} as Map<State>
+	)
 })
 
 export type EdgeReducer<T, E extends Edge> = (acc: T, curr: E) => T

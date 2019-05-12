@@ -16,7 +16,7 @@ function SetAlgorithmButton() {
 	)
 
 	const handleChooseAlg = React.useCallback(
-		(variant: 'force' | 'layer' | 'layer-old') => () => {
+		(variant: 'force' | 'layer') => () => {
 			setAlgorithm(variant)
 		},
 		[setAlgorithm]
@@ -35,14 +35,9 @@ function SetAlgorithmButton() {
 						onAction: handleChooseAlg('force')
 					},
 					{
-						label: 'Layered',
+						label: 'Hierarchical',
 						selected: algorithm === 'layer',
 						onAction: handleChooseAlg('layer')
-					},
-					{
-						label: 'Layered - old',
-						selected: algorithm === 'layer-old',
-						onAction: handleChooseAlg('layer-old')
 					}
 				]}
 			/>

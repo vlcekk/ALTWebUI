@@ -1,4 +1,3 @@
-import Data, { StateMap } from '../../interfaces/Data'
 import TGraph, {
 	Vertex as TVertex,
 	VertexMap as TVertexMap,
@@ -10,15 +9,14 @@ import TGraph, {
 	baseEdge,
 	updateElement,
 	toArray,
-	mapMap
+	mapMap,
+	toData
 } from '../../interfaces/Graph'
 import Position, * as PosOp from '../../interfaces/Position'
-import State from '../../interfaces/State'
 import { PositionFn } from '../../interfaces/Transformations'
-import { getTextSize } from '../textSize'
 
-const WIDTH = document.documentElement.clientWidth * 0.4
-const HEIGHT = document.documentElement.clientHeight * 0.4
+const WIDTH = (document.documentElement.clientWidth || 800) * 0.4
+const HEIGHT = (document.documentElement.clientHeight || 800) * 0.4
 const COOLING = 0.97
 const ITERATIONS = 200
 const INITIAL_TEMP = Math.min(WIDTH, HEIGHT) / 4
@@ -38,10 +36,12 @@ type VertexReducer<T> = TVertexReducer<T, Vertex>
 type EdgeReducer<T> = TEdgeReducer<T, Edge>
 
 const getArea = (): number => WIDTH * HEIGHT
-const fk = (area: number, verticeCount: number): number =>
+export const fk = (area: number, verticeCount: number): number =>
 	Math.sqrt(verticeCount === 0 ? 0 : area / verticeCount)
-const fr = (x: number, k: number): number => (x === 0 ? 0 : Math.pow(k, 2) / x)
-const fa = (x: number, k: number): number => (k === 0 ? 0 : Math.pow(x, 2) / k)
+export const fr = (x: number, k: number): number =>
+	x === 0 ? 0 : Math.pow(k, 2) / x
+export const fa = (x: number, k: number): number =>
+	k === 0 ? 0 : Math.pow(x, 2) / k
 
 const repulse = (diff: Position, dist: number, k: number): Position =>
 	PosOp.multiplyByX(PosOp.divideByX(diff, dist), fr(dist, k))
@@ -103,26 +103,13 @@ const calculateAttractingForces: AttractFn = k => (acc, curr) => {
 
 const limitDisplacement = (temperature: number) => (vertex: Vertex) =>
 	setPosition(
-		PosOp.add(vertex.position, displace(vertex.displacement, temperature))
-	)(vertex)
-
-function toData(data: Data, graph: Graph): Data {
-	return {
-		...data,
-		states: Object.values(graph.vertices).reduce<StateMap>(
-			(acc, curr) => ({
-				...acc,
-				[curr.id]: {
-					id: curr.id,
-					name: curr.name,
-					position: curr.position,
-					size: getTextSize(curr.name)
-				} as State
-			}),
-			{} as StateMap
+		PosOp.round(
+			PosOp.add(
+				vertex.position,
+				displace(vertex.displacement, temperature)
+			)
 		)
-	}
-}
+	)(vertex)
 
 const position: PositionFn = data => {
 	let graph = toGraph<Vertex, Edge>(DEFAULT_V, DEFAULT_E)(data)

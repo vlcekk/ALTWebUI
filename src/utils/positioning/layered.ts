@@ -1,6 +1,5 @@
 import uuid from 'uuid'
 
-import Data, { StateMap } from '../../interfaces/Data'
 import Map from '../../interfaces/Map'
 import TGraph, {
 	Edge as TEdge,
@@ -13,7 +12,8 @@ import TGraph, {
 	baseEdge,
 	createElement,
 	updateElement,
-	toMap
+	toMap,
+	toData
 } from '../../interfaces/Graph'
 import { PositionFn } from '../../interfaces/Transformations'
 import { getTextSize } from '../textSize'
@@ -40,7 +40,7 @@ type VertexReducer<T> = TVertexReducer<T, Vertex>
 type EdgeReducer<T> = TEdgeReducer<T, Edge>
 type MedianMap = Map<number>
 
-const MIDDLE = document.body.clientWidth / 2
+const MIDDLE = (document.body.clientWidth || 800) / 2
 const GAP_X = 20
 const GAP_Y = 60
 const DEFAULT_V: Vertex = {
@@ -107,7 +107,6 @@ function topologicalSort(graph: Graph): Graph {
 
 	while (initial.length > 0) {
 		for (const v of initial) {
-			if (graph.vertices[v] === undefined) continue
 			const layer = graph.layers[layerIndex] || []
 			graph.layers[layerIndex] = [...layer, v]
 			graph.vertices[v].layer = layerIndex
@@ -128,14 +127,6 @@ function removeSpanningEdges(graph: Graph): Graph {
 	graph.edges = graph.edges.reduce<Edge[]>((acc, curr) => {
 		const fromState = graph.vertices[curr.from]
 		const toState = graph.vertices[curr.to]
-
-		if (
-			!fromState ||
-			fromState.layer === undefined ||
-			!toState ||
-			toState.layer === undefined
-		)
-			return acc
 
 		const layerDiff = Math.abs(toState.layer - fromState.layer)
 		if (layerDiff > 1) {
@@ -372,9 +363,7 @@ const getFromVerticesXPositions = (
 		.map(v => v.position.x)
 }
 const getCenterOfPositions = (positions: number[]) =>
-	positions.length === 0
-		? MIDDLE
-		: positions.reduce((acc, curr) => acc + curr, 0) / positions.length
+	positions.reduce((acc, curr) => acc + curr, 0) / positions.length
 const getFirstPosition = (vertices: Vertex[], reverse: boolean = false) => {
 	const arr = reverse ? vertices.slice().reverse() : vertices
 
@@ -455,13 +444,18 @@ const assignVertexXPosition = (graph: Graph) => (
 	curr: Vertex[],
 	index: number
 ) => {
+	// console.log(index)
+	// acc.map(l => {
+	// 	console.log(l)
+	// })
 	if (index === 0) {
 		let cursor = 0
 		const layer = curr.map(v => {
 			v.position.x = cursor
-			cursor = v.size * 2 + GAP_X
+			cursor += v.size * 2 + GAP_X
 			return v
 		})
+
 		const offset = MIDDLE - (cursor - GAP_X) / 2
 		return [
 			layer.map(v =>
@@ -486,9 +480,9 @@ const assignVertexXPosition = (graph: Graph) => (
 	}
 }
 
-function assignPosition(graph: Graph, data: Data): Data {
+const assignPosition = (graph: Graph): Graph => {
 	let verticalPosition = 100
-	const layers = graph.layers
+	graph.vertices = graph.layers
 		.map(getLayerVertices(graph))
 		.map(assignVertexSize(graph))
 		.map(assignVertexPriority(graph))
@@ -497,7 +491,7 @@ function assignPosition(graph: Graph, data: Data): Data {
 			const newLayer = layer.map(vertex => {
 				return updateElement<Vertex>({
 					position: {
-						...vertex.position,
+						x: vertex.position.x,
 						y: verticalPosition
 					}
 				})(vertex)
@@ -509,26 +503,14 @@ function assignPosition(graph: Graph, data: Data): Data {
 			verticalPosition += 2 * maxSize + GAP_Y
 			return newLayer
 		})
-
-	return {
-		...data,
-		states: layers.reduce<StateMap>(
+		.reduce<VertexMap>(
 			(acc, curr) => ({
 				...acc,
-				...curr.reduce<StateMap>(
-					(acc, curr) =>
-						curr.isTemp
-							? acc
-							: {
-									...acc,
-									[curr.id]: curr
-							  },
-					{}
-				)
+				...curr.reduce<VertexMap>((a, c) => ({ ...a, [c.id]: c }), {})
 			}),
 			{}
 		)
-	}
+	return graph
 }
 
 const setInitialVertices = (initialIds: string[]) => (graph: Graph): Graph => ({
@@ -554,9 +536,9 @@ const position: PositionFn = data => {
 	graph = markCycles(graph)
 	graph = assignLayers(graph)
 	graph = orderVertices(graph)
-	const positionedData = assignPosition(graph, data)
+	graph = assignPosition(graph)
 
-	return positionedData
+	return toData(data, graph)
 }
 
 export default position

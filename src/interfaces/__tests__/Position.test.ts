@@ -1,10 +1,10 @@
+import { mockRandom } from 'jest-mock-random'
+
 import Position, * as Op from '../Position'
 
 // Mock random
 // https://stackoverflow.com/a/43532567/7152861
-const mockMath = Object.create(global.Math)
-mockMath.random = () => 0.5
-global.Math = mockMath
+mockRandom([0.5])
 
 const a = Op.toPosition(1, 2)
 const b = Op.toPosition(2, 3)
