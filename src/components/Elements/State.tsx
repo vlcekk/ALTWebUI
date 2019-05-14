@@ -9,18 +9,18 @@ import InitialState from './InitialState'
 import StateOverlay from './StateOverlay'
 
 interface Props {
-	// State element data
+	/** State element data */
 	data: IState
 	isInitial?: boolean
 	isFinal?: boolean
 	isSelected?: boolean
 	isGhost?: boolean
-	// Show tool overlay
+	/** Show tool overlay */
 	showOverlay?: boolean
 	hasError?: boolean
-	// Some transition from or to this state is selected
+	/** Some transition from or to this state is selected */
 	hasTransitionSelected?: boolean
-	// New transition from this state is being built
+	/** New transition from this state is being built */
 	buildTransition?: boolean
 	onClick?: (e: React.MouseEvent<SVGCircleElement, MouseEvent>) => void
 	onMouseUp?: (e: React.MouseEvent<SVGCircleElement, MouseEvent>) => void

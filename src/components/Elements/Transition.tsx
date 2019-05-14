@@ -9,19 +9,19 @@ import { getAngle } from '../../utils/positioning'
 import { line, curve, identityCurve } from '../../utils/svg'
 
 interface Props {
-	// Transition element data
+	/** Transition element data */
 	data: ITransition
-	// Offset from straight line between states
+	/** Offset from straight line between states */
 	offset: number
-	// Line start at
+	/** Line start at */
 	fromPoint: Position
-	// Line ends at
+	/** Line ends at */
 	toPoint: Position
 	isSelected?: boolean
 	isGhost?: boolean
-	// Begins and ends at same state
+	/** Begins and ends at same state */
 	isIdentity?: boolean
-	// There's transition coming from the to state to from state
+	/** There's transition coming from the to state to from state */
 	hasReverseTransition?: boolean
 	hasError?: boolean
 	onClick?: (e: React.MouseEvent<SVGGElement, MouseEvent>) => void

@@ -15,10 +15,6 @@ const useStyles = makeStyles({
 	}
 })
 
-interface Props {
-	text: string
-}
-
 /**
  * Shows info snackbar
  *

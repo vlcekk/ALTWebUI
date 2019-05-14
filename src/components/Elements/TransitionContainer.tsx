@@ -8,7 +8,7 @@ import { hasTransitionError } from '../../utils/errors'
 import Transition from './Transition'
 
 interface Props {
-	// Id of transition from data
+	/**Id of transition from data */
 	id: string
 }
 

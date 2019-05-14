@@ -13,13 +13,13 @@ const BEGIN = -50
 const END = -4
 
 interface Props {
-	// Parent state's id
+	/** Parent state's id */
 	id: string
-	// Show the element
+	/** Show the element */
 	show: boolean
-	// Position of base state
+	/** Position of base state */
 	position: Position
-	// Size of base state
+	/** Size of base state */
 	size: number
 }
 
