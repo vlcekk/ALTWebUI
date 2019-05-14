@@ -17,7 +17,6 @@ const text: string[][] = [
 	['Select mode', 'L'],
 	['Move mode', 'M'],
 	['Position machine', 'P'],
-	['Confirm action', 'Enter / Esc'],
 	['Horizontal positioning', 'Hold Shift'],
 	['Vertical positioning', 'Hold Alt'],
 	['Undo', 'Ctrl + Z'],
