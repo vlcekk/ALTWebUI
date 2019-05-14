@@ -5,12 +5,18 @@ import { ActionsUnion } from '../utils/redux'
 
 import canvasReducer, {
 	Actions as CanvasActions,
-	State as CanvasState
+	State as CanvasState,
+	initialState as initialCanvasState
 } from './canvas'
-import dataReducer, { Actions as DataActions, State as DataState } from './data'
+import dataReducer, {
+	Actions as DataActions,
+	State as DataState,
+	initialState as initialDataState
+} from './data'
 import toolbarReducer, {
 	Actions as ToolbarActions,
-	State as ToolbarState
+	State as ToolbarState,
+	initialState as initialToolabrState
 } from './toolbar'
 
 export const Actions = { ...CanvasActions, ...DataActions, ...ToolbarActions }
@@ -20,6 +26,20 @@ export interface State {
 	canvas: CanvasState
 	data: StateWithHistory<DataState>
 	toolbar: ToolbarState
+}
+
+export const initialState: State = {
+	canvas: initialCanvasState,
+	data: {
+		past: [],
+		present: initialDataState,
+		future: [],
+		_latestUnfiltered: initialDataState,
+		group: {},
+		index: 1,
+		limit: 10
+	},
+	toolbar: initialToolabrState
 }
 
 const reducer = combineReducers<State>({

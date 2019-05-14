@@ -69,21 +69,21 @@ const data: Data = {
 const output: Data = {
 	...data,
 	states: {
-		10: state(10, toPosition(-174, 296)),
-		20: state(20, toPosition(244, 196)),
-		30: state(30, toPosition(319, 196)),
-		40: state(40, toPosition(394, 196)),
-		50: state(50, toPosition(-232, 296)),
-		60: state(60, toPosition(-98.5, 296)),
-		70: state(70, toPosition(-21, 296)),
-		80: state(80, toPosition(-275, 396)),
-		90: state(90, toPosition(379.5, 396)),
-		100: state(100, toPosition(141.5, 496)),
-		101: state(101, toPosition(-67.5, 396)),
-		102: state(102, toPosition(-156, 396)),
-		103: state(103, toPosition(-333.5, 496)),
-		104: state(104, toPosition(379.5, 496)),
-		105: state(105, toPosition(439.5, 496))
+		10: state(10, toPosition(-180, 300)),
+		20: state(20, toPosition(240, 200)),
+		30: state(30, toPosition(315, 200)),
+		40: state(40, toPosition(390, 200)),
+		50: state(50, toPosition(-240, 300)),
+		60: state(60, toPosition(-102.5, 300)),
+		70: state(70, toPosition(-25, 300)),
+		80: state(80, toPosition(-280, 400)),
+		90: state(90, toPosition(377.5, 400)),
+		100: state(100, toPosition(138.5, 500)),
+		101: state(101, toPosition(-72.5, 400)),
+		102: state(102, toPosition(-160, 400)),
+		103: state(103, toPosition(-340, 500)),
+		104: state(104, toPosition(377.5, 500)),
+		105: state(105, toPosition(437.5, 500))
 	}
 }
 

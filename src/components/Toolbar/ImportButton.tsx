@@ -44,11 +44,11 @@ function ImportButton() {
 					let chosenPosition = positionLayer
 					if (algorithm === 'force') chosenPosition = positionForce
 
-					if (result.data) {
+					if (result.errors) {
+						actions.setErrors(result.errors)
+					} else if (result.data) {
 						actions.set(chosenPosition(result.data))
 						actions.setConfirmText('Automata imported')
-					} else if (result.errors) {
-						actions.setErrors(result.errors)
 					}
 				})
 				reader.readAsText(file, 'utf-8')

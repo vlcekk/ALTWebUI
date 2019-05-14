@@ -12,10 +12,10 @@ import validateJSONXSTATE from '../validation/json-xstate'
 import validateTXT from '../validation/txt'
 import validateTXTFIT from '../validation/txt-fit'
 
-type VariantData = { variant?: FileVariant; errors: string[] }
+type VariantData = { variant: FileVariant; errors: string[] }
 
 const getVariant = (data: string, filetype: string): VariantData => {
-	let variant: FileVariant
+	let variant: FileVariant = 'json'
 	let errors: string[] = []
 
 	if (filetype === 'json') {
@@ -40,9 +40,7 @@ const getVariant = (data: string, filetype: string): VariantData => {
 			errors = [...errors, ...validateTXT(arr)]
 		}
 	} else {
-		return {
-			errors: ['Imported file has wrong extension']
-		}
+		errors = [...errors, 'Imported file has wrong extension']
 	}
 
 	return {
@@ -51,10 +49,15 @@ const getVariant = (data: string, filetype: string): VariantData => {
 	}
 }
 
+const ImportTypeMap: { [key in FileVariant]: ImportFn } = {
+	json: JSONBASIC,
+	'json-xstate': JSONXSTATE,
+	txt: TXT,
+	'txt-fit': TXTFIT
+}
+
 type ReturnType = { data?: Data; errors?: string[] }
 export function loadData(data: string, filetype: string): ReturnType {
-	let importType: ImportFn
-
 	let variantData: VariantData
 	try {
 		variantData = getVariant(data, filetype)
@@ -68,28 +71,10 @@ export function loadData(data: string, filetype: string): ReturnType {
 		return { errors: variantData.errors }
 	}
 
-	switch (variantData.variant) {
-		case 'json':
-			importType = JSONBASIC
-			break
-		case 'json-xstate':
-			importType = JSONXSTATE
-			break
-		case 'txt':
-			importType = TXT
-			break
-		case 'txt-fit':
-			importType = TXTFIT
-			break
-		default:
-			importType = () => ({} as Data)
-			break
-	}
-
+	const importType = ImportTypeMap[variantData.variant]
 	const importedData = importType(data)
 
 	const errors = [...variantData.errors, ...validateData(importedData)]
-	if (errors.length > 0) return { errors }
 
-	return { data: importedData }
+	return { data: importedData, errors }
 }

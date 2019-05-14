@@ -36,12 +36,10 @@ const importData: ImportFn = (dataString: string) => {
 		transitions: {}
 	}
 
-	if (importData.initial) {
-		const state = Object.values(data.states).find(
-			s => s.name === importData.initial
-		)
-		data.initialStates = state ? [state.id] : []
-	}
+	const state = Object.values(data.states).find(
+		s => s.name === importData.initial
+	)
+	data.initialStates = state ? [state.id] : []
 
 	data.transitions = Object.keys(importData.states).reduce(
 		(acc, curr) => ({

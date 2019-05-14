@@ -29,15 +29,13 @@ const importData: ImportFn = (dataString: string) => {
 		let initial: boolean = false
 		let final: boolean = false
 
-		if (name.length > 0) {
-			if (name[0] === '>') {
-				initial = true
-				name = name.slice(1)
-			}
-			if (name.length > 0 && name[0] === '<') {
-				final = true
-				name = name.slice(1)
-			}
+		if (name.length > 0 && name[0] === '>') {
+			initial = true
+			name = name.slice(1)
+		}
+		if (name.length > 0 && name[0] === '<') {
+			final = true
+			name = name.slice(1)
 		}
 
 		const transitions = s
