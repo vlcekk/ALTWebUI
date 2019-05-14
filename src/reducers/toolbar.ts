@@ -5,39 +5,66 @@ type Algorithm = 'force' | 'layer'
 type MouseMode = 'vertical' | 'horizontal' | 'default'
 
 export const Actions = {
+	/** Sets input to text */
 	setInput: (text: string) => createAction('setInput', text),
+	/** Sets positioning alg type */
 	setAlgorithm: (value: Algorithm) => createAction('setAlgorithm', value),
+	/** Sets input to '' */
 	resetInput: () => createAction('resetInput'),
+	/** Add error to errors */
 	addError: (error: string) => createAction('addError', error),
+	/** Assign error array */
 	setErrors: (errors: string[]) => createAction('setErrors', errors),
+	/** Deletes errors to empty arr */
 	resetErrors: () => createAction('resetErrors'),
+	/** Toggle build state mode */
 	toggleBuildState: (stateType?: StateType) =>
 		createAction('toggleBuildState', stateType),
+	/** Toggle build transition mode */
 	toggleBuildTransition: () => createAction('toggleBuildTransition'),
+	/** Sets build state mode to value */
 	setBuildState: (value: boolean) => createAction('setBuildState', value),
+	/** Sets build transition mode to value */
 	setBuildTransition: (value: boolean) =>
 		createAction('setBuildTransition', value),
+	/** Toggle hint to show */
 	toggleShowHint: () => createAction('toggleShowHint'),
+	/** Toggle explore to show */
 	setShowExplore: (value: boolean) => createAction('setShowExplore', value),
+	/** Resets input and build modes */
 	reset: () => createAction('reset'),
+	/** Set info snackbar text */
 	setConfirmText: (value: string) => createAction('setConfirmText', value),
+	/** Show/hide grid */
 	toggleGrid: () => createAction('toggleGrid'),
+	/** Sets vertical or horizontal only mouse move mode */
 	setMouseMode: (value: MouseMode) => createAction('setMouseMode', value)
 }
 
 export type Actions = ActionsUnion<typeof Actions>
 
 export interface State {
+	/** Text input value */
 	input: string
+	/** Displayed errors */
 	errors: string[]
+	/** Build state mode toggle */
 	buildState: boolean
+	/** Build state mode state type */
 	buildStateType?: StateType
+	/** Build transition mode toggle */
 	buildTransition: boolean
+	/** Show/hide hint */
 	showHint: boolean
+	/** Show/hide explore */
 	showExplore: boolean
+	/** Chosen positioning alg */
 	algorithm: Algorithm
+	/** Info snackbar text */
 	confirmText: string
+	/** Show/hide grid */
 	grid: boolean
+	/** Default/horizontal.vertical mouse mode */
 	mouseMode: MouseMode
 }
 

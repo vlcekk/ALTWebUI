@@ -11,25 +11,36 @@ import positionLayer from '../utils/positioning/layered'
 type PositionAlg = 'force' | 'layer'
 
 export const Actions = {
+	/** Creates new state of data of type */
 	addState: (
 		data: { name: string; position: Position; size: number },
 		type?: StateType
 	) => createAction('addState', { data, type }),
+	/** Creates new transition of data */
 	addTransition: (data: {
 		name: string
 		startState: string
 		endState: string
 	}) => createAction('addTransition', data),
+	/** Updates state by id */
 	updateState: (id: string, state: Partial<IState>) =>
 		createAction('updateState', { id, state }),
+	/** Updates transition by id */
 	updateTransition: (id: string, transition: Partial<ITransition>) =>
 		createAction('updateTransition', { id, transition }),
+	/** Removes state by id */
 	removeState: (id: string) => createAction('removeState', id),
+	/** Removes transition by id */
 	removeTransition: (id: string) => createAction('removeTransition', id),
+	/** Adds or removes state from initial state array */
 	toggleInitialState: (id: string) => createAction('toggleInitialState', id),
+	/** Adds or removes state from final state array */
 	toggleFinalState: (id: string) => createAction('toggleFinalState', id),
+	/** Sets state to data */
 	set: (data: Data) => createAction('set', data),
+	/** Sets positions of all states */
 	position: (type: PositionAlg) => createAction('position', type),
+	/** Resets state to initial */
 	delete: () => createAction('delete')
 }
 

@@ -7,6 +7,7 @@ import * as serviceWorker from './serviceWorker'
 import store from './store'
 import globalCursor from './utils/globalCursor'
 
+/** Mount point */
 ReactDOM.render(
 	<Provider store={store}>
 		<App />

@@ -42,6 +42,7 @@ export const initialState: State = {
 	toolbar: initialToolabrState
 }
 
+/** Main app reducer */
 const reducer = combineReducers<State>({
 	canvas: canvasReducer,
 	data: undoable(dataReducer),

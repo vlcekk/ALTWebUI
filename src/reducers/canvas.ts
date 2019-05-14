@@ -8,38 +8,61 @@ const WIDTH = document.documentElement.clientWidth
 const HEIGHT = document.documentElement.clientHeight
 
 export const Actions = {
+	/** Sets cursor to position */
 	setCursor: (value: Position) => createAction('setCursor', value),
+	/** Sets offset to position */
 	setOffset: (value: Position) => createAction('setOffset', value),
+	/** Sets cursor mode to select or move */
 	setCursorMode: (value: 'select' | 'move') =>
 		createAction('setCursorMode', value),
+	/** Sets id of state being positioned */
 	setPositioningState: (id: string) =>
 		createAction('setPositioningState', id),
+	/** Sets scale and offset of new zoom factor */
 	zoom: (factor: number, to?: Position) =>
 		createAction('zoom', { factor, to }),
+	/** Deselects canvas elements */
 	deselect: () => createAction('deselect'),
+	/** Updates values of ghost state */
 	updateGhostState: (state: Partial<IState>) =>
 		createAction('updateGhostState', state),
+	/** Updates values of ghost transition */
 	updateGhostTransition: (transition: Partial<ITransition>) =>
 		createAction('updateGhostTransition', transition),
+	/** Selects state by its id */
 	selectState: (id: string) => createAction('selectState', id),
+	/** Selects transition by its id */
 	selectTransition: (id: string) => createAction('selectTransition', id),
+	/** Increases state name id by 1 */
 	useStateNameId: () => createAction('useStateNameId'),
+	/** Increases transition name id by 1 */
 	useTransitionNameId: () => createAction('useTransitionNameId')
 }
 
 export type Actions = ActionsUnion<typeof Actions>
 
 export interface State {
+	/** Canvas modes of mouse interaction */
 	cursorMode: 'select' | 'move'
+	/** Cursor position */
 	cursor: Position
+	/** Canvas offset position */
 	offset: Position
+	/** Canvas scale */
 	scale: number
+	/** Ghost state used when building state */
 	ghostState: IState
+	/** Ghost transition used when building transition */
 	ghostTransition: ITransition
+	/** Id of selected state */
 	selectedState: string
+	/** Id of selected transition */
 	selectedTransition: string
+	/** Id of positioning state */
 	positioningState: string
+	/** Number of next auto state name number */
 	stateNameId: number
+	/** Number of next auto transition name number */
 	transitionNameId: number
 }
 
