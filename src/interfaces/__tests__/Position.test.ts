@@ -22,6 +22,9 @@ test('(1, 2) + 3 equals (4, 5)', () => {
 test('(1, 2) - (2, 3) equals (-1, -1)', () => {
 	expect(Op.subtract(a, b)).toEqual(Op.toPosition(-1, -1))
 })
+test('(1, 2) - 1 equals (0, 1)', () => {
+	expect(Op.subtractX(a, 1)).toEqual(Op.toPosition(0, 1))
+})
 test('(1, 2) * (2, 3) equals (2, 6)', () => {
 	expect(Op.multiply(a, b)).toEqual(Op.toPosition(2, 6))
 })
@@ -39,6 +42,9 @@ test('(1, 2) / (0, 0) equals (0,0)', () => {
 })
 test('(1, 2) / 0 equals (0, 0)', () => {
 	expect(Op.divideByX(a, 0)).toEqual(Op.toPosition(0, 0))
+})
+test('(1, 2) % 2 equals (1, 0)', () => {
+	expect(Op.modX(a, 2)).toEqual(Op.toPosition(1, 0))
 })
 test('(1, 2)^2 equals (1, 4)', () => {
 	expect(Op.toPower(a, 2)).toEqual(Op.toPosition(1, 4))
