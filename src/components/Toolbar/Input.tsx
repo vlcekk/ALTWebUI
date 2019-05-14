@@ -158,8 +158,14 @@ function TextInput() {
 	// Handle keyboard events when focused on text input
 	const handleKey = React.useCallback(
 		(event: React.KeyboardEvent<HTMLInputElement>) => {
-			// Catch ctrl key events
-			if (!event.ctrlKey) {
+			// Used for deselect
+			if (
+				(event.key === 'Enter' && !event.shiftKey) ||
+				event.key === 'Escape'
+			) {
+				event.preventDefault()
+			} else if (!event.ctrlKey) {
+				// Catch ctrl key events
 				event.stopPropagation()
 				event.nativeEvent.stopImmediatePropagation()
 			}
