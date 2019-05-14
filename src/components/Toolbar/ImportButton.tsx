@@ -51,12 +51,11 @@ function ImportButton() {
 					dataString,
 					filename[filename.length - 1]
 				)
-
 				let chosenPosition = positionLayer
 				if (algorithm === 'force') chosenPosition = positionForce
 
 				// If there was error during load, notify user
-				if (result.errors) {
+				if (result.errors && result.errors.length > 0) {
 					actions.setErrors(result.errors)
 				} else if (result.data) {
 					// Otherwise position data and show them
