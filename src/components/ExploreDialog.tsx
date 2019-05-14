@@ -63,8 +63,15 @@ const FinalState = () => (
 	</SvgIcon>
 )
 
+/**
+ * Shows explore screen with onfo on app startup
+ *
+ * @returns
+ */
 function ExploreDialog() {
+	// Check if user previosly chose to hide explore
 	const showStorage = React.useMemo(() => getExploreValue(), [])
+	// Handles opening explore
 	const [toggle, setToggle] = React.useState(showStorage)
 	const actions = useActions(Actions, [])
 	const { show } = useSelector(
@@ -76,14 +83,17 @@ function ExploreDialog() {
 	)
 	const classes = useStyles()
 
+	// Auto opens explore
 	React.useEffect(() => {
 		actions.setShowExplore(showStorage)
 	}, [actions, showStorage])
 
+	// Hide explore
 	const handleClose = React.useCallback(() => {
 		actions.setShowExplore(false)
 	}, [actions])
 
+	// Disable explore on startup
 	const handleDisable = React.useCallback(() => {
 		setToggle(toggleExplore())
 	}, [])

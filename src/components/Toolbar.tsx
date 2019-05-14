@@ -21,6 +21,11 @@ const useStyles = makeStyles({
 	}
 })
 
+/**
+ * All toolbar elements
+ *
+ * @returns
+ */
 function Toolbar() {
 	const classes = useStyles()
 

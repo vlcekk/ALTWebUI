@@ -1,5 +1,12 @@
 import { getSizeFromRef } from './size'
 
+/**
+ * Creates temp element with text and gets its size
+ *
+ * @export
+ * @param {string} text
+ * @returns {number}
+ */
 export function getTextSize(text: string): number {
 	const root = document.getElementById('canvas')
 	if (!root) return 0

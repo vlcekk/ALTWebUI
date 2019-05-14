@@ -11,55 +11,64 @@ import { Actions, State as ReduxState } from '../../reducers'
 import State from './State'
 
 interface Props {
+	/** State id used to get state data */
 	id: string
 }
 
+/**
+ * Selects attributes from state
+ *
+ * @param {string} id Selected state's id
+ */
+const stateSelector = (id: string) => (state: ReduxState) => {
+	let hasTransitionSelected = false
+
+	// If there's selected transition
+	if (!!state.canvas.selectedTransition) {
+		const t =
+			state.data.present.transitions[state.canvas.selectedTransition]
+		// Mark if selected tansition leads from or to this state
+		if (t) {
+			hasTransitionSelected = t.startState === id || t.endState === id
+		}
+	}
+
+	return {
+		data: state.data.present.states[id],
+		isSelected: id === state.canvas.selectedState,
+		isInitial: state.data.present.initialStates.includes(id),
+		isFinal: state.data.present.finalStates.includes(id),
+		hasTransitionSelected,
+		hasError: hasStateError(
+			state.data.present.states,
+			state.data.present.states[id]
+		),
+		buildTransition: state.toolbar.buildTransition,
+		selectedTransition: state.canvas.selectedTransition,
+		ghostTransition: state.canvas.ghostTransition,
+		transitionNameId: state.canvas.transitionNameId,
+		cursorMode: state.canvas.cursorMode
+	}
+}
+
+/**
+ * Represents state machine's individual state
+ * It can be dragged around and be selected
+ *
+ * @param {Props} props
+ * @returns
+ */
 function StateContainer(props: Props) {
 	const { id } = props
 	const [isDragging, setDragging] = useDrag()
+	// Indicates mouse moving in drag mode
 	const [isMoving, setMoving] = React.useState(false)
 	const actions = useActions(Actions, [])
+	// Binds thi state to update action
 	const handleUpdate = React.useCallback(
 		(state: Partial<IState>) => actions.updateState(id, state),
 		[actions, id]
 	)
-
-	const state = useSelector(
-		(state: ReduxState) => {
-			const id = props.id
-			let hasTransitionSelected = false
-
-			if (!!state.canvas.selectedTransition) {
-				const t =
-					state.data.present.transitions[
-						state.canvas.selectedTransition
-					]
-				if (t) {
-					hasTransitionSelected =
-						t.startState === id || t.endState === id
-				}
-			}
-
-			return {
-				data: state.data.present.states[id],
-				isSelected: id === state.canvas.selectedState,
-				isInitial: state.data.present.initialStates.includes(id),
-				isFinal: state.data.present.finalStates.includes(id),
-				hasTransitionSelected,
-				hasError: hasStateError(
-					state.data.present.states,
-					state.data.present.states[id]
-				),
-				buildTransition: state.toolbar.buildTransition,
-				selectedTransition: state.canvas.selectedTransition,
-				ghostTransition: state.canvas.ghostTransition,
-				transitionNameId: state.canvas.transitionNameId,
-				cursorMode: state.canvas.cursorMode
-			}
-		},
-		[props.id]
-	)
-
 	const {
 		data,
 		isSelected,
@@ -72,12 +81,15 @@ function StateContainer(props: Props) {
 		ghostTransition,
 		transitionNameId,
 		cursorMode
-	} = state
+	} = useSelector(stateSelector(props.id), [props.id])
 
+	// When moving around in drag mode, use local position
 	const useLocalMove = isDragging && isMoving
 	const position = usePosition(useLocalMove)
+	// Ref to state name
 	const textRef = useTextSize(data.name, handleUpdate, false)
 
+	// Disallow click on elements behind
 	const handleClick = React.useCallback(
 		(e: React.MouseEvent<SVGCircleElement>) => {
 			e.nativeEvent.stopImmediatePropagation()
@@ -85,11 +97,14 @@ function StateContainer(props: Props) {
 		[]
 	)
 
+	// Dragging state
 	const handleMouseMove = React.useCallback(
 		(e: React.MouseEvent<SVGCircleElement>) => {
 			e.preventDefault()
+			// Allow only in select mode
 			if (cursorMode !== 'select') return
 			if (isDragging) {
+				// Signal state is moving
 				setMoving(true)
 				actions.setPositioningState(id)
 			}
@@ -97,22 +112,30 @@ function StateContainer(props: Props) {
 		[actions, id, cursorMode, isDragging]
 	)
 
+	// Drag on hold
 	const handleMouseDown = React.useCallback(
 		(e: React.MouseEvent<SVGCircleElement>) => {
 			e.preventDefault()
-			e.nativeEvent.stopImmediatePropagation()
+			// Allow only in select mode
 			if (cursorMode !== 'select') return
+			e.nativeEvent.stopImmediatePropagation()
+			// Signal drag if transition isn't being manipulated
 			if (selectedTransition || buildTransition) return
 			setDragging(true)
 		},
 		[setDragging, cursorMode, selectedTransition, buildTransition]
 	)
 
+	// Handle mouse release on state
 	const handleMouseUp = React.useCallback(
 		(e: React.MouseEvent<SVGCircleElement>) => {
+			// Do nothing if not in select mode
 			if (cursorMode !== 'select') return
+			// If transition is being built
 			if (buildTransition) {
+				// There's alrady start state
 				if (ghostTransition.startState) {
+					// Creaate transition
 					batch(() => {
 						actions.addTransition({
 							...ghostTransition,
@@ -126,9 +149,12 @@ function StateContainer(props: Props) {
 						actions.setBuildTransition(false)
 					})
 				} else {
+					// No start stat ein ghost transition
 					actions.updateGhostTransition({ startState: id })
 				}
 			} else if (isMoving) {
+				// State is in drag mode
+				// Stop dragging and set position
 				setDragging(false)
 				setMoving(false)
 				batch(() => {
@@ -136,6 +162,7 @@ function StateContainer(props: Props) {
 					actions.updateState(id, { position })
 				})
 			} else {
+				// Select state
 				batch(() => {
 					actions.selectState(id)
 					actions.setInput(data.name)
@@ -168,7 +195,8 @@ function StateContainer(props: Props) {
 			buildTransition={buildTransition}
 			showOverlay={
 				cursorMode === 'select' &&
-				(!buildTransition || ghostTransition.startState === id)
+				(!buildTransition || ghostTransition.startState === id) &&
+				!isMoving
 			}
 			onMouseDown={handleMouseDown}
 			onMouseUp={handleMouseUp}

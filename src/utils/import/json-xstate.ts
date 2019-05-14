@@ -13,11 +13,18 @@ interface ExportData {
 	}
 }
 
-const importData: ImportFn = (dataString: string) => {
+/**
+ * Convert json-xstate data string to data object
+ *
+ * @param {string} dataString
+ * @returns
+ */
+const importData: ImportFn = dataString => {
 	const importData = JSON.parse(dataString) as ExportData
 	const data: Data = {
 		initialStates: [],
 		finalStates: [],
+		// Create states with default params
 		states: Object.keys(importData.states).reduce(
 			(acc, curr) => {
 				const id = uuid.v4()
@@ -36,11 +43,13 @@ const importData: ImportFn = (dataString: string) => {
 		transitions: {}
 	}
 
+	// Find initial state
 	const state = Object.values(data.states).find(
 		s => s.name === importData.initial
 	)
 	data.initialStates = state ? [state.id] : []
 
+	// Creates transitions
 	data.transitions = Object.keys(importData.states).reduce(
 		(acc, curr) => ({
 			...acc,

@@ -6,6 +6,11 @@ import PositionIcon from '@material-ui/icons/GpsFixed'
 import { Actions, State as ReduxState } from '../../reducers'
 import ElementButton from './ElementButton'
 
+/**
+ * Automatically positions state machine
+ *
+ * @returns
+ */
 function PositionButton() {
 	const [autoPosition] = useActions([Actions.position], [])
 	const { algorithm } = useSelector(

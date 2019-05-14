@@ -2,28 +2,72 @@ import * as React from 'react'
 import { batch, useActions, useSelector } from 'react-redux'
 
 import usePosition from '../../hooks/usePosition'
-import IState from '../../interfaces/State'
-import ITransition from '../../interfaces/Transition'
 import { Actions, State as ReduxState } from '../../reducers'
 import { getEdgePoints } from '../../utils/positioning'
 import { hasTransitionError } from '../../utils/errors'
 import Transition from './Transition'
 
 interface Props {
+	// Id of transition from data
 	id: string
 }
 
-interface State {
-	data: ITransition
-	isSelected: boolean
-	startState: IState | undefined
-	endState: IState | undefined
-	hasError: boolean
-	hasReverseTransition: boolean
-	cursorMode: 'select' | 'move'
-	positioningState: string
-	useLocalMove: boolean
-	offset: number
+/**
+ * Selects attributes from state
+ *
+ * @param {string} id Id of the transition
+ */
+const transitionSelector = (id: string) => (state: ReduxState) => {
+	const states = state.data.present.states
+	const transitions = Object.values(state.data.present.transitions)
+	const transition = state.data.present.transitions[id]
+	if (!transition) return null // Transition with id not found
+	const { startState, endState } = transition
+
+	// Find if there are transitions with same start and end states (or flipped ones)
+	const hasReverseTransition = transition
+		? transitions.some(
+				t => t.startState === endState && t.endState === startState
+		  )
+		: false
+
+	// State is being positioned
+	const positioningState = state.canvas.positioningState
+	const useLocalMove = [startState, endState].includes(positioningState)
+
+	// Array of transitions going between the same states as this transitions
+	// [...from -> to, ...to -> from]
+	const sameTransitions = [
+		...transitions.filter(
+			t => t.startState === startState && t.endState === endState
+		),
+		...transitions.filter(
+			t => t.startState === endState && t.endState === startState
+		)
+	]
+
+	// Index of current transition on the array
+	const offset =
+		sameTransitions.length === 0
+			? 0
+			: sameTransitions.map(t => t.id).indexOf(id) -
+			  Math.floor(sameTransitions.length / 2)
+
+	return {
+		data: transition,
+		isSelected: state.canvas.selectedTransition === id,
+		startState: transition ? states[transition.startState] : undefined,
+		endState: transition ? states[transition.endState] : undefined,
+		hasError: hasTransitionError(
+			state.data.present.transitions,
+			transition
+		),
+		hasReverseTransition,
+		cursorMode: state.canvas.cursorMode,
+		positioningState: state.canvas.positioningState,
+		useLocalMove,
+		offset
+	}
 }
 
 function TransitionContainer(props: Props) {
@@ -35,83 +79,29 @@ function TransitionContainer(props: Props) {
 		},
 		[]
 	)
-	const state = useSelector(
-		(state: ReduxState) => {
-			const states = state.data.present.states
-			const transitions = Object.values(state.data.present.transitions)
-			const transition = state.data.present.transitions[id]
-			if (!transition) return null
-			const { startState, endState } = transition
-
-			const hasReverseTransition = transition
-				? transitions.some(
-						t =>
-							t.startState === endState &&
-							t.endState === startState
-				  )
-				: false
-
-			const positioningState = state.canvas.positioningState
-			const useLocalMove = [startState, endState].includes(
-				positioningState
-			)
-
-			// Array of transitions going between the same states as this transitions
-			// [...from -> to, ...to -> from]
-			const sameTransitions = [
-				...transitions.filter(
-					t => t.startState === startState && t.endState === endState
-				),
-				...transitions.filter(
-					t => t.startState === endState && t.endState === startState
-				)
-			]
-
-			// Index of current transition on the array
-			const offset =
-				sameTransitions.length === 0
-					? 0
-					: sameTransitions.map(t => t.id).indexOf(id) -
-					  Math.floor(sameTransitions.length / 2)
-
-			return {
-				data: transition,
-				isSelected: state.canvas.selectedTransition === id,
-				startState: transition
-					? states[transition.startState]
-					: undefined,
-				endState: transition ? states[transition.endState] : undefined,
-				hasError: hasTransitionError(
-					state.data.present.transitions,
-					transition
-				),
-				hasReverseTransition,
-				cursorMode: state.canvas.cursorMode,
-				positioningState: state.canvas.positioningState,
-				useLocalMove,
-				offset
-			}
-		},
-		[props.id]
-	)
+	const state = useSelector(transitionSelector(id), [id])
 
 	const position = usePosition(state ? state.useLocalMove : true)
-	// FIXME: fix
-	const idTmp = state ? state.data.id : ''
-	const name = state ? state.data.name : ''
-	const cursorModeTmp = state ? state.cursorMode : 'select'
+
+	const tId = state ? state.data.id : ''
+	const tName = state ? state.data.name : ''
+	const cursorMode = state ? state.cursorMode : 'select'
 	const handleClick = React.useCallback(
 		(e: React.MouseEvent<SVGGElement>) => {
 			e.nativeEvent.stopImmediatePropagation()
-			if (cursorModeTmp !== 'select') return
+			// Disallow if mode not select
+			if (cursorMode !== 'select') return
+			// Select transition
 			batch(() => {
-				actions.selectTransition(idTmp)
-				actions.setInput(name)
+				actions.selectTransition(tId)
+				actions.setInput(tName)
 			})
 		},
-		[actions, idTmp, name, cursorModeTmp]
+		[actions, tId, tName, cursorMode]
 	)
+
 	if (!state) return null
+
 	const {
 		data,
 		startState,
@@ -124,8 +114,10 @@ function TransitionContainer(props: Props) {
 		offset
 	} = state
 
+	// Return if start or end states are missing
 	if (!startState || !endState) return null
 
+	// Use local position if start or end states are being positioned
 	if (useLocalMove) {
 		if (startState.id === positioningState) {
 			startState.position = position
@@ -133,6 +125,7 @@ function TransitionContainer(props: Props) {
 			endState.position = position
 		}
 	}
+	// Find points on the edge of states
 	const points = getEdgePoints(startState, endState)
 
 	return (

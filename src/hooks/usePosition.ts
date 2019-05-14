@@ -5,7 +5,12 @@ import useCursor from '../hooks/useCursor'
 import Position, { round, normalize } from '../interfaces/Position'
 import { State as ReduxState } from '../reducers'
 
-// Returns cursor position relative to application scale and offset
+/**
+ * Cursor position relative to application scale and offset
+ *
+ * @param {boolean} allowChange
+ * @returns {Position}
+ */
 const usePosition = (allowChange: boolean): Position => {
 	const { offset, scale } = useSelector(
 		(state: ReduxState) => ({

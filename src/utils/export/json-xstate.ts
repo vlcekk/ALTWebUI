@@ -10,7 +10,15 @@ interface ExportData {
 	}
 }
 
+/**
+ * Exports data in json-xtstate format
+ * Allows only one initial state and no final ones
+ *
+ * @param {*} data
+ * @returns
+ */
 const exportData: ExportFn = data => {
+	// Set initial state if there is some
 	let output: ExportData = {
 		id: 'statemaker',
 		initial:
@@ -19,6 +27,7 @@ const exportData: ExportFn = data => {
 				: '',
 		states: {}
 	}
+	// Create states
 	output = Object.values(data.states).reduce(
 		(o, s) => ({
 			...o,
@@ -29,6 +38,7 @@ const exportData: ExportFn = data => {
 		}),
 		output
 	)
+	// Crate transitions
 	output = Object.values(data.transitions).reduce((o, t) => {
 		const startState = data.states[t.startState]
 		const endState = data.states[t.endState]

@@ -7,6 +7,11 @@ import { Actions, State as ReduxState } from '../../reducers'
 import { downloadData, Variant as ExportVariant } from '../../utils/export'
 import MenuButton from './MenuButton'
 
+/**
+ * Manages exporting of current state machine
+ *
+ * @returns
+ */
 function ExportButton() {
 	const actions = useActions(Actions, [])
 	const { data } = useSelector(
@@ -18,6 +23,7 @@ function ExportButton() {
 
 	const handleExport = React.useCallback(
 		(variant: ExportVariant) => () => {
+			// Text files can't have line breaks in element names
 			if (
 				(variant === 'txt' || variant === 'txt-fit') &&
 				[

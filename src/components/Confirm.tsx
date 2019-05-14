@@ -5,21 +5,25 @@ import { makeStyles } from '@material-ui/styles'
 import Snackbar from '@material-ui/core/Snackbar'
 import SnackbarContent from '@material-ui/core/SnackbarContent'
 import IconButton from '@material-ui/core/IconButton'
-import { Theme } from '@material-ui/core/styles'
 import CloseIcon from '@material-ui/icons/Close'
 
 import { State as ReduxState, Actions } from '../reducers'
 
-const useStyles = makeStyles((theme: Theme) => ({
+const useStyles = makeStyles({
 	close: {
 		padding: 4
 	}
-}))
+})
 
 interface Props {
 	text: string
 }
 
+/**
+ * Shows info snackbar
+ *
+ * @returns
+ */
 function Confirm() {
 	const [open, setOpen] = React.useState(false)
 	const classes = useStyles()
@@ -31,6 +35,7 @@ function Confirm() {
 		[]
 	)
 
+	// Close on close button click or when timeout
 	const handleClose = React.useCallback(
 		(_: React.MouseEvent<HTMLElement>, reason?: string) => {
 			if (reason === 'clickaway') return

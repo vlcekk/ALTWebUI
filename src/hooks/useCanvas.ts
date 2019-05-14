@@ -4,7 +4,11 @@ import { useActions, useSelector } from 'react-redux'
 import { toPosition, add } from '../interfaces/Position'
 import { Actions, State } from '../reducers'
 
-export default function useCanvas(): void {
+/**
+ * Handles SVG canvas zoom, move and cursor modes
+ *
+ */
+const useCanvas = () => {
 	const [isMoving, setMoving] = React.useState(false)
 	const actions = useActions(Actions, [])
 
@@ -16,6 +20,7 @@ export default function useCanvas(): void {
 		[]
 	)
 
+	// Handles moving offset
 	const handleSetPosition = React.useCallback(
 		(e: MouseEvent) => {
 			if (isMoving) {
@@ -26,8 +31,10 @@ export default function useCanvas(): void {
 		[actions, isMoving, offset]
 	)
 
+	// Decides when moving is allowed
 	const handleSetMoving = React.useCallback(
 		(e: MouseEvent) => {
+			// Move on middle mouse or left mouse when in move mode
 			if (e.which === 2 || (cursorMode === 'move' && e.which === 1)) {
 				setMoving(true)
 			}
@@ -39,6 +46,7 @@ export default function useCanvas(): void {
 		setMoving(false)
 	}, [])
 
+	// Zoom on mouse position
 	const handleWheel = React.useCallback(
 		(e: WheelEvent) => {
 			const mouse = toPosition(e.clientX, e.clientY)
@@ -62,3 +70,5 @@ export default function useCanvas(): void {
 		}
 	}, [handleSetPosition, handleSetMoving, handleUnsetMoving, handleWheel])
 }
+
+export default useCanvas

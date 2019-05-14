@@ -7,6 +7,12 @@ import {
 } from '../validation'
 import { ValidateFn } from '../../interfaces/Transformations'
 
+/**
+ * Validate json file
+ *
+ * @param {*} data
+ * @returns
+ */
 const validate: ValidateFn<any> = data => {
 	const keys = ['initial', 'final', 'states']
 	let errors = [...hasProperties(keys)(data)]

@@ -12,13 +12,21 @@ const useStyles = makeStyles({
 	}
 })
 
+/**
+ * Clickable menu item
+ *
+ * @interface IMenuItem
+ */
 interface IMenuItem {
+	/** Label text */
 	label: string
 	selected?: boolean
+	/** Triggered on mouse event */
 	onAction: () => void
 }
 
 interface Props extends ElementButtonProps {
+	/** What menu items to show */
 	menuItems: IMenuItem[]
 }
 
@@ -27,6 +35,7 @@ function MenuButton(props: Props) {
 	const classes = useStyles()
 	const { menuItems } = props
 
+	// Open menu
 	const handleOpen = React.useCallback(
 		(event: React.MouseEvent<HTMLButtonElement>) => {
 			setAnchorEl(event.currentTarget)
@@ -34,10 +43,12 @@ function MenuButton(props: Props) {
 		[]
 	)
 
+	// Close menu
 	const handleClose = React.useCallback(() => {
 		setAnchorEl(null)
 	}, [])
 
+	// Dispatch menu item action
 	const handleAction = React.useCallback(
 		(action: () => void) => () => {
 			action()

@@ -11,14 +11,42 @@ import State from '../interfaces/State'
 const MIN_STATE_SIZE = 20
 const BORDER_OFFSET = 4
 
+/**
+ * Get angle between points (start.x, start.y) and (end.x, end.y)
+ *
+ * @param {Position} start
+ * @param {Position} end
+ */
 export const getAngle = (start: Position, end: Position) =>
 	Math.atan2(start.y - end.y, start.x - end.x)
+/**
+ * Get distance between two points
+ *
+ * @param {Position} start
+ * @param {Position} end
+ */
 export const getDistance = (start: Position, end: Position) =>
 	Math.hypot(end.x - start.x, end.y - start.y)
 
+/**
+ * Find the middle position between two positions
+ *
+ * @param {Position} start
+ * @param {Position} end
+ * @returns {Position}
+ */
 export const middlePoint = (start: Position, end: Position): Position =>
 	add(start, divideByX(subtract(end, start), 2))
 
+/**
+ * Get position on line between start and end positions
+ * Position is offset <0, 1>
+ *
+ * @param {Position} start
+ * @param {Position} end
+ * @param {number} offset
+ * @returns {Position}
+ */
 export const linePoint = (
 	start: Position,
 	end: Position,
@@ -31,6 +59,16 @@ export const linePoint = (
 	return subtract(start, multiplyByX(degrees, distance * offset))
 }
 
+/**
+ * Get position on a perpendicular line to line between start and end positions from position point
+ *  Position is offset by offset * MIN_STATE_SIZE
+ *
+ * @param {Position} start
+ * @param {Position} end
+ * @param {Position} point
+ * @param {number} offset
+ * @returns {Position}
+ */
 export const curvePoint = (
 	start: Position,
 	end: Position,
@@ -43,9 +81,15 @@ export const curvePoint = (
 	return add(point, multiplyByX(degrees, offset * MIN_STATE_SIZE))
 }
 
-// Gets distance between the center of circle to the edge on an angle
-const edgeOffset = (size: number, angle: number): Position => {
-	const actualSize = Math.min(size, MIN_STATE_SIZE)
+/**
+ * Gets distance between the center of circle to the edge on an angle
+ *
+ * @param {number} size
+ * @param {number} angle
+ * @returns {Position}
+ */
+export const edgeOffset = (size: number, angle: number): Position => {
+	const actualSize = Math.max(size, MIN_STATE_SIZE)
 	const degrees = toPosition(Math.cos(angle), Math.sin(angle))
 	return multiplyByX(degrees, actualSize + BORDER_OFFSET)
 }
@@ -55,7 +99,13 @@ interface EdgePoints {
 	toPoint: Position
 }
 
-// Gets points on start and end states that start on their edges and are on line with shortest distance possible
+/**
+ * Gets points on start and end states that start on their edges and are on line with shortest distance possible
+ *
+ * @param {State} startState
+ * @param {State} endState
+ * @returns {EdgePoints}
+ */
 export const getEdgePoints = (
 	startState: State,
 	endState: State
@@ -75,6 +125,13 @@ export const getEdgePoints = (
 	}
 }
 
+/**
+ * Gets points on start state and cursor position that start on state edge and are on line with shortest distance possible
+ *
+ * @param {State} startState
+ * @param {Position} cursor
+ * @returns {EdgePoints}
+ */
 export const getEdgePointsCursor = (
 	state: State,
 	cursor: Position

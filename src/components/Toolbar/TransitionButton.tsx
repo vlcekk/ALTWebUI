@@ -6,6 +6,11 @@ import TransitionIcon from '@material-ui/icons/ArrowRightAlt'
 import { Actions, State as ReduxState } from '../../reducers'
 import ElementButton from './ElementButton'
 
+/**
+ * Allows building transition
+ *
+ * @returns
+ */
 function TransitionButton() {
 	const [setCursorMode, toggleBuildTransition] = useActions(
 		[Actions.setCursorMode, Actions.toggleBuildTransition],

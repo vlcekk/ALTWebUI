@@ -13,6 +13,12 @@ interface ImportState {
 	}
 }
 
+/**
+ * Convert txt-fit data string to data object
+ *
+ * @param {string} dataString
+ * @returns
+ */
 const importData: ImportFn = (dataString: string) => {
 	const importData = dataString.split('\n').map(r => r.split('\t'))
 	const data: Data = {
@@ -21,23 +27,29 @@ const importData: ImportFn = (dataString: string) => {
 		states: {},
 		transitions: {}
 	}
+	// Ignore FA id and get transitions
 	const transitionNames = importData[0].slice(1)
 
+	// 				t1	t2			t3
+	// [>][<]state 	- 	tostate 	-
 	const states: ImportState[] = importData.slice(1).map(s => {
 		const id = uuid.v4()
 		let name: string = s[0]
 		let initial: boolean = false
 		let final: boolean = false
 
+		// Initial id > is first char
 		if (name.length > 0 && name[0] === '>') {
 			initial = true
 			name = name.slice(1)
 		}
+		// Final id < is next first char
 		if (name.length > 0 && name[0] === '<') {
 			final = true
 			name = name.slice(1)
 		}
 
+		// Get transitions
 		const transitions = s
 			.slice(1)
 			.reduce(
@@ -55,6 +67,7 @@ const importData: ImportFn = (dataString: string) => {
 		}
 	})
 
+	// Create objects
 	data.states = states.reduce(
 		(acc, curr) => ({
 			...acc,

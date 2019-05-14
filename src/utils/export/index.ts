@@ -9,6 +9,13 @@ import TXTFIT from './txt-fit'
 
 export type Variant = 'json' | 'json-xstate' | 'txt' | 'txt-fit'
 
+/**
+ * Converts data into file and exports them to file variant
+ *
+ * @export
+ * @param {Data} data
+ * @param {Variant} variant
+ */
 export function downloadData(data: Data, variant: Variant) {
 	let exportType: ExportFn
 	let metaType: 'application/json' | 'text/plain'

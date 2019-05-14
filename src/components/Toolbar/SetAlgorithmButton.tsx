@@ -6,6 +6,11 @@ import AlgorithmIcon from '@material-ui/icons/Settings'
 import { Actions, State as ReduxState } from '../../reducers'
 import MenuButton from './MenuButton'
 
+/**
+ * Sets positioning algorithm
+ *
+ * @returns
+ */
 function SetAlgorithmButton() {
 	const [setAlgorithm] = useActions([Actions.setAlgorithm], [])
 	const { algorithm } = useSelector(

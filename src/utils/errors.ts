@@ -7,22 +7,50 @@ interface DataMap<T> {
 	[key: string]: T
 }
 
+/**
+ * Check if element has empty name
+ *
+ * @param {{ name: string }} el
+ * @returns
+ */
 function hasNoName(el: { name: string }) {
 	return el.name === ''
 }
 
+/**
+ * Check if there is state with same name in state map
+ *
+ * @param {DataMap<IState>} states
+ * @param {IState} state
+ * @returns
+ */
 function hasSameName(states: DataMap<IState>, state: IState) {
 	return Object.values(states).some(
 		s => s.name === state.name && s.id !== state.id
 	)
 }
 
+/**
+ * Check for all state errors
+ *
+ * @export
+ * @param {DataMap<IState>} states
+ * @param {IState} [state]
+ * @returns
+ */
 export function hasStateError(states: DataMap<IState>, state?: IState) {
 	return state !== undefined
 		? hasNoName(state) || hasSameName(states, state)
 		: false
 }
 
+/**
+ * Check if there is transition from and to same states with same name
+ *
+ * @param {DataMap<ITransition>} transitions
+ * @param {ITransition} transition
+ * @returns
+ */
 function hasSameNameTransition(
 	transitions: DataMap<ITransition>,
 	transition: ITransition
@@ -36,6 +64,14 @@ function hasSameNameTransition(
 	)
 }
 
+/**
+ * Check for all transition errors
+ *
+ * @export
+ * @param {DataMap<ITransition>} transitions
+ * @param {ITransition} [transition]
+ * @returns
+ */
 export function hasTransitionError(
 	transitions: DataMap<ITransition>,
 	transition?: ITransition
@@ -46,6 +82,14 @@ export function hasTransitionError(
 		: false
 }
 
+/**
+ * Show hasNoName errors
+ *
+ * @param {DataMap<{ id: string; name: string }>} map
+ * @param {string} shownId
+ * @param {string} name
+ * @returns
+ */
 function noNameReducer(
 	map: DataMap<{ id: string; name: string }>,
 	shownId: string,
@@ -60,6 +104,13 @@ function noNameReducer(
 	)
 }
 
+/**
+ * Show hasSameName state errors
+ *
+ * @param {DataMap<IState>} map
+ * @param {string} shownId
+ * @returns
+ */
 function sameNameReducer(map: DataMap<IState>, shownId: string) {
 	return Object.values(map).reduce(
 		(e, s) => {
@@ -72,6 +123,14 @@ function sameNameReducer(map: DataMap<IState>, shownId: string) {
 	)
 }
 
+/**
+ * Show hasSameNameTransition errors
+ * Create only one error if there is hasSameNameTransition error
+ *
+ * @param {DataMap<ITransition>} map
+ * @param {string} shownId
+ * @returns
+ */
 function sameNameTransitionReducer(map: DataMap<ITransition>, shownId: string) {
 	return Object.values(map).reduce(
 		(e, t) => {
@@ -86,6 +145,14 @@ function sameNameTransitionReducer(map: DataMap<ITransition>, shownId: string) {
 	)
 }
 
+/**
+ * Check for all errors in constructed state machine
+ *
+ * @export
+ * @param {Data} state
+ * @param {Canvas} canvas
+ * @returns {string[]}
+ */
 export function getErrors(state: Data, canvas: Canvas): string[] {
 	let errors: string[] = []
 

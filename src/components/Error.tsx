@@ -20,11 +20,18 @@ interface Props {
 	errors: string[]
 }
 
+/**
+ * Shows error snackbar with error text
+ *
+ * @param {Props} props
+ * @returns
+ */
 function Error(props: Props) {
 	const [open, setOpen] = React.useState(true)
 	const classes = useStyles()
 	const { errors } = props
 
+	// Close snackbar on close button click
 	const handleClose = React.useCallback(
 		(_: React.MouseEvent<HTMLElement>, reason?: string) => {
 			if (reason === 'clickaway') return
@@ -33,10 +40,12 @@ function Error(props: Props) {
 		[]
 	)
 
+	// Open when there are errors
 	React.useEffect(() => {
 		if (errors.length !== 0) setOpen(true)
 	}, [errors])
 
+	// Show multiple errors
 	const mapContent = React.useCallback(
 		(e: string, id: number) => <div key={id}>{e}</div>,
 		[]

@@ -37,6 +37,11 @@ const useStyles = makeStyles({
 	}
 })
 
+/**
+ * SVG canvas where the state machine is being built and showed
+ *
+ * @returns
+ */
 function Canvas() {
 	const actions = useActions(Actions, [])
 	const classes = useStyles()
@@ -72,9 +77,12 @@ function Canvas() {
 	useCanvas()
 	useKeyBindings()
 
+	// Use numbers to differentiate auto-generated names
 	const ghostStateName = ghostState.name + stateNameId
 	const ghostTransitionName = ghostTransition.name + transitionNameId
 
+	// Check if name is already used, otherwise increase number
+	// Used mainly when importing data
 	if (
 		Object.values(states)
 			.map(s => s.name)
@@ -95,6 +103,7 @@ function Canvas() {
 	const gridHeight = document.body.clientHeight * 100 * -0.5
 	const gridTransform = `translate(${gridWidth}, ${gridHeight})`
 
+	// Transform the svg using the zoom scale and offset
 	const scaledOffset = round(divideByX(offset, scale))
 	const translate = `translate(${scaledOffset.x}, ${scaledOffset.y})`
 	const transform = `scale(${scale}), ${translate}`

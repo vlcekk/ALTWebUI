@@ -1,6 +1,12 @@
 import { validateTypesName, validateStringArr } from '../validation'
 import { ValidateFn } from '../../interfaces/Transformations'
 
+/**
+ * Validate txt file
+ *
+ * @param {*} data
+ * @returns
+ */
 const validate: ValidateFn<any> = data => {
 	let errors: string[] = []
 

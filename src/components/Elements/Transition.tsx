@@ -9,19 +9,25 @@ import { getAngle } from '../../utils/positioning'
 import { line, curve, identityCurve } from '../../utils/svg'
 
 interface Props {
+	// Transition element data
 	data: ITransition
+	// Offset from straight line between states
 	offset: number
+	// Line start at
 	fromPoint: Position
+	// Line ends at
 	toPoint: Position
 	isSelected?: boolean
 	isGhost?: boolean
+	// Begins and ends at same state
 	isIdentity?: boolean
+	// There's transition coming from the to state to from state
 	hasReverseTransition?: boolean
 	hasError?: boolean
 	onClick?: (e: React.MouseEvent<SVGGElement, MouseEvent>) => void
 }
 
-const noneString: 'none' = 'none'
+const noneString: 'none' = 'none' // Fixes linting errpr
 const useStyles = makeStyles((theme: Theme) => ({
 	root: {
 		cursor: 'pointer',
@@ -68,6 +74,7 @@ const useStyles = makeStyles((theme: Theme) => ({
 	}
 }))
 
+// Represents transition between satte machine states
 function Transition(props: Props) {
 	const {
 		data,
@@ -88,6 +95,7 @@ function Transition(props: Props) {
 	let toP = toPoint
 	let mirror = false
 	const angle = getAngle(fromP, toP)
+	// If the text would be upside down, flip it
 	if (angle < Math.PI / 2 && angle > -Math.PI / 2) {
 		mirror = true
 		fromP = toPoint
@@ -96,7 +104,7 @@ function Transition(props: Props) {
 
 	let path: string
 	if (isIdentity) {
-		mirror = true
+		mirror = true // Is always flipped
 		path = identityCurve(toP, fromP, offset + 1)
 	} else if (offset === 0) {
 		path = line(fromP, toP)
@@ -104,6 +112,7 @@ function Transition(props: Props) {
 		path = curve(fromP, toP, (mirror ? -1 : 1) * offset)
 	}
 
+	// Handle name with multiple lines
 	const lines = data.name.split('\n')
 	const textYPosition = React.useCallback(
 		(i: number) => i * 20 - ((lines.length - 1) * 20) / 2,

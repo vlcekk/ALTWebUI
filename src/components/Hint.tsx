@@ -6,6 +6,7 @@ import Typography from '@material-ui/core/Typography'
 
 import { State as ReduxState } from '../reducers'
 
+/** All text showed in main hint */
 const text: string[][] = [
 	['Build state', 'S'],
 	['Build initial state', 'I'],
@@ -79,6 +80,11 @@ const useStyles = makeStyles({
 	}
 })
 
+/**
+ * Shows table with keyboard shortcuts
+ *
+ * @returns
+ */
 function Hint() {
 	const classes = useStyles()
 	const { showHint, buildState, buildTransition } = useSelector(
@@ -90,6 +96,7 @@ function Hint() {
 		[]
 	)
 
+	// Show hint lines with keyboard shortcuts
 	const mapHint = React.useCallback(
 		(row: string[], index: number) => {
 			const [name, code] = row

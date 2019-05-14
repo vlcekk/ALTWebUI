@@ -5,7 +5,11 @@ import { ActionCreators } from 'redux-undo'
 import { saveState, loadState } from '../utils/persist'
 import { Actions, State } from '../reducers'
 
-function useKeyBindings() {
+/**
+ * Manages all global keyboard events and mouse events
+ *
+ */
+const useKeyBindings = () => {
 	const dispatch = useDispatch()
 	const actions = useActions(Actions, [])
 
@@ -32,6 +36,7 @@ function useKeyBindings() {
 		data
 	} = state
 
+	// Delete selected elements
 	const handleDelete = React.useCallback(() => {
 		if (selectedState) {
 			batch(() => {
@@ -46,6 +51,7 @@ function useKeyBindings() {
 		}
 	}, [actions, selectedState, selectedTransition])
 
+	// Reset selection
 	const handleDeselect = React.useCallback(() => {
 		batch(() => {
 			actions.deselect()
@@ -53,8 +59,10 @@ function useKeyBindings() {
 		})
 	}, [actions])
 
+	// Identifier if there is ongoing action on canvas
 	const ongoingAction =
 		selectedState || selectedTransition || buildState || buildTransition
+	// Toogle build modes when there's no ongoing action
 	const handleBuild = React.useCallback(
 		(
 			variant: 'default' | 'initial' | 'final' | 'transition',
@@ -72,6 +80,7 @@ function useKeyBindings() {
 		[actions, ongoingAction]
 	)
 
+	// Loads data from local storage
 	const handleLoad = React.useCallback(() => {
 		const data = loadState()
 		if (data) {
@@ -82,11 +91,13 @@ function useKeyBindings() {
 		}
 	}, [actions])
 
+	// Saves data to local storage
 	const handleSave = React.useCallback(() => {
 		saveState(data)
 		actions.setConfirmText('Automata saved')
 	}, [actions, data])
 
+	// Handle key events
 	const handleKey = React.useCallback(
 		(e: KeyboardEvent) => {
 			switch (e.key) {
@@ -106,11 +117,13 @@ function useKeyBindings() {
 					}
 					break
 				case 'i':
+					// Sets slected state as initial
 					if (e.ctrlKey && selectedState)
 						actions.toggleInitialState(selectedState)
 					else handleBuild('initial', e)
 					break
 				case 'f':
+					// Sets slected state as final
 					if (e.ctrlKey && selectedState) {
 						e.preventDefault()
 						actions.toggleFinalState(selectedState)
@@ -180,6 +193,7 @@ function useKeyBindings() {
 		]
 	)
 
+	// Disable vertical and horizontal mouse modes
 	const handleKeyUp = React.useCallback(
 		(e: KeyboardEvent) => {
 			if (mouseMode !== 'default') {
@@ -189,6 +203,7 @@ function useKeyBindings() {
 		[actions, mouseMode]
 	)
 
+	// Disallow right click
 	const handleContextMenu = React.useCallback(
 		(e: MouseEvent) => {
 			e.preventDefault()
@@ -198,6 +213,7 @@ function useKeyBindings() {
 		[handleDeselect]
 	)
 
+	// Disallow browser zoom
 	const handleWheel = React.useCallback((e: MouseEvent) => {
 		if (e.ctrlKey) {
 			e.preventDefault()

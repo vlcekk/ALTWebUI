@@ -44,18 +44,26 @@ const useStyles = makeStyles({
 	}
 })
 
+// Custom Initial state icon
 const InitialStateIcon = () => (
 	<SvgIcon>
 		<InitialIcon />
 	</SvgIcon>
 )
 
+// Custom Final state icon
 const FinalStateIcon = () => (
 	<SvgIcon>
 		<FinalIcon />
 	</SvgIcon>
 )
 
+/**
+ * Menu shown when state or transition are selected
+ * Allows manipulation with current element
+ *
+ * @returns
+ */
 function TextInput() {
 	const classes = useStyles()
 	const actions = useActions(Actions, [])
@@ -79,8 +87,10 @@ function TextInput() {
 		finalStates
 	} = state
 
+	// Sets selected element's name based on input value
 	const handleChange = React.useCallback(
 		(e: React.ChangeEvent<HTMLInputElement>) => {
+			// Don't propagate key events further
 			e.stopPropagation()
 			e.nativeEvent.stopImmediatePropagation()
 			const value = e.currentTarget.value
@@ -101,6 +111,7 @@ function TextInput() {
 		[actions, selectedState, selectedTransition]
 	)
 
+	// Don't propagate click
 	const handleClick = React.useCallback(
 		(e: React.MouseEvent<HTMLInputElement>) => {
 			e.stopPropagation()
@@ -109,6 +120,7 @@ function TextInput() {
 		[]
 	)
 
+	// Set state as initial
 	const handleInitialClick = React.useCallback(
 		(e: React.MouseEvent<HTMLButtonElement>) => {
 			e.nativeEvent.stopImmediatePropagation()
@@ -117,6 +129,7 @@ function TextInput() {
 		[actions, selectedState]
 	)
 
+	// Set state as final
 	const handleFinalClick = React.useCallback(
 		(e: React.MouseEvent<HTMLButtonElement>) => {
 			e.nativeEvent.stopImmediatePropagation()
@@ -125,6 +138,7 @@ function TextInput() {
 		[actions, selectedState]
 	)
 
+	// Delete selected element and deselect it
 	const handleRemoveClick = React.useCallback(
 		(e: React.MouseEvent<HTMLButtonElement>) => {
 			e.nativeEvent.stopImmediatePropagation()
@@ -141,12 +155,15 @@ function TextInput() {
 		[actions, selectedState, selectedTransition]
 	)
 
+	// Handle keyboard events when focused on text input
 	const handleKey = React.useCallback(
 		(event: React.KeyboardEvent<HTMLInputElement>) => {
+			// Catch ctrl key events
 			if (!event.ctrlKey) {
 				event.stopPropagation()
 				event.nativeEvent.stopImmediatePropagation()
 			}
+			// Use Shift Eneter as new line
 			if (event.key === 'Enter' && event.shiftKey) {
 				const value = event.currentTarget.value
 
@@ -167,6 +184,7 @@ function TextInput() {
 		[actions, selectedState, selectedTransition]
 	)
 
+	// Don't show if no selected state or transition
 	if (!selectedState && !selectedTransition) {
 		return null
 	}

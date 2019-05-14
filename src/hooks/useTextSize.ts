@@ -3,7 +3,14 @@ import * as React from 'react'
 import IState from '../interfaces/State'
 import { getSizeFromRef } from '../utils/size'
 
-// Updates state's size to fit current text content
+/**
+ * Updates state's size to fit current text content
+ *
+ * @param {string} text
+ * @param {(state: Partial<IState>) => void} onUpdate
+ * @param {boolean} [runOnInit=true]
+ * @returns {React.RefObject<SVGTextElement>}
+ */
 const useTextSize = (
 	text: string,
 	onUpdate: (state: Partial<IState>) => void,

@@ -9,8 +9,14 @@ import positionForce from '../../utils/positioning/force'
 import positionLayer from '../../utils/positioning/layered'
 import ElementButton from './ElementButton'
 
+/**
+ * Manages importing state machine from file
+ *
+ * @returns
+ */
 function ImportButton() {
 	const actions = useActions(Actions, [])
+	// Reference to hidden file input element
 	const fileInput = React.createRef<HTMLInputElement>()
 	const { algorithm } = useSelector(
 		(state: ReduxState) => ({
@@ -19,40 +25,46 @@ function ImportButton() {
 		[]
 	)
 
+	// Click on hidden file input
 	const handleImport = React.useCallback(() => {
 		if (fileInput && fileInput.current) {
 			fileInput.current.click()
 		}
 	}, [fileInput])
 
+	// Loads selected file and imports
 	const handleLoadFile = React.useCallback(
 		(e: React.ChangeEvent<HTMLInputElement>) => {
 			const files = e.target.files
-			if (files && files.length === 1) {
-				const file = files[0]
-				const reader = new FileReader()
+			// Allow anly loading 1 file at once
+			if (!files || files.length !== 1) return
+			const file = files[0]
+			const reader = new FileReader()
 
-				const filename = file.name.split('.')
+			// Split file format
+			const filename = file.name.split('.')
 
-				reader.addEventListener('loadend', () => {
-					const dataString = reader.result as string
-					const result = loadData(
-						dataString,
-						filename[filename.length - 1]
-					)
+			reader.addEventListener('loadend', () => {
+				const dataString = reader.result as string
+				// Loads and converts data to JSON
+				const result = loadData(
+					dataString,
+					filename[filename.length - 1]
+				)
 
-					let chosenPosition = positionLayer
-					if (algorithm === 'force') chosenPosition = positionForce
+				let chosenPosition = positionLayer
+				if (algorithm === 'force') chosenPosition = positionForce
 
-					if (result.errors) {
-						actions.setErrors(result.errors)
-					} else if (result.data) {
-						actions.set(chosenPosition(result.data))
-						actions.setConfirmText('Automata imported')
-					}
-				})
-				reader.readAsText(file, 'utf-8')
-			}
+				// If there was error during load, notify user
+				if (result.errors) {
+					actions.setErrors(result.errors)
+				} else if (result.data) {
+					// Otherwise position data and show them
+					actions.set(chosenPosition(result.data))
+					actions.setConfirmText('Automata imported')
+				}
+			})
+			reader.readAsText(file, 'utf-8')
 			e.target.value = ''
 		},
 		[actions, algorithm]

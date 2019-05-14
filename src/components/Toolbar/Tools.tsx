@@ -31,13 +31,13 @@ import SaveButton from './SaveButton'
 const useStyles = makeStyles((theme: Theme) => ({
 	root: {
 		maxHeight: '100%',
-		overflowY: 'auto',
+		overflowY: 'auto' as 'auto',
 		paddingRight: 8,
 		'& > *': {
 			marginLeft: 8,
 			marginTop: 8,
 			display: 'flex',
-			flexDirection: 'column',
+			flexDirection: 'column' as 'column',
 			overflow: 'hidden',
 			'& > button': {
 				borderRadius: 0,
@@ -71,8 +71,11 @@ const useStyles = makeStyles((theme: Theme) => ({
 	}
 }))
 
-interface Props {}
-
+/**
+ * Panels with buttons from the main toolbar
+ *
+ * @returns
+ */
 function Tools() {
 	const actions = useActions(Actions, [])
 	const dispatch = useDispatch()

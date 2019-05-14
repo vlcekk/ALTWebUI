@@ -14,6 +14,13 @@ import validateTXTFIT from '../validation/txt-fit'
 
 type VariantData = { variant: FileVariant; errors: string[] }
 
+/**
+ * Decide the file variant and check for specific file errors
+ *
+ * @param {string} data
+ * @param {string} filetype
+ * @returns {VariantData}
+ */
 const getVariant = (data: string, filetype: string): VariantData => {
 	let variant: FileVariant = 'json'
 	let errors: string[] = []
@@ -21,6 +28,7 @@ const getVariant = (data: string, filetype: string): VariantData => {
 	if (filetype === 'json') {
 		const obj = JSON.parse(data)
 
+		// Xstate has specific key - id: json-xstate
 		if (obj.hasOwnProperty('id')) {
 			variant = 'json-xstate'
 			errors = [...errors, ...validateJSONXSTATE(obj)]
@@ -32,6 +40,7 @@ const getVariant = (data: string, filetype: string): VariantData => {
 		const txtType = data.slice(0, 2)
 		const arr = data.split('\n').map(l => l.split('\t'))
 
+		// fit has specific first two letter - FA
 		if (txtType === 'FA') {
 			variant = 'txt-fit'
 			errors = [...errors, ...validateTXTFIT(arr)]
@@ -57,6 +66,15 @@ const ImportTypeMap: { [key in FileVariant]: ImportFn } = {
 }
 
 type ReturnType = { data?: Data; errors?: string[] }
+/**
+ * Loads data from string, decides the file variant and converts it to data
+ * Checks for errors and returns error array if there are errors
+ *
+ * @export
+ * @param {string} data
+ * @param {string} filetype
+ * @returns {ReturnType}
+ */
 export function loadData(data: string, filetype: string): ReturnType {
 	let variantData: VariantData
 	try {
@@ -67,13 +85,16 @@ export function loadData(data: string, filetype: string): ReturnType {
 		}
 	}
 
+	// No need to continue if there are errors
 	if (variantData.errors.length > 0) {
 		return { errors: variantData.errors }
 	}
 
+	// Find the right import function
 	const importType = ImportTypeMap[variantData.variant]
 	const importedData = importType(data)
 
+	// Validate state machine
 	const errors = [...variantData.errors, ...validateData(importedData)]
 
 	return { data: importedData, errors }

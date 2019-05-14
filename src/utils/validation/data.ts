@@ -2,6 +2,12 @@ import { existsInArr, hasEmptyString } from '../validation'
 import Data from '../../interfaces/Data'
 import { ValidateFn } from '../../interfaces/Transformations'
 
+/**
+ * Validate data to check for state machine constraints
+ *
+ * @param {*} data
+ * @returns
+ */
 const validate: ValidateFn<Data> = data => {
 	const stateIds = Object.keys(data.states)
 	const states = Object.values(data.states)

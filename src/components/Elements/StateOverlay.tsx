@@ -13,13 +13,17 @@ import Position, {
 import { Actions, State as ReduxState } from '../../reducers'
 
 interface Props {
+	/** Id of state */
 	id: string
+	/** Overlay should be shown */
 	show: boolean
+	/** State's position */
 	position: Position
+	/** State's size */
 	size: number
 }
 
-const noneString: 'none' = 'none'
+const noneString: 'none' = 'none' // Used for correct linting
 const useStyles = makeStyles((theme: Theme) => ({
 	root: {
 		display: 'none',
@@ -45,6 +49,12 @@ const useStyles = makeStyles((theme: Theme) => ({
 	}
 }))
 
+/**
+ * Represents simple menu shown on state
+ *
+ * @param {Props} props
+ * @returns
+ */
 function StateOverlay(props: Props) {
 	const { id, show, position, size } = props
 	const classes = useStyles()
@@ -56,6 +66,7 @@ function StateOverlay(props: Props) {
 		[]
 	)
 
+	// Don't allow click-through
 	const handleIconClick = React.useCallback(
 		(e: React.MouseEvent<SVGCircleElement>) => {
 			e.nativeEvent.stopImmediatePropagation()
@@ -63,6 +74,7 @@ function StateOverlay(props: Props) {
 		[]
 	)
 
+	// Toggle transition building on current state
 	const handleIconMouseDown = React.useCallback(
 		(e: React.MouseEvent<SVGCircleElement>) => {
 			e.preventDefault()
@@ -76,6 +88,7 @@ function StateOverlay(props: Props) {
 		[actions, id]
 	)
 
+	// Create new transitiion of state onto itself
 	const handleIconDoubleClick = React.useCallback(
 		(e: React.MouseEvent<SVGCircleElement>) => {
 			e.preventDefault()
@@ -95,6 +108,7 @@ function StateOverlay(props: Props) {
 
 	if (!show) return null
 
+	// Position of the edge of state
 	const edgePosition = round(subtract(position, toPosition(0, size)))
 	return (
 		<g

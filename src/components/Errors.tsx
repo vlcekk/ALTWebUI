@@ -5,6 +5,11 @@ import { State as ReduxState } from '../reducers'
 import { getErrors } from '../utils/errors'
 import Error from './Error'
 
+/**
+ * Dispalys all app errors
+ *
+ * @returns
+ */
 function Errors() {
 	const { canvas, data, toolbarErrors } = useSelector(
 		(state: ReduxState) => ({

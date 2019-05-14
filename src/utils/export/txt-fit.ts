@@ -18,9 +18,15 @@ interface ExportData {
 	states: ExportStateMap
 }
 
+/**
+ * Exports data in txt-fit format
+ *
+ * @param {*} data
+ * @returns
+ */
 const exportData: ExportFn = data => {
 	let output: ExportData = {
-		type: 'FA',
+		type: 'FA', // Text file identifier
 		transitionNames: Object.values(data.transitions).reduce(
 			(acc, curr) =>
 				acc.includes(curr.name) ? acc : [...acc, curr.name],
@@ -39,6 +45,7 @@ const exportData: ExportFn = data => {
 		)
 	}
 
+	// Set initial states
 	for (const s of data.initialStates) {
 		const state = data.states[s]
 		if (!state) continue
@@ -47,6 +54,7 @@ const exportData: ExportFn = data => {
 		output.states[name].initial = true
 	}
 
+	// Set final states
 	for (const s of data.finalStates) {
 		const state = data.states[s]
 		if (!state) continue
@@ -55,6 +63,7 @@ const exportData: ExportFn = data => {
 		output.states[name].final = true
 	}
 
+	// Set transition
 	for (const t of Object.values(data.transitions)) {
 		const startState = data.states[t.startState]
 		const endState = data.states[t.endState]
@@ -63,6 +72,7 @@ const exportData: ExportFn = data => {
 		const name = startState.name
 
 		const transitions = output.states[name].transitions
+		// Split to states by | if there are multiple
 		output.states[name].transitions = {
 			...transitions,
 			[t.name]: transitions[t.name]
@@ -74,6 +84,7 @@ const exportData: ExportFn = data => {
 	let outputArr: string[][] = [[output.type, ...output.transitionNames]]
 	outputArr = [
 		...outputArr,
+		// Create state rows, add < or > to symbolize initial or final
 		...Object.keys(output.states).map(key => {
 			const state = output.states[key]
 			let name = key

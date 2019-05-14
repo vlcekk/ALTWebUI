@@ -7,6 +7,11 @@ import { State as ReduxState, Actions } from '../../reducers'
 import { saveState } from '../../utils/persist'
 import ElementButton from './ElementButton'
 
+/**
+ * Saves current state machine to browser local storage
+ *
+ * @returns
+ */
 function SaveButton() {
 	const [setConfirmText] = useActions([Actions.setConfirmText], [])
 	const { data } = useSelector(

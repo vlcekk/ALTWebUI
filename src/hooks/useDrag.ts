@@ -1,9 +1,14 @@
 import * as React from 'react'
 
-export default function useDrag(): [
+/**
+ * Listens on global mouse up and disables drag when triggered
+ *
+ * @returns {[ boolean, React.Dispatch<React.SetStateAction<boolean>> ]}
+ */
+const useDrag = (): [
 	boolean,
 	React.Dispatch<React.SetStateAction<boolean>>
-] {
+] => {
 	const [selected, setSelected] = React.useState(false)
 
 	const handleDeselect = React.useCallback(() => {
@@ -11,6 +16,7 @@ export default function useDrag(): [
 	}, [])
 
 	React.useLayoutEffect(() => {
+		// Do nothing if no state selected
 		if (!selected) return
 
 		document.addEventListener('mouseup', handleDeselect)
@@ -21,3 +27,5 @@ export default function useDrag(): [
 
 	return [selected, setSelected]
 }
+
+export default useDrag

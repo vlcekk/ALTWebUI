@@ -7,7 +7,6 @@ import TGraph, {
 	baseVertex,
 	baseEdge,
 	updateElement,
-	setEdges,
 	toMap,
 	toArray,
 	mapMap,
@@ -133,12 +132,6 @@ test('updates vertex', () => {
 		...vertex,
 		position: { x: 10, y: 10 }
 	} as Vertex)
-})
-test('sets graph edges', () => {
-	expect(setEdges(edges2)(graph)).toEqual({
-		...graph,
-		edges: edges2
-	} as Graph)
 })
 test('converts arr to map', () => {
 	expect(toMap([{ id: 'test1' }, { id: 'test2', name: 'Test' }])).toEqual({

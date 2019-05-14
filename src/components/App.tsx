@@ -16,6 +16,11 @@ const theme = createMuiTheme({
 	typography: {}
 })
 
+/**
+ * App structure definition
+ *
+ * @returns
+ */
 function App() {
 	return (
 		<ThemeProvider theme={theme}>

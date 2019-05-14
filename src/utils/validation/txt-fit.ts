@@ -1,6 +1,12 @@
 import { validateTypesName, validateStringArr } from '../validation'
 import { ValidateFn } from '../../interfaces/Transformations'
 
+/**
+ * Validate txt-fit file
+ *
+ * @param {*} data
+ * @returns
+ */
 const validate: ValidateFn<any> = data => {
 	let errors: string[] = []
 
@@ -9,6 +15,7 @@ const validate: ValidateFn<any> = data => {
 	}
 
 	const id = data[0][0]
+	// Check for file identifier
 	if (id !== 'FA') {
 		return [...errors, 'Data identifier type is not FA']
 	}

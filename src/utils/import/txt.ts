@@ -3,6 +3,12 @@ import uuid from 'uuid'
 import Data, { StateMap, TransitionMap } from '../../interfaces/Data'
 import { ImportFn } from '../../interfaces/Transformations'
 
+/**
+ * Convert txt data string to data object
+ *
+ * @param {string} dataString
+ * @returns
+ */
 const importData: ImportFn = (dataString: string) => {
 	const importData = dataString.split('\n').map(r => r.split('\t'))
 	const data: Data = {
@@ -12,6 +18,7 @@ const importData: ImportFn = (dataString: string) => {
 		transitions: {}
 	}
 
+	// Create states
 	data.states = importData[0].reduce(
 		(acc, curr) => {
 			const id = uuid.v4()
@@ -28,6 +35,7 @@ const importData: ImportFn = (dataString: string) => {
 		{} as StateMap
 	)
 
+	// Find initial states
 	data.initialStates = importData[1].reduce(
 		(acc, curr) => {
 			const id = Object.values(data.states).find(s => s.name === curr)
@@ -36,6 +44,7 @@ const importData: ImportFn = (dataString: string) => {
 		[] as string[]
 	)
 
+	// Find final states
 	data.finalStates = importData[2].reduce(
 		(acc, curr) => {
 			const id = Object.values(data.states).find(s => s.name === curr)
@@ -44,6 +53,8 @@ const importData: ImportFn = (dataString: string) => {
 		[] as string[]
 	)
 
+	// Create transitions
+	// state1 -> transition -> state2
 	data.transitions = importData.slice(3).reduce(
 		(acc, curr) => {
 			const startStateName = curr[0]

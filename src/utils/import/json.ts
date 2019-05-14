@@ -13,11 +13,18 @@ interface ExportData {
 	}
 }
 
+/**
+ * Convert json data string to data object
+ *
+ * @param {string} dataString
+ * @returns
+ */
 const importData: ImportFn = (dataString: string) => {
 	const importData = JSON.parse(dataString) as ExportData
 	const data: Data = {
 		initialStates: [],
 		finalStates: [],
+		// Create states
 		states: Object.keys(importData.states).reduce(
 			(acc, curr) => {
 				const id = uuid.v4()
@@ -36,6 +43,7 @@ const importData: ImportFn = (dataString: string) => {
 		transitions: {}
 	}
 
+	// Find initial states
 	data.initialStates = importData.initial.reduce(
 		(acc, curr) => {
 			const id = Object.values(data.states).find(s => s.name === curr)
@@ -44,6 +52,7 @@ const importData: ImportFn = (dataString: string) => {
 		[] as string[]
 	)
 
+	// Find final states
 	data.finalStates = importData.final.reduce(
 		(acc, curr) => {
 			const id = Object.values(data.states).find(s => s.name === curr)
@@ -52,6 +61,7 @@ const importData: ImportFn = (dataString: string) => {
 		[] as string[]
 	)
 
+	// Create transitions
 	data.transitions = Object.keys(importData.states).reduce(
 		(acc, curr) => ({
 			...acc,

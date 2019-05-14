@@ -11,9 +11,16 @@ import { Actions, State as ReduxState } from '../../reducers'
 import ElementButton from './ElementButton'
 
 interface Props {
+	/** State variant */
 	variant: StateType
 }
 
+/**
+ * Allows drag and drop of states from the toolbar
+ *
+ * @param {Props} props
+ * @returns
+ */
 function StateButton(props: Props) {
 	const { variant } = props
 	const actions = useActions(Actions, [])
