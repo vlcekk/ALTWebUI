@@ -25,54 +25,6 @@ Uses positioning algorithms to automaticaly position state machines
 
 `yarn test:coverage` - run app tests and generate coverage report
 
-## Controls
-
-App combines drag and drop controls with point and click.
-Both methods allow to build states and transitions.
-States and transitions are created in build mode triggered by `MouseDown` action or by `Keyboard` event.
-
-### Building state
-
-1. Drag and drop
-    1. Drag from state icon on toolbar (entering build mode)
-    2. Drop state on canvas
-2. Point and click
-    1. Click on toolbar state icon / press `S` (entering build mode)
-    2. Click on canvas
-
-### Building transition
-
-1. Drag and drop
-    1. Drag from transition icon on starting state (entering build mode)
-    2. Drop arrow on end state
-2. Point and click
-    1. Click on toolbar transition icon / press `T` (entering build mode)
-    2. Click on start state
-    3. Click on end state
-
-### Selecting element
-
-Element can be selected by clicking on it.
-When selected, additional tools will appear next to toolbar.
-Input box for renaming element and delete button.
-
-On selected state there will also be buttons for toggling initial and final state attributes.
-
-### Importing and Exporting
-
-State can be exported by clicking on export button in toolbar.
-Browser will download a file containing the definition of the state machine.
-
-### Saving and loading state
-
-Current state machine can be saved to local browser storage with save button in toolbar. Saved state can be loaded from storage even after browser reload by the load button.
-State machine can also be reset by the reset button.
-
-### Hints
-
-Application shows hints for keyboard shortcuts on bottom right and also hints when building elements on top right.
-Hints can be disabled by the toggle hint button on toolbar.
-
 ## Folder Structure
 
 ### `src`
@@ -196,6 +148,54 @@ There are mouse events tied to the svg elements that after firing dispatch actio
 
 Data transitions behave similarly. On top of that the transition, which is visualized by arrow, computes it's positional properties based on the states it connects.
 Transition looks up in data state the states by ids and uses their size and position to show the arrow from the closest edge of the starting state to the closest edge of the end state.
+
+## Controls
+
+App combines drag and drop controls with point and click.
+Both methods allow to build states and transitions.
+States and transitions are created in build mode triggered by `MouseDown` action or by `Keyboard` event.
+
+### Building state
+
+1. Drag and drop
+    1. Drag from state icon on toolbar (entering build mode)
+    2. Drop state on canvas
+2. Point and click
+    1. Click on toolbar state icon / press `S` (entering build mode)
+    2. Click on canvas
+
+### Building transition
+
+1. Drag and drop
+    1. Drag from transition icon on starting state (entering build mode)
+    2. Drop arrow on end state
+2. Point and click
+    1. Click on toolbar transition icon / press `T` (entering build mode)
+    2. Click on start state
+    3. Click on end state
+
+### Selecting element
+
+Element can be selected by clicking on it.
+When selected, additional tools will appear next to toolbar.
+Input box for renaming element and delete button.
+
+On selected state there will also be buttons for toggling initial and final state attributes.
+
+### Importing and Exporting
+
+State can be exported by clicking on export button in toolbar.
+Browser will download a file containing the definition of the state machine.
+
+### Saving and loading state
+
+Current state machine can be saved to local browser storage with save button in toolbar. Saved state can be loaded from storage even after browser reload by the load button.
+State machine can also be reset by the reset button.
+
+### Hints
+
+Application shows hints for keyboard shortcuts on bottom right and also hints when building elements on top right.
+Hints can be disabled by the toggle hint button on toolbar.
 
 ## About
 
