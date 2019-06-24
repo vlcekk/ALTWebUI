@@ -2,7 +2,7 @@
 	"name": "statemaker",
 	"version": "0.1.0",
 	"private": true,
-	"homepage": "https://portgass.gitlab.io/statemaker",
+	"homepage": ".",
 	"dependencies": {
 		"@material-ui/core": "^4.0.0-beta.0",
 		"@material-ui/icons": "^4.0.0-beta.0",

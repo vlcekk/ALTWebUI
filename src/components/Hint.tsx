@@ -2,7 +2,6 @@ import * as React from 'react'
 import { useSelector } from 'react-redux'
 
 import { makeStyles } from '@material-ui/styles'
-import Typography from '@material-ui/core/Typography'
 
 import { State as ReduxState } from '../reducers'
 
