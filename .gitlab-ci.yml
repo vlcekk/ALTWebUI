@@ -1,21 +1,11 @@
 image: node
 
-cache:
-    paths:
-        - build/
-        - node_modules/
-        - .yarn
-
-stages:
-    - build
-    - test
-
-Build:
-    stage: build
-    before_script:
-        - yarn config set cache-folder .yarn
-        - yarn install
+pages:
+    cache:
+        paths:
+            - node_modules/
     script:
+        - yarn install
         - yarn build
         - rm -rf public
         - mv build public
@@ -24,11 +14,3 @@ Build:
             - public
     only:
         - master
-
-Test:
-    stage: test
-    before_script:
-        - yarn config set cache-folder .yarn
-        - yarn install
-    script:
-        - yarn test
