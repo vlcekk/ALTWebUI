@@ -9,7 +9,6 @@ cache:
 stages:
     - build
     - test
-    - deploy
 
 Build:
     stage: build
@@ -18,6 +17,13 @@ Build:
         - yarn install
     script:
         - yarn build
+        - rm -rf public
+        - mv build public
+    artifacts:
+        paths:
+            - public
+    only:
+        - master
 
 Test:
     stage: test
@@ -26,17 +32,3 @@ Test:
         - yarn install
     script:
         - yarn test
-
-Pages:
-    stage: deploy
-    before_script:
-        - yarn config set cache-folder .yarn
-        - yarn install
-    script:
-        - rm -rf public
-        - mv build public
-    artifacts:
-        paths:
-            - public
-    only:
-        - master
