@@ -5,8 +5,8 @@ pages:
         paths:
             - node_modules/
     script:
-        - yarn install
-        - yarn build
+        - npm install
+        - npm run build
         - rm -rf public
         - mv build public
     artifacts:
