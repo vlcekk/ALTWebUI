@@ -1,10 +1,4 @@
-# State maker
-
-Web application written in TypeScript for declaring and drawing finite state machines.
-
-Allows import/export of defined machines in json or text formats
-
-Uses positioning algorithms to automaticaly position state machines
+# Algorithms Library Toolkit - Web UI Client
 
 ## Requirements
 
@@ -199,4 +193,4 @@ Hints can be disabled by the toggle hint button on toolbar.
 
 ## About
 
-Application is developed as a bachelor's project at the CTU FIT by Petr Svoboda
+Forked from https://gitlab.com/portgass/statemaker, which is an application developed as a bachelor's project at the CTU FIT by Petr Svoboda
