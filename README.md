@@ -7,17 +7,17 @@
 
 ## Scripts
 
-`yarn install` - install dependencies
+`npm install` - install dependencies
 
-`yarn start` - run app in development mode
+`npm start` - run app in development mode
 
-`yarn build` - build application
+`npm run build` - build application
 
-`yarn doc` - generate TypeDoc documentation
+`npm run doc` - generate TypeDoc documentation
 
-`yarn test` - run app tests
+`npm test` - run app tests
 
-`yarn test:coverage` - run app tests and generate coverage report
+`npm run test:coverage` - run app tests and generate coverage report
 
 ## Folder Structure
 
