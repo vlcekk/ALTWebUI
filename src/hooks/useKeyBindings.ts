@@ -1,9 +1,11 @@
 import * as React from 'react'
-import { batch, useActions, useSelector, useDispatch } from 'react-redux'
+import { batch, useSelector, useDispatch } from 'react-redux'
 import { ActionCreators } from 'redux-undo'
 
 import { saveState, loadState } from '../utils/persist'
 import { Actions, State } from '../reducers'
+
+const { deselect, removeState, removeTransition, reset, toggleBuildTransition, toggleBuildState, set, setConfirmText, toggleInitialState, toggleFinalState, toggleShowHint,setCursorMode, position, toggleGrid, setMouseMode,  } = Actions
 
 /**
  * Manages all global keyboard events and mouse events
@@ -11,7 +13,6 @@ import { Actions, State } from '../reducers'
  */
 const useKeyBindings = () => {
 	const dispatch = useDispatch()
-	const actions = useActions(Actions, [])
 
 	const state = useSelector(
 		(state: State) => ({
@@ -22,8 +23,7 @@ const useKeyBindings = () => {
 			buildState: state.toolbar.buildState,
 			buildTransition: state.toolbar.buildTransition,
 			data: state.data.present
-		}),
-		[]
+		})
 	)
 
 	const {
@@ -40,24 +40,24 @@ const useKeyBindings = () => {
 	const handleDelete = React.useCallback(() => {
 		if (selectedState) {
 			batch(() => {
-				actions.deselect()
-				actions.removeState(selectedState)
+				dispatch(deselect())
+				dispatch(removeState(selectedState))
 			})
 		} else if (selectedTransition) {
 			batch(() => {
-				actions.deselect()
-				actions.removeTransition(selectedTransition)
+				dispatch(deselect())
+				dispatch(removeTransition(selectedTransition))
 			})
 		}
-	}, [actions, selectedState, selectedTransition])
+	}, [dispatch, selectedState, selectedTransition])
 
 	// Reset selection
 	const handleDeselect = React.useCallback(() => {
 		batch(() => {
-			actions.deselect()
-			actions.reset()
+			dispatch(deselect())
+			dispatch(reset())
 		})
-	}, [actions])
+	}, [dispatch])
 
 	// Identifier if there is ongoing action on canvas
 	const ongoingAction =
@@ -72,12 +72,12 @@ const useKeyBindings = () => {
 			e.preventDefault()
 
 			if (variant === 'transition') {
-				actions.toggleBuildTransition()
+				dispatch(toggleBuildTransition())
 			} else {
-				actions.toggleBuildState(variant)
+				dispatch(toggleBuildState(variant))
 			}
 		},
-		[actions, ongoingAction]
+		[dispatch, ongoingAction]
 	)
 
 	// Loads data from local storage
@@ -85,17 +85,17 @@ const useKeyBindings = () => {
 		const data = loadState()
 		if (data) {
 			batch(() => {
-				actions.set(data)
-				actions.setConfirmText('Automata loaded')
+				dispatch(set(data))
+				dispatch(setConfirmText('Automata loaded'))
 			})
 		}
-	}, [actions])
+	}, [dispatch])
 
 	// Saves data to local storage
 	const handleSave = React.useCallback(() => {
 		saveState(data)
-		actions.setConfirmText('Automata saved')
-	}, [actions, data])
+		dispatch(setConfirmText('Automata saved'))
+	}, [dispatch, data])
 
 	// Handle key events
 	const handleKey = React.useCallback(
@@ -119,14 +119,14 @@ const useKeyBindings = () => {
 				case 'i':
 					// Sets slected state as initial
 					if (e.ctrlKey && selectedState)
-						actions.toggleInitialState(selectedState)
+					dispatch(toggleInitialState(selectedState))
 					else handleBuild('initial', e)
 					break
 				case 'f':
 					// Sets slected state as final
 					if (e.ctrlKey && selectedState) {
 						e.preventDefault()
-						actions.toggleFinalState(selectedState)
+						dispatch(toggleFinalState(selectedState))
 					} else {
 						handleBuild('final', e)
 					}
@@ -136,34 +136,34 @@ const useKeyBindings = () => {
 					break
 				case 'h':
 					e.preventDefault()
-					actions.toggleShowHint()
+					dispatch(toggleShowHint())
 					break
 				case 'm':
 					e.preventDefault()
 					batch(() => {
-						actions.deselect()
-						actions.setCursorMode('move')
+						dispatch(deselect())
+						dispatch(setCursorMode('move'))
 					})
 					break
 				case 'l':
 					e.preventDefault()
-					actions.setCursorMode('select')
+					dispatch(setCursorMode('select'))
 					break
 				case 'p':
 					e.preventDefault()
-					actions.position(algorithm)
+					dispatch(position(algorithm))
 					break
 				case 'g':
 					e.preventDefault()
-					actions.toggleGrid()
+					dispatch(toggleGrid())
 					break
 				case 'Shift':
 					e.preventDefault()
-					actions.setMouseMode('horizontal')
+					dispatch(setMouseMode('horizontal'))
 					break
 				case 'Alt':
 					e.preventDefault()
-					actions.setMouseMode('vertical')
+					dispatch(setMouseMode('vertical'))
 					break
 				case 'z':
 					if (e.ctrlKey) dispatch(ActionCreators.undo())
@@ -181,7 +181,7 @@ const useKeyBindings = () => {
 			}
 		},
 		[
-			actions,
+			dispatch,
 			dispatch,
 			algorithm,
 			handleDelete,
@@ -197,10 +197,10 @@ const useKeyBindings = () => {
 	const handleKeyUp = React.useCallback(
 		(e: KeyboardEvent) => {
 			if (mouseMode !== 'default') {
-				actions.setMouseMode('default')
+				dispatch(setMouseMode('default'))
 			}
 		},
-		[actions, mouseMode]
+		[dispatch, mouseMode]
 	)
 
 	// Disallow right click

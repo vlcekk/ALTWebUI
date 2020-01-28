@@ -1,23 +1,24 @@
 import * as React from 'react'
-import { useActions, useSelector } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 
 import { toPosition, add } from '../interfaces/Position'
 import { Actions, State } from '../reducers'
+
+const { setOffset, zoom } = Actions
 
 /**
  * Handles SVG canvas zoom, move and cursor modes
  *
  */
 const useCanvas = () => {
+	const dispatch = useDispatch()
 	const [isMoving, setMoving] = React.useState(false)
-	const actions = useActions(Actions, [])
 
 	const { offset, cursorMode } = useSelector(
 		(state: State) => ({
 			offset: state.canvas.offset,
 			cursorMode: state.canvas.cursorMode
-		}),
-		[]
+		})
 	)
 
 	// Handles moving offset
@@ -25,10 +26,10 @@ const useCanvas = () => {
 		(e: MouseEvent) => {
 			if (isMoving) {
 				const mouse = toPosition(e.movementX, e.movementY)
-				actions.setOffset(add(offset, mouse))
+				dispatch(setOffset(add(offset, mouse)))
 			}
 		},
-		[actions, isMoving, offset]
+		[dispatch, isMoving, offset]
 	)
 
 	// Decides when moving is allowed
@@ -52,9 +53,9 @@ const useCanvas = () => {
 			const mouse = toPosition(e.clientX, e.clientY)
 			const factor = 0.05 * Math.sign(e.deltaY)
 
-			actions.zoom(factor, mouse)
+			dispatch(zoom(factor, mouse))
 		},
-		[actions]
+		[dispatch]
 	)
 
 	React.useLayoutEffect(() => {

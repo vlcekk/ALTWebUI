@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { batch, useActions, useSelector } from 'react-redux'
+import { batch, useDispatch, useSelector } from 'react-redux'
 
 import useDrag from '../../hooks/useDrag'
 import usePosition from '../../hooks/usePosition'
@@ -9,6 +9,17 @@ import { hasStateError } from '../../utils/errors'
 
 import { Actions, State as ReduxState } from '../../reducers'
 import State from './State'
+
+const {
+	updateState,
+	setPositioningState,
+	addTransition,
+	useTransitionNameId,
+	updateGhostTransition,
+	setBuildTransition,
+	selectState,
+	setInput
+} = Actions
 
 interface Props {
 	/** State id used to get state data */
@@ -60,14 +71,14 @@ const stateSelector = (id: string) => (state: ReduxState) => {
  */
 function StateContainer(props: Props) {
 	const { id } = props
+	const dispatch = useDispatch()
 	const [isDragging, setDragging] = useDrag()
 	// Indicates mouse moving in drag mode
 	const [isMoving, setMoving] = React.useState(false)
-	const actions = useActions(Actions, [])
 	// Binds thi state to update action
 	const handleUpdate = React.useCallback(
-		(state: Partial<IState>) => actions.updateState(id, state),
-		[actions, id]
+		(state: Partial<IState>) => dispatch(updateState(id, state)),
+		[dispatch, id]
 	)
 	const {
 		data,
@@ -81,7 +92,7 @@ function StateContainer(props: Props) {
 		ghostTransition,
 		transitionNameId,
 		cursorMode
-	} = useSelector(stateSelector(props.id), [props.id])
+	} = useSelector(stateSelector(id))
 
 	// When moving around in drag mode, use local position
 	const useLocalMove = isDragging && isMoving
@@ -106,10 +117,10 @@ function StateContainer(props: Props) {
 			if (isDragging) {
 				// Signal state is moving
 				setMoving(true)
-				actions.setPositioningState(id)
+				dispatch(setPositioningState(id))
 			}
 		},
-		[actions, id, cursorMode, isDragging]
+		[dispatch, id, cursorMode, isDragging]
 	)
 
 	// Drag on hold
@@ -137,20 +148,22 @@ function StateContainer(props: Props) {
 				if (ghostTransition.startState) {
 					// Creaate transition
 					batch(() => {
-						actions.addTransition({
-							...ghostTransition,
-							name: ghostTransition.name + transitionNameId,
-							endState: id
-						})
+						dispatch(
+							addTransition({
+								...ghostTransition,
+								name: ghostTransition.name + transitionNameId,
+								endState: id
+							})
+						)
 
-						actions.useTransitionNameId()
-						actions.updateGhostTransition({ startState: '' })
+						dispatch(useTransitionNameId())
+						dispatch(updateGhostTransition({ startState: '' }))
 
-						actions.setBuildTransition(false)
+						dispatch(setBuildTransition(false))
 					})
 				} else {
 					// No start stat ein ghost transition
-					actions.updateGhostTransition({ startState: id })
+					dispatch(updateGhostTransition({ startState: id }))
 				}
 			} else if (isMoving) {
 				// State is in drag mode
@@ -158,21 +171,21 @@ function StateContainer(props: Props) {
 				setDragging(false)
 				setMoving(false)
 				batch(() => {
-					actions.setPositioningState('')
-					actions.updateState(id, { position })
+					dispatch(setPositioningState(''))
+					dispatch(updateState(id, { position }))
 				})
 			} else {
 				// Select state
 				batch(() => {
-					actions.selectState(id)
-					actions.setInput(data.name)
+					dispatch(selectState(id))
+					dispatch(setInput(data.name))
 				})
 			}
 		},
 		[
+			dispatch,
 			id,
 			data.name,
-			actions,
 			cursorMode,
 			isMoving,
 			setDragging,

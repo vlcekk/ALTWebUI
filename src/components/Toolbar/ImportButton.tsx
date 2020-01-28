@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { useActions, useSelector } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 
 import ImportIcon from '@material-ui/icons/CloudUpload'
 
@@ -9,20 +9,21 @@ import positionForce from '../../utils/positioning/force'
 import positionLayer from '../../utils/positioning/layered'
 import ElementButton from './ElementButton'
 
+const { setErrors, set, setConfirmText } = Actions
+
 /**
  * Manages importing state machine from file
  *
  * @returns
  */
 function ImportButton() {
-	const actions = useActions(Actions, [])
+	const dispatch = useDispatch()
 	// Reference to hidden file input element
 	const fileInput = React.createRef<HTMLInputElement>()
 	const { algorithm } = useSelector(
 		(state: ReduxState) => ({
 			algorithm: state.toolbar.algorithm
-		}),
-		[]
+		})
 	)
 
 	// Click on hidden file input
@@ -56,17 +57,17 @@ function ImportButton() {
 
 				// If there was error during load, notify user
 				if (result.errors && result.errors.length > 0) {
-					actions.setErrors(result.errors)
+					dispatch(setErrors(result.errors))
 				} else if (result.data) {
 					// Otherwise position data and show them
-					actions.set(chosenPosition(result.data))
-					actions.setConfirmText('Automata imported')
+					dispatch(set(chosenPosition(result.data)))
+					dispatch(setConfirmText('Automata imported'))
 				}
 			})
 			reader.readAsText(file, 'utf-8')
 			e.target.value = ''
 		},
-		[actions, algorithm]
+		[dispatch, algorithm]
 	)
 
 	return (

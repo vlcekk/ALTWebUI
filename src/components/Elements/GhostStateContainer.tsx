@@ -1,11 +1,13 @@
 import * as React from 'react'
-import { batch, useActions, useSelector } from 'react-redux'
+import { batch, useDispatch, useSelector } from 'react-redux'
 
 import usePosition from '../../hooks/usePosition'
 import useTextSize from '../../hooks/useTextSize'
 
 import { Actions, State as ReduxState } from '../../reducers'
 import State from './State'
+
+const { addState, useStateNameId, setBuildState, updateGhostState } = Actions
 
 /**
  * Ghost state shown when drawing new state on canvas
@@ -14,7 +16,7 @@ import State from './State'
  * @returns
  */
 function GhostStateContainer() {
-	const actions = useActions(Actions, [])
+	const dispatch = useDispatch()
 
 	const { stateNameId, show, data, type } = useSelector(
 		(state: ReduxState) => ({
@@ -27,24 +29,24 @@ function GhostStateContainer() {
 	)
 
 	const position = usePosition(show)
-	const textRef = useTextSize(data.name, actions.updateGhostState)
+	const textRef = useTextSize(data.name, () => dispatch(updateGhostState))
 
 	// Create new state on cursor and increase name auto generator counter
 	const handleMouseUp = React.useCallback(() => {
 		batch(() => {
-			actions.addState(
+			dispatch(addState(
 				{
 					name: data.name + stateNameId,
 					position,
 					size: data.size
 				},
 				type
-			)
+			))
 
-			actions.useStateNameId()
-			actions.setBuildState(false)
+			dispatch(useStateNameId())
+			dispatch(setBuildState(false))
 		})
-	}, [actions, position, stateNameId, type, data.name, data.size])
+	}, [dispatch, position, stateNameId, type, data.name, data.size])
 
 	if (!show) return null
 

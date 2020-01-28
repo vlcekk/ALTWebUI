@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { batch, useActions, useSelector } from 'react-redux'
+import { batch, useDispatch, useSelector } from 'react-redux'
 
 import usePosition from '../../hooks/usePosition'
 import { Actions, State as ReduxState } from '../../reducers'
@@ -11,6 +11,8 @@ interface Props {
 	/**Id of transition from data */
 	id: string
 }
+
+const { selectTransition, setInput } = Actions
 
 /**
  * Selects attributes from state
@@ -72,14 +74,8 @@ const transitionSelector = (id: string) => (state: ReduxState) => {
 
 function TransitionContainer(props: Props) {
 	const { id } = props
-	const actions = useActions(
-		{
-			selectTransition: Actions.selectTransition,
-			setInput: Actions.setInput
-		},
-		[]
-	)
-	const state = useSelector(transitionSelector(id), [id])
+	const dispatch = useDispatch()
+	const state = useSelector(transitionSelector(id))
 
 	const position = usePosition(state ? state.useLocalMove : true)
 
@@ -93,11 +89,11 @@ function TransitionContainer(props: Props) {
 			if (cursorMode !== 'select') return
 			// Select transition
 			batch(() => {
-				actions.selectTransition(tId)
-				actions.setInput(tName)
+				dispatch(selectTransition(tId))
+				dispatch(setInput(tName))
 			})
 		},
-		[actions, tId, tName, cursorMode]
+		[dispatch, tId, tName, cursorMode]
 	)
 
 	if (!state) return null

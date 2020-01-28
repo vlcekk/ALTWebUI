@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { useActions, useSelector } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 
 import { makeStyles } from '@material-ui/styles'
 
@@ -11,6 +11,8 @@ import GhostState from './Elements/GhostStateContainer'
 import State from './Elements/StateContainer'
 import GhostTransition from './Elements/GhostTransitionContainer'
 import Transition from './Elements/TransitionContainer'
+
+const { useStateNameId, useTransitionNameId } = Actions
 
 const useStyles = makeStyles({
 	root: {
@@ -43,7 +45,7 @@ const useStyles = makeStyles({
  * @returns
  */
 function Canvas() {
-	const actions = useActions(Actions, [])
+	const dispatch = useDispatch()
 	const classes = useStyles()
 	const state = useSelector(
 		(state: ReduxState) => ({
@@ -88,7 +90,7 @@ function Canvas() {
 			.map(s => s.name)
 			.includes(ghostStateName)
 	) {
-		actions.useStateNameId()
+		dispatch(useStateNameId())
 	}
 
 	if (
@@ -96,7 +98,7 @@ function Canvas() {
 			.map(s => s.name)
 			.includes(ghostTransitionName)
 	) {
-		actions.useTransitionNameId()
+		dispatch(useTransitionNameId())
 	}
 
 	const gridWidth = document.body.clientWidth * 100 * -0.5

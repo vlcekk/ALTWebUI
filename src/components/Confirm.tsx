@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { useActions, useSelector } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 
 import { makeStyles } from '@material-ui/styles'
 import Snackbar from '@material-ui/core/Snackbar'
@@ -8,6 +8,8 @@ import IconButton from '@material-ui/core/IconButton'
 import CloseIcon from '@material-ui/icons/Close'
 
 import { State as ReduxState, Actions } from '../reducers'
+
+const { setConfirmText } = Actions
 
 const useStyles = makeStyles({
 	close: {
@@ -21,9 +23,9 @@ const useStyles = makeStyles({
  * @returns
  */
 function Confirm() {
+	const dispatch = useDispatch()
 	const [open, setOpen] = React.useState(false)
 	const classes = useStyles()
-	const actions = useActions(Actions, [])
 	const { text } = useSelector(
 		(state: ReduxState) => ({
 			text: state.toolbar.confirmText
@@ -37,10 +39,10 @@ function Confirm() {
 			if (reason === 'clickaway') return
 			setOpen(false)
 			setTimeout(() => {
-				actions.setConfirmText('')
+				dispatch(setConfirmText(''))
 			}, 1000)
 		},
-		[actions]
+		[dispatch]
 	)
 
 	React.useEffect(() => {

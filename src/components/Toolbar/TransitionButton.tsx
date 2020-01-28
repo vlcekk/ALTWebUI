@@ -1,10 +1,12 @@
 import * as React from 'react'
-import { batch, useActions, useSelector } from 'react-redux'
+import { batch, useDispatch, useSelector } from 'react-redux'
 
 import TransitionIcon from '@material-ui/icons/ArrowRightAlt'
 
 import { Actions, State as ReduxState } from '../../reducers'
 import ElementButton from './ElementButton'
+
+const { setCursorMode, toggleBuildTransition } = Actions
 
 /**
  * Allows building transition
@@ -12,23 +14,19 @@ import ElementButton from './ElementButton'
  * @returns
  */
 function TransitionButton() {
-	const [setCursorMode, toggleBuildTransition] = useActions(
-		[Actions.setCursorMode, Actions.toggleBuildTransition],
-		[]
-	)
+	const dispatch = useDispatch()
 	const { selected } = useSelector(
 		(state: ReduxState) => ({
 			selected: state.toolbar.buildTransition
-		}),
-		[]
+		})
 	)
 
 	const handleToggleTrainsition = React.useCallback(() => {
 		batch(() => {
-			setCursorMode('select')
-			toggleBuildTransition()
+			dispatch(setCursorMode('select'))
+			dispatch(toggleBuildTransition())
 		})
-	}, [setCursorMode, toggleBuildTransition])
+	}, [dispatch])
 
 	return (
 		<ElementButton

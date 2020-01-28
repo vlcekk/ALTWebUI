@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { batch, useActions, useSelector, useDispatch } from 'react-redux'
+import { batch, useSelector, useDispatch } from 'react-redux'
 import { ActionCreators } from 'redux-undo'
 
 import Paper from '@material-ui/core/Paper'
@@ -27,6 +27,18 @@ import SetAlgorithmButton from './SetAlgorithmButton'
 import ImportButton from './ImportButton'
 import ExportButton from './ExportButton'
 import SaveButton from './SaveButton'
+
+const {
+	setCursorMode,
+	set,
+	setConfirmText,
+	delete: deleteAction,
+	deselect,
+	toggleGrid,
+	toggleShowHint,
+	setShowExplore,
+	zoom
+} = Actions
 
 const useStyles = makeStyles((theme: Theme) => ({
 	root: {
@@ -77,60 +89,58 @@ const useStyles = makeStyles((theme: Theme) => ({
  * @returns
  */
 function Tools() {
-	const actions = useActions(Actions, [])
 	const dispatch = useDispatch()
 	const classes = useStyles()
 	const { cursorMode, grid } = useSelector(
 		(state: ReduxState) => ({
 			cursorMode: state.canvas.cursorMode,
 			grid: state.toolbar.grid
-		}),
-		[]
+		})
 	)
 
 	const handleSetCursorMode = React.useCallback(
 		(mode: 'select' | 'move') => () => {
-			actions.setCursorMode(mode)
+			dispatch(setCursorMode(mode))
 		},
-		[actions]
+		[dispatch]
 	)
 
 	const handleZoomIn = React.useCallback(() => {
-		actions.zoom(0.25)
-	}, [actions])
+		dispatch(zoom(0.25))
+	}, [dispatch])
 
 	const handleZoomOut = React.useCallback(() => {
-		actions.zoom(-0.25)
-	}, [actions])
+		dispatch(zoom(-0.25))
+	}, [dispatch])
 
 	const handleLoad = React.useCallback(() => {
 		const data = loadState()
 		if (data) {
 			batch(() => {
-				actions.set(data)
-				actions.setConfirmText('Automata loaded')
+				dispatch(set(data))
+				dispatch(setConfirmText('Automata loaded'))
 			})
 		}
-	}, [actions])
+	}, [dispatch])
 
 	const handleReset = React.useCallback(() => {
 		batch(() => {
-			actions.delete()
-			actions.deselect()
+			dispatch(deleteAction())
+			dispatch(deselect())
 		})
-	}, [actions])
+	}, [dispatch])
 
 	const handleToggleGrid = React.useCallback(() => {
-		actions.toggleGrid()
-	}, [actions])
+		dispatch(toggleGrid())
+	}, [dispatch])
 
 	const handleToggleHint = React.useCallback(() => {
-		actions.toggleShowHint()
-	}, [actions])
+		dispatch(toggleShowHint())
+	}, [dispatch])
 
 	const handleToggleExplore = React.useCallback(() => {
-		actions.setShowExplore(true)
-	}, [actions])
+		dispatch(setShowExplore(true))
+	}, [dispatch])
 
 	const handleUndo = React.useCallback(() => {
 		dispatch(ActionCreators.undo())

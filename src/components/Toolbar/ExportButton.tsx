@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { useActions, useSelector } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 
 import ExportIcon from '@material-ui/icons/CloudDownload'
 
@@ -7,18 +7,19 @@ import { Actions, State as ReduxState } from '../../reducers'
 import { downloadData, Variant as ExportVariant } from '../../utils/export'
 import MenuButton from './MenuButton'
 
+const { addError } = Actions
+
 /**
  * Manages exporting of current state machine
  *
  * @returns
  */
 function ExportButton() {
-	const actions = useActions(Actions, [])
+	const dispatch = useDispatch()
 	const { data } = useSelector(
 		(state: ReduxState) => ({
 			data: state.data.present
-		}),
-		[]
+		})
 	)
 
 	const handleExport = React.useCallback(
@@ -34,14 +35,14 @@ function ExportButton() {
 					false
 				)
 			) {
-				actions.addError(
+				dispatch(addError(
 					"Can't export to text files when element names have line breaks"
-				)
+				))
 			} else {
 				downloadData(data, variant)
 			}
 		},
-		[actions, data]
+		[dispatch, data]
 	)
 
 	return (

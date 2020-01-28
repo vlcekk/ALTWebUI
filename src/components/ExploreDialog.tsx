@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { useActions, useSelector } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 
 import Button from '@material-ui/core/Button'
 import Checkbox from '@material-ui/core/Checkbox'
@@ -26,6 +26,8 @@ import { ReactComponent as InitialStateIcon } from '../icons/state_initial.svg'
 import { ReactComponent as FinalStateIcon } from '../icons/state_final.svg'
 import { Actions, State as ReduxState } from '../reducers'
 import { getExploreValue, toggleExplore } from '../utils/persist'
+
+const { setShowExplore } = Actions
 
 const useStyles = makeStyles((theme: Theme) => ({
 	root: {
@@ -69,29 +71,28 @@ const FinalState = () => (
  * @returns
  */
 function ExploreDialog() {
+	const dispatch = useDispatch()
 	// Check if user previosly chose to hide explore
 	const showStorage = React.useMemo(() => getExploreValue(), [])
 	// Handles opening explore
 	const [toggle, setToggle] = React.useState(showStorage)
-	const actions = useActions(Actions, [])
 	const { show } = useSelector(
 		(state: ReduxState) => ({
 			show: state.toolbar.showExplore,
 			data: state.data.present
-		}),
-		[]
+		})
 	)
 	const classes = useStyles()
 
 	// Auto opens explore
 	React.useEffect(() => {
-		actions.setShowExplore(showStorage)
-	}, [actions, showStorage])
+		dispatch(setShowExplore(showStorage))
+	}, [dispatch, showStorage])
 
 	// Hide explore
 	const handleClose = React.useCallback(() => {
-		actions.setShowExplore(false)
-	}, [actions])
+		dispatch(setShowExplore(false))
+	}, [dispatch])
 
 	// Disable explore on startup
 	const handleDisable = React.useCallback(() => {

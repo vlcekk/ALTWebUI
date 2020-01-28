@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { batch, useActions, useSelector } from 'react-redux'
+import { batch, useDispatch, useSelector } from 'react-redux'
 
 import { makeStyles } from '@material-ui/styles'
 import Input from '@material-ui/core/Input'
@@ -11,6 +11,18 @@ import { ReactComponent as InitialIcon } from '../../icons/state_initial.svg'
 import { ReactComponent as FinalIcon } from '../../icons/state_final.svg'
 import { Actions, State as ReduxState } from '../../reducers'
 import ElementButton from './ElementButton'
+
+const {
+	setInput,
+	updateState,
+	updateTransition,
+	removeState,
+	removeTransition,
+	deselect,
+	reset,
+	toggleFinalState,
+	toggleInitialState
+} = Actions
 
 const useStyles = makeStyles({
 	root: {
@@ -65,19 +77,16 @@ const FinalStateIcon = () => (
  * @returns
  */
 function TextInput() {
+	const dispatch = useDispatch()
 	const classes = useStyles()
-	const actions = useActions(Actions, [])
 
-	const state = useSelector(
-		(state: ReduxState) => ({
-			selectedState: state.canvas.selectedState,
-			selectedTransition: state.canvas.selectedTransition,
-			input: state.toolbar.input,
-			initialStates: state.data.present.initialStates,
-			finalStates: state.data.present.finalStates
-		}),
-		[]
-	)
+	const state = useSelector((state: ReduxState) => ({
+		selectedState: state.canvas.selectedState,
+		selectedTransition: state.canvas.selectedTransition,
+		input: state.toolbar.input,
+		initialStates: state.data.present.initialStates,
+		finalStates: state.data.present.finalStates
+	}))
 
 	const {
 		selectedState,
@@ -96,19 +105,23 @@ function TextInput() {
 			const value = e.currentTarget.value
 
 			batch(() => {
-				actions.setInput(value)
+				dispatch(setInput(value))
 				if (selectedState) {
-					actions.updateState(selectedState, {
-						name: value
-					})
+					dispatch(
+						updateState(selectedState, {
+							name: value
+						})
+					)
 				} else {
-					actions.updateTransition(selectedTransition, {
-						name: value
-					})
+					dispatch(
+						updateTransition(selectedTransition, {
+							name: value
+						})
+					)
 				}
 			})
 		},
-		[actions, selectedState, selectedTransition]
+		[dispatch, selectedState, selectedTransition]
 	)
 
 	// Don't propagate click
@@ -124,18 +137,18 @@ function TextInput() {
 	const handleInitialClick = React.useCallback(
 		(e: React.MouseEvent<HTMLButtonElement>) => {
 			e.nativeEvent.stopImmediatePropagation()
-			actions.toggleInitialState(selectedState)
+			dispatch(toggleInitialState(selectedState))
 		},
-		[actions, selectedState]
+		[dispatch, selectedState]
 	)
 
 	// Set state as final
 	const handleFinalClick = React.useCallback(
 		(e: React.MouseEvent<HTMLButtonElement>) => {
 			e.nativeEvent.stopImmediatePropagation()
-			actions.toggleFinalState(selectedState)
+			dispatch(toggleFinalState(selectedState))
 		},
-		[actions, selectedState]
+		[dispatch, selectedState]
 	)
 
 	// Delete selected element and deselect it
@@ -144,15 +157,15 @@ function TextInput() {
 			e.nativeEvent.stopImmediatePropagation()
 			batch(() => {
 				if (selectedState) {
-					actions.removeState(selectedState)
+					dispatch(removeState(selectedState))
 				} else {
-					actions.removeTransition(selectedTransition)
+					dispatch(removeTransition(selectedTransition))
 				}
-				actions.deselect()
-				actions.reset()
+				dispatch(deselect())
+				dispatch(reset())
 			})
 		},
-		[actions, selectedState, selectedTransition]
+		[dispatch, selectedState, selectedTransition]
 	)
 
 	// Handle keyboard events when focused on text input
@@ -174,20 +187,24 @@ function TextInput() {
 				const value = event.currentTarget.value
 
 				batch(() => {
-					actions.setInput(value)
+					dispatch(setInput(value))
 					if (selectedState) {
-						actions.updateState(selectedState, {
-							name: value + '\n'
-						})
+						dispatch(
+							updateState(selectedState, {
+								name: value + '\n'
+							})
+						)
 					} else {
-						actions.updateTransition(selectedTransition, {
-							name: value + '\n'
-						})
+						dispatch(
+							updateTransition(selectedTransition, {
+								name: value + '\n'
+							})
+						)
 					}
 				})
 			}
 		},
-		[actions, selectedState, selectedTransition]
+		[dispatch, selectedState, selectedTransition]
 	)
 
 	// Don't show if no selected state or transition

@@ -1,5 +1,5 @@
 import React from 'react'
-import { batch, useActions, useSelector } from 'react-redux'
+import { batch, useDispatch, useSelector } from 'react-redux'
 
 import { Theme } from '@material-ui/core/styles'
 import TransitionIcon from '@material-ui/icons/ArrowRightAlt'
@@ -22,6 +22,14 @@ interface Props {
 	/** State's size */
 	size: number
 }
+
+const {
+	updateGhostTransition,
+	setBuildTransition,
+	selectState,
+	addTransition,
+	useTransitionNameId
+} = Actions
 
 const noneString: 'none' = 'none' // Used for correct linting
 const useStyles = makeStyles((theme: Theme) => ({
@@ -57,13 +65,12 @@ const useStyles = makeStyles((theme: Theme) => ({
  */
 function StateOverlay(props: Props) {
 	const { id, show, position, size } = props
+	const dispatch = useDispatch()
 	const classes = useStyles()
-	const actions = useActions(Actions, [])
 	const { transitionName } = useSelector(
 		({ canvas: { ghostTransition, transitionNameId } }: ReduxState) => ({
 			transitionName: ghostTransition.name + transitionNameId
-		}),
-		[]
+		})
 	)
 
 	// Don't allow click-through
@@ -80,12 +87,12 @@ function StateOverlay(props: Props) {
 			e.preventDefault()
 			e.stopPropagation()
 			batch(() => {
-				actions.updateGhostTransition({ startState: id })
-				actions.setBuildTransition(true)
-				actions.selectState('')
+				dispatch(updateGhostTransition({ startState: id }))
+				dispatch(setBuildTransition(true))
+				dispatch(selectState(''))
 			})
 		},
-		[actions, id]
+		[dispatch, id]
 	)
 
 	// Create new transitiion of state onto itself
@@ -94,16 +101,18 @@ function StateOverlay(props: Props) {
 			e.preventDefault()
 			e.stopPropagation()
 			batch(() => {
-				actions.addTransition({
-					name: transitionName,
-					startState: id,
-					endState: id
-				})
-				actions.useTransitionNameId()
-				actions.setBuildTransition(false)
+				dispatch(
+					addTransition({
+						name: transitionName,
+						startState: id,
+						endState: id
+					})
+				)
+				dispatch(useTransitionNameId())
+				dispatch(setBuildTransition(false))
 			})
 		},
-		[actions, id, transitionName]
+		[dispatch, id, transitionName]
 	)
 
 	if (!show) return null
