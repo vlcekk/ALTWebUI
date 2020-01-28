@@ -7,7 +7,12 @@ import useTextSize from '../../hooks/useTextSize'
 import { Actions, State as ReduxState } from '../../reducers'
 import State from './State'
 
-const { addState, incrementStateNameId, setBuildState, updateGhostState } = Actions
+const {
+	addState,
+	incrementStateNameId,
+	setBuildState,
+	updateGhostState
+} = Actions
 
 /**
  * Ghost state shown when drawing new state on canvas
@@ -28,19 +33,27 @@ function GhostStateContainer() {
 	)
 
 	const position = usePosition(show)
-	const textRef = useTextSize(data.name, () => dispatch(updateGhostState))
+
+	const handleTextChange = React.useCallback(
+		state => dispatch(updateGhostState(state)),
+		[dispatch]
+	)
+
+	const textRef = useTextSize(data.name, handleTextChange)
 
 	// Create new state on cursor and increase name auto generator counter
 	const handleMouseUp = React.useCallback(() => {
 		batch(() => {
-			dispatch(addState(
-				{
-					name: data.name + stateNameId,
-					position,
-					size: data.size
-				},
-				type
-			))
+			dispatch(
+				addState(
+					{
+						name: data.name + stateNameId,
+						position,
+						size: data.size
+					},
+					type
+				)
+			)
 
 			dispatch(incrementStateNameId())
 			dispatch(setBuildState(false))
