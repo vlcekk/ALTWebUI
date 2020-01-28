@@ -5,7 +5,23 @@ import { ActionCreators } from 'redux-undo'
 import { saveState, loadState } from '../utils/persist'
 import { Actions, State } from '../reducers'
 
-const { deselect, removeState, removeTransition, reset, toggleBuildTransition, toggleBuildState, set, setConfirmText, toggleInitialState, toggleFinalState, toggleShowHint,setCursorMode, position, toggleGrid, setMouseMode,  } = Actions
+const {
+	deselect,
+	removeState,
+	removeTransition,
+	reset,
+	toggleBuildTransition,
+	toggleBuildState,
+	set,
+	setConfirmText,
+	toggleInitialState,
+	toggleFinalState,
+	toggleShowHint,
+	setCursorMode,
+	position,
+	toggleGrid,
+	setMouseMode
+} = Actions
 
 /**
  * Manages all global keyboard events and mouse events
@@ -14,17 +30,15 @@ const { deselect, removeState, removeTransition, reset, toggleBuildTransition, t
 const useKeyBindings = () => {
 	const dispatch = useDispatch()
 
-	const state = useSelector(
-		(state: State) => ({
-			algorithm: state.toolbar.algorithm,
-			mouseMode: state.toolbar.mouseMode,
-			selectedState: state.canvas.selectedState,
-			selectedTransition: state.canvas.selectedTransition,
-			buildState: state.toolbar.buildState,
-			buildTransition: state.toolbar.buildTransition,
-			data: state.data.present
-		})
-	)
+	const state = useSelector((state: State) => ({
+		algorithm: state.toolbar.algorithm,
+		mouseMode: state.toolbar.mouseMode,
+		selectedState: state.canvas.selectedState,
+		selectedTransition: state.canvas.selectedTransition,
+		buildState: state.toolbar.buildState,
+		buildTransition: state.toolbar.buildTransition,
+		data: state.data.present
+	}))
 
 	const {
 		algorithm,
@@ -119,7 +133,7 @@ const useKeyBindings = () => {
 				case 'i':
 					// Sets slected state as initial
 					if (e.ctrlKey && selectedState)
-					dispatch(toggleInitialState(selectedState))
+						dispatch(toggleInitialState(selectedState))
 					else handleBuild('initial', e)
 					break
 				case 'f':

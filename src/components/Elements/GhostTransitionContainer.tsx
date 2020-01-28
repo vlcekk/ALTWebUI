@@ -29,8 +29,7 @@ function GhostTransitionContainer() {
 				startState,
 				buildTransition: state.toolbar.buildTransition
 			}
-		},
-		[]
+		}
 	)
 
 	const position = usePosition(buildTransition)

@@ -12,7 +12,7 @@ import State from './Elements/StateContainer'
 import GhostTransition from './Elements/GhostTransitionContainer'
 import Transition from './Elements/TransitionContainer'
 
-const { useStateNameId, useTransitionNameId } = Actions
+const { incrementStateNameId, incrementTransitionNameId } = Actions
 
 const useStyles = makeStyles({
 	root: {
@@ -62,8 +62,7 @@ function Canvas() {
 			buildTransition: state.toolbar.buildTransition,
 			selectedState: !!state.canvas.selectedState,
 			selectedTransition: !!state.canvas.selectedTransition
-		}),
-		[]
+		})
 	)
 	const {
 		offset,
@@ -90,7 +89,7 @@ function Canvas() {
 			.map(s => s.name)
 			.includes(ghostStateName)
 	) {
-		dispatch(useStateNameId())
+		dispatch(incrementStateNameId())
 	}
 
 	if (
@@ -98,7 +97,7 @@ function Canvas() {
 			.map(s => s.name)
 			.includes(ghostTransitionName)
 	) {
-		dispatch(useTransitionNameId())
+		dispatch(incrementTransitionNameId())
 	}
 
 	const gridWidth = document.body.clientWidth * 100 * -0.5

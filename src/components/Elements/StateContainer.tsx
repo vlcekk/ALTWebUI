@@ -14,7 +14,7 @@ const {
 	updateState,
 	setPositioningState,
 	addTransition,
-	useTransitionNameId,
+	incrementTransitionNameId,
 	updateGhostTransition,
 	setBuildTransition,
 	selectState,
@@ -156,7 +156,7 @@ function StateContainer(props: Props) {
 							})
 						)
 
-						dispatch(useTransitionNameId())
+						dispatch(incrementTransitionNameId())
 						dispatch(updateGhostTransition({ startState: '' }))
 
 						dispatch(setBuildTransition(false))

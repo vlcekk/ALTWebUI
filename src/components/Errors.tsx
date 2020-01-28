@@ -16,8 +16,7 @@ function Errors() {
 			canvas: state.canvas,
 			data: state.data.present,
 			toolbarErrors: state.toolbar.errors
-		}),
-		[]
+		})
 	)
 	const errors = [...getErrors(data, canvas), ...toolbarErrors]
 

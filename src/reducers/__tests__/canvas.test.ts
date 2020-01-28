@@ -150,14 +150,14 @@ describe('canvas reducer', () => {
 	})
 
 	it('correctly increases state id', () => {
-		expect(reducer(initialState, Actions.useStateNameId())).toEqual({
+		expect(reducer(initialState, Actions.incrementStateNameId())).toEqual({
 			...initialState,
 			stateNameId: 2
 		} as State)
 	})
 
 	it('correctly increases transition id', () => {
-		expect(reducer(initialState, Actions.useTransitionNameId())).toEqual({
+		expect(reducer(initialState, Actions.incrementTransitionNameId())).toEqual({
 			...initialState,
 			transitionNameId: 2
 		} as State)

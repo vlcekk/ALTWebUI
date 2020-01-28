@@ -29,8 +29,7 @@ function Confirm() {
 	const { text } = useSelector(
 		(state: ReduxState) => ({
 			text: state.toolbar.confirmText
-		}),
-		[]
+		})
 	)
 
 	// Close on close button click or when timeout

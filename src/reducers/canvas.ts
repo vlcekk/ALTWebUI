@@ -34,9 +34,9 @@ export const Actions = {
 	/** Selects transition by its id */
 	selectTransition: (id: string) => createAction('selectTransition', id),
 	/** Increases state name id by 1 */
-	useStateNameId: () => createAction('useStateNameId'),
+	incrementStateNameId: () => createAction('incrementStateNameId'),
 	/** Increases transition name id by 1 */
-	useTransitionNameId: () => createAction('useTransitionNameId')
+	incrementTransitionNameId: () => createAction('incrementTransitionNameId')
 }
 
 export type Actions = ActionsUnion<typeof Actions>
@@ -187,13 +187,13 @@ function reducer(state = initialState, action: Actions): State {
 						: action.payload
 			}
 		}
-		case 'useStateNameId': {
+		case 'incrementStateNameId': {
 			return {
 				...state,
 				stateNameId: state.stateNameId + 1
 			}
 		}
-		case 'useTransitionNameId': {
+		case 'incrementTransitionNameId': {
 			return {
 				...state,
 				transitionNameId: state.transitionNameId + 1

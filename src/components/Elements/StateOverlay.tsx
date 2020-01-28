@@ -28,7 +28,7 @@ const {
 	setBuildTransition,
 	selectState,
 	addTransition,
-	useTransitionNameId
+	incrementTransitionNameId
 } = Actions
 
 const noneString: 'none' = 'none' // Used for correct linting
@@ -108,7 +108,7 @@ function StateOverlay(props: Props) {
 						endState: id
 					})
 				)
-				dispatch(useTransitionNameId())
+				dispatch(Actions.incrementTransitionNameId())
 				dispatch(setBuildTransition(false))
 			})
 		},

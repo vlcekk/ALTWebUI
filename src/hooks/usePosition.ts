@@ -16,8 +16,7 @@ const usePosition = (allowChange: boolean): Position => {
 		(state: ReduxState) => ({
 			offset: state.canvas.offset,
 			scale: state.canvas.scale
-		}),
-		[]
+		})
 	)
 	const update = allowChange
 	// Get cursor position if the indicator is true

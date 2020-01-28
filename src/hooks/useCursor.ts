@@ -20,8 +20,7 @@ const useCursor = (shouldMove: boolean): Position => {
 			gridOn: state.toolbar.grid,
 			scale: state.canvas.scale,
 			offset: state.canvas.offset
-		}),
-		[]
+		})
 	)
 	const [position, setPosition] = React.useState<Position>(
 		toPosition(window.clientX, window.clientY)

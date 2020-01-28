@@ -7,7 +7,7 @@ import useTextSize from '../../hooks/useTextSize'
 import { Actions, State as ReduxState } from '../../reducers'
 import State from './State'
 
-const { addState, useStateNameId, setBuildState, updateGhostState } = Actions
+const { addState, incrementStateNameId, setBuildState, updateGhostState } = Actions
 
 /**
  * Ghost state shown when drawing new state on canvas
@@ -24,8 +24,7 @@ function GhostStateContainer() {
 			show: state.toolbar.buildState,
 			data: state.canvas.ghostState,
 			type: state.toolbar.buildStateType || 'default'
-		}),
-		[]
+		})
 	)
 
 	const position = usePosition(show)
@@ -43,7 +42,7 @@ function GhostStateContainer() {
 				type
 			))
 
-			dispatch(useStateNameId())
+			dispatch(incrementStateNameId())
 			dispatch(setBuildState(false))
 		})
 	}, [dispatch, position, stateNameId, type, data.name, data.size])

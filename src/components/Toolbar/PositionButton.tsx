@@ -19,8 +19,7 @@ function PositionButton() {
 	const { algorithm } = useSelector(
 		(state: ReduxState) => ({
 			algorithm: state.toolbar.algorithm
-		}),
-		[]
+		})
 	)
 
 	const handlePosition = React.useCallback(() => {

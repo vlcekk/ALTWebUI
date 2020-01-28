@@ -118,8 +118,7 @@ function Hint() {
 			buildTransition: state.toolbar.buildTransition,
 			selectedState: state.canvas.selectedState,
 			selectedTransition: state.canvas.selectedTransition
-		}),
-		[]
+		})
 	)
 
 	// Show hint lines with keyboard shortcuts
