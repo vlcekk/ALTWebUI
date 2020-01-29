@@ -108,7 +108,7 @@ function StateOverlay(props: Props) {
 						endState: id
 					})
 				)
-				dispatch(Actions.incrementTransitionNameId())
+				dispatch(incrementTransitionNameId())
 				dispatch(setBuildTransition(false))
 			})
 		},

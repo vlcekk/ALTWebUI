@@ -196,7 +196,6 @@ const useKeyBindings = () => {
 		},
 		[
 			dispatch,
-			dispatch,
 			algorithm,
 			handleDelete,
 			handleDeselect,
