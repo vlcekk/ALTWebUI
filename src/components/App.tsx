@@ -10,6 +10,8 @@ import Errors from './Errors'
 import ExploreDialog from './ExploreDialog'
 import Hint from './Hint'
 import Toolbar from './Toolbar'
+import State from './Elements/StateContainer'
+import GhostState from './Elements/GhostStateContainer'
 import './App.css'
 
 const theme = createMuiTheme({
@@ -30,7 +32,7 @@ function App() {
 			<Errors />
 			<ExploreDialog />
 			<Toolbar />
-			<Canvas />
+			<Canvas Node={State} GhostNode={GhostState} />
 		</ThemeProvider>
 	)
 }
