@@ -12,6 +12,8 @@ import Hint from './Hint'
 import Toolbar from './Toolbar'
 import State from './Elements/StateContainer'
 import GhostState from './Elements/GhostStateContainer'
+import Transition from './Elements/TransitionContainer'
+import GhostTransition from './Elements/GhostTransitionContainer'
 import './App.css'
 
 const theme = createMuiTheme({
@@ -32,7 +34,12 @@ function App() {
 			<Errors />
 			<ExploreDialog />
 			<Toolbar />
-			<Canvas Node={State} GhostNode={GhostState} />
+			<Canvas
+				Node={State}
+				GhostNode={GhostState}
+				Edge={Transition}
+				GhostEdge={GhostTransition}
+			/>
 		</ThemeProvider>
 	)
 }

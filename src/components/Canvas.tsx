@@ -12,10 +12,13 @@ import Transition from './Elements/TransitionContainer'
 
 const { incrementStateNameId, incrementTransitionNameId } = Actions
 
-interface Props {
-	// GhostNode is used for hinting
+interface CanvasProps {
+	// Node hint component type
 	GhostNode: React.ComponentType
 	Node: React.ComponentType<{ id: string }>
+	// Edge hint component type
+	GhostEdge: React.ComponentType
+	Edge: React.ComponentType<{ id: string }>
 }
 
 const useStyles = makeStyles({
@@ -48,8 +51,8 @@ const useStyles = makeStyles({
  *
  * @returns
  */
-const Canvas = (props: Props) => {
-	const { Node, GhostNode } = props
+const Canvas = (props: CanvasProps) => {
+	const { Node, GhostNode, Edge, GhostEdge } = props
 
 	const dispatch = useDispatch()
 	const classes = useStyles()
@@ -146,9 +149,9 @@ const Canvas = (props: Props) => {
 					height="10000%"
 					fill="url(#gridPattern)"
 				/>
-				<GhostTransition />
+				<GhostEdge />
 				{Object.values(transitions).map(t => (
-					<Transition key={t.id} id={t.id} />
+					<Edge key={t.id} id={t.id} />
 				))}
 				<GhostNode />
 				{Object.keys(states).map(id => (
