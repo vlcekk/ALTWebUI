@@ -7,12 +7,19 @@ import useCanvas from '../hooks/useCanvas'
 import useKeyBindings from '../hooks/useKeyBindings'
 import { divideByX, round } from '../interfaces/Position'
 import { Actions, State as ReduxState } from '../reducers'
-import GhostState from './Elements/GhostStateContainer'
-import State from './Elements/StateContainer'
 import GhostTransition from './Elements/GhostTransitionContainer'
 import Transition from './Elements/TransitionContainer'
 
 const { incrementStateNameId, incrementTransitionNameId } = Actions
+
+interface CanvasProps {
+	// Node hint component type
+	GhostNode: React.ComponentType
+	Node: React.ComponentType<{ id: string }>
+	// Edge hint component type
+	GhostEdge: React.ComponentType
+	Edge: React.ComponentType<{ id: string }>
+}
 
 const useStyles = makeStyles({
 	root: {
@@ -44,26 +51,26 @@ const useStyles = makeStyles({
  *
  * @returns
  */
-function Canvas() {
+const Canvas = (props: CanvasProps) => {
+	const { Node, GhostNode, Edge, GhostEdge } = props
+
 	const dispatch = useDispatch()
 	const classes = useStyles()
-	const state = useSelector(
-		(state: ReduxState) => ({
-			showGrid: state.toolbar.grid,
-			offset: state.canvas.offset,
-			scale: state.canvas.scale,
-			ghostState: state.canvas.ghostState,
-			ghostTransition: state.canvas.ghostTransition,
-			stateNameId: state.canvas.stateNameId,
-			transitionNameId: state.canvas.transitionNameId,
-			states: state.data.present.states,
-			transitions: state.data.present.transitions,
-			buildState: state.toolbar.buildState,
-			buildTransition: state.toolbar.buildTransition,
-			selectedState: !!state.canvas.selectedState,
-			selectedTransition: !!state.canvas.selectedTransition
-		})
-	)
+	const state = useSelector((state: ReduxState) => ({
+		showGrid: state.toolbar.grid,
+		offset: state.canvas.offset,
+		scale: state.canvas.scale,
+		ghostState: state.canvas.ghostState,
+		ghostTransition: state.canvas.ghostTransition,
+		stateNameId: state.canvas.stateNameId,
+		transitionNameId: state.canvas.transitionNameId,
+		states: state.data.present.states,
+		transitions: state.data.present.transitions,
+		buildState: state.toolbar.buildState,
+		buildTransition: state.toolbar.buildTransition,
+		selectedState: !!state.canvas.selectedState,
+		selectedTransition: !!state.canvas.selectedTransition
+	}))
 	const {
 		offset,
 		scale,
@@ -142,13 +149,13 @@ function Canvas() {
 					height="10000%"
 					fill="url(#gridPattern)"
 				/>
-				<GhostTransition />
+				<GhostEdge />
 				{Object.values(transitions).map(t => (
-					<Transition key={t.id} id={t.id} />
+					<Edge key={t.id} id={t.id} />
 				))}
-				<GhostState />
+				<GhostNode />
 				{Object.keys(states).map(id => (
-					<State key={id} id={id} />
+					<Node key={id} id={id} />
 				))}
 			</g>
 		</svg>
