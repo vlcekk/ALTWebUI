@@ -1,6 +1,7 @@
 image: node
 
 pages:
+    stage: build
     cache:
         paths:
             - node_modules/
@@ -14,3 +15,20 @@ pages:
             - public
     only:
         - master
+
+
+deploy:
+  stage: deploy
+  tags:
+    - altvm
+  before_script:
+    - docker login -u gitlab-ci-token -p $CI_JOB_TOKEN $CI_REGISTRY
+  only:
+    - master
+  environment:
+    name: alt.pecka.me
+    url: https://alt.pecka.me
+  script:
+    - echo "$SERVICE"
+    - docker-compose build --pull --force-rm webui
+    - docker-compose up -d                   webui
