@@ -8,6 +8,7 @@
 
 # production
 /build
+/cmake-build-debug
 
 # misc
 .DS_Store
