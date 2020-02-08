@@ -5,11 +5,14 @@
 
 
 int main ( ) {
-    std::cout << AlibService::getAlgorithmsJSON().serialize();
-    Server server(U("http://localhost:3001"));
+    const auto url = U("http://localhost:3001");
+
+    Server server(url);
+
     server.start();
-    std::string a;
-    std::cin >> a;
+    std::cout << "Server running at " << url << std::endl;
+    std::string blank;
+    std::getline(std::cin, blank);
     server.stop().wait();
 
     return EXIT_SUCCESS;

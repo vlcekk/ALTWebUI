@@ -10,7 +10,6 @@ public:
     static json::value getAlgorithmsJSON();
 
 private:
-    static json::value getAlgorithmJSON(const ext::pair<std::string, ext::vector<std::string>> & algorithm);
     static json::value getAlgorithmOverloadsJSON(const ext::pair<std::string, ext::vector<std::string>> & algorithm);
     static json::value getAlgorithmOverloadJSON(const abstraction::AlgorithmFullInfo & info);
 };

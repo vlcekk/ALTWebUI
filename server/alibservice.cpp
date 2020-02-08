@@ -1,27 +1,18 @@
 #include <registry/Registry.h>
 #include "alibservice.hpp"
 
-#include <cpprest/json.h>
 
 using namespace utility;
 
 json::value AlibService::getAlgorithmsJSON() {
     json::value algorithmsJSON;
 
-    for (const auto & algo : abstraction::Registry::listAlgorithms())
-       algorithmsJSON[U(algo.first)] = AlibService::getAlgorithmJSON(algo);
+    for (const auto & algorithm : abstraction::Registry::listAlgorithms())
+       algorithmsJSON[U(algorithm.first)] = AlibService::getAlgorithmOverloadsJSON(algorithm);
 
     return algorithmsJSON;
 }
 
-json::value AlibService::getAlgorithmJSON(const ext::pair<std::string, ext::vector<std::string>> & algorithm) {
-    json::value algorithmJSON;
-
-    algorithmJSON[U("overloads")] = AlibService::getAlgorithmOverloadsJSON(algorithm);
-    algorithmJSON[U("name")] = json::value::string(U(algorithm.first));
-
-    return algorithmJSON;
-}
 
 json::value AlibService::getAlgorithmOverloadsJSON(const ext::pair<std::string, ext::vector<std::string>> & algorithm) {
     json::value overloadsJSON;

@@ -4,11 +4,16 @@
 
 #include <registry/Registry.h>
 #include "server.hpp"
+#include "alibservice.hpp"
 
 
 Server::Server(const utility::string_t & url) : listener(url) {
     listener.support([](const http_request & request) {
-        request.reply(200);
+        http_response response(200);
+
+        response.set_body(AlibService::getAlgorithmsJSON());
+
+        request.reply(response);
     });
 }
 
