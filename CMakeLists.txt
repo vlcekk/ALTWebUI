@@ -4,7 +4,7 @@ project(alib_web)
 set(CMAKE_CXX_STANDARD 17)
 
 add_executable(alib_web
-        server/main.cpp server/server.cpp server/server.hpp)
+        server/main.cpp server/server.cpp server/server.hpp server/alibservice.cpp server/alibservice.hpp)
 
 find_library(CPPREST_LIB cpprest)
 find_package(Boost REQUIRED COMPONENTS random system thread filesystem chrono atomic date_time regex)
