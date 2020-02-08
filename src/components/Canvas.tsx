@@ -7,8 +7,6 @@ import useCanvas from '../hooks/useCanvas'
 import useKeyBindings from '../hooks/useKeyBindings'
 import { divideByX, round } from '../interfaces/Position'
 import { Actions, State as ReduxState } from '../reducers'
-import GhostTransition from './Elements/GhostTransitionContainer'
-import Transition from './Elements/TransitionContainer'
 
 const { incrementStateNameId, incrementTransitionNameId } = Actions
 
