@@ -9,25 +9,25 @@ const data: Data = {
 	states: {
 		1: {
 			id: '1',
-			name: '1',
+			text: '1',
 			size: 0,
 			position: { x: 0, y: 10 }
 		},
 		2: {
 			id: '2',
-			name: '2',
+			text: '2',
 			size: 0,
 			position: { x: 20, y: 30 }
 		},
 		3: {
 			id: '3',
-			name: '3',
+			text: '3',
 			size: 0,
 			position: { x: 40, y: 50 }
 		},
 		4: {
 			id: '4',
-			name: '4',
+			text: '4',
 			size: 0,
 			position: { x: 60, y: 70 }
 		}
@@ -35,31 +35,31 @@ const data: Data = {
 	transitions: {
 		5: {
 			id: '5',
-			name: '5',
+			text: '5',
 			startState: '1',
 			endState: '2'
 		},
 		6: {
 			id: '6',
-			name: '6',
+			text: '6',
 			startState: '2',
 			endState: '3'
 		},
 		7: {
 			id: '7',
-			name: '7',
+			text: '7',
 			startState: '3',
 			endState: '4'
 		},
 		8: {
 			id: '8',
-			name: '8',
+			text: '8',
 			startState: '4',
 			endState: '1'
 		},
 		9: {
 			id: '9',
-			name: '9',
+			text: '9',
 			startState: '2',
 			endState: '4'
 		}

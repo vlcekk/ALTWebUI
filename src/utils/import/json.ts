@@ -32,7 +32,7 @@ const importData: ImportFn = (dataString: string) => {
 					...acc,
 					[id]: {
 						id,
-						name: curr,
+						text: curr,
 						position: { x: 0, y: 0 },
 						size: 0
 					}
@@ -46,7 +46,7 @@ const importData: ImportFn = (dataString: string) => {
 	// Find initial states
 	data.initialStates = importData.initial.reduce(
 		(acc, curr) => {
-			const id = Object.values(data.states).find(s => s.name === curr)
+			const id = Object.values(data.states).find(s => s.text === curr)
 			return id ? [...acc, id.id] : acc
 		},
 		[] as string[]
@@ -55,7 +55,7 @@ const importData: ImportFn = (dataString: string) => {
 	// Find final states
 	data.finalStates = importData.final.reduce(
 		(acc, curr) => {
-			const id = Object.values(data.states).find(s => s.name === curr)
+			const id = Object.values(data.states).find(s => s.text === curr)
 			return id ? [...acc, id.id] : acc
 		},
 		[] as string[]
@@ -69,10 +69,10 @@ const importData: ImportFn = (dataString: string) => {
 				(a, c) => {
 					const id = uuid.v4()
 					const startState = Object.values(data.states).find(
-						s => s.name === curr
+						s => s.text === curr
 					)
 					const endState = Object.values(data.states).find(
-						s => s.name === importData.states[curr][c]
+						s => s.text === importData.states[curr][c]
 					)
 
 					if (!startState || !endState) {
@@ -83,7 +83,7 @@ const importData: ImportFn = (dataString: string) => {
 						...a,
 						[id]: {
 							id,
-							name: c,
+							text: c,
 							startState: startState.id,
 							endState: endState.id
 						}

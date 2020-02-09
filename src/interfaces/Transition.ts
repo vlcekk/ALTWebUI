@@ -6,7 +6,7 @@
  */
 export default interface ITransition {
 	id: string
-	name: string
+	text: string
 	/** Id of state transition is coming out */
 	startState: string
 	/** Id of state transition is coming into */

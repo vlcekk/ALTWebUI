@@ -73,7 +73,7 @@ export const initialState: State = {
 	scale: 1,
 	ghostState: {
 		id: 'state',
-		name: 'State',
+		text: 'State',
 		position: {
 			x: 0,
 			y: 0
@@ -82,7 +82,7 @@ export const initialState: State = {
 	},
 	ghostTransition: {
 		id: 'transition',
-		name: 'Transition',
+		text: 'Transition',
 		startState: '',
 		endState: ''
 	},

@@ -23,7 +23,7 @@ const exportData: ExportFn = data => {
 		id: 'statemaker',
 		initial:
 			data.initialStates[0] && data.states[data.initialStates[0]]
-				? data.states[data.initialStates[0]].name
+				? data.states[data.initialStates[0]].text
 				: '',
 		states: {}
 	}
@@ -33,7 +33,7 @@ const exportData: ExportFn = data => {
 			...o,
 			states: {
 				...o.states,
-				[s.name]: { on: {} }
+				[s.text]: { on: {} }
 			}
 		}),
 		output
@@ -46,10 +46,10 @@ const exportData: ExportFn = data => {
 			...o,
 			states: {
 				...o.states,
-				[startState.name]: {
+				[startState.text]: {
 					on: {
-						...o.states[startState.name].on,
-						[t.name]: endState.name
+						...o.states[startState.text].on,
+						[t.text]: endState.text
 					}
 				}
 			}

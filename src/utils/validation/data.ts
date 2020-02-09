@@ -26,8 +26,8 @@ const validate: ValidateFn<Data> = data => {
 		)(stateIds),
 		...hasEmptyString(data.initialStates, 'Initial state'),
 		...hasEmptyString(data.finalStates, 'Final state'),
-		...hasEmptyString(states.map(s => s.name), 'State name'),
-		...hasEmptyString(transitions.map(s => s.name), 'Transition name'),
+		...hasEmptyString(states.map(s => s.text), 'State name'),
+		...hasEmptyString(transitions.map(s => s.text), 'Transition name'),
 		...hasEmptyString(
 			transitions.map(s => s.startState),
 			'Transition start state name'

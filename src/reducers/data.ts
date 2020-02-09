@@ -13,12 +13,12 @@ type PositionAlg = 'force' | 'layer'
 export const Actions = {
 	/** Creates new state of data of type */
 	addState: (
-		data: { name: string; position: Position; size: number },
+		data: { text: string; position: Position; size: number },
 		type?: StateType
 	) => createAction('addState', { data, type }),
 	/** Creates new transition of data */
 	addTransition: (data: {
-		name: string
+		text: string
 		startState: string
 		endState: string
 	}) => createAction('addTransition', data),

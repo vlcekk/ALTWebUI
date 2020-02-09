@@ -24,7 +24,7 @@ function GhostTransitionContainer() {
 			return {
 				data: {
 					...transition,
-					name: transition.name + state.canvas.transitionNameId
+					name: transition.text + state.canvas.transitionNameId
 				},
 				startState,
 				buildTransition: state.toolbar.buildTransition

@@ -88,19 +88,19 @@ const data: Data = {
 	states: {
 		v1: {
 			id: 'v1',
-			name: 'Test',
+			text: 'Test',
 			position: { x: 0, y: 0 },
 			size: 2
 		},
 		v2: {
 			id: 'v2',
-			name: 'Test',
+			text: 'Test',
 			position: { x: 0, y: 0 },
 			size: 3
 		},
 		v3: {
 			id: 'v3',
-			name: 'Test',
+			text: 'Test',
 			position: { x: 0, y: 0 },
 			size: 3
 		}
@@ -108,13 +108,13 @@ const data: Data = {
 	transitions: {
 		e1: {
 			id: 'e1',
-			name: 'edge',
+			text: 'edge',
 			startState: 'v1',
 			endState: 'v2'
 		},
 		e2: {
 			id: 'e2',
-			name: 'edge',
+			text: 'edge',
 			startState: 'v1',
 			endState: 'v2'
 		}

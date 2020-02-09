@@ -12,25 +12,25 @@ type TransitionMap = Map<Transition>
 
 const state1: State = {
 	id: '1',
-	name: 's1',
+	text: 's1',
 	position: { x: 0, y: 0 },
 	size: 0
 }
 const state2: State = {
 	id: '2',
-	name: 's2',
+	text: 's2',
 	position: { x: 0, y: 0 },
 	size: 0
 }
 const state3: State = {
 	id: '3',
-	name: 's3',
+	text: 's3',
 	position: { x: 0, y: 0 },
 	size: 0
 }
 const state4: State = {
 	id: '4',
-	name: 's4',
+	text: 's4',
 	position: { x: 0, y: 0 },
 	size: 0
 }
@@ -43,25 +43,25 @@ const stateMap: StateMap = {
 
 const transition1: Transition = {
 	id: '5',
-	name: 't1',
+	text: 't1',
 	startState: '1',
 	endState: '2'
 }
 const transition2: Transition = {
 	id: '6',
-	name: 't2',
+	text: 't2',
 	startState: '1',
 	endState: '1'
 }
 const transition3: Transition = {
 	id: '7',
-	name: 't3',
+	text: 't3',
 	startState: '2',
 	endState: '3'
 }
 const transition4: Transition = {
 	id: '8',
-	name: 't4',
+	text: 't4',
 	startState: '4',
 	endState: '1'
 }

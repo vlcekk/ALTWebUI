@@ -13,8 +13,8 @@ interface DataMap<T> {
  * @param {{ name: string }} el
  * @returns
  */
-function hasNoName(el: { name: string }) {
-	return el.name === ''
+function hasNoName(el: { text: string }) {
+	return el.text === ''
 }
 
 /**
@@ -26,7 +26,7 @@ function hasNoName(el: { name: string }) {
  */
 function hasSameName(states: DataMap<IState>, state: IState) {
 	return Object.values(states).some(
-		s => s.name === state.name && s.id !== state.id
+		s => s.text === state.text && s.id !== state.id
 	)
 }
 
@@ -57,7 +57,7 @@ function hasSameNameTransition(
 ) {
 	return Object.values(transitions).some(
 		t =>
-			t.name === transition.name &&
+			t.text === transition.text &&
 			t.id !== transition.id &&
 			t.startState === transition.startState &&
 			t.endState === transition.endState
@@ -91,7 +91,7 @@ export function hasTransitionError(
  * @returns
  */
 function noNameReducer(
-	map: DataMap<{ id: string; name: string }>,
+	map: DataMap<{ id: string; text: string }>,
 	shownId: string,
 	name: string
 ) {
@@ -114,7 +114,7 @@ function noNameReducer(
 function sameNameReducer(map: DataMap<IState>, shownId: string) {
 	return Object.values(map).reduce(
 		(e, s) => {
-			const error = 'Multiple states with name: ' + s.name
+			const error = 'Multiple states with name: ' + s.text
 			return hasSameName(map, s) && !e.includes(error) && s.id !== shownId
 				? [...e, error]
 				: e
@@ -134,7 +134,7 @@ function sameNameReducer(map: DataMap<IState>, shownId: string) {
 function sameNameTransitionReducer(map: DataMap<ITransition>, shownId: string) {
 	return Object.values(map).reduce(
 		(e, t) => {
-			const error = 'Multiple transitions from state with name: ' + t.name
+			const error = 'Multiple transitions from state with name: ' + t.text
 			return hasSameNameTransition(map, t) &&
 				!e.includes(error) &&
 				t.id !== shownId

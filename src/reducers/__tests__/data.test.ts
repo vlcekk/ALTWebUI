@@ -9,7 +9,7 @@ describe('data reducer', () => {
 			reducer(
 				initialState,
 				Actions.addState({
-					name: 'x',
+					text: 'x',
 					size: 25,
 					position: { x: 0, y: 0 }
 				})
@@ -20,7 +20,7 @@ describe('data reducer', () => {
 				...initialState.states,
 				3: {
 					id: '3',
-					name: 'x',
+					text: 'x',
 					size: 25,
 					position: { x: 0, y: 0 }
 				}
@@ -36,7 +36,7 @@ describe('data reducer', () => {
 				initialState,
 				Actions.addState(
 					{
-						name: 'x',
+						text: 'x',
 						size: 25,
 						position: { x: 0, y: 0 }
 					},
@@ -50,7 +50,7 @@ describe('data reducer', () => {
 				...initialState.states,
 				4: {
 					id: '4',
-					name: 'x',
+					text: 'x',
 					size: 25,
 					position: { x: 0, y: 0 }
 				}
@@ -65,7 +65,7 @@ describe('data reducer', () => {
 				initialState,
 				Actions.addState(
 					{
-						name: 'x',
+						text: 'x',
 						size: 25,
 						position: { x: 0, y: 0 }
 					},
@@ -79,7 +79,7 @@ describe('data reducer', () => {
 				...initialState.states,
 				5: {
 					id: '5',
-					name: 'x',
+					text: 'x',
 					size: 25,
 					position: { x: 0, y: 0 }
 				}
@@ -92,7 +92,7 @@ describe('data reducer', () => {
 			reducer(
 				initialState,
 				Actions.addTransition({
-					name: 'x',
+					text: 'x',
 					startState: 'x',
 					endState: 'y'
 				})
@@ -103,7 +103,7 @@ describe('data reducer', () => {
 				...initialState.transitions,
 				6: {
 					id: '6',
-					name: 'x',
+					text: 'x',
 					startState: 'x',
 					endState: 'y'
 				}
@@ -120,14 +120,14 @@ describe('data reducer', () => {
 						...initialState.states,
 						1: {
 							id: '1',
-							name: 'x',
+							text: 'x',
 							size: 25,
 							position: { x: 0, y: 0 }
 						}
 					}
 				},
 				Actions.updateState('1', {
-					name: 'y'
+					text: 'y'
 				})
 			)
 		).toEqual({
@@ -136,7 +136,7 @@ describe('data reducer', () => {
 				...initialState.states,
 				1: {
 					id: '1',
-					name: 'y',
+					text: 'y',
 					size: 25,
 					position: { x: 0, y: 0 }
 				}
@@ -146,7 +146,7 @@ describe('data reducer', () => {
 
 	it('updates state wrong id', () => {
 		expect(
-			reducer(initialState, Actions.updateState('1', { name: 'z' }))
+			reducer(initialState, Actions.updateState('1', { text: 'z' }))
 		).toEqual(initialState)
 	})
 
@@ -159,14 +159,14 @@ describe('data reducer', () => {
 						...initialState.transitions,
 						1: {
 							id: '1',
-							name: 'x',
+							text: 'x',
 							startState: 's1',
 							endState: 's2'
 						}
 					}
 				},
 				Actions.updateTransition('1', {
-					name: 'y'
+					text: 'y'
 				})
 			)
 		).toEqual({
@@ -175,7 +175,7 @@ describe('data reducer', () => {
 				...initialState.transitions,
 				1: {
 					id: '1',
-					name: 'y',
+					text: 'y',
 					startState: 's1',
 					endState: 's2'
 				}
@@ -185,7 +185,7 @@ describe('data reducer', () => {
 
 	it('updates transition wrong id', () => {
 		expect(
-			reducer(initialState, Actions.updateTransition('1', { name: 'z' }))
+			reducer(initialState, Actions.updateTransition('1', { text: 'z' }))
 		).toEqual(initialState)
 	})
 
@@ -200,7 +200,7 @@ describe('data reducer', () => {
 						...initialState.states,
 						1: {
 							id: '1',
-							name: 'x',
+							text: 'x',
 							size: 25,
 							position: { x: 0, y: 0 }
 						}
@@ -209,13 +209,13 @@ describe('data reducer', () => {
 						...initialState.transitions,
 						2: {
 							id: '2',
-							name: 'y',
+							text: 'y',
 							startState: '1',
 							endState: '1'
 						},
 						3: {
 							id: '3',
-							name: 'z',
+							text: 'z',
 							startState: '2',
 							endState: '2'
 						}
@@ -231,7 +231,7 @@ describe('data reducer', () => {
 			transitions: {
 				3: {
 					id: '3',
-					name: 'z',
+					text: 'z',
 					startState: '2',
 					endState: '2'
 				}
@@ -254,7 +254,7 @@ describe('data reducer', () => {
 						...initialState.transitions,
 						1: {
 							id: '1',
-							name: 'x',
+							text: 'x',
 							startState: 's1',
 							endState: 's2'
 						}

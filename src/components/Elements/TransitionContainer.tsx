@@ -80,7 +80,7 @@ function TransitionContainer(props: Props) {
 	const position = usePosition(state ? state.useLocalMove : true)
 
 	const tId = state ? state.data.id : ''
-	const tName = state ? state.data.name : ''
+	const tName = state ? state.data.text : ''
 	const cursorMode = state ? state.cursorMode : 'select'
 	const handleClick = React.useCallback(
 		(e: React.MouseEvent<SVGGElement>) => {

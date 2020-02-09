@@ -113,7 +113,7 @@ function Transition(props: Props) {
 	}
 
 	// Handle name with multiple lines
-	const lines = data.name.split('\n')
+	const lines = data.text.split('\n')
 	const textYPosition = React.useCallback(
 		(i: number) => i * 20 - ((lines.length - 1) * 20) / 2,
 		[lines]
@@ -181,7 +181,7 @@ function Transition(props: Props) {
 }
 
 export default React.memo(Transition, (prevProps, nextProps) => {
-	if (prevProps.data.name !== nextProps.data.name) return false
+	if (prevProps.data.text !== nextProps.data.text) return false
 	if (prevProps.offset !== nextProps.offset) return false
 	if (prevProps.fromPoint.x !== nextProps.fromPoint.x) return false
 	if (prevProps.fromPoint.y !== nextProps.fromPoint.y) return false

@@ -84,14 +84,14 @@ const Canvas = (props: CanvasProps) => {
 	useKeyBindings()
 
 	// Use numbers to differentiate auto-generated names
-	const ghostStateName = ghostState.name + stateNameId
-	const ghostTransitionName = ghostTransition.name + transitionNameId
+	const ghostStateName = ghostState.text + stateNameId
+	const ghostTransitionName = ghostTransition.text + transitionNameId
 
 	// Check if name is already used, otherwise increase number
 	// Used mainly when importing data
 	if (
 		Object.values(states)
-			.map(s => s.name)
+			.map(s => s.text)
 			.includes(ghostStateName)
 	) {
 		dispatch(incrementStateNameId())
@@ -99,7 +99,7 @@ const Canvas = (props: CanvasProps) => {
 
 	if (
 		Object.values(transitions)
-			.map(s => s.name)
+			.map(s => s.text)
 			.includes(ghostTransitionName)
 	) {
 		dispatch(incrementTransitionNameId())
