@@ -18,14 +18,26 @@ import toolbarReducer, {
 	State as ToolbarState,
 	initialState as initialToolabrState
 } from './toolbar'
+import {
+	ServiceState,
+	initialServiceState,
+	serviceReducer,
+	serviceActions
+} from './service'
 
-export const Actions = { ...CanvasActions, ...DataActions, ...ToolbarActions }
+export const Actions = {
+	...CanvasActions,
+	...DataActions,
+	...ToolbarActions,
+	...serviceActions
+}
 export type Actions = ActionsUnion<typeof Actions>
 
 export interface State {
 	canvas: CanvasState
 	data: StateWithHistory<DataState>
 	toolbar: ToolbarState
+	service: ServiceState
 }
 
 export const initialState: State = {
@@ -39,14 +51,16 @@ export const initialState: State = {
 		index: 1,
 		limit: 10
 	},
-	toolbar: initialToolabrState
+	toolbar: initialToolabrState,
+	service: initialServiceState
 }
 
 /** Main app reducer */
 const reducer = combineReducers<State>({
 	canvas: canvasReducer,
 	data: undoable(dataReducer),
-	toolbar: toolbarReducer
+	toolbar: toolbarReducer,
+	service: serviceReducer
 })
 
 export default reducer

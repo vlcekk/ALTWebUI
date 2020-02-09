@@ -4,6 +4,7 @@ import { makeStyles } from '@material-ui/styles'
 
 import Tools from './Toolbar/Tools'
 import Input from './Toolbar/Input'
+import AlgorithmList from './Toolbar/AlgorithmList'
 
 const useStyles = makeStyles({
 	root: {
@@ -33,6 +34,7 @@ function Toolbar() {
 		<div className={classes.root}>
 			<Tools />
 			<Input />
+			<AlgorithmList />
 		</div>
 	)
 }

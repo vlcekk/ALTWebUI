@@ -11,6 +11,8 @@ Server::Server(const utility::string_t & url) : listener(url) {
     listener.support([](const http_request & request) {
         http_response response(200);
 
+        // TODO disable this in production
+        response.headers().add(U("Access-Control-Allow-Origin"), U("*"));
         response.set_body(AlibService::getAlgorithmsJSON());
 
         request.reply(response);
