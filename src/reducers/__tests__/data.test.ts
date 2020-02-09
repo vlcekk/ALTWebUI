@@ -1,4 +1,4 @@
-import reducer, { initialState, Actions, State } from '../data'
+import reducer, { initialState, Actions, State } from '../stateData'
 import force from '../../utils/positioning/force'
 import layered from '../../utils/positioning/layered'
 

@@ -1,7 +1,7 @@
 import uuid from 'uuid'
 
 import { getTextSize } from '../utils/textSize'
-import Data from './Data'
+import Data from './StateData'
 import Map from './Map'
 import Position from './Position'
 import State from './State'

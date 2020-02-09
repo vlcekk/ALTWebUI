@@ -1,4 +1,4 @@
-import Data from '../../../interfaces/Data'
+import Data from '../../../interfaces/StateData'
 import Map from '../../../interfaces/Map'
 import State from '../../../interfaces/State'
 import Transition from '../../../interfaces/Transition'

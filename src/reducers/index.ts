@@ -12,7 +12,7 @@ import dataReducer, {
 	Actions as DataActions,
 	State as DataState,
 	initialState as initialDataState
-} from './data'
+} from './stateData'
 import toolbarReducer, {
 	Actions as ToolbarActions,
 	State as ToolbarState,

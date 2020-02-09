@@ -1,4 +1,4 @@
-import Data from '../../interfaces/Data'
+import Data from '../../interfaces/StateData'
 import FileVariant from '../../interfaces/FileVariant'
 import { ImportFn } from '../../interfaces/Transformations'
 import JSONBASIC from './json'

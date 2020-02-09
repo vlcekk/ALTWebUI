@@ -1,0 +1,10 @@
+import { AlibType } from "./Algorithms";
+
+export default interface Edge {
+  id: string
+  type: AlibType
+	startNodeId: string
+  endNodeId: string
+  /** Name of param in the end node */
+  endParamName: string
+}

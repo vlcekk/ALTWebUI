@@ -1,6 +1,6 @@
 import { saveAs } from 'file-saver'
 
-import Data from '../../interfaces/Data'
+import Data from '../../interfaces/StateData'
 import { ExportFn } from '../../interfaces/Transformations'
 import JSON from './json'
 import JSONXSTATE from './json-xstate'

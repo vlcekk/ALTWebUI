@@ -1,5 +1,5 @@
 import { existsInArr, hasEmptyString } from '../validation'
-import Data from '../../interfaces/Data'
+import Data from '../../interfaces/StateData'
 import { ValidateFn } from '../../interfaces/Transformations'
 
 /**

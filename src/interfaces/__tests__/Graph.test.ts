@@ -1,4 +1,4 @@
-import Data from '../Data'
+import Data from '../StateData'
 import TGraph, {
 	Vertex as TVertex,
 	Edge as TEdge,

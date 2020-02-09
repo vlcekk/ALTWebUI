@@ -1,4 +1,4 @@
-import Data from '../../../interfaces/Data'
+import Data from '../../../interfaces/StateData'
 
 import { loadData } from '../'
 

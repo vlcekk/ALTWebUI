@@ -1,4 +1,4 @@
-import Data from './Data'
+import Data from './StateData'
 
 /** Import interface */
 export type ImportFn = (data: string) => Data

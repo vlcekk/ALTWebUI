@@ -1,6 +1,6 @@
 import * as uuid from 'uuid'
 
-import Data from '../interfaces/Data'
+import Data from '../interfaces/StateData'
 import Position from '../interfaces/Position'
 import IState, { StateType } from '../interfaces/State'
 import ITransition from '../interfaces/Transition'

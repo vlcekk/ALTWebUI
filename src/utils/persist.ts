@@ -1,4 +1,4 @@
-import { State } from '../reducers/data'
+import { State } from '../reducers/stateData'
 
 const STORAGE_KEY = 'statemaker'
 const STORAGE_KEY_EXPLORE = STORAGE_KEY + '_explore'
