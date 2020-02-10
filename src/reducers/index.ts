@@ -4,7 +4,7 @@ import undoable, { StateWithHistory } from 'redux-undo'
 import { ActionsUnion } from '../utils/redux'
 
 import canvasReducer, {
-	Actions as CanvasActions,
+	Actions as canvasActions,
 	State as CanvasState,
 	initialState as initialCanvasState
 } from './canvas'
@@ -24,24 +24,31 @@ import {
 	serviceReducer,
 	serviceActions
 } from './service'
+import {
+	AlgorithmGraphState,
+	initialAlgorithmState,
+	algorithmActions,
+	algorithmReducer
+} from './algorithmData'
 
 export const Actions = {
-	...CanvasActions,
+	...canvasActions,
 	...DataActions,
 	...ToolbarActions,
-	...serviceActions
+	...serviceActions,
+	...algorithmActions
 }
 export type Actions = ActionsUnion<typeof Actions>
 
 export interface State {
-	canvas: CanvasState
+	stateCanvas: CanvasState
 	data: StateWithHistory<DataState>
 	toolbar: ToolbarState
 	service: ServiceState
 }
 
 export const initialState: State = {
-	canvas: initialCanvasState,
+	stateCanvas: initialCanvasState,
 	data: {
 		past: [],
 		present: initialDataState,
@@ -57,7 +64,7 @@ export const initialState: State = {
 
 /** Main app reducer */
 const reducer = combineReducers<State>({
-	canvas: canvasReducer,
+	stateCanvas: canvasReducer,
 	data: undoable(dataReducer),
 	toolbar: toolbarReducer,
 	service: serviceReducer

@@ -14,8 +14,8 @@ import { State as ReduxState } from '../reducers'
 const usePosition = (allowChange: boolean): Position => {
 	const { offset, scale } = useSelector(
 		(state: ReduxState) => ({
-			offset: state.canvas.offset,
-			scale: state.canvas.scale
+			offset: state.stateCanvas.offset,
+			scale: state.stateCanvas.scale
 		})
 	)
 	const update = allowChange

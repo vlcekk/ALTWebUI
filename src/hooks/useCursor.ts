@@ -18,8 +18,8 @@ const useCursor = (shouldMove: boolean): Position => {
 		(state: ReduxState) => ({
 			mouseMode: state.toolbar.mouseMode,
 			gridOn: state.toolbar.grid,
-			scale: state.canvas.scale,
-			offset: state.canvas.offset
+			scale: state.stateCanvas.scale,
+			offset: state.stateCanvas.offset
 		})
 	)
 	const [position, setPosition] = React.useState<Position>(

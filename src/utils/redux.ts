@@ -4,7 +4,7 @@ type FunctionType = (...args: any[]) => any
  *
  * @interface ActionCreatorsMapObject
  */
-interface ActionCreatorsMapObject {
+export interface ActionCreatorsMapObject {
 	[actionCreator: string]: FunctionType
 }
 
@@ -19,7 +19,7 @@ export type ActionsUnion<A extends ActionCreatorsMapObject> = ReturnType<
  * @interface Action
  * @template T
  */
-interface Action<T extends string> {
+export interface Action<T extends string> {
 	type: T
 }
 
@@ -29,7 +29,7 @@ interface Action<T extends string> {
  * @interface Action
  * @template T
  */
-interface ActionWithPayload<T extends string, P> extends Action<T> {
+export interface ActionWithPayload<T extends string, P> extends Action<T> {
 	payload: P
 }
 

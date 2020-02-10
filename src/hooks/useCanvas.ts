@@ -16,8 +16,8 @@ const useCanvas = () => {
 
 	const { offset, cursorMode } = useSelector(
 		(state: State) => ({
-			offset: state.canvas.offset,
-			cursorMode: state.canvas.cursorMode
+			offset: state.stateCanvas.offset,
+			cursorMode: state.stateCanvas.cursorMode
 		})
 	)
 

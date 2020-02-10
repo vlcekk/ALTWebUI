@@ -1,43 +1,39 @@
 import * as uuid from 'uuid'
 import { Map } from 'immutable'
-import Position from '../interfaces/Position'
 import { ActionsUnion, createAction } from '../utils/redux'
-import { AlgorithmParam, AlibType } from '../interfaces/Algorithms'
 import AlgorithmNode from '../interfaces/AlgorithmNode'
-import Edge from '../interfaces/Edge'
+import AlgorithmEdge from '../interfaces/AlgorithmEdge'
 
 
-export const Actions = {
-	addNode: (data: Omit<AlgorithmNode, 'id'>) =>
-		createAction('addNode', data),
+export const algorithmActions = {
+	addNode: (data: Omit<AlgorithmNode, 'id'>) => createAction('addNode', data),
 
-	addEdge: (data: Omit<Edge, 'id'>) =>
-		createAction('addEdge', data),
+	addEdge: (data: Omit<AlgorithmEdge, 'id'>) => createAction('addEdge', data),
 
 	updateNode: (id: string, node: Partial<AlgorithmNode>) =>
 		createAction('updateNode', { id, node }),
 
-	updateEdge: (id: string, edge: Partial<Edge>) =>
+	updateEdge: (id: string, edge: Partial<AlgorithmEdge>) =>
 		createAction('updateEdge', { id, edge }),
 
 	removeNode: (id: string) => createAction('removeNode', id),
 
-	removeEdge: (id: string) => createAction('removeEdge', id),
+	removeEdge: (id: string) => createAction('removeEdge', id)
 }
 
-export type Actions = ActionsUnion<typeof Actions>
+export type Actions = ActionsUnion<typeof algorithmActions>
 
-export interface State {
-  nodes: Map<string, AlgorithmNode>,
-  edges: Map<string, Edge>
+export interface AlgorithmGraphState {
+	nodes: Map<string, AlgorithmNode>
+	edges: Map<string, AlgorithmEdge>
 }
 
-export const initialState: State = {
+export const initialAlgorithmState: AlgorithmGraphState = {
 	nodes: Map<string, AlgorithmNode>(),
-	edges: Map<string, Edge>()
+	edges: Map<string, AlgorithmEdge>()
 }
 
-function reducer(state = initialState, action: Actions): State {
+export const algorithmReducer = (state = initialAlgorithmState, action: Actions): AlgorithmGraphState => {
 	switch (action.type) {
 		case 'addNode': {
 			const id = uuid.v4()
@@ -51,83 +47,43 @@ function reducer(state = initialState, action: Actions): State {
 			return {
 				...state,
 				edges: state.edges.update(id, () => ({ ...action.payload, id }))
-				}
-			
+			}
 		}
 		case 'updateNode': {
 			const { id, node } = action.payload
 
 			return {
 				...state,
-				nodes: state.nodes.update()
+				nodes: state.nodes.update(id, (oldNode: AlgorithmNode) => ({
+					...oldNode,
+					...node
+				}))
 			}
 		}
-		case 'updateTransition': {
-			const { id, transition } = action.payload
-			if (!state.transitions.hasOwnProperty(id)) return state
+		case 'updateEdge': {
+			const { id, edge } = action.payload
 
 			return {
 				...state,
-				transitions: {
-					...state.transitions,
-					[id]: {
-						...state.transitions[id],
-						...transition
-					}
-				}
+				edges: state.edges.update(id, (oldEdge: AlgorithmEdge) => ({
+					...oldEdge,
+					...edge
+				}))
 			}
 		}
-		case 'removeState': {
+		case 'removeNode': {
 			const id = action.payload
-			if (!state.states.hasOwnProperty(id)) return state
-			const { [id]: _, ...states } = state.states
 			return {
 				...state,
-				states,
-				initialStates: state.initialStates.filter(s => s !== id),
-				finalStates: state.finalStates.filter(s => s !== id),
-				transitions: Object.values(state.transitions)
-					.filter(t => ![t.startState, t.endState].includes(id))
-					.reduce((acc, cur) => ({ ...acc, [cur.id]: cur }), {})
+				nodes: state.nodes.remove(id)
 			}
 		}
-		case 'removeTransition': {
+		case 'removeEdge': {
 			const id = action.payload
-			if (!state.transitions.hasOwnProperty(id)) return state
-			const { [id]: _, ...transitions } = state.transitions
 			return {
 				...state,
-				transitions
+				edges: state.edges.remove(id)
 			}
 		}
-		case 'toggleInitialState': {
-			const id = action.payload
-			const states = state.initialStates
-			const initialStates = states.includes(id)
-				? states.filter(s => s !== id)
-				: [...states, id]
-			return {
-				...state,
-				initialStates
-			}
-		}
-		case 'toggleFinalState': {
-			const id = action.payload
-			const states = state.finalStates
-			const finalStates = states.includes(id)
-				? states.filter(s => s !== id)
-				: [...states, id]
-			return {
-				...state,
-				finalStates
-			}
-		}
-		case 'set': {
-			return {
-				...initialState,
-				...action.payload
-			}
-		}
+	}
 }
-
-export default reducer

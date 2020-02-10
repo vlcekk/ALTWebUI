@@ -35,9 +35,9 @@ const stateSelector = (id: string) => (state: ReduxState) => {
 	let hasTransitionSelected = false
 
 	// If there's selected transition
-	if (!!state.canvas.selectedTransition) {
+	if (!!state.stateCanvas.selectedTransition) {
 		const t =
-			state.data.present.transitions[state.canvas.selectedTransition]
+			state.data.present.transitions[state.stateCanvas.selectedTransition]
 		// Mark if selected tansition leads from or to this state
 		if (t) {
 			hasTransitionSelected = t.startState === id || t.endState === id
@@ -46,7 +46,7 @@ const stateSelector = (id: string) => (state: ReduxState) => {
 
 	return {
 		data: state.data.present.states[id],
-		isSelected: id === state.canvas.selectedState,
+		isSelected: id === state.stateCanvas.selectedState,
 		isInitial: state.data.present.initialStates.includes(id),
 		isFinal: state.data.present.finalStates.includes(id),
 		hasTransitionSelected,
@@ -55,10 +55,10 @@ const stateSelector = (id: string) => (state: ReduxState) => {
 			state.data.present.states[id]
 		),
 		buildTransition: state.toolbar.buildTransition,
-		selectedTransition: state.canvas.selectedTransition,
-		ghostTransition: state.canvas.ghostTransition,
-		transitionNameId: state.canvas.transitionNameId,
-		cursorMode: state.canvas.cursorMode
+		selectedTransition: state.stateCanvas.selectedTransition,
+		ghostTransition: state.stateCanvas.ghostTransition,
+		transitionNameId: state.stateCanvas.transitionNameId,
+		cursorMode: state.stateCanvas.cursorMode
 	}
 }
 

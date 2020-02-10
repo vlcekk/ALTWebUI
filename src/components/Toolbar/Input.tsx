@@ -81,8 +81,8 @@ function TextInput() {
 	const classes = useStyles()
 
 	const state = useSelector((state: ReduxState) => ({
-		selectedState: state.canvas.selectedState,
-		selectedTransition: state.canvas.selectedTransition,
+		selectedState: state.stateCanvas.selectedState,
+		selectedTransition: state.stateCanvas.selectedTransition,
 		input: state.toolbar.input,
 		initialStates: state.data.present.initialStates,
 		finalStates: state.data.present.finalStates

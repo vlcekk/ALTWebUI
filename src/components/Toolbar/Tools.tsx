@@ -93,7 +93,7 @@ function Tools() {
 	const classes = useStyles()
 	const { cursorMode, grid } = useSelector(
 		(state: ReduxState) => ({
-			cursorMode: state.canvas.cursorMode,
+			cursorMode: state.stateCanvas.cursorMode,
 			grid: state.toolbar.grid
 		})
 	)

@@ -56,18 +56,18 @@ const Canvas = (props: CanvasProps) => {
 	const classes = useStyles()
 	const state = useSelector((state: ReduxState) => ({
 		showGrid: state.toolbar.grid,
-		offset: state.canvas.offset,
-		scale: state.canvas.scale,
-		ghostState: state.canvas.ghostState,
-		ghostTransition: state.canvas.ghostTransition,
-		stateNameId: state.canvas.stateNameId,
-		transitionNameId: state.canvas.transitionNameId,
+		offset: state.stateCanvas.offset,
+		scale: state.stateCanvas.scale,
+		ghostState: state.stateCanvas.ghostState,
+		ghostTransition: state.stateCanvas.ghostTransition,
+		stateNameId: state.stateCanvas.stateNameId,
+		transitionNameId: state.stateCanvas.transitionNameId,
 		states: state.data.present.states,
 		transitions: state.data.present.transitions,
 		buildState: state.toolbar.buildState,
 		buildTransition: state.toolbar.buildTransition,
-		selectedState: !!state.canvas.selectedState,
-		selectedTransition: !!state.canvas.selectedTransition
+		selectedState: !!state.stateCanvas.selectedState,
+		selectedTransition: !!state.stateCanvas.selectedTransition
 	}))
 	const {
 		offset,

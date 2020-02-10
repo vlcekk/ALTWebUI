@@ -68,7 +68,7 @@ function StateOverlay(props: Props) {
 	const dispatch = useDispatch()
 	const classes = useStyles()
 	const { transitionName } = useSelector(
-		({ canvas: { ghostTransition, transitionNameId } }: ReduxState) => ({
+		({ stateCanvas: { ghostTransition, transitionNameId } }: ReduxState) => ({
 			transitionName: ghostTransition.text + transitionNameId
 		})
 	)

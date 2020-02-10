@@ -15,7 +15,7 @@ import Transition from './Transition'
 function GhostTransitionContainer() {
 	const { data, startState, buildTransition } = useSelector(
 		(state: ReduxState) => {
-			const transition = state.canvas.ghostTransition
+			const transition = state.stateCanvas.ghostTransition
 			// Find the correct start state
 			const startState = transition
 				? state.data.present.states[transition.startState]
@@ -24,7 +24,7 @@ function GhostTransitionContainer() {
 			return {
 				data: {
 					...transition,
-					name: transition.text + state.canvas.transitionNameId
+					name: transition.text + state.stateCanvas.transitionNameId
 				},
 				startState,
 				buildTransition: state.toolbar.buildTransition

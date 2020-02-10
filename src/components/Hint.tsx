@@ -116,8 +116,8 @@ function Hint() {
 			showHint: state.toolbar.showHint,
 			buildState: state.toolbar.buildState,
 			buildTransition: state.toolbar.buildTransition,
-			selectedState: state.canvas.selectedState,
-			selectedTransition: state.canvas.selectedTransition
+			selectedState: state.stateCanvas.selectedState,
+			selectedTransition: state.stateCanvas.selectedTransition
 		})
 	)
 

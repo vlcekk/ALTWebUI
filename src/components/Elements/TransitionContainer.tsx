@@ -34,7 +34,7 @@ const transitionSelector = (id: string) => (state: ReduxState) => {
 		: false
 
 	// State is being positioned
-	const positioningState = state.canvas.positioningState
+	const positioningState = state.stateCanvas.positioningState
 	const useLocalMove = [startState, endState].includes(positioningState)
 
 	// Array of transitions going between the same states as this transitions
@@ -57,7 +57,7 @@ const transitionSelector = (id: string) => (state: ReduxState) => {
 
 	return {
 		data: transition,
-		isSelected: state.canvas.selectedTransition === id,
+		isSelected: state.stateCanvas.selectedTransition === id,
 		startState: transition ? states[transition.startState] : undefined,
 		endState: transition ? states[transition.endState] : undefined,
 		hasError: hasTransitionError(
@@ -65,8 +65,8 @@ const transitionSelector = (id: string) => (state: ReduxState) => {
 			transition
 		),
 		hasReverseTransition,
-		cursorMode: state.canvas.cursorMode,
-		positioningState: state.canvas.positioningState,
+		cursorMode: state.stateCanvas.cursorMode,
+		positioningState: state.stateCanvas.positioningState,
 		useLocalMove,
 		offset
 	}

@@ -13,7 +13,7 @@ import Error from './Error'
 function Errors() {
 	const { canvas, data, toolbarErrors } = useSelector(
 		(state: ReduxState) => ({
-			canvas: state.canvas,
+			canvas: state.stateCanvas,
 			data: state.data.present,
 			toolbarErrors: state.toolbar.errors
 		})

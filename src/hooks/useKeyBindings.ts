@@ -33,8 +33,8 @@ const useKeyBindings = () => {
 	const state = useSelector((state: State) => ({
 		algorithm: state.toolbar.algorithm,
 		mouseMode: state.toolbar.mouseMode,
-		selectedState: state.canvas.selectedState,
-		selectedTransition: state.canvas.selectedTransition,
+		selectedState: state.stateCanvas.selectedState,
+		selectedTransition: state.stateCanvas.selectedTransition,
 		buildState: state.toolbar.buildState,
 		buildTransition: state.toolbar.buildTransition,
 		data: state.data.present

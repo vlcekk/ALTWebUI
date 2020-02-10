@@ -1,6 +1,6 @@
 import { AlibType } from "./Algorithms";
 
-export default interface Edge {
+export default interface AlgorithmEdge {
   id: string
   type: AlibType
 	startNodeId: string

@@ -1,7 +1,7 @@
-import reducer, { initialState, Actions } from '../'
+import reducer, { initialAlgorithmState, Actions } from '../'
 
 describe('reducer', () => {
 	it('combines reducers', () => {
-		reducer(initialState, Actions.toggleBuildState())
+		reducer(initialAlgorithmState, Actions.toggleBuildState())
 	})
 })
