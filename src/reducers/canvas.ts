@@ -1,13 +1,13 @@
 import Position, { zoom } from '../interfaces/Position'
 import IState from '../interfaces/State'
 import ITransition from '../interfaces/Transition'
-import { ActionsUnion, createAction } from '../utils/redux'
+import { ActionsUnion, createAction, ActionWithPayload, Action, ActionCreatorsMapObject } from '../utils/redux'
 import { round as roundNum } from '../utils/number'
 
 const WIDTH = document.documentElement.clientWidth
 const HEIGHT = document.documentElement.clientHeight
 
-export const Actions = {
+export const Actions = () => ({
 	/** Sets cursor to position */
 	setCursor: (value: Position) => createAction('setCursor', value),
 	/** Sets offset to position */
@@ -23,23 +23,13 @@ export const Actions = {
 		createAction('zoom', { factor, to }),
 	/** Deselects canvas elements */
 	deselect: () => createAction('deselect'),
-	/** Updates values of ghost state */
-	updateGhostState: (state: Partial<IState>) =>
-		createAction('updateGhostState', state),
-	/** Updates values of ghost transition */
-	updateGhostTransition: (transition: Partial<ITransition>) =>
-		createAction('updateGhostTransition', transition),
 	/** Selects state by its id */
 	selectState: (id: string) => createAction('selectState', id),
 	/** Selects transition by its id */
 	selectTransition: (id: string) => createAction('selectTransition', id),
-	/** Increases state name id by 1 */
-	incrementStateNameId: () => createAction('incrementStateNameId'),
-	/** Increases transition name id by 1 */
-	incrementTransitionNameId: () => createAction('incrementTransitionNameId')
-}
+})
 
-export type Actions = ActionsUnion<typeof Actions>
+export type Actions = ActionsUnion<ReturnType<typeof Actions>>
 
 export interface State {
 	/** Canvas modes of mouse interaction */
@@ -50,20 +40,12 @@ export interface State {
 	offset: Position
 	/** Canvas scale */
 	scale: number
-	/** Ghost state used when building state */
-	ghostState: IState
-	/** Ghost transition used when building transition */
-	ghostTransition: ITransition
 	/** Id of selected state */
 	selectedState: string
 	/** Id of selected transition */
 	selectedTransition: string
 	/** Id of positioning state */
 	positioningState: string
-	/** Number of next auto state name number */
-	stateNameId: number
-	/** Number of next auto transition name number */
-	transitionNameId: number
 }
 
 export const initialState: State = {
@@ -71,26 +53,9 @@ export const initialState: State = {
 	offset: { x: 0, y: 0 },
 	cursorMode: 'select',
 	scale: 1,
-	ghostState: {
-		id: 'state',
-		text: 'State',
-		position: {
-			x: 0,
-			y: 0
-		},
-		size: 29
-	},
-	ghostTransition: {
-		id: 'transition',
-		text: 'Transition',
-		startState: '',
-		endState: ''
-	},
 	selectedState: '',
 	selectedTransition: '',
-	positioningState: '',
-	stateNameId: 1,
-	transitionNameId: 1
+	positioningState: ''
 }
 
 function reducer(state = initialState, action: Actions): State {
@@ -141,30 +106,7 @@ function reducer(state = initialState, action: Actions): State {
 			return {
 				...state,
 				selectedState: '',
-				selectedTransition: '',
-				ghostTransition: {
-					...state.ghostTransition,
-					startState: '',
-					endState: ''
-				}
-			}
-		}
-		case 'updateGhostState': {
-			return {
-				...state,
-				ghostState: {
-					...state.ghostState,
-					...action.payload
-				}
-			}
-		}
-		case 'updateGhostTransition': {
-			return {
-				...state,
-				ghostTransition: {
-					...state.ghostTransition,
-					...action.payload
-				}
+				selectedTransition: ''
 			}
 		}
 		case 'selectState': {
@@ -185,18 +127,6 @@ function reducer(state = initialState, action: Actions): State {
 					state.selectedTransition === action.payload
 						? ''
 						: action.payload
-			}
-		}
-		case 'incrementStateNameId': {
-			return {
-				...state,
-				stateNameId: state.stateNameId + 1
-			}
-		}
-		case 'incrementTransitionNameId': {
-			return {
-				...state,
-				transitionNameId: state.transitionNameId + 1
 			}
 		}
 		default:

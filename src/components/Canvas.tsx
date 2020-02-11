@@ -58,7 +58,7 @@ const Canvas = (props: CanvasProps) => {
 		showGrid: state.toolbar.grid,
 		offset: state.stateCanvas.offset,
 		scale: state.stateCanvas.scale,
-		ghostState: state.stateCanvas.ghostState,
+		ghostState: state.data.present.ghostState,
 		ghostTransition: state.stateCanvas.ghostTransition,
 		stateNameId: state.stateCanvas.stateNameId,
 		transitionNameId: state.stateCanvas.transitionNameId,

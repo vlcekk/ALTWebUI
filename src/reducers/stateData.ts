@@ -28,6 +28,12 @@ export const Actions = {
 	/** Updates transition by id */
 	updateTransition: (id: string, transition: Partial<ITransition>) =>
 		createAction('updateTransition', { id, transition }),
+	/** Updates values of ghost state */
+	updateGhostState: (state: Partial<IState>) =>
+		createAction('updateGhostState', state),
+	/** Updates values of ghost transition */
+	updateGhostTransition: (transition: Partial<ITransition>) =>
+		createAction('updateGhostTransition', transition),
 	/** Removes state by id */
 	removeState: (id: string) => createAction('removeState', id),
 	/** Removes transition by id */
@@ -36,6 +42,10 @@ export const Actions = {
 	toggleInitialState: (id: string) => createAction('toggleInitialState', id),
 	/** Adds or removes state from final state array */
 	toggleFinalState: (id: string) => createAction('toggleFinalState', id),
+	/** Increases state name id by 1 */
+	incrementStateNameId: () => createAction('incrementStateNameId'),
+	/** Increases transition name id by 1 */
+	incrementTransitionNameId: () => createAction('incrementTransitionNameId'),
 	/** Sets state to data */
 	set: (data: Data) => createAction('set', data),
 	/** Sets positions of all states */
@@ -46,13 +56,39 @@ export const Actions = {
 
 export type Actions = ActionsUnion<typeof Actions>
 
-export interface State extends Data {}
+export interface State extends Data {
+	/** Ghost state used when building state */
+	ghostState: IState
+	/** Ghost transition used when building transition */
+	ghostTransition: ITransition
+	/** Number of next auto state name number */
+	stateNameId: number
+	/** Number of next auto transition name number */
+	transitionNameId: number
+}
 
 export const initialState: State = {
 	initialStates: [],
 	finalStates: [],
+	ghostState: {
+		id: 'state',
+		text: 'State',
+		position: {
+			x: 0,
+			y: 0
+		},
+		size: 29
+	},
+	ghostTransition: {
+		id: 'transition',
+		text: 'Transition',
+		startState: '',
+		endState: ''
+	},
 	states: {},
-	transitions: {}
+	transitions: {},
+	stateNameId: 1,
+	transitionNameId: 1
 }
 
 function reducer(state = initialState, action: Actions): State {
@@ -123,6 +159,24 @@ function reducer(state = initialState, action: Actions): State {
 				}
 			}
 		}
+		case 'updateGhostState': {
+			return {
+				...state,
+				ghostState: {
+					...state.ghostState,
+					...action.payload
+				}
+			}
+		}
+		case 'updateGhostTransition': {
+			return {
+				...state,
+				ghostTransition: {
+					...state.ghostTransition,
+					...action.payload
+				}
+			}
+		}
 		case 'removeState': {
 			const id = action.payload
 			if (!state.states.hasOwnProperty(id)) return state
@@ -168,6 +222,18 @@ function reducer(state = initialState, action: Actions): State {
 				finalStates
 			}
 		}
+		case 'incrementStateNameId': {
+			return {
+				...state,
+				stateNameId: state.stateNameId + 1
+			}
+		}
+		case 'incrementTransitionNameId': {
+			return {
+				...state,
+				transitionNameId: state.transitionNameId + 1
+			}
+		}
 		case 'set': {
 			return {
 				...initialState,
@@ -177,7 +243,7 @@ function reducer(state = initialState, action: Actions): State {
 		case 'position': {
 			let alg = positionLayer
 			if (action.payload === 'force') alg = positionForce
-			return alg(state)
+			return { ...state, ...alg(state) }
 		}
 		case 'delete': {
 			return initialState

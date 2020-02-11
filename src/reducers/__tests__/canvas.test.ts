@@ -1,9 +1,9 @@
-import reducer, { initialState, canvasActions, State } from '../canvas'
+import reducer, { initialState, Actions, State } from '../canvas'
 
 describe('canvas reducer', () => {
 	it('sets cursor', () => {
 		expect(
-			reducer(initialState, canvasActions.setCursor({ x: 10, y: 10 }))
+			reducer(initialState, Actions.setCursor({ x: 10, y: 10 }))
 		).toEqual({
 			...initialState,
 			cursor: { x: 10, y: 10 }
@@ -12,7 +12,7 @@ describe('canvas reducer', () => {
 
 	it('sets offset', () => {
 		expect(
-			reducer(initialState, canvasActions.setOffset({ x: 10, y: 10 }))
+			reducer(initialState, Actions.setOffset({ x: 10, y: 10 }))
 		).toEqual({
 			...initialState,
 			offset: { x: 10, y: 10 }
@@ -20,14 +20,14 @@ describe('canvas reducer', () => {
 	})
 
 	it('sets cursor mode', () => {
-		expect(reducer(initialState, canvasActions.setCursorMode('select'))).toEqual({
+		expect(reducer(initialState, Actions.setCursorMode('select'))).toEqual({
 			...initialState,
 			cursorMode: 'select'
 		} as State)
 	})
 
 	it('sets positioning state', () => {
-		expect(reducer(initialState, canvasActions.setPositioningState('x'))).toEqual(
+		expect(reducer(initialState, Actions.setPositioningState('x'))).toEqual(
 			{
 				...initialState,
 				positioningState: 'x'
@@ -37,7 +37,7 @@ describe('canvas reducer', () => {
 
 	it('correctly zooms', () => {
 		expect(
-			reducer(initialState, canvasActions.zoom(0.1, { x: 100, y: 100 }))
+			reducer(initialState, Actions.zoom(0.1, { x: 100, y: 100 }))
 		).toEqual({
 			...initialState,
 			scale: 1.1,
@@ -46,7 +46,7 @@ describe('canvas reducer', () => {
 	})
 
 	it('correctly zooms to center', () => {
-		expect(reducer(initialState, canvasActions.zoom(0.1))).toEqual({
+		expect(reducer(initialState, Actions.zoom(0.1))).toEqual({
 			...initialState,
 			scale: 1.1,
 			offset: { x: 0, y: 0 }
@@ -55,18 +55,18 @@ describe('canvas reducer', () => {
 
 	it("doesn't zoom over 3", () => {
 		expect(
-			reducer(initialState, canvasActions.zoom(2.1, { x: 100, y: 100 }))
+			reducer(initialState, Actions.zoom(2.1, { x: 100, y: 100 }))
 		).toEqual(initialState)
 	})
 
 	it("doesn't zoom under 0.15", () => {
 		expect(
-			reducer(initialState, canvasActions.zoom(-0.86, { x: 100, y: 100 }))
+			reducer(initialState, Actions.zoom(-0.86, { x: 100, y: 100 }))
 		).toEqual(initialState)
 	})
 
 	it('correctly deselects', () => {
-		expect(reducer(initialState, canvasActions.deselect())).toEqual({
+		expect(reducer(initialState, Actions.deselect())).toEqual({
 			...initialState,
 			selectedState: '',
 			selectedTransition: '',
@@ -80,7 +80,7 @@ describe('canvas reducer', () => {
 
 	it('correctly updates ghost state', () => {
 		expect(
-			reducer(initialState, canvasActions.updateGhostState({ size: 25 }))
+			reducer(initialState, Actions.updateGhostState({ size: 25 }))
 		).toEqual({
 			...initialState,
 			ghostState: {
@@ -94,7 +94,7 @@ describe('canvas reducer', () => {
 		expect(
 			reducer(
 				initialState,
-				canvasActions.updateGhostTransition({ startState: 'x' })
+				Actions.updateGhostTransition({ startState: 'x' })
 			)
 		).toEqual({
 			...initialState,
@@ -106,7 +106,7 @@ describe('canvas reducer', () => {
 	})
 
 	it('correctly selects state', () => {
-		expect(reducer(initialState, canvasActions.selectState('x'))).toEqual({
+		expect(reducer(initialState, Actions.selectState('x'))).toEqual({
 			...initialState,
 			selectedState: 'x'
 		} as State)
@@ -119,7 +119,7 @@ describe('canvas reducer', () => {
 					...initialState,
 					selectedState: 'x'
 				},
-				canvasActions.selectState('x')
+				Actions.selectState('x')
 			)
 		).toEqual({
 			...initialState,
@@ -128,7 +128,7 @@ describe('canvas reducer', () => {
 	})
 
 	it('correctly selects transition', () => {
-		expect(reducer(initialState, canvasActions.selectTransition('x'))).toEqual({
+		expect(reducer(initialState, Actions.selectTransition('x'))).toEqual({
 			...initialState,
 			selectedTransition: 'x'
 		} as State)
@@ -141,7 +141,7 @@ describe('canvas reducer', () => {
 					...initialState,
 					selectedTransition: 'x'
 				},
-				canvasActions.selectTransition('x')
+				Actions.selectTransition('x')
 			)
 		).toEqual({
 			...initialState,
@@ -150,14 +150,14 @@ describe('canvas reducer', () => {
 	})
 
 	it('correctly increases state id', () => {
-		expect(reducer(initialState, canvasActions.incrementStateNameId())).toEqual({
+		expect(reducer(initialState, Actions.incrementStateNameId())).toEqual({
 			...initialState,
 			stateNameId: 2
 		} as State)
 	})
 
 	it('correctly increases transition id', () => {
-		expect(reducer(initialState, canvasActions.incrementTransitionNameId())).toEqual({
+		expect(reducer(initialState, Actions.incrementTransitionNameId())).toEqual({
 			...initialState,
 			transitionNameId: 2
 		} as State)
