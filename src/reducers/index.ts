@@ -1,10 +1,10 @@
 import { combineReducers } from 'redux'
-import undoable, { StateWithHistory } from 'redux-undo'
+import undoable, { StateWithHistory, excludeAction } from 'redux-undo'
 
 import { ActionsUnion } from '../utils/redux'
 
 import canvasReducer, {
-	Actions as canvasActions,
+	ActionsFactory as canvasActions,
 	State as CanvasState,
 	initialState as initialCanvasState
 } from './canvas'
@@ -65,7 +65,14 @@ export const initialState: State = {
 /** Main app reducer */
 const reducer = combineReducers<State>({
 	stateCanvas: canvasReducer,
-	data: undoable(dataReducer),
+	data: undoable(dataReducer, {
+		filter: excludeAction([
+			'updateGhostState',
+			'updateGhostTransition',
+			'incrementStateNameId',
+			'incrementTransitionNameId'
+		])
+	}),
 	toolbar: toolbarReducer,
 	service: serviceReducer
 })

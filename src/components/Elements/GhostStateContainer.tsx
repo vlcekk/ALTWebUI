@@ -25,9 +25,9 @@ function GhostStateContainer() {
 
 	const { stateNameId, show, data, type } = useSelector(
 		(state: ReduxState) => ({
-			stateNameId: state.stateCanvas.stateNameId,
+			stateNameId: state.data.present.stateNameId,
 			show: state.toolbar.buildState,
-			data: state.stateCanvas.ghostState,
+			data: state.data.present.ghostState,
 			type: state.toolbar.buildStateType || 'default'
 		})
 	)

@@ -1,35 +1,77 @@
 import Position, { zoom } from '../interfaces/Position'
-import IState from '../interfaces/State'
-import ITransition from '../interfaces/Transition'
-import { ActionsUnion, createAction, ActionWithPayload, Action, ActionCreatorsMapObject } from '../utils/redux'
+import {
+	ActionsUnion,
+	createAction,
+	ActionWithPayload,
+	Action,
+} from '../utils/redux'
 import { round as roundNum } from '../utils/number'
 
 const WIDTH = document.documentElement.clientWidth
 const HEIGHT = document.documentElement.clientHeight
 
-export const Actions = () => ({
+interface CanvasAction<I extends string, T extends string> extends Action<T> {
+	canvasId: I
+}
+
+interface CanvasActionWithPayload<I extends string, T extends string, P>
+	extends ActionWithPayload<T, P> {
+	canvasId: I
+}
+
+function createCanvasAction<I extends string, T extends string>(
+	canvasId: I,
+	type: T
+): CanvasAction<I, T>
+
+function createCanvasAction<I extends string, T extends string, P>(
+	canvasId: I,
+	type: T,
+	payload?: P
+): CanvasActionWithPayload<I, T, P>
+
+function createCanvasAction<I extends string, T extends string, P>(
+	canvasId: I,
+	type: T,
+	payload?: P
+) {
+	return {
+		canvasId,
+		...(payload === undefined
+			? createAction<T>(type)
+			: createAction<T, P>(type, payload))
+	}
+}
+
+export const CanvasActionsFactory = <I extends string>(canvasId: I) => ({
 	/** Sets cursor to position */
-	setCursor: (value: Position) => createAction('setCursor', value),
+	setCursor: (value: Position) =>
+		createCanvasAction(canvasId, 'setCursor', value),
 	/** Sets offset to position */
-	setOffset: (value: Position) => createAction('setOffset', value),
+	setOffset: (value: Position) =>
+		createCanvasAction(canvasId, 'setOffset', value),
 	/** Sets cursor mode to select or move */
 	setCursorMode: (value: 'select' | 'move') =>
-		createAction('setCursorMode', value),
+		createCanvasAction(canvasId, 'setCursorMode', value),
 	/** Sets id of state being positioned */
 	setPositioningState: (id: string) =>
-		createAction('setPositioningState', id),
+		createCanvasAction(canvasId, 'setPositioningState', id),
 	/** Sets scale and offset of new zoom factor */
 	zoom: (factor: number, to?: Position) =>
-		createAction('zoom', { factor, to }),
+		createCanvasAction(canvasId, 'zoom', { factor, to }),
 	/** Deselects canvas elements */
-	deselect: () => createAction('deselect'),
+	deselect: () => createCanvasAction(canvasId, 'deselect'),
 	/** Selects state by its id */
-	selectState: (id: string) => createAction('selectState', id),
+	selectState: (id: string) =>
+		createCanvasAction(canvasId, 'selectState', id),
 	/** Selects transition by its id */
-	selectTransition: (id: string) => createAction('selectTransition', id),
+	selectTransition: (id: string) =>
+		createCanvasAction(canvasId, 'selectTransition', id)
 })
 
-export type Actions = ActionsUnion<ReturnType<typeof Actions>>
+export type CanvasActions = ActionsUnion<
+	ReturnType<typeof CanvasActionsFactory>
+>
 
 export interface State {
 	/** Canvas modes of mouse interaction */
@@ -58,7 +100,12 @@ export const initialState: State = {
 	positioningState: ''
 }
 
-function reducer(state = initialState, action: Actions): State {
+export const CanvasReducerFactory = (canvasId: string) => (
+	state = initialState,
+	action: CanvasActions
+): State => {
+	if (action.canvasId !== canvasId) return state
+	
 	switch (action.type) {
 		case 'setCursor': {
 			return {
@@ -133,5 +180,3 @@ function reducer(state = initialState, action: Actions): State {
 			return state
 	}
 }
-
-export default reducer
