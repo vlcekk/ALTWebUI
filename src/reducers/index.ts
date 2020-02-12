@@ -3,11 +3,12 @@ import undoable, { StateWithHistory, excludeAction } from 'redux-undo'
 
 import { ActionsUnion } from '../utils/redux'
 
-import canvasReducer, {
-	ActionsFactory as canvasActions,
-	State as CanvasState,
-	initialState as initialCanvasState
-} from './canvas'
+import {
+	initialStateCanvasState,
+	StateCanvasState,
+	stateCanvasReducer,
+	stateCanvasActions
+} from './stateCanvas'
 import dataReducer, {
 	Actions as DataActions,
 	State as DataState,
@@ -32,7 +33,7 @@ import {
 } from './algorithmData'
 
 export const Actions = {
-	...canvasActions,
+	...stateCanvasActions,
 	...DataActions,
 	...ToolbarActions,
 	...serviceActions,
@@ -41,14 +42,14 @@ export const Actions = {
 export type Actions = ActionsUnion<typeof Actions>
 
 export interface State {
-	stateCanvas: CanvasState
+	stateCanvas: StateCanvasState
 	data: StateWithHistory<DataState>
 	toolbar: ToolbarState
 	service: ServiceState
 }
 
 export const initialState: State = {
-	stateCanvas: initialCanvasState,
+	stateCanvas: initialStateCanvasState,
 	data: {
 		past: [],
 		present: initialDataState,
@@ -64,7 +65,7 @@ export const initialState: State = {
 
 /** Main app reducer */
 const reducer = combineReducers<State>({
-	stateCanvas: canvasReducer,
+	stateCanvas: stateCanvasReducer,
 	data: undoable(dataReducer, {
 		filter: excludeAction([
 			'updateGhostState',

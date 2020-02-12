@@ -56,8 +56,8 @@ const stateSelector = (id: string) => (state: ReduxState) => {
 		),
 		buildTransition: state.toolbar.buildTransition,
 		selectedTransition: state.stateCanvas.selectedTransition,
-		ghostTransition: state.stateCanvas.ghostTransition,
-		transitionNameId: state.stateCanvas.transitionNameId,
+		ghostTransition: state.data.present.ghostTransition,
+		transitionNameId: state.data.present.transitionNameId,
 		cursorMode: state.stateCanvas.cursorMode
 	}
 }

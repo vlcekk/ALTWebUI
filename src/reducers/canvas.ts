@@ -43,7 +43,7 @@ function createCanvasAction<I extends string, T extends string, P>(
 	}
 }
 
-export const CanvasActionsFactory = <I extends string>(canvasId: I) => ({
+export const canvasActionsFactory = <I extends string>(canvasId: I) => ({
 	/** Sets cursor to position */
 	setCursor: (value: Position) =>
 		createCanvasAction(canvasId, 'setCursor', value),
@@ -70,10 +70,10 @@ export const CanvasActionsFactory = <I extends string>(canvasId: I) => ({
 })
 
 export type CanvasActions = ActionsUnion<
-	ReturnType<typeof CanvasActionsFactory>
+	ReturnType<typeof canvasActionsFactory>
 >
 
-export interface State {
+export interface CanvasState {
 	/** Canvas modes of mouse interaction */
 	cursorMode: 'select' | 'move'
 	/** Cursor position */
@@ -90,7 +90,7 @@ export interface State {
 	positioningState: string
 }
 
-export const initialState: State = {
+export const initialState: CanvasState = {
 	cursor: { x: 0, y: 0 },
 	offset: { x: 0, y: 0 },
 	cursorMode: 'select',
@@ -100,10 +100,10 @@ export const initialState: State = {
 	positioningState: ''
 }
 
-export const CanvasReducerFactory = (canvasId: string) => (
+export const canvasReducerFactory = (canvasId: string) => (
 	state = initialState,
 	action: CanvasActions
-): State => {
+): CanvasState => {
 	if (action.canvasId !== canvasId) return state
 	
 	switch (action.type) {

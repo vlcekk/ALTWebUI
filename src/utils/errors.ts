@@ -1,7 +1,7 @@
 import IState from '../interfaces/State'
 import ITransition from '../interfaces/Transition'
 import Data from '../interfaces/StateData'
-import { State as Canvas } from '../reducers/canvas'
+import { StateCanvasState as Canvas } from '../reducers/stateCanvas'
 
 interface DataMap<T> {
 	[key: string]: T
