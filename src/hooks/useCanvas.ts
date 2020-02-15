@@ -3,6 +3,8 @@ import { useDispatch, useSelector } from 'react-redux'
 
 import { toPosition, add } from '../interfaces/Position'
 import { Actions, State } from '../reducers'
+import Position from '../interfaces/Position'
+import { CursorMode } from '../interfaces/Canvas'
 
 const { setOffset, zoom } = Actions
 
@@ -10,16 +12,13 @@ const { setOffset, zoom } = Actions
  * Handles SVG canvas zoom, move and cursor modes
  *
  */
-const useCanvas = () => {
+const useCanvas = (
+	selector: (state: State) => { offset: Position; cursorMode: CursorMode }
+) => {
 	const dispatch = useDispatch()
 	const [isMoving, setMoving] = React.useState(false)
 
-	const { offset, cursorMode } = useSelector(
-		(state: State) => ({
-			offset: state.stateCanvas.offset,
-			cursorMode: state.stateCanvas.cursorMode
-		})
-	)
+	const { offset, cursorMode } = useSelector(selector)
 
 	// Handles moving offset
 	const handleSetPosition = React.useCallback(

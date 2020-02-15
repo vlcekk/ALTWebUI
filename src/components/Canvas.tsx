@@ -1,22 +1,28 @@
 import * as React from 'react'
-import { useDispatch, useSelector } from 'react-redux'
-
 import { makeStyles } from '@material-ui/styles'
 
-import useCanvas from '../hooks/useCanvas'
-import useKeyBindings from '../hooks/useKeyBindings'
-import { divideByX, round } from '../interfaces/Position'
-import { Actions, State as ReduxState } from '../reducers'
+import Position, { divideByX, round } from '../interfaces/Position'
 
-const { incrementStateNameId, incrementTransitionNameId } = Actions
+export type CanvasNode = {
+	id: string
+}
+
+export type CanvasEdge = {
+	id: string
+}
 
 interface CanvasProps {
+	nodes: CanvasNode[]
+	edges: CanvasNode[]
 	// Node hint component type
 	GhostNode: React.ComponentType
 	Node: React.ComponentType<{ id: string }>
 	// Edge hint component type
 	GhostEdge: React.ComponentType
 	Edge: React.ComponentType<{ id: string }>
+	showGrid: boolean
+	offset: Position
+	scale: number
 }
 
 const useStyles = makeStyles({
@@ -50,56 +56,19 @@ const useStyles = makeStyles({
  * @returns
  */
 const Canvas = (props: CanvasProps) => {
-	const { Node, GhostNode, Edge, GhostEdge } = props
-
-	const dispatch = useDispatch()
-	const classes = useStyles()
-	const state = useSelector((state: ReduxState) => ({
-		showGrid: state.toolbar.grid,
-		offset: state.stateCanvas.offset,
-		scale: state.stateCanvas.scale,
-		ghostState: state.stateData.present.ghostState,
-		ghostTransition: state.stateData.present.ghostTransition,
-		stateNameId: state.stateData.present.stateNameId,
-		transitionNameId: state.stateData.present.transitionNameId,
-		states: state.stateData.present.states,
-		transitions: state.stateData.present.transitions
-	}))
 	const {
+		nodes,
+		edges,
+		Node,
+		GhostNode,
+		Edge,
+		GhostEdge,
+		showGrid,
 		offset,
-		scale,
-		ghostState,
-		ghostTransition,
-		stateNameId,
-		transitionNameId,
-		states,
-		transitions,
-		showGrid
-	} = state
-	useCanvas()
-	useKeyBindings()
+		scale
+	} = props
 
-	// Use numbers to differentiate auto-generated names
-	const ghostStateName = ghostState.text + stateNameId
-	const ghostTransitionName = ghostTransition.text + transitionNameId
-
-	// Check if name is already used, otherwise increase number
-	// Used mainly when importing data
-	if (
-		Object.values(states)
-			.map(s => s.text)
-			.includes(ghostStateName)
-	) {
-		dispatch(incrementStateNameId())
-	}
-
-	if (
-		Object.values(transitions)
-			.map(s => s.text)
-			.includes(ghostTransitionName)
-	) {
-		dispatch(incrementTransitionNameId())
-	}
+	const classes = useStyles()
 
 	const gridWidth = document.body.clientWidth * 100 * -0.5
 	const gridHeight = document.body.clientHeight * 100 * -0.5
@@ -144,12 +113,12 @@ const Canvas = (props: CanvasProps) => {
 					fill="url(#gridPattern)"
 				/>
 				<GhostEdge />
-				{Object.values(transitions).map(t => (
-					<Edge key={t.id} id={t.id} />
+				{edges.map(e => (
+					<Edge key={e.id} id={e.id} />
 				))}
 				<GhostNode />
-				{Object.keys(states).map(id => (
-					<Node key={id} id={id} />
+				{Object.keys(nodes).map(n => (
+					<Node key={n} id={n} />
 				))}
 			</g>
 		</svg>

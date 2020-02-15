@@ -6,6 +6,7 @@ import {
 	Action,
 } from '../utils/redux'
 import { round as roundNum } from '../utils/number'
+import { CursorMode } from '../interfaces/Canvas'
 
 const WIDTH = document.documentElement.clientWidth
 const HEIGHT = document.documentElement.clientHeight
@@ -51,7 +52,7 @@ export const canvasActionsFactory = <I extends string>(canvasId: I) => ({
 	setOffset: (value: Position) =>
 		createCanvasAction(canvasId, 'setOffset', value),
 	/** Sets cursor mode to select or move */
-	setCursorMode: (value: 'select' | 'move') =>
+	setCursorMode: (value: CursorMode) =>
 		createCanvasAction(canvasId, 'setCursorMode', value),
 	/** Sets id of state being positioned */
 	setPositioningState: (id: string) =>
@@ -75,7 +76,7 @@ export type CanvasActions = ActionsUnion<
 
 export interface CanvasState {
 	/** Canvas modes of mouse interaction */
-	cursorMode: 'select' | 'move'
+	cursorMode: CursorMode
 	/** Cursor position */
 	cursor: Position
 	/** Canvas offset position */

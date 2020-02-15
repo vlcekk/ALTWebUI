@@ -29,7 +29,7 @@ interface Props {
 /**
  * Selects attributes from state
  *
- * @param {string} id Selected state's id
+ * @param {string} id Selected node's id
  */
 const stateSelector = (id: string) => (state: ReduxState) => {
 	let hasTransitionSelected = false
