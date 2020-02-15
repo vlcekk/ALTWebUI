@@ -14,6 +14,7 @@ import State from './Elements/StateContainer'
 import GhostState from './Elements/GhostStateContainer'
 import Transition from './Elements/TransitionContainer'
 import GhostTransition from './Elements/GhostTransitionContainer'
+import Node from './Elements/NodeContainer'
 import './App.css'
 
 const theme = createMuiTheme({
@@ -35,7 +36,7 @@ function App() {
 			<ExploreDialog />
 			<Toolbar />
 			<Canvas
-				Node={State}
+				Node={Node}
 				GhostNode={GhostState}
 				Edge={Transition}
 				GhostEdge={GhostTransition}

@@ -63,11 +63,7 @@ const Canvas = (props: CanvasProps) => {
 		stateNameId: state.stateData.present.stateNameId,
 		transitionNameId: state.stateData.present.transitionNameId,
 		states: state.stateData.present.states,
-		transitions: state.stateData.present.transitions,
-		buildState: state.toolbar.buildState,
-		buildTransition: state.toolbar.buildTransition,
-		selectedState: !!state.stateCanvas.selectedState,
-		selectedTransition: !!state.stateCanvas.selectedTransition
+		transitions: state.stateData.present.transitions
 	}))
 	const {
 		offset,

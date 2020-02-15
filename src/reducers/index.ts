@@ -9,15 +9,21 @@ import {
 	stateCanvasReducer,
 	stateCanvasActions
 } from './stateCanvas'
+import {
+	AlgorithmCanvasState,
+	algorithmCanvasActions,
+	algorithmCanvasReducer,
+	initialAlgorithmCanvasState
+} from './algorithmCanvas'
 import dataReducer, {
-	Actions as DataActions,
+	Actions as stateDataActions,
 	State as DataState,
 	initialState as initialDataState
 } from './stateData'
 import toolbarReducer, {
 	Actions as ToolbarActions,
 	State as ToolbarState,
-	initialState as initialToolabrState
+	initialState as initialToolbarState
 } from './toolbar'
 import {
 	ServiceState,
@@ -28,21 +34,23 @@ import {
 import {
 	AlgorithmGraphState,
 	initialAlgorithmState,
-	algorithmActions,
+	algorithmDataActions,
 	algorithmReducer
 } from './algorithmData'
 
 export const Actions = {
 	...stateCanvasActions,
-	...DataActions,
+	...algorithmCanvasActions,
+	...stateDataActions,
 	...ToolbarActions,
 	...serviceActions,
-	...algorithmActions
+	...algorithmDataActions
 }
 export type Actions = ActionsUnion<typeof Actions>
 
 export interface State {
 	stateCanvas: StateCanvasState
+	algorithmCanvas: AlgorithmCanvasState
 	stateData: StateWithHistory<DataState>
 	algorithmData: StateWithHistory<AlgorithmGraphState>
 	toolbar: ToolbarState
@@ -51,6 +59,7 @@ export interface State {
 
 export const initialState: State = {
 	stateCanvas: initialStateCanvasState,
+	algorithmCanvas: initialAlgorithmCanvasState,
 	stateData: {
 		past: [],
 		present: initialDataState,
@@ -68,13 +77,14 @@ export const initialState: State = {
 		index: 1,
 		limit: 10
 	},
-	toolbar: initialToolabrState,
+	toolbar: initialToolbarState,
 	service: initialServiceState
 }
 
 /** Main app reducer */
 const reducer = combineReducers<State>({
 	stateCanvas: stateCanvasReducer,
+	algorithmCanvas: algorithmCanvasReducer,
 	stateData: undoable(dataReducer, {
 		filter: excludeAction([
 			'updateGhostState',

@@ -4,7 +4,7 @@ import { ActionsUnion, createAction } from '../utils/redux'
 import AlgorithmNode from '../interfaces/AlgorithmNode'
 import AlgorithmEdge from '../interfaces/AlgorithmEdge'
 
-export const algorithmActions = {
+export const algorithmDataActions = {
 	addNode: (data: Omit<AlgorithmNode, 'id'>) => createAction('addNode', data),
 
 	addEdge: (data: Omit<AlgorithmEdge, 'id'>) => createAction('addEdge', data),
@@ -24,7 +24,7 @@ export const algorithmActions = {
 	removeEdge: (id: string) => createAction('removeEdge', id)
 }
 
-export type Actions = ActionsUnion<typeof algorithmActions>
+export type Actions = ActionsUnion<typeof algorithmDataActions>
 
 export interface AlgorithmGraphState {
 	nodes: Map<string, AlgorithmNode>

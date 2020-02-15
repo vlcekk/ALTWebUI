@@ -17,7 +17,8 @@ const {
 	updateGhostTransition,
 	setBuildTransition,
 	selectState,
-	setInput
+  setInput,
+  addEdge
 } = Actions
 
 interface Props {
@@ -45,9 +46,7 @@ const stateSelector = (id: string) => (state: ReduxState) => {
 
 	return {
 		data: state.stateData.present.states[id],
-		isSelected: id === state.stateCanvas.selectedState,
-		isInitial: state.stateData.present.initialStates.includes(id),
-		isFinal: state.stateData.present.finalStates.includes(id),
+		isSelected: id === state.algorithmCanvas.selectedState,
 		hasTransitionSelected,
 		hasError: hasStateError(
 			state.stateData.present.states,
@@ -55,8 +54,7 @@ const stateSelector = (id: string) => (state: ReduxState) => {
 		),
 		buildTransition: state.toolbar.buildTransition,
 		selectedTransition: state.stateCanvas.selectedTransition,
-		ghostTransition: state.stateCanvas.ghostTransition,
-		transitionNameId: state.stateCanvas.transitionNameId,
+		ghostTransition: state.algorithmData.present.ghostEdge,
 		cursorMode: state.stateCanvas.cursorMode
 	}
 }
@@ -82,14 +80,11 @@ function StateContainer(props: Props) {
 	const {
 		data,
 		isSelected,
-		isInitial,
-		isFinal,
 		hasTransitionSelected,
 		hasError,
 		buildTransition,
 		selectedTransition,
-		// ghostTransition,
-		// transitionNameId,
+		ghostTransition,
 		cursorMode
 	} = useSelector(stateSelector(id))
 
@@ -144,14 +139,13 @@ function StateContainer(props: Props) {
 			// If transition is being built
 			if (buildTransition) {
 				// There's alrady start state
-				if (ghostTransition.startState) {
+				if (ghostTransition.startNodeId) {
 					// Creaate transition
 					batch(() => {
 						dispatch(
-							addTransition({
+							addEdge({
 								...ghostTransition,
-								text: ghostTransition.text + transitionNameId,
-								endState: id
+								endNodeId: id
 							})
 						)
 
@@ -188,7 +182,6 @@ function StateContainer(props: Props) {
 			setDragging,
 			buildTransition,
 			ghostTransition,
-			transitionNameId,
 			position
 		]
 	)
@@ -197,15 +190,13 @@ function StateContainer(props: Props) {
 		<Node
 			ref={textRef}
 			data={useLocalMove ? { ...data, position } : data}
-			isInitial={isInitial}
-			isFinal={isFinal}
 			isSelected={isSelected}
 			hasError={hasError}
 			hasTransitionSelected={hasTransitionSelected}
 			buildTransition={buildTransition}
 			showOverlay={
 				cursorMode === 'select' &&
-				(!buildTransition || ghostTransition.startState === id) &&
+				(!buildTransition || ghostTransition.startNodeId === id) &&
 				!isMoving
 			}
 			onMouseDown={handleMouseDown}
