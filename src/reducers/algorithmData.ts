@@ -4,7 +4,6 @@ import { ActionsUnion, createAction } from '../utils/redux'
 import AlgorithmNode from '../interfaces/AlgorithmNode'
 import AlgorithmEdge from '../interfaces/AlgorithmEdge'
 
-
 export const algorithmActions = {
 	addNode: (data: Omit<AlgorithmNode, 'id'>) => createAction('addNode', data),
 
@@ -16,6 +15,10 @@ export const algorithmActions = {
 	updateEdge: (id: string, edge: Partial<AlgorithmEdge>) =>
 		createAction('updateEdge', { id, edge }),
 
+	updateGhostNode: (node: Partial<AlgorithmNode>) => createAction('updateGhostNode', node),
+
+	updateGhostEdge: (edge: Partial<AlgorithmEdge>) => createAction('updateGhostEdge', edge),
+
 	removeNode: (id: string) => createAction('removeNode', id),
 
 	removeEdge: (id: string) => createAction('removeEdge', id)
@@ -26,14 +29,35 @@ export type Actions = ActionsUnion<typeof algorithmActions>
 export interface AlgorithmGraphState {
 	nodes: Map<string, AlgorithmNode>
 	edges: Map<string, AlgorithmEdge>
+	ghostNode: AlgorithmNode
+	ghostEdge: AlgorithmEdge
 }
 
 export const initialAlgorithmState: AlgorithmGraphState = {
 	nodes: Map<string, AlgorithmNode>(),
-	edges: Map<string, AlgorithmEdge>()
+	edges: Map<string, AlgorithmEdge>(),
+	ghostNode: {
+		id: 'ghostNode',
+		height: 0,
+		width: 0,
+		name: '',
+		params: [],
+		position: { x: 0, y: 0 },
+		resultType: ''
+	},
+	ghostEdge: {
+		id: 'ghostEdge',
+		type: '',
+		startNodeId: '',
+		endNodeId: '',
+		endParamName: ''
+	}
 }
 
-export const algorithmReducer = (state = initialAlgorithmState, action: Actions): AlgorithmGraphState => {
+export const algorithmReducer = (
+	state = initialAlgorithmState,
+	action: Actions
+): AlgorithmGraphState => {
 	switch (action.type) {
 		case 'addNode': {
 			const id = uuid.v4()
@@ -69,6 +93,24 @@ export const algorithmReducer = (state = initialAlgorithmState, action: Actions)
 					...oldEdge,
 					...edge
 				}))
+			}
+		}
+		case 'updateGhostNode': {
+			return {
+				...state,
+				ghostNode: {
+					...state.ghostNode,
+					...action.payload
+				}
+			}
+		}
+		case 'updateGhostEdge': {
+			return {
+				...state,
+				ghostEdge: {
+					...state.ghostEdge,
+					...action.payload
+				}
 			}
 		}
 		case 'removeNode': {

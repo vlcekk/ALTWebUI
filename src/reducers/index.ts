@@ -43,19 +43,28 @@ export type Actions = ActionsUnion<typeof Actions>
 
 export interface State {
 	stateCanvas: StateCanvasState
-	data: StateWithHistory<DataState>
+	stateData: StateWithHistory<DataState>
+	algorithmData: StateWithHistory<AlgorithmGraphState>
 	toolbar: ToolbarState
 	service: ServiceState
 }
 
 export const initialState: State = {
 	stateCanvas: initialStateCanvasState,
-	data: {
+	stateData: {
 		past: [],
 		present: initialDataState,
 		future: [],
 		_latestUnfiltered: initialDataState,
 		group: {},
+		index: 1,
+		limit: 10
+	},
+	algorithmData: {
+		past: [],
+		present: initialAlgorithmState,
+		future: [],
+		_latestUnfiltered: initialAlgorithmState,
 		index: 1,
 		limit: 10
 	},
@@ -66,13 +75,16 @@ export const initialState: State = {
 /** Main app reducer */
 const reducer = combineReducers<State>({
 	stateCanvas: stateCanvasReducer,
-	data: undoable(dataReducer, {
+	stateData: undoable(dataReducer, {
 		filter: excludeAction([
 			'updateGhostState',
 			'updateGhostTransition',
 			'incrementStateNameId',
 			'incrementTransitionNameId'
 		])
+	}),
+	algorithmData: undoable(algorithmReducer, {
+		filter: excludeAction(['updateGhostNode', 'updateGhostEdge'])
 	}),
 	toolbar: toolbarReducer,
 	service: serviceReducer

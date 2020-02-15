@@ -20,9 +20,9 @@ const { selectTransition, setInput } = Actions
  * @param {string} id Id of the transition
  */
 const transitionSelector = (id: string) => (state: ReduxState) => {
-	const states = state.data.present.states
-	const transitions = Object.values(state.data.present.transitions)
-	const transition = state.data.present.transitions[id]
+	const states = state.stateData.present.states
+	const transitions = Object.values(state.stateData.present.transitions)
+	const transition = state.stateData.present.transitions[id]
 	if (!transition) return null // Transition with id not found
 	const { startState, endState } = transition
 
@@ -61,7 +61,7 @@ const transitionSelector = (id: string) => (state: ReduxState) => {
 		startState: transition ? states[transition.startState] : undefined,
 		endState: transition ? states[transition.endState] : undefined,
 		hasError: hasTransitionError(
-			state.data.present.transitions,
+			state.stateData.present.transitions,
 			transition
 		),
 		hasReverseTransition,

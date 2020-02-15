@@ -79,7 +79,7 @@ function ExploreDialog() {
 	const { show } = useSelector(
 		(state: ReduxState) => ({
 			show: state.toolbar.showExplore,
-			data: state.data.present
+			data: state.stateData.present
 		})
 	)
 	const classes = useStyles()

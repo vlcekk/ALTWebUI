@@ -84,8 +84,8 @@ function TextInput() {
 		selectedState: state.stateCanvas.selectedState,
 		selectedTransition: state.stateCanvas.selectedTransition,
 		input: state.toolbar.input,
-		initialStates: state.data.present.initialStates,
-		finalStates: state.data.present.finalStates
+		initialStates: state.stateData.present.initialStates,
+		finalStates: state.stateData.present.finalStates
 	}))
 
 	const {

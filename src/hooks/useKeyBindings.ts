@@ -37,7 +37,7 @@ const useKeyBindings = () => {
 		selectedTransition: state.stateCanvas.selectedTransition,
 		buildState: state.toolbar.buildState,
 		buildTransition: state.toolbar.buildTransition,
-		data: state.data.present
+		data: state.stateData.present
 	}))
 
 	const {

@@ -18,7 +18,7 @@ function SaveButton() {
 	const dispatch = useDispatch()
 	const { data } = useSelector(
 		(state: ReduxState) => ({
-			data: state.data.present
+			data: state.stateData.present
 		})
 	)
 
