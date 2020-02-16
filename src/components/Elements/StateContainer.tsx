@@ -8,18 +8,19 @@ import IState from '../../interfaces/State'
 import { hasStateError } from '../../utils/errors'
 
 import { Actions, State as ReduxState } from '../../reducers'
+import { stateCanvasActions } from '../../reducers/stateCanvas'
 import State from './State'
 
 const {
 	updateState,
-	setPositioningState,
 	addTransition,
 	incrementTransitionNameId,
 	updateGhostTransition,
 	setBuildTransition,
-	selectState,
 	setInput
 } = Actions
+
+const { setPositioningState, selectState } = stateCanvasActions
 
 interface Props {
 	/** State id used to get state data */
