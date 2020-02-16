@@ -2,12 +2,12 @@ import React from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import useKeyBindings from '../hooks/useKeyBindings'
 import Canvas from './Canvas'
-import StateContainer from './Elements/StateContainer'
-import TransitionContainer from './Elements/TransitionContainer'
-import GhostStateContainer from './Elements/GhostStateContainer'
-import GhostTransitionContainer from './Elements/GhostTransitionContainer'
+import State from './Elements/StateContainer'
+import Transition from './Elements/TransitionContainer'
+import GhostState from './Elements/GhostStateContainer'
+import GhostTransition from './Elements/GhostTransitionContainer'
 import useCanvas from '../hooks/useCanvas'
-import { State, Actions } from '../reducers'
+import { State as ReduxState, Actions } from '../reducers'
 
 const { incrementStateNameId, incrementTransitionNameId } = Actions
 
@@ -20,18 +20,24 @@ const StateCanvas = () => {
 		ghostState,
 		ghostTransition,
 		stateNameId,
-		transitionNameId
-	} = useSelector((state: State) => ({
+		transitionNameId,
+		showGrid,
+		scale,
+		offset
+	} = useSelector((state: ReduxState) => ({
 		states: state.stateData.present.states,
 		transitions: state.stateData.present.transitions,
 		ghostState: state.stateData.present.ghostState,
 		ghostTransition: state.stateData.present.ghostTransition,
 		stateNameId: state.stateData.present.stateNameId,
-		transitionNameId: state.stateData.present.transitionNameId
+		transitionNameId: state.stateData.present.transitionNameId,
+		showGrid: state.toolbar.grid,
+		scale: state.stateCanvas.scale,
+		offset: state.stateCanvas.offset
 	}))
 
 	useKeyBindings()
-	useCanvas((state: State) => ({
+	useCanvas((state: ReduxState) => ({
 		offset: state.stateCanvas.offset,
 		cursorMode: state.stateCanvas.cursorMode
 	}))
@@ -59,12 +65,16 @@ const StateCanvas = () => {
 	}
 
 	return (
-		<Canvas
-			Node={StateContainer}
-			Edge={TransitionContainer}
-			GhostNode={GhostStateContainer}
-			GhostEdge={GhostTransitionContainer}
-		/>
+		<Canvas showGrid={showGrid} scale={scale} offset={offset}>
+			<GhostTransition />
+			{Object.keys(transitions).map(id => (
+				<Transition key={id} id={id} />
+			))}
+			<GhostState />
+			{Object.keys(states).map(id => (
+				<State key={id} id={id} />
+			))}
+		</Canvas>
 	)
 }
 

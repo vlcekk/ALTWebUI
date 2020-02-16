@@ -1,6 +1,6 @@
 import uuid from 'uuid'
 
-import Data, { StateMap, TransitionMap } from '../../interfaces/StateData'
+import StateData, { StateMap, TransitionMap } from '../../interfaces/StateData'
 import { ImportFn } from '../../interfaces/Transformations'
 
 /**
@@ -11,7 +11,7 @@ import { ImportFn } from '../../interfaces/Transformations'
  */
 const importData: ImportFn = (dataString: string) => {
 	const importData = dataString.split('\n').map(r => r.split('\t'))
-	const data: Data = {
+	const data: StateData = {
 		initialStates: [],
 		finalStates: [],
 		states: {},

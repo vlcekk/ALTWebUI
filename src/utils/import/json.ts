@@ -1,6 +1,6 @@
 import uuid from 'uuid'
 
-import Data, { StateMap, TransitionMap } from '../../interfaces/StateData'
+import StateData, { StateMap, TransitionMap } from '../../interfaces/StateData'
 import { ImportFn } from '../../interfaces/Transformations'
 
 interface ExportData {
@@ -21,7 +21,7 @@ interface ExportData {
  */
 const importData: ImportFn = (dataString: string) => {
 	const importData = JSON.parse(dataString) as ExportData
-	const data: Data = {
+	const data: StateData = {
 		initialStates: [],
 		finalStates: [],
 		// Create states

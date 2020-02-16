@@ -1,6 +1,6 @@
 import IState from '../interfaces/State'
 import ITransition from '../interfaces/Transition'
-import Data from '../interfaces/StateData'
+import StateData from '../interfaces/StateData'
 import { StateCanvasState as Canvas } from '../reducers/stateCanvas'
 
 interface DataMap<T> {
@@ -149,11 +149,11 @@ function sameNameTransitionReducer(map: DataMap<ITransition>, shownId: string) {
  * Check for all errors in constructed state machine
  *
  * @export
- * @param {Data} state
+ * @param {StateData} state
  * @param {Canvas} canvas
  * @returns {string[]}
  */
-export function getErrors(state: Data, canvas: Canvas): string[] {
+export function getErrors(state: StateData, canvas: Canvas): string[] {
 	let errors: string[] = []
 
 	errors = [

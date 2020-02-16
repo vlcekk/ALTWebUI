@@ -1,7 +1,7 @@
 import uuid from 'uuid'
 
 import { getTextSize } from '../utils/textSize'
-import Data from './StateData'
+import StateData from './StateData'
 import Map from './Map'
 import Position from './Position'
 import State from './State'
@@ -166,7 +166,7 @@ const mapTransitions = <E extends Edge>(defaultE: E) => (t: Transition): E =>
 export const toGraph = <V extends Vertex, E extends Edge>(
 	defaultV: V,
 	defaultE: E
-) => (data: Data): Graph<V, E> => ({
+) => (data: StateData): Graph<V, E> => ({
 	vertices: Object.values(data.states).reduce(reduceStates(defaultV), {}),
 	edges: Object.values(data.transitions).map<E>(mapTransitions(defaultE))
 })
@@ -177,14 +177,14 @@ export const toGraph = <V extends Vertex, E extends Edge>(
  *
  * @template V
  * @template E
- * @param {Data} data Original data
+ * @param {StateData} data Original data
  * @param {Graph<V, E>} graph
- * @returns {Data}
+ * @returns {StateData}
  */
 export const toData = <V extends Vertex, E extends Edge>(
-	data: Data,
+	data: StateData,
 	graph: Graph<V, E>
-): Data => ({
+): StateData => ({
 	...data,
 	states: Object.values(graph.vertices).reduce<Map<State>>(
 		(acc, curr) =>

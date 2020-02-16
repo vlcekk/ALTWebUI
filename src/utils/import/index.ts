@@ -1,4 +1,4 @@
-import Data from '../../interfaces/StateData'
+import StateData from '../../interfaces/StateData'
 import FileVariant from '../../interfaces/FileVariant'
 import { ImportFn } from '../../interfaces/Transformations'
 import JSONBASIC from './json'
@@ -65,7 +65,7 @@ const ImportTypeMap: { [key in FileVariant]: ImportFn } = {
 	'txt-fit': TXTFIT
 }
 
-type ReturnType = { data?: Data; errors?: string[] }
+type ReturnType = { data?: StateData; errors?: string[] }
 /**
  * Loads data from string, decides the file variant and converts it to data
  * Checks for errors and returns error array if there are errors

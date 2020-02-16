@@ -1,4 +1,4 @@
-import Data from '../../../interfaces/StateData'
+import StateData from '../../../interfaces/StateData'
 import Position, { toPosition } from '../../../interfaces/Position'
 import layer from '../layered'
 
@@ -17,7 +17,7 @@ const transition = (from: number, to: number) => ({
 	startState: from.toString(),
 	endState: to.toString()
 })
-const data: Data = {
+const data: StateData = {
 	initialStates: ['10', '50'],
 	finalStates: [],
 	states: {
@@ -66,7 +66,7 @@ const data: Data = {
 	}
 }
 
-const output: Data = {
+const output: StateData = {
 	...data,
 	states: {
 		10: state(10, toPosition(-180, 300)),

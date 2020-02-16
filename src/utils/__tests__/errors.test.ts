@@ -1,5 +1,5 @@
 import { State as Canvas, initialState } from '../../reducers/canvas'
-import Data from '../../interfaces/StateData'
+import StateData from '../../interfaces/StateData'
 import Map from '../../interfaces/Map'
 import State from '../../interfaces/State'
 import Transition from '../../interfaces/Transition'
@@ -70,7 +70,7 @@ const transitionMap: TransitionMap = {
 	4: transition4
 }
 
-const data: Data = {
+const data: StateData = {
 	states: stateMap,
 	transitions: transitionMap,
 	initialStates: [],

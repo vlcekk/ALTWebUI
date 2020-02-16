@@ -1,9 +1,9 @@
 import { mockRandom, resetMockRandom } from 'jest-mock-random'
 
-import Data from '../../../interfaces/StateData'
+import StateData from '../../../interfaces/StateData'
 import force, { fk, fr, fa } from '../force'
 
-const data: Data = {
+const data: StateData = {
 	initialStates: [],
 	finalStates: [],
 	states: {
@@ -66,7 +66,7 @@ const data: Data = {
 	}
 }
 
-const output: Data = {
+const output: StateData = {
 	...data,
 	states: {
 		1: {

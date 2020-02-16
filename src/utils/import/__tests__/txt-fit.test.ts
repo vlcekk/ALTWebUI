@@ -1,6 +1,6 @@
 import importData from '../txt-fit'
 
-import Data from '../../../interfaces/StateData'
+import StateData from '../../../interfaces/StateData'
 import Map from '../../../interfaces/Map'
 import State from '../../../interfaces/State'
 import Transition from '../../../interfaces/Transition'
@@ -82,7 +82,7 @@ const transitionMap: TransitionMap = {
 	9: transition4
 }
 
-export const data: Data = {
+export const data: StateData = {
 	states: stateMap,
 	transitions: transitionMap,
 	initialStates: ['1'],

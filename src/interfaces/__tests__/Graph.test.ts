@@ -1,4 +1,4 @@
-import Data from '../StateData'
+import StateData from '../StateData'
 import TGraph, {
 	Vertex as TVertex,
 	Edge as TEdge,
@@ -82,7 +82,7 @@ const graph = {
 	edges: edges1
 }
 
-const data: Data = {
+const data: StateData = {
 	initialStates: ['1'],
 	finalStates: [],
 	states: {

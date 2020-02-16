@@ -2,6 +2,7 @@ import * as React from 'react'
 import { makeStyles } from '@material-ui/styles'
 
 import Position, { divideByX, round } from '../interfaces/Position'
+import { Set, List } from 'immutable'
 
 export type CanvasNode = {
 	id: string
@@ -12,14 +13,6 @@ export type CanvasEdge = {
 }
 
 interface CanvasProps {
-	nodes: CanvasNode[]
-	edges: CanvasNode[]
-	// Node hint component type
-	GhostNode: React.ComponentType
-	Node: React.ComponentType<{ id: string }>
-	// Edge hint component type
-	GhostEdge: React.ComponentType
-	Edge: React.ComponentType<{ id: string }>
 	showGrid: boolean
 	offset: Position
 	scale: number
@@ -55,14 +48,8 @@ const useStyles = makeStyles({
  *
  * @returns
  */
-const Canvas = (props: CanvasProps) => {
+const Canvas: React.FC<CanvasProps> = props => {
 	const {
-		nodes,
-		edges,
-		Node,
-		GhostNode,
-		Edge,
-		GhostEdge,
 		showGrid,
 		offset,
 		scale
@@ -112,14 +99,7 @@ const Canvas = (props: CanvasProps) => {
 					height="10000%"
 					fill="url(#gridPattern)"
 				/>
-				<GhostEdge />
-				{edges.map(e => (
-					<Edge key={e.id} id={e.id} />
-				))}
-				<GhostNode />
-				{Object.keys(nodes).map(n => (
-					<Node key={n} id={n} />
-				))}
+				{props.children}
 			</g>
 		</svg>
 	)
