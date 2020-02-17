@@ -55,19 +55,19 @@ export const canvasActionsFactory = <I extends string>(canvasId: I) => ({
 	setCursorMode: (value: CursorMode) =>
 		createCanvasAction(canvasId, 'setCursorMode', value),
 	/** Sets id of state being positioned */
-	setPositioningState: (id: string) =>
-		createCanvasAction(canvasId, 'setPositioningState', id),
+	setPositioningNode: (id: string) =>
+		createCanvasAction(canvasId, 'setPositioningNode', id),
 	/** Sets scale and offset of new zoom factor */
 	zoom: (factor: number, to?: Position) =>
 		createCanvasAction(canvasId, 'zoom', { factor, to }),
 	/** Deselects canvas elements */
 	deselect: () => createCanvasAction(canvasId, 'deselect'),
 	/** Selects state by its id */
-	selectState: (id: string) =>
-		createCanvasAction(canvasId, 'selectState', id),
+	selectNode: (id: string) =>
+		createCanvasAction(canvasId, 'selectNode', id),
 	/** Selects transition by its id */
-	selectTransition: (id: string) =>
-		createCanvasAction(canvasId, 'selectTransition', id)
+	selectEdge: (id: string) =>
+		createCanvasAction(canvasId, 'selectEdge', id)
 })
 
 export type CanvasActions = ActionsUnion<
@@ -84,11 +84,11 @@ export interface CanvasState {
 	/** Canvas scale */
 	scale: number
 	/** Id of selected state */
-	selectedState: string
+	selectedNode: string
 	/** Id of selected transition */
-	selectedTransition: string
+	selectedEdge: string
 	/** Id of positioning state */
-	positioningState: string
+	positioningNode: string
 }
 
 export const initialState: CanvasState = {
@@ -96,9 +96,9 @@ export const initialState: CanvasState = {
 	offset: { x: 0, y: 0 },
 	cursorMode: 'select',
 	scale: 1,
-	selectedState: '',
-	selectedTransition: '',
-	positioningState: ''
+	selectedNode: '',
+	selectedEdge: '',
+	positioningNode: ''
 }
 
 export const canvasReducerFactory = (canvasId: string) => (
@@ -126,10 +126,10 @@ export const canvasReducerFactory = (canvasId: string) => (
 				cursorMode: action.payload
 			}
 		}
-		case 'setPositioningState': {
+		case 'setPositioningNode': {
 			return {
 				...state,
-				positioningState: action.payload
+				positioningNode: action.payload
 			}
 		}
 		case 'zoom': {
@@ -153,26 +153,26 @@ export const canvasReducerFactory = (canvasId: string) => (
 		case 'deselect': {
 			return {
 				...state,
-				selectedState: '',
-				selectedTransition: ''
+				selectedNode: '',
+				selectedEdge: ''
 			}
 		}
-		case 'selectState': {
+		case 'selectNode': {
 			return {
 				...state,
-				selectedState:
-					state.selectedState === action.payload
+				selectedNode:
+					state.selectedNode === action.payload
 						? ''
 						: action.payload,
-				selectedTransition: ''
+				selectedEdge: ''
 			}
 		}
-		case 'selectTransition': {
+		case 'selectEdge': {
 			return {
 				...state,
-				selectedState: '',
-				selectedTransition:
-					state.selectedTransition === action.payload
+				selectedNode: '',
+				selectedEdge:
+					state.selectedEdge === action.payload
 						? ''
 						: action.payload
 			}

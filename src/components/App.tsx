@@ -10,7 +10,8 @@ import ExploreDialog from './ExploreDialog'
 import Hint from './Hint'
 import Toolbar from './Toolbar'
 import './App.css'
-import StateCanvas from './StateCanvas'
+// import StateCanvas from './StateCanvas'
+import AlgorithmCanvas from './AlgorithmCanvas'
 
 const theme = createMuiTheme({
 	typography: {}
@@ -30,7 +31,7 @@ function App() {
 			<Errors />
 			<ExploreDialog />
 			<Toolbar />
-			<StateCanvas />
+			<AlgorithmCanvas />
 		</ThemeProvider>
 	)
 }

@@ -158,22 +158,22 @@ export function getErrors(state: StateData, canvas: Canvas): string[] {
 
 	errors = [
 		...errors,
-		...noNameReducer(state.states, canvas.selectedState, 'State')
+		...noNameReducer(state.states, canvas.selectedNode, 'State')
 	]
 	errors = [
 		...errors,
 		...noNameReducer(
 			state.transitions,
-			canvas.selectedTransition,
+			canvas.selectedEdge,
 			'Transition'
 		)
 	]
-	errors = [...errors, ...sameNameReducer(state.states, canvas.selectedState)]
+	errors = [...errors, ...sameNameReducer(state.states, canvas.selectedNode)]
 	errors = [
 		...errors,
 		...sameNameTransitionReducer(
 			state.transitions,
-			canvas.selectedTransition
+			canvas.selectedEdge
 		)
 	]
 

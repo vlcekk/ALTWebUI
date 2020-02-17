@@ -74,6 +74,7 @@ export const initialState: ReduxState = {
 		present: initialAlgorithmState,
 		future: [],
 		_latestUnfiltered: initialAlgorithmState,
+		group: {},
 		index: 1,
 		limit: 10
 	},

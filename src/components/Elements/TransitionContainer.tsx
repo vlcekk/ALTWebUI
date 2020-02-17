@@ -14,7 +14,7 @@ interface Props {
 }
 
 const { setInput } = Actions
-const { selectTransition } = stateCanvasActions
+const { selectEdge: selectTransition } = stateCanvasActions
 
 /**
  * Selects attributes from state
@@ -36,7 +36,7 @@ const transitionSelector = (id: string) => (state: ReduxState) => {
 		: false
 
 	// State is being positioned
-	const positioningState = state.stateCanvas.positioningState
+	const positioningState = state.stateCanvas.positioningNode
 	const useLocalMove = [startState, endState].includes(positioningState)
 
 	// Array of transitions going between the same states as this transitions
@@ -59,7 +59,7 @@ const transitionSelector = (id: string) => (state: ReduxState) => {
 
 	return {
 		data: transition,
-		isSelected: state.stateCanvas.selectedTransition === id,
+		isSelected: state.stateCanvas.selectedEdge === id,
 		startState: transition ? states[transition.startState] : undefined,
 		endState: transition ? states[transition.endState] : undefined,
 		hasError: hasTransitionError(
@@ -68,7 +68,7 @@ const transitionSelector = (id: string) => (state: ReduxState) => {
 		),
 		hasReverseTransition,
 		cursorMode: state.stateCanvas.cursorMode,
-		positioningState: state.stateCanvas.positioningState,
+		positioningState: state.stateCanvas.positioningNode,
 		useLocalMove,
 		offset
 	}

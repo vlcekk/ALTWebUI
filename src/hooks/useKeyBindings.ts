@@ -36,8 +36,8 @@ const useKeyBindings = () => {
 	const state = useSelector((state: ReduxState) => ({
 		algorithm: state.toolbar.algorithm,
 		mouseMode: state.toolbar.mouseMode,
-		selectedState: state.stateCanvas.selectedState,
-		selectedTransition: state.stateCanvas.selectedTransition,
+		selectedState: state.stateCanvas.selectedNode,
+		selectedTransition: state.stateCanvas.selectedEdge,
 		buildState: state.toolbar.buildState,
 		buildTransition: state.toolbar.buildTransition,
 		data: state.stateData.present

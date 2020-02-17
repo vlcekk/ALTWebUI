@@ -15,9 +15,11 @@ export const algorithmDataActions = {
 	updateEdge: (id: string, edge: Partial<AlgorithmEdge>) =>
 		createAction('updateEdge', { id, edge }),
 
-	updateGhostNode: (node: Partial<AlgorithmNode>) => createAction('updateGhostNode', node),
+	updateGhostNode: (node: Partial<AlgorithmNode>) =>
+		createAction('updateGhostNode', node),
 
-	updateGhostEdge: (edge: Partial<AlgorithmEdge>) => createAction('updateGhostEdge', edge),
+	updateGhostEdge: (edge: Partial<AlgorithmEdge>) =>
+		createAction('updateGhostEdge', edge),
 
 	removeNode: (id: string) => createAction('removeNode', id),
 
@@ -126,6 +128,9 @@ export const algorithmReducer = (
 				...state,
 				edges: state.edges.remove(id)
 			}
+		}
+		default: {
+			return state
 		}
 	}
 }

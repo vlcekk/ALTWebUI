@@ -30,7 +30,7 @@ describe('canvas reducer', () => {
 		expect(CanvasReducerFactory(initialState, ActionsFactory.setPositioningState('x'))).toEqual(
 			{
 				...initialState,
-				positioningState: 'x'
+				positioningNode: 'x'
 			} as CanvasState
 		)
 	})
@@ -68,8 +68,8 @@ describe('canvas reducer', () => {
 	it('correctly deselects', () => {
 		expect(CanvasReducerFactory(initialState, ActionsFactory.deselect())).toEqual({
 			...initialState,
-			selectedState: '',
-			selectedTransition: '',
+			selectedNode: '',
+			selectedEdge: '',
 			ghostTransition: {
 				...initialState.ghostTransition,
 				startState: '',
@@ -108,7 +108,7 @@ describe('canvas reducer', () => {
 	it('correctly selects state', () => {
 		expect(CanvasReducerFactory(initialState, ActionsFactory.selectState('x'))).toEqual({
 			...initialState,
-			selectedState: 'x'
+			selectedNode: 'x'
 		} as CanvasState)
 	})
 
@@ -123,14 +123,14 @@ describe('canvas reducer', () => {
 			)
 		).toEqual({
 			...initialState,
-			selectedState: ''
+			selectedNode: ''
 		} as CanvasState)
 	})
 
 	it('correctly selects transition', () => {
 		expect(CanvasReducerFactory(initialState, ActionsFactory.selectTransition('x'))).toEqual({
 			...initialState,
-			selectedTransition: 'x'
+			selectedEdge: 'x'
 		} as CanvasState)
 	})
 
@@ -145,7 +145,7 @@ describe('canvas reducer', () => {
 			)
 		).toEqual({
 			...initialState,
-			selectedTransition: ''
+			selectedEdge: ''
 		} as CanvasState)
 	})
 

@@ -20,7 +20,7 @@ const {
 	setInput
 } = Actions
 
-const { setPositioningState, selectState } = stateCanvasActions
+const { setPositioningNode: setPositioningState, selectNode: selectState } = stateCanvasActions
 
 interface Props {
 	/** State id used to get state data */
@@ -36,9 +36,9 @@ const stateSelector = (id: string) => (state: ReduxState) => {
 	let hasTransitionSelected = false
 
 	// If there's selected transition
-	if (!!state.stateCanvas.selectedTransition) {
+	if (!!state.stateCanvas.selectedEdge) {
 		const t =
-			state.stateData.present.transitions[state.stateCanvas.selectedTransition]
+			state.stateData.present.transitions[state.stateCanvas.selectedEdge]
 		// Mark if selected tansition leads from or to this state
 		if (t) {
 			hasTransitionSelected = t.startState === id || t.endState === id
@@ -47,7 +47,7 @@ const stateSelector = (id: string) => (state: ReduxState) => {
 
 	return {
 		data: state.stateData.present.states[id],
-		isSelected: id === state.stateCanvas.selectedState,
+		isSelected: id === state.stateCanvas.selectedNode,
 		isInitial: state.stateData.present.initialStates.includes(id),
 		isFinal: state.stateData.present.finalStates.includes(id),
 		hasTransitionSelected,
@@ -56,7 +56,7 @@ const stateSelector = (id: string) => (state: ReduxState) => {
 			state.stateData.present.states[id]
 		),
 		buildTransition: state.toolbar.buildTransition,
-		selectedTransition: state.stateCanvas.selectedTransition,
+		selectedTransition: state.stateCanvas.selectedEdge,
 		ghostTransition: state.stateData.present.ghostTransition,
 		transitionNameId: state.stateData.present.transitionNameId,
 		cursorMode: state.stateCanvas.cursorMode

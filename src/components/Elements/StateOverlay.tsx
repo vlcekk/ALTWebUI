@@ -26,7 +26,7 @@ interface Props {
 const {
 	updateGhostTransition,
 	setBuildTransition,
-	selectState,
+	selectNode: selectState,
 	addTransition,
 	incrementTransitionNameId
 } = Actions
