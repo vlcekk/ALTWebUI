@@ -27,13 +27,16 @@ import SetAlgorithmButton from './SetAlgorithmButton'
 import ImportButton from './ImportButton'
 import ExportButton from './ExportButton'
 import SaveButton from './SaveButton'
+import { stateCanvasActions } from '../../reducers/stateCanvas'
+
+
+const { deselect } = stateCanvasActions
 
 const {
 	setCursorMode,
 	set,
 	setConfirmText,
 	delete: deleteAction,
-	deselect,
 	toggleGrid,
 	toggleShowHint,
 	setShowExplore,

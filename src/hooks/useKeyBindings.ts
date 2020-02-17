@@ -4,9 +4,12 @@ import { ActionCreators } from 'redux-undo'
 
 import { saveState, loadState } from '../utils/persist'
 import { Actions, ReduxState } from '../reducers'
+import { stateCanvasActions } from '../reducers/stateCanvas'
+
+
+const { deselect } = stateCanvasActions
 
 const {
-	deselect,
 	removeState,
 	removeTransition,
 	reset,

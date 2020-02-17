@@ -11,6 +11,10 @@ import { ReactComponent as InitialIcon } from '../../icons/state_initial.svg'
 import { ReactComponent as FinalIcon } from '../../icons/state_final.svg'
 import { Actions, ReduxState } from '../../reducers'
 import ElementButton from './ElementButton'
+import { stateCanvasActions } from '../../reducers/stateCanvas'
+
+
+const { deselect } = stateCanvasActions
 
 const {
 	setInput,
@@ -18,7 +22,6 @@ const {
 	updateTransition,
 	removeState,
 	removeTransition,
-	deselect,
 	reset,
 	toggleFinalState,
 	toggleInitialState
