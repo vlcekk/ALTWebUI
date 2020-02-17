@@ -48,7 +48,7 @@ export const Actions = {
 }
 export type Actions = ActionsUnion<typeof Actions>
 
-export interface State {
+export interface ReduxState {
 	stateCanvas: StateCanvasState
 	algorithmCanvas: AlgorithmCanvasState
 	stateData: StateWithHistory<DataState>
@@ -57,7 +57,7 @@ export interface State {
 	service: ServiceState
 }
 
-export const initialState: State = {
+export const initialState: ReduxState = {
 	stateCanvas: initialStateCanvasState,
 	algorithmCanvas: initialAlgorithmCanvasState,
 	stateData: {
@@ -82,7 +82,7 @@ export const initialState: State = {
 }
 
 /** Main app reducer */
-const reducer = combineReducers<State>({
+const reducer = combineReducers<ReduxState>({
 	stateCanvas: stateCanvasReducer,
 	algorithmCanvas: algorithmCanvasReducer,
 	stateData: undoable(dataReducer, {

@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from 'react-redux'
 
 import AlgorithmIcon from '@material-ui/icons/Settings'
 
-import { Actions, State as ReduxState } from '../../reducers'
+import { Actions, ReduxState } from '../../reducers'
 import MenuButton from './MenuButton'
 
 const { setAlgorithm } = Actions

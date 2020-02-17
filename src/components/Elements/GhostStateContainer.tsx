@@ -1,10 +1,10 @@
 import * as React from 'react'
 import { batch, useDispatch, useSelector } from 'react-redux'
 
-import usePosition from '../../hooks/usePosition'
+import useStatePosition from '../../hooks/useStatePosition'
 import useTextSize from '../../hooks/useTextSize'
 
-import { Actions, State as ReduxState } from '../../reducers'
+import { Actions, ReduxState } from '../../reducers'
 import State from './State'
 
 const {
@@ -32,7 +32,7 @@ function GhostStateContainer() {
 		})
 	)
 
-	const position = usePosition(show)
+	const position = useStatePosition(show)
 
 	const handleTextChange = React.useCallback(
 		state => dispatch(updateGhostState(state)),

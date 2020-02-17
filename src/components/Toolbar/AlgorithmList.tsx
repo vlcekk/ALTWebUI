@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { makeStyles, List, ListItem, ListItemText } from '@material-ui/core'
-import { Actions, State as ReduxState } from '../../reducers'
+import { makeStyles /*, List, ListItem, ListItemText*/ } from '@material-ui/core'
+import {/* Actions, */ReduxState } from '../../reducers'
 import { Overload, Algorithms } from '../../interfaces/Algorithms'
 
 export interface AlgorithmListProps {}

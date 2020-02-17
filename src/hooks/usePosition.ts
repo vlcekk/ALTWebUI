@@ -1,9 +1,7 @@
 import * as React from 'react'
-import { useSelector } from 'react-redux'
 
 import useCursor from '../hooks/useCursor'
 import Position, { round, normalize } from '../interfaces/Position'
-import { State as ReduxState } from '../reducers'
 import { MouseMode } from '../reducers/toolbar'
 
 /**

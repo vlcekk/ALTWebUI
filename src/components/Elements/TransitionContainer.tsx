@@ -1,8 +1,8 @@
 import * as React from 'react'
 import { batch, useDispatch, useSelector } from 'react-redux'
 
-import usePosition from '../../hooks/usePosition'
-import { Actions, State as ReduxState } from '../../reducers'
+import useStatePosition from '../../hooks/useStatePosition'
+import { Actions, ReduxState } from '../../reducers'
 import { getEdgePoints } from '../../utils/positioning'
 import { hasTransitionError } from '../../utils/errors'
 import Transition from './Transition'
@@ -79,7 +79,7 @@ function TransitionContainer(props: Props) {
 	const dispatch = useDispatch()
 	const state = useSelector(transitionSelector(id))
 
-	const position = usePosition(state ? state.useLocalMove : true)
+	const position = useStatePosition(state ? state.useLocalMove : true)
 
 	const tId = state ? state.data.id : ''
 	const tName = state ? state.data.text : ''

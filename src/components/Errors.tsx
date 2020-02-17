@@ -1,7 +1,7 @@
 import React from 'react'
 import { useSelector } from 'react-redux'
 
-import { State as ReduxState } from '../reducers'
+import { ReduxState } from '../reducers'
 import { getErrors } from '../utils/errors'
 import Error from './Error'
 

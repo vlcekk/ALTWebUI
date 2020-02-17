@@ -2,12 +2,12 @@ import * as React from 'react'
 import { batch, useDispatch, useSelector } from 'react-redux'
 
 import useDrag from '../../hooks/useDrag'
-import usePosition from '../../hooks/usePosition'
+import useStatePosition from '../../hooks/useStatePosition'
 import useTextSize from '../../hooks/useTextSize'
 import IState from '../../interfaces/State'
 import { hasStateError } from '../../utils/errors'
 
-import { Actions, State as ReduxState } from '../../reducers'
+import { Actions, ReduxState } from '../../reducers'
 import { stateCanvasActions } from '../../reducers/stateCanvas'
 import State from './State'
 
@@ -97,7 +97,7 @@ function StateContainer(props: Props) {
 
 	// When moving around in drag mode, use local position
 	const useLocalMove = isDragging && isMoving
-	const position = usePosition(useLocalMove)
+	const position = useStatePosition(useLocalMove)
 	// Ref to state name
 	const textRef = useTextSize(data.text, handleUpdate, false)
 

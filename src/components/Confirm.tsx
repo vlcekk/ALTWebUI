@@ -7,7 +7,7 @@ import SnackbarContent from '@material-ui/core/SnackbarContent'
 import IconButton from '@material-ui/core/IconButton'
 import CloseIcon from '@material-ui/icons/Close'
 
-import { State as ReduxState, Actions } from '../reducers'
+import { ReduxState, Actions } from '../reducers'
 
 const { setConfirmText } = Actions
 

@@ -1,7 +1,6 @@
 import * as React from 'react'
 
 import Position, { toPosition, snap, add, modX } from '../interfaces/Position'
-import { State as ReduxState } from '../reducers'
 import { MouseMode } from '../reducers/toolbar'
 
 const GRID_SIZE = 25

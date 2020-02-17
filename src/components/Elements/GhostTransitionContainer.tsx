@@ -1,8 +1,8 @@
 import * as React from 'react'
 import { useSelector } from 'react-redux'
 
-import usePosition from '../../hooks/usePosition'
-import { State as ReduxState } from '../../reducers'
+import useStatePosition from '../../hooks/useStatePosition'
+import { ReduxState } from '../../reducers'
 import { getEdgePointsCursor } from '../../utils/positioning'
 import Transition from './Transition'
 
@@ -32,7 +32,7 @@ function GhostTransitionContainer() {
 		}
 	)
 
-	const position = usePosition(buildTransition)
+	const position = useStatePosition(buildTransition)
 	if (!startState || !buildTransition) return null
 
 	// Calculate the start and end points of the transition

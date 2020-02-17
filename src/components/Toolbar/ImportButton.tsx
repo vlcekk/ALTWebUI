@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from 'react-redux'
 
 import ImportIcon from '@material-ui/icons/CloudUpload'
 
-import { Actions, State as ReduxState } from '../../reducers'
+import { Actions, ReduxState } from '../../reducers'
 import { loadData } from '../../utils/import'
 import positionForce from '../../utils/positioning/force'
 import positionLayer from '../../utils/positioning/layered'

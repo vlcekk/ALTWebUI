@@ -3,7 +3,7 @@ import { useSelector } from 'react-redux'
 
 import { makeStyles } from '@material-ui/styles'
 
-import { State as ReduxState } from '../reducers'
+import { ReduxState } from '../reducers'
 
 /** All text showed in main hint */
 const text: string[][] = [

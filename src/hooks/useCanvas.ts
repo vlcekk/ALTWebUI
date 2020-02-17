@@ -2,7 +2,7 @@ import * as React from 'react'
 import { useSelector } from 'react-redux'
 
 import { toPosition, add } from '../interfaces/Position'
-import { State } from '../reducers'
+import { ReduxState } from '../reducers'
 import Position from '../interfaces/Position'
 import { CursorMode } from '../interfaces/Canvas'
 
@@ -11,7 +11,7 @@ import { CursorMode } from '../interfaces/Canvas'
  *
  */
 const useCanvas = (
-	selector: (state: State) => { offset: Position; cursorMode: CursorMode },
+	selector: (state: ReduxState) => { offset: Position; cursorMode: CursorMode },
 	setOffset: (offset: Position) => any,
 	setZoom: (factor: number, to?: Position) => any
 ) => {

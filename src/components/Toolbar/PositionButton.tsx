@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from 'react-redux'
 
 import PositionIcon from '@material-ui/icons/GpsFixed'
 
-import { Actions, State as ReduxState } from '../../reducers'
+import { Actions, ReduxState } from '../../reducers'
 import ElementButton from './ElementButton'
 
 

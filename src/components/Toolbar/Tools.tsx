@@ -17,7 +17,7 @@ import SplashIcon from '@material-ui/icons/Explore'
 import GridIcon from '@material-ui/icons/GridOn'
 import { makeStyles } from '@material-ui/styles'
 
-import { Actions, State as ReduxState } from '../../reducers'
+import { Actions, ReduxState } from '../../reducers'
 import { loadState } from '../../utils/persist'
 import ElementButton from './ElementButton'
 import StateButton from './StateButton'

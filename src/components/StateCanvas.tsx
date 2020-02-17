@@ -7,7 +7,7 @@ import Transition from './Elements/TransitionContainer'
 import GhostState from './Elements/GhostStateContainer'
 import GhostTransition from './Elements/GhostTransitionContainer'
 import useCanvas from '../hooks/useCanvas'
-import { State as ReduxState, Actions } from '../reducers'
+import { ReduxState, Actions } from '../reducers'
 import { stateCanvasActions } from '../reducers/stateCanvas'
 import Position from '../interfaces/Position'
 

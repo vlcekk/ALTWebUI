@@ -3,7 +3,7 @@ import { batch, useSelector, useDispatch } from 'react-redux'
 import { ActionCreators } from 'redux-undo'
 
 import { saveState, loadState } from '../utils/persist'
-import { Actions, State } from '../reducers'
+import { Actions, ReduxState } from '../reducers'
 
 const {
 	deselect,
@@ -30,7 +30,7 @@ const {
 const useKeyBindings = () => {
 	const dispatch = useDispatch()
 
-	const state = useSelector((state: State) => ({
+	const state = useSelector((state: ReduxState) => ({
 		algorithm: state.toolbar.algorithm,
 		mouseMode: state.toolbar.mouseMode,
 		selectedState: state.stateCanvas.selectedState,

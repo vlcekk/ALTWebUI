@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from 'react-redux'
 
 import ExportIcon from '@material-ui/icons/CloudDownload'
 
-import { Actions, State as ReduxState } from '../../reducers'
+import { Actions, ReduxState } from '../../reducers'
 import { downloadData, Variant as ExportVariant } from '../../utils/export'
 import MenuButton from './MenuButton'
 

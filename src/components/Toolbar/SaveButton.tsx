@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from 'react-redux'
 
 import SaveIcon from '@material-ui/icons/Save'
 
-import { State as ReduxState, Actions } from '../../reducers'
+import { ReduxState, Actions } from '../../reducers'
 import { saveState } from '../../utils/persist'
 import ElementButton from './ElementButton'
 
