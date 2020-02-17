@@ -6,13 +6,15 @@ import { Actions, State as ReduxState } from '../../reducers'
 import { getEdgePoints } from '../../utils/positioning'
 import { hasTransitionError } from '../../utils/errors'
 import Transition from './Transition'
+import { stateCanvasActions } from '../../reducers/stateCanvas'
 
 interface Props {
 	/**Id of transition from data */
 	id: string
 }
 
-const { selectTransition, setInput } = Actions
+const { setInput } = Actions
+const { selectTransition } = stateCanvasActions
 
 /**
  * Selects attributes from state
