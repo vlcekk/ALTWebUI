@@ -1,59 +1,61 @@
-import React, { useEffect, useState } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
-import { makeStyles /*, List, ListItem, ListItemText*/ } from '@material-ui/core'
-import {/* Actions, */ReduxState } from '../../reducers'
-import { Overload, Algorithms } from '../../interfaces/Algorithms'
+export default () => null
 
-export interface AlgorithmListProps {}
+// import React, { useEffect, useState } from 'react'
+// import { useDispatch, useSelector } from 'react-redux'
+// import { makeStyles, List, ListItem, ListItemText } from '@material-ui/core'
+// import { Actions, ReduxState } from '../../reducers'
+// import { Overload, Algorithms } from '../../interfaces/Algorithms'
 
-const useStyles = makeStyles({})
+// export interface AlgorithmListProps {}
 
-const AlgorithmList = (props: AlgorithmListProps) => {
-	const dispatch = useDispatch()
-	const classes = useStyles()
+// const useStyles = makeStyles({})
 
-	const [algorithms, setAlgorithms] = useState<Algorithms>({})
+// const AlgorithmList = (props: AlgorithmListProps) => {
+// 	const dispatch = useDispatch()
+// 	const classes = useStyles()
 
-	const state = useSelector((state: ReduxState) => ({
-		algorithmsService: state.service.algorithmsService
-	}))
+// 	const [algorithms, setAlgorithms] = useState<Algorithms>({})
 
-	const { algorithmsService } = state
+// 	const state = useSelector((state: ReduxState) => ({
+// 		algorithmsService: state.service.algorithmsService
+// 	}))
 
-	useEffect(() => {
-		algorithmsService.fetchAlgorithms().then(newAlgorithms => {
-			setAlgorithms(newAlgorithms)
-		})
-	}, [algorithmsService])
-return null
-	return (
-		<div
-			style={{
-				overflow: 'scroll',
-				height: '100%'
-			}}
-		>
-			<ul>
-				{algorithms !== undefined &&
-					Object.keys(algorithms).flatMap(
-						(algorithmName: string, algorithmIndex: number) =>
-							algorithms[algorithmName].map(
-								(overload: Overload, overloadIndex: number) => (
-									<li
-										key={
-											// doesn't work for algorithms with more than 100 overloads
-											algorithmIndex * 1000 +
-											overloadIndex
-										}
-									>
-										<p>{algorithmName}</p>
-									</li>
-								)
-							)
-					)}
-			</ul>
-		</div>
-	)
-}
+// 	const { algorithmsService } = state
 
-export default AlgorithmList
+// 	useEffect(() => {
+// 		algorithmsService.fetchAlgorithms().then(newAlgorithms => {
+// 			setAlgorithms(newAlgorithms)
+// 		})
+// 	}, [algorithmsService])
+
+// 	return (
+// 		<div
+// 			style={{
+// 				overflow: 'scroll',
+// 				height: '100%'
+// 			}}
+// 		>
+// 			<ul>
+// 				{algorithms !== undefined &&
+// 					Object.keys(algorithms).flatMap(
+// 						(algorithmName: string, algorithmIndex: number) =>
+// 							algorithms[algorithmName].map(
+// 								(overload: Overload, overloadIndex: number) => (
+// 									<li
+// 										key={
+// 											// doesn't work for algorithms with more than 100 overloads
+// 											algorithmIndex * 1000 +
+// 											overloadIndex
+// 										}
+// 									>
+// 										<p>{algorithmName}</p>
+// 									</li>
+// 								)
+// 							)
+// 					)}
+// 			</ul>
+// 		</div>
+// 	)
+// }
+
+// export default AlgorithmList

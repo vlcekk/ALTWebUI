@@ -1,8 +1,6 @@
 import * as React from 'react'
-import { useSelector } from 'react-redux'
 
 import { toPosition, add } from '../interfaces/Position'
-import { ReduxState } from '../reducers'
 import Position from '../interfaces/Position'
 import { CursorMode } from '../interfaces/Canvas'
 

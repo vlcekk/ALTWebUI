@@ -2,7 +2,6 @@ import * as React from 'react'
 import { makeStyles } from '@material-ui/styles'
 
 import Position, { divideByX, round } from '../interfaces/Position'
-import { Set, List } from 'immutable'
 
 export type CanvasNode = {
 	id: string
