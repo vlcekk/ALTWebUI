@@ -4,6 +4,7 @@ import { useSelector } from 'react-redux'
 import useCursor from '../hooks/useCursor'
 import Position, { round, normalize } from '../interfaces/Position'
 import { State as ReduxState } from '../reducers'
+import { MouseMode } from '../reducers/toolbar'
 
 /**
  * Cursor position relative to application scale and offset
@@ -11,16 +12,18 @@ import { State as ReduxState } from '../reducers'
  * @param {boolean} allowChange
  * @returns {Position}
  */
-const usePosition = (allowChange: boolean): Position => {
-	const { offset, scale } = useSelector(
-		(state: ReduxState) => ({
-			offset: state.stateCanvas.offset,
-			scale: state.stateCanvas.scale
-		})
-	)
+
+ // TODO create useStatePosition and useCanvasPosition
+const usePosition = (
+	allowChange: boolean,
+	mouseMode: MouseMode,
+	gridOn: boolean,
+	scale: number,
+	offset: Position
+): Position => {
 	const update = allowChange
 	// Get cursor position if the indicator is true
-	const cursor = useCursor(update)
+	const cursor = useCursor(update, mouseMode, gridOn, scale, offset)
 	const [position, setPosition] = React.useState<Position>(cursor)
 
 	React.useLayoutEffect(() => {

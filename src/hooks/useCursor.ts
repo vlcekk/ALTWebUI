@@ -1,8 +1,8 @@
 import * as React from 'react'
-import { useSelector } from 'react-redux'
 
 import Position, { toPosition, snap, add, modX } from '../interfaces/Position'
 import { State as ReduxState } from '../reducers'
+import { MouseMode } from '../reducers/toolbar'
 
 const GRID_SIZE = 25
 
@@ -13,15 +13,13 @@ const GRID_SIZE = 25
  * @param {boolean} shouldMove
  * @returns {Position}
  */
-const useCursor = (shouldMove: boolean): Position => {
-	const { mouseMode, gridOn, scale, offset } = useSelector(
-		(state: ReduxState) => ({
-			mouseMode: state.toolbar.mouseMode,
-			gridOn: state.toolbar.grid,
-			scale: state.stateCanvas.scale,
-			offset: state.stateCanvas.offset
-		})
-	)
+const useCursor = (
+	shouldMove: boolean,
+	mouseMode: MouseMode,
+	gridOn: boolean,
+	scale: number,
+	offset: Position
+): Position => {
 	const [position, setPosition] = React.useState<Position>(
 		toPosition(window.clientX, window.clientY)
 	)

@@ -2,7 +2,7 @@ import { StateType } from '../interfaces/State'
 import { ActionsUnion, createAction } from '../utils/redux'
 
 type Algorithm = 'force' | 'layer'
-type MouseMode = 'vertical' | 'horizontal' | 'default'
+export type MouseMode = 'vertical' | 'horizontal' | 'default'
 
 export const Actions = {
 	/** Sets input to text */
