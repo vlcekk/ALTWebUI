@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react'
+import React from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import useKeyBindings from '../hooks/useKeyBindings'
 import Canvas from './Canvas'
@@ -6,13 +6,11 @@ import State from './Elements/StateContainer'
 import Transition from './Elements/TransitionContainer'
 import GhostState from './Elements/GhostStateContainer'
 import GhostTransition from './Elements/GhostTransitionContainer'
-import useCanvas from '../hooks/useCanvas'
+import useStateCanvas from '../hooks/useStateCanvas'
 import { ReduxState, Actions } from '../reducers'
-import { stateCanvasActions } from '../reducers/stateCanvas'
-import Position from '../interfaces/Position'
+
 
 const { incrementStateNameId, incrementTransitionNameId } = Actions
-const { setOffset, zoom } = stateCanvasActions
 
 const StateCanvas = () => {
 	const dispatch = useDispatch()
@@ -41,24 +39,7 @@ const StateCanvas = () => {
 
 	useKeyBindings()
 
-	const dispatchOffset = useCallback(
-		(offset: Position) => dispatch(setOffset(offset)),
-		[dispatch]
-	)
-
-	const dispatchZoom = useCallback(
-		(factor: number, to?: Position) => dispatch(zoom(factor, to)),
-		[dispatch]
-	)
-
-	useCanvas(
-		(state: ReduxState) => ({
-			offset: state.stateCanvas.offset,
-			cursorMode: state.stateCanvas.cursorMode
-		}),
-		dispatchOffset,
-		dispatchZoom
-	)
+	useStateCanvas()
 
 	// Use numbers to differentiate auto-generated names
 	const ghostStateName = ghostState.text + stateNameId

@@ -11,13 +11,12 @@ import { CursorMode } from '../interfaces/Canvas'
  *
  */
 const useCanvas = (
-	selector: (state: ReduxState) => { offset: Position; cursorMode: CursorMode },
+	offset: Position,
+	cursorMode: CursorMode,
 	setOffset: (offset: Position) => any,
 	setZoom: (factor: number, to?: Position) => any
 ) => {
 	const [isMoving, setMoving] = React.useState(false)
-
-	const { offset, cursorMode } = useSelector(selector)
 
 	// Handles moving offset
 	const handleSetPosition = React.useCallback(
