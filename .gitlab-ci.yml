@@ -1,10 +1,7 @@
-image: node
-
-pages:
+build:
     stage: build
-    cache:
-        paths:
-            - node_modules/
+    before_script:
+        - apk add --no-cache npm nodejs
     script:
         - npm install
         - npm run build
@@ -13,8 +10,7 @@ pages:
     artifacts:
         paths:
             - public
-    only:
-        - master
+        expire_in: 1 day
 
 
 deploy:
@@ -30,5 +26,6 @@ deploy:
     url: https://alt.pecka.me
   script:
     - echo "$SERVICE"
-    - docker-compose build --pull --force-rm webui
-    - docker-compose up -d                   webui
+    - docker-compose build --pull --force-rm --no-cache webui
+    - docker-compose up -d                              webui
+  dependencies: []
