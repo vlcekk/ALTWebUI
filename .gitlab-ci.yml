@@ -4,7 +4,7 @@ build:
         - apk add --no-cache npm nodejs
     script:
         - npm install
-        - npm run build
+        - CI=false npm run build
         - rm -rf public
         - mv build public
     artifacts:
