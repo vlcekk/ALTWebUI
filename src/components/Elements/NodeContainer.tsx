@@ -94,7 +94,6 @@ function NodeContainer(props: Props) {
 	// When moving around in drag mode, use local position
 	const useLocalMove = isDragging && isMoving
 	const position = useAlgorithmPosition(useLocalMove)
-	console.log('position', position)
 
 	// Ref to state name
 	const textRef = useTextSize(data?.name ?? '', handleUpdate, false)
