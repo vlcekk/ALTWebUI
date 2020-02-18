@@ -9,14 +9,14 @@ import GhostTransition from './Elements/GhostTransitionContainer'
 import useAlgorithmCanvas from '../hooks/useAlgorithmCanvas'
 import { ReduxState } from '../reducers'
 
-const StateCanvas = () => {
+const AlgorithmCanvas = () => {
 	const { nodes, transitions, showGrid, scale, offset } = useSelector(
 		(state: ReduxState) => ({
 			nodes: state.algorithmData.present.nodes,
 			transitions: state.stateData.present.transitions,
 			showGrid: state.toolbar.grid,
-			scale: state.stateCanvas.scale,
-			offset: state.stateCanvas.offset
+			scale: state.algorithmCanvas.scale,
+			offset: state.algorithmCanvas.offset
 		})
 	)
 
@@ -41,4 +41,4 @@ const StateCanvas = () => {
 	)
 }
 
-export default StateCanvas
+export default AlgorithmCanvas

@@ -16,7 +16,7 @@ const useTextSize = (
 	onUpdate: (state: Partial<IState>) => void,
 	runOnInit = true
 ): React.RefObject<SVGTextElement> => {
-	const [ref] = React.useState(React.createRef<SVGTextElement>())
+	const { current: ref } = React.useRef(React.createRef<SVGTextElement>())
 	const [prevText, setPrevText] = React.useState(text)
 
 	const firstUpdate = React.useRef(true) // Checks for 1st render

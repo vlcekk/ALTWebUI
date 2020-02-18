@@ -2,12 +2,12 @@ import { useCallback } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 
 import useCanvas from './useCanvas'
-import { stateCanvasActions } from '../reducers/stateCanvas'
 import { ReduxState } from '../reducers'
 import Position from '../interfaces/Position'
+import { algorithmCanvasActions } from '../reducers/algorithmCanvas'
 
 
-const { setOffset, zoom } = stateCanvasActions
+const { setOffset, zoom } = algorithmCanvasActions
 
 const useStateCanvas = () => {
 	const dispatch = useDispatch()

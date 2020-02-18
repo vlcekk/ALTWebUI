@@ -69,7 +69,7 @@ const stateSelector = (id: string) => (state: ReduxState) => {
  * @param {Props} props
  * @returns
  */
-function StateContainer(props: Props) {
+function NodeContainer(props: Props) {
 	const { id } = props
 	const dispatch = useDispatch()
 	const [isDragging, setDragging] = useDrag()
@@ -94,6 +94,7 @@ function StateContainer(props: Props) {
 	// When moving around in drag mode, use local position
 	const useLocalMove = isDragging && isMoving
 	const position = useAlgorithmPosition(useLocalMove)
+	console.log('position', position)
 
 	// Ref to state name
 	const textRef = useTextSize(data?.name ?? '', handleUpdate, false)
@@ -209,4 +210,4 @@ function StateContainer(props: Props) {
 	)
 }
 
-export default StateContainer
+export default NodeContainer
