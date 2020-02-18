@@ -33,6 +33,7 @@ function GhostTransitionContainer() {
 	)
 
 	const position = useStatePosition(buildTransition)
+	
 	if (!startState || !buildTransition) return null
 
 	// Calculate the start and end points of the transition

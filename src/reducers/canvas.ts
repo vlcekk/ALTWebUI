@@ -3,7 +3,7 @@ import {
 	ActionsUnion,
 	createAction,
 	ActionWithPayload,
-	Action,
+	Action
 } from '../utils/redux'
 import { round as roundNum } from '../utils/number'
 import { CursorMode } from '../interfaces/Canvas'
@@ -20,18 +20,18 @@ interface CanvasActionWithPayload<I extends string, T extends string, P>
 	canvasId: I
 }
 
-function createCanvasAction<I extends string, T extends string>(
+export function createCanvasAction<I extends string, T extends string>(
 	canvasId: I,
 	type: T
 ): CanvasAction<I, T>
 
-function createCanvasAction<I extends string, T extends string, P>(
+export function createCanvasAction<I extends string, T extends string, P>(
 	canvasId: I,
 	type: T,
 	payload?: P
 ): CanvasActionWithPayload<I, T, P>
 
-function createCanvasAction<I extends string, T extends string, P>(
+export function createCanvasAction<I extends string, T extends string, P>(
 	canvasId: I,
 	type: T,
 	payload?: P
@@ -63,11 +63,12 @@ export const canvasActionsFactory = <I extends string>(canvasId: I) => ({
 	/** Deselects canvas elements */
 	deselect: () => createCanvasAction(canvasId, 'deselect'),
 	/** Selects state by its id */
-	selectNode: (id: string) =>
-		createCanvasAction(canvasId, 'selectNode', id),
+	selectNode: (id: string) => createCanvasAction(canvasId, 'selectNode', id),
 	/** Selects transition by its id */
-	selectEdge: (id: string) =>
-		createCanvasAction(canvasId, 'selectEdge', id)
+	selectEdge: (id: string) => createCanvasAction(canvasId, 'selectEdge', id),
+	/** Sets the build state mode value */
+	setBuildNode: (value: boolean) =>
+		createCanvasAction(canvasId, 'setBuildNode', value)
 })
 
 export type CanvasActions = ActionsUnion<
@@ -89,6 +90,8 @@ export interface CanvasState {
 	selectedEdge: string
 	/** Id of positioning state */
 	positioningNode: string
+	/** Build node state */
+	buildNode: boolean
 }
 
 export const initialState: CanvasState = {
@@ -98,7 +101,8 @@ export const initialState: CanvasState = {
 	scale: 1,
 	selectedNode: '',
 	selectedEdge: '',
-	positioningNode: ''
+	positioningNode: '',
+	buildNode: false
 }
 
 export const canvasReducerFactory = (canvasId: string) => (
@@ -106,7 +110,7 @@ export const canvasReducerFactory = (canvasId: string) => (
 	action: CanvasActions
 ): CanvasState => {
 	if (action.canvasId !== canvasId) return state
-	
+
 	switch (action.type) {
 		case 'setCursor': {
 			return {
@@ -161,9 +165,7 @@ export const canvasReducerFactory = (canvasId: string) => (
 			return {
 				...state,
 				selectedNode:
-					state.selectedNode === action.payload
-						? ''
-						: action.payload,
+					state.selectedNode === action.payload ? '' : action.payload,
 				selectedEdge: ''
 			}
 		}
@@ -172,9 +174,13 @@ export const canvasReducerFactory = (canvasId: string) => (
 				...state,
 				selectedNode: '',
 				selectedEdge:
-					state.selectedEdge === action.payload
-						? ''
-						: action.payload
+					state.selectedEdge === action.payload ? '' : action.payload
+			}
+		}
+		case 'setBuildNode': {
+			return {
+				...state,
+				buildNode: action.payload
 			}
 		}
 		default:

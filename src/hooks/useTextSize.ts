@@ -1,6 +1,5 @@
 import * as React from 'react'
 
-import IState from '../interfaces/State'
 import { getSizeFromRef } from '../utils/size'
 
 /**
@@ -13,7 +12,7 @@ import { getSizeFromRef } from '../utils/size'
  */
 const useTextSize = (
 	text: string,
-	onUpdate: (state: Partial<IState>) => void,
+	onUpdate: (size: number) => void,
 	runOnInit = true
 ): React.RefObject<SVGTextElement> => {
 	const { current: ref } = React.useRef(React.createRef<SVGTextElement>())
@@ -24,6 +23,7 @@ const useTextSize = (
 	React.useLayoutEffect(() => {
 		// Don't update on first render
 		if (firstUpdate.current && !runOnInit) {
+			
 			firstUpdate.current = false
 			return
 		}
@@ -33,7 +33,7 @@ const useTextSize = (
 
 		setPrevText(text)
 		const size = getSizeFromRef(refContent)
-		onUpdate({ size }) // Dispatch redux action to update state
+		onUpdate(size) // Dispatch redux action to update state
 	}, [runOnInit, refContent, text, prevText, onUpdate])
 
 	return ref

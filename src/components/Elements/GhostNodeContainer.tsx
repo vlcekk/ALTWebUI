@@ -7,7 +7,7 @@ import useTextSize from '../../hooks/useTextSize'
 import { Actions, ReduxState } from '../../reducers'
 import Node from './Node'
 
-const { addNode, setBuildState, updateGhostState } = Actions
+const { addNode, setBuildNode, updateGhostNode } = Actions
 
 /**
  * Ghost state shown when drawing new state on canvas
@@ -19,15 +19,15 @@ function GhostNodeContainer() {
 	const dispatch = useDispatch()
 
 	const { show, data, type } = useSelector((state: ReduxState) => ({
-		show: state.toolbar.buildState,
+		show: state.algorithmCanvas.buildNode,
 		data: state.algorithmData.present.ghostNode,
 		type: state.toolbar.buildStateType || 'default'
 	}))
 
 	const position = useAlgorithmPosition(show)
-
+	console.log(position)
 	const handleTextChange = React.useCallback(
-		state => dispatch(updateGhostState(state)),
+		(size: number) => dispatch(updateGhostNode({ width: size })),
 		[dispatch]
 	)
 
@@ -47,7 +47,7 @@ function GhostNodeContainer() {
 				})
 			)
 
-			dispatch(setBuildState(false))
+			dispatch(setBuildNode(false))
 		})
 	}, [dispatch, position, type, data.name, data.params, data.resultType])
 

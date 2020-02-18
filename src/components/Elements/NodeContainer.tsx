@@ -77,7 +77,7 @@ function NodeContainer(props: Props) {
 	const [isMoving, setMoving] = React.useState(false)
 	// Binds thi state to update action
 	const handleUpdate = React.useCallback(
-		(state: Partial<IState>) => dispatch(updateNode(id, state)),
+		(size: number) => { console.log(size); dispatch(updateNode(id, { width: size }))},
 		[dispatch, id]
 	)
 	const {

@@ -109,10 +109,9 @@ function Node(props: Props, textRef: React.Ref<SVGTextElement>) {
 
 	const id = 'node_' + data.id
 
-	const height = data.height * 2
-	const width = data.width * 2
-	const x = data.position.x - data.height
-	const y = data.position.y - data.width
+	const { height, width } = data
+	const x = data.position.x - data.width / 2
+	const y = data.position.y - data.height / 2
 
 	return (
 		<g id={id} className={classes.root} data-ghost={isGhost}>
@@ -143,15 +142,15 @@ function Node(props: Props, textRef: React.Ref<SVGTextElement>) {
 			))}
 			<circle
 				cx={x + width}
-				cy={y + width / 2}
+				cy={y + height / 2}
 				r={circleRadius}
 				stroke={'#f00'}
 				fill={'none'}
 			></circle>
 			<text
 				className={classes.text}
-				x={data.position.x}
-				y={data.position.y}
+				x={x}
+				y={y}
 				ref={textRef}
 				alignmentBaseline="middle"
 				textAnchor="middle"

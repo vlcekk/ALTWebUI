@@ -4,7 +4,7 @@ import { makeStyles, List, ListItem, ListItemText } from '@material-ui/core'
 import { Actions, ReduxState } from '../../reducers'
 import { Overload, Algorithms } from '../../interfaces/Algorithms'
 
-const { setBuildState, updateGhostNode } = Actions
+const { setBuildNode, updateGhostNode } = Actions
 
 export interface AlgorithmListProps {}
 
@@ -17,10 +17,11 @@ const AlgorithmList = (props: AlgorithmListProps) => {
 	const [algorithms, setAlgorithms] = useState<Algorithms>({})
 
 	const state = useSelector((state: ReduxState) => ({
-		algorithmsService: state.service.algorithmsService
+		algorithmsService: state.service.algorithmsService,
+		buildNode: state.algorithmCanvas.buildNode
 	}))
 
-	const { algorithmsService } = state
+	const { algorithmsService, buildNode } = state
 
 	useEffect(() => {
 		algorithmsService.fetchAlgorithms().then(newAlgorithms => {
@@ -41,15 +42,22 @@ const AlgorithmList = (props: AlgorithmListProps) => {
 						(algorithmName: string, algorithmIndex: number) =>
 							algorithms[algorithmName].map(
 								(overload: Overload, overloadIndex: number) => (
-									<li
+									<li // TODO optimize this using useCallback
 										onClick={() =>
+											!buildNode &&
 											batch(() => {
-												dispatch(setBuildState(true))
+												const [
+													name
+												] = algorithmName
+													.split('::')
+													.reverse()
+
+												dispatch(setBuildNode(true))
 												dispatch(
 													updateGhostNode({
-														name: algorithmName,
+														name,
 														width: 50,
-														height: 50,
+														height: 100,
 														...overload
 													})
 												)
