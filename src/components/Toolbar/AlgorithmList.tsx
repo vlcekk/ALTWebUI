@@ -17,7 +17,7 @@ const AlgorithmList = (props: AlgorithmListProps) => {
 	const [algorithms, setAlgorithms] = useState<Algorithms>({})
 
 	const state = useSelector((state: ReduxState) => ({
-    algorithmsService: state.service.algorithmsService
+		algorithmsService: state.service.algorithmsService
 	}))
 
 	const { algorithmsService } = state
@@ -41,15 +41,20 @@ const AlgorithmList = (props: AlgorithmListProps) => {
 						(algorithmName: string, algorithmIndex: number) =>
 							algorithms[algorithmName].map(
 								(overload: Overload, overloadIndex: number) => (
-									<li onClick={() => batch(() => {
-                    dispatch(setBuildState(true))
-                    dispatch(updateGhostNode({
-                      name: algorithmName,
-                      width: 50,
-                      height: 50,
-                      ...overload
-                    }))
-                  })}
+									<li
+										onClick={() =>
+											batch(() => {
+												dispatch(setBuildState(true))
+												dispatch(
+													updateGhostNode({
+														name: algorithmName,
+														width: 50,
+														height: 50,
+														...overload
+													})
+												)
+											})
+										}
 										key={
 											// doesn't work for algorithms with more than 100 overloads
 											algorithmIndex * 1000 +

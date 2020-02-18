@@ -83,6 +83,8 @@ const useStyles = makeStyles((theme: Theme) => ({
 	}
 }))
 
+const circleRadius = 5
+
 /**
  * Represents the state element in state machine
  *
@@ -107,31 +109,19 @@ function Node(props: Props, textRef: React.Ref<SVGTextElement>) {
 
 	const id = 'node_' + data.id
 
-	// Split name to array of lines
-	const lines = data.name.split('\n')
-	// Calculates the y position of each line, so the lines are not showing over each other
-	const textYPosition = React.useCallback(
-		(i: number) => i * 20 - ((lines.length - 1) * 20) / 2 + 6,
-		[lines]
-	)
-	// Put each line in separate tspan element
-	const mapLine = React.useCallback(
-		(line: string, i: number) => (
-			<tspan key={i} x={0} y={textYPosition(i) + 'px'}>
-				{line}
-			</tspan>
-		),
-		[textYPosition]
-	)
+	const height = data.height * 2
+	const width = data.width * 2
+	const x = data.position.x - data.height
+	const y = data.position.y - data.width
 
 	return (
 		<g id={id} className={classes.root} data-ghost={isGhost}>
 			<rect
 				className={classes.state}
-				width={data.width * 2}
-				height={data.height * 2}
-				x={data.position.x - data.height}
-				y={data.position.y - data.width}
+				height={height}
+				width={width}
+				x={x}
+				y={y}
 				onClick={onClick as any}
 				onMouseUp={onMouseUp as any}
 				onMouseDown={onMouseDown as any}
@@ -140,6 +130,24 @@ function Node(props: Props, textRef: React.Ref<SVGTextElement>) {
 				data-selected={isSelected}
 				data-transition-selected={hasTransitionSelected}
 			/>
+			{data.params.map(({ name, type }, index, { length }) => (
+				<circle
+					key={index}
+					cx={x}
+					cy={y + ((index + 1) * height) / (length + 1)}
+					r={circleRadius}
+					stroke={'#f00'}
+					fill={'none'}
+					pointerEvents={'all'}
+				></circle>
+			))}
+			<circle
+				cx={x + width}
+				cy={y + width / 2}
+				r={circleRadius}
+				stroke={'#f00'}
+				fill={'none'}
+			></circle>
 			<text
 				className={classes.text}
 				x={data.position.x}
@@ -149,7 +157,9 @@ function Node(props: Props, textRef: React.Ref<SVGTextElement>) {
 				textAnchor="middle"
 				transform={`translate(${data.position.x},${data.position.y})`}
 			>
-				{lines.map(mapLine)}
+				<tspan x={0} y={6}>
+					{data.name}
+				</tspan>
 			</text>
 		</g>
 	)
