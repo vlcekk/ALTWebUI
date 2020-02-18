@@ -45,7 +45,9 @@ const AlgorithmList = (props: AlgorithmListProps) => {
                     dispatch(setBuildState(true))
                     dispatch(updateGhostNode({
                       name: algorithmName,
-                      width: 50
+                      width: 50,
+                      height: 50,
+                      ...overload
                     }))
                   })}
 										key={

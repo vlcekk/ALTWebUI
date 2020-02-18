@@ -3,12 +3,11 @@ import * as React from 'react'
 import { Theme } from '@material-ui/core/styles'
 import { makeStyles } from '@material-ui/styles'
 
-import IState from '../../interfaces/State'
-import StateOverlay from './StateOverlay'
+import AlgorithmNode from '../../interfaces/AlgorithmNode'
 
 interface Props {
 	/** State element data */
-	data: IState
+	data: AlgorithmNode
 	isSelected?: boolean
 	isGhost?: boolean
 	/** Show tool overlay */
@@ -106,10 +105,10 @@ function Node(props: Props, textRef: React.Ref<SVGTextElement>) {
 	} = props
 	const classes = useStyles()
 
-	const id = 'state_' + data.id
+	const id = 'node_' + data.id
 
 	// Split name to array of lines
-	const lines = data.text.split('\n')
+	const lines = data.name.split('\n')
 	// Calculates the y position of each line, so the lines are not showing over each other
 	const textYPosition = React.useCallback(
 		(i: number) => i * 20 - ((lines.length - 1) * 20) / 2 + 6,
@@ -127,15 +126,16 @@ function Node(props: Props, textRef: React.Ref<SVGTextElement>) {
 
 	return (
 		<g id={id} className={classes.root} data-ghost={isGhost}>
-			<circle
+			<rect
 				className={classes.state}
-				r={data.size}
-				cx={data.position.x}
-				cy={data.position.y}
-				onClick={onClick}
-				onMouseUp={onMouseUp}
-				onMouseDown={onMouseDown}
-				onMouseMove={onMouseMove}
+				width={data.width * 2}
+				height={data.height * 2}
+				x={data.position.x - data.height}
+				y={data.position.y - data.width}
+				onClick={onClick as any}
+				onMouseUp={onMouseUp as any}
+				onMouseDown={onMouseDown as any}
+				onMouseMove={onMouseMove as any}
 				data-error={hasError}
 				data-selected={isSelected}
 				data-transition-selected={hasTransitionSelected}
@@ -151,23 +151,17 @@ function Node(props: Props, textRef: React.Ref<SVGTextElement>) {
 			>
 				{lines.map(mapLine)}
 			</text>
-			<StateOverlay
-				id={data.id}
-				position={data.position}
-				size={data.size}
-				show={showOverlay || false}
-			/>
 		</g>
 	)
 }
 
 export default React.memo(React.forwardRef(Node), (prevProps, nextProps) => {
-	if (prevProps.data.text !== nextProps.data.text) {
+	if (prevProps.data.name !== nextProps.data.name) {
 		return false
 	}
 	if (prevProps.data.position.x !== nextProps.data.position.x) return false
 	if (prevProps.data.position.y !== nextProps.data.position.y) return false
-	if (prevProps.data.size !== nextProps.data.size) return false
+	if (prevProps.data.width !== nextProps.data.width) return false
 	if (prevProps.isSelected !== nextProps.isSelected) return false
 	if (prevProps.isGhost !== nextProps.isGhost) return false
 	if (prevProps.hasError !== nextProps.hasError) return false

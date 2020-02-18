@@ -43,7 +43,15 @@ const stateSelector = (id: string) => (state: ReduxState) => {
 	}
 
 	return {
-		data: state.algorithmData.present.nodes.get(id),
+		data: state.algorithmData.present.nodes.get(id, {
+			id: '',
+			height: 0,
+			width: 0,
+			name: '',
+			params: [],
+			position: { x: 0, y: 0 },
+			resultType: ''
+		}),
 		isSelected: id === state.algorithmCanvas.selectedNode,
 		hasTransitionSelected,
 		buildTransition: state.toolbar.buildTransition,
@@ -86,7 +94,7 @@ function StateContainer(props: Props) {
 	// When moving around in drag mode, use local position
 	const useLocalMove = isDragging && isMoving
 	const position = useAlgorithmPosition(useLocalMove)
-	
+
 	// Ref to state name
 	const textRef = useTextSize(data?.name ?? '', handleUpdate, false)
 
@@ -184,12 +192,7 @@ function StateContainer(props: Props) {
 	return (
 		<Node
 			ref={textRef}
-			data={{
-				id: data?.id ?? '',
-				position: isDragging ? position : data?.position ?? { x: 0, y: 0 },
-				size: data?.width ?? 50,
-				text: data?.name ?? ''
-			}}
+			data={{ ...data, position: isDragging ? position : data.position }}
 			isSelected={isSelected}
 			hasTransitionSelected={hasTransitionSelected}
 			buildTransition={buildTransition}
