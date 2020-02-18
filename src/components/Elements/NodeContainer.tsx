@@ -49,7 +49,8 @@ const stateSelector = (id: string) => (state: ReduxState) => {
 		buildTransition: state.toolbar.buildTransition,
 		selectedEdge: state.algorithmCanvas.selectedEdge,
 		ghostTransition: state.algorithmData.present.ghostEdge,
-		cursorMode: state.algorithmCanvas.cursorMode
+		cursorMode: state.algorithmCanvas.cursorMode,
+		positioningNode: state.algorithmCanvas.positioningNode
 	}
 }
 
@@ -78,12 +79,14 @@ function StateContainer(props: Props) {
 		buildTransition,
 		selectedEdge,
 		ghostTransition,
-		cursorMode
+		cursorMode,
+		positioningNode
 	} = useSelector(stateSelector(id))
 
 	// When moving around in drag mode, use local position
 	const useLocalMove = isDragging && isMoving
 	const position = useAlgorithmPosition(useLocalMove)
+	
 	// Ref to state name
 	const textRef = useTextSize(data?.name ?? '', handleUpdate, false)
 
@@ -101,13 +104,13 @@ function StateContainer(props: Props) {
 			e.preventDefault()
 			// Allow only in select mode
 			if (cursorMode !== 'select') return
-			if (isDragging) {
+			if (isDragging && id !== positioningNode) {
 				// Signal state is moving
 				setMoving(true)
 				dispatch(setPositioningNode(id))
 			}
 		},
-		[dispatch, id, cursorMode, isDragging]
+		[dispatch, id, cursorMode, isDragging, positioningNode]
 	)
 
 	// Drag on hold
@@ -182,8 +185,8 @@ function StateContainer(props: Props) {
 		<Node
 			ref={textRef}
 			data={{
-				id: '1',
-				position: data?.position ?? { x: 0, y: 0 },
+				id: data?.id ?? '',
+				position: isDragging ? position : data?.position ?? { x: 0, y: 0 },
 				size: data?.width ?? 50,
 				text: data?.name ?? ''
 			}}
