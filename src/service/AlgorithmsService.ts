@@ -1,5 +1,5 @@
 import { Algorithms } from "../interfaces/Algorithms";
-
+import algorithms from '../algorithms.json'
 
 export interface IAlgorithmService {
   readonly url: string
@@ -14,8 +14,7 @@ class AlgorithmService implements IAlgorithmService {
   }
 
   async fetchAlgorithms() {
-    const res = await fetch(this.url)
-    return res.json() as Promise<Algorithms>
+    return Promise.resolve(algorithms as unknown as Algorithms)
   }
 }
 
