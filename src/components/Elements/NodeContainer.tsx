@@ -8,7 +8,6 @@ import IState from '../../interfaces/State'
 
 import { Actions, ReduxState } from '../../reducers'
 import Node from './Node'
-import State from './State'
 
 const {
 	updateNode,
@@ -17,7 +16,7 @@ const {
 	updateGhostTransition,
 	setBuildTransition,
 	selectNode,
-  addEdge
+	addEdge
 } = Actions
 
 interface Props {
@@ -180,9 +179,14 @@ function StateContainer(props: Props) {
 	)
 
 	return (
-		<State
+		<Node
 			ref={textRef}
-			data={{id: '1', position: {x: 100, y: 100}, size: 50, text: 'awdawawdaw' }}
+			data={{
+				id: '1',
+				position: data?.position ?? { x: 0, y: 0 },
+				size: data?.width ?? 50,
+				text: data?.name ?? ''
+			}}
 			isSelected={isSelected}
 			hasTransitionSelected={hasTransitionSelected}
 			buildTransition={buildTransition}

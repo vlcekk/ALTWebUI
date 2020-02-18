@@ -1,67 +1,28 @@
 import React from 'react'
-import { useDispatch, useSelector } from 'react-redux'
-import useKeyBindings from '../hooks/useKeyBindings'
+import { useSelector } from 'react-redux'
+// import useKeyBindings from '../hooks/useKeyBindings'
 import Canvas from './Canvas'
 import Node from './Elements/NodeContainer'
 import Transition from './Elements/TransitionContainer'
-import GhostState from './Elements/GhostStateContainer'
+import GhostNode from './Elements/GhostNodeContainer'
 import GhostTransition from './Elements/GhostTransitionContainer'
-import useStateCanvas from '../hooks/useStateCanvas'
-import { ReduxState, Actions } from '../reducers'
-
-
-const { incrementStateNameId, incrementTransitionNameId } = Actions
+import useAlgorithmCanvas from '../hooks/useAlgorithmCanvas'
+import { ReduxState } from '../reducers'
 
 const StateCanvas = () => {
-	const dispatch = useDispatch()
+	const { nodes, transitions, showGrid, scale, offset } = useSelector(
+		(state: ReduxState) => ({
+			nodes: state.algorithmData.present.nodes,
+			transitions: state.stateData.present.transitions,
+			showGrid: state.toolbar.grid,
+			scale: state.stateCanvas.scale,
+			offset: state.stateCanvas.offset
+		})
+	)
 
-	const {
-		states,
-		transitions,
-		ghostState,
-		ghostTransition,
-		stateNameId,
-		transitionNameId,
-		showGrid,
-		scale,
-		offset
-	} = useSelector((state: ReduxState) => ({
-		states: state.stateData.present.states,
-		transitions: state.stateData.present.transitions,
-		ghostState: state.stateData.present.ghostState,
-		ghostTransition: state.stateData.present.ghostTransition,
-		stateNameId: state.stateData.present.stateNameId,
-		transitionNameId: state.stateData.present.transitionNameId,
-		showGrid: state.toolbar.grid,
-		scale: state.stateCanvas.scale,
-		offset: state.stateCanvas.offset
-	}))
+	// useKeyBindings()
 
-	useKeyBindings()
-
-	useStateCanvas()
-
-	// Use numbers to differentiate auto-generated names
-	const ghostStateName = ghostState.text + stateNameId
-	const ghostTransitionName = ghostTransition.text + transitionNameId
-
-	// Check if name is already used, otherwise increase number
-	// Used mainly when importing data
-	if (
-		Object.values(states)
-			.map(s => s.text)
-			.includes(ghostStateName)
-	) {
-		dispatch(incrementStateNameId())
-	}
-
-	if (
-		Object.values(transitions)
-			.map(s => s.text)
-			.includes(ghostTransitionName)
-	) {
-		dispatch(incrementTransitionNameId())
-	}
+	useAlgorithmCanvas()
 
 	return (
 		<Canvas showGrid={showGrid} scale={scale} offset={offset}>
@@ -69,10 +30,13 @@ const StateCanvas = () => {
 			{Object.keys(transitions).map(id => (
 				<Transition key={id} id={id} />
 			))}
-			<GhostState />
-			{Object.keys(states).map(id => (
-				<Node key={id} id={id} />
-			))}
+			<GhostNode />
+			{nodes
+				.valueSeq()
+				.toArray()
+				.map(({ id }) => (
+					<Node key={id} id={id} />
+				))}
 		</Canvas>
 	)
 }

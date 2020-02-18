@@ -4,15 +4,11 @@ import { Theme } from '@material-ui/core/styles'
 import { makeStyles } from '@material-ui/styles'
 
 import IState from '../../interfaces/State'
-import FinalState from './FinalState'
-import InitialState from './InitialState'
 import StateOverlay from './StateOverlay'
 
 interface Props {
 	/** State element data */
 	data: IState
-	isInitial?: boolean
-	isFinal?: boolean
 	isSelected?: boolean
 	isGhost?: boolean
 	/** Show tool overlay */
@@ -100,8 +96,6 @@ function Node(props: Props, textRef: React.Ref<SVGTextElement>) {
 		data,
 		hasError,
 		hasTransitionSelected,
-		isInitial,
-		isFinal,
 		isGhost,
 		isSelected,
 		showOverlay,
@@ -133,17 +127,6 @@ function Node(props: Props, textRef: React.Ref<SVGTextElement>) {
 
 	return (
 		<g id={id} className={classes.root} data-ghost={isGhost}>
-			<InitialState
-				id={data.id}
-				show={isInitial || false}
-				position={data.position}
-				size={data.size}
-			/>
-			<FinalState
-				show={isFinal || false}
-				position={data.position}
-				size={data.size}
-			/>
 			<circle
 				className={classes.state}
 				r={data.size}
@@ -185,8 +168,6 @@ export default React.memo(React.forwardRef(Node), (prevProps, nextProps) => {
 	if (prevProps.data.position.x !== nextProps.data.position.x) return false
 	if (prevProps.data.position.y !== nextProps.data.position.y) return false
 	if (prevProps.data.size !== nextProps.data.size) return false
-	if (prevProps.isInitial !== nextProps.isInitial) return false
-	if (prevProps.isFinal !== nextProps.isFinal) return false
 	if (prevProps.isSelected !== nextProps.isSelected) return false
 	if (prevProps.isGhost !== nextProps.isGhost) return false
 	if (prevProps.hasError !== nextProps.hasError) return false
