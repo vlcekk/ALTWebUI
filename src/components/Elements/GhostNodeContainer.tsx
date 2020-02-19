@@ -9,13 +9,18 @@ import Node from './Node'
 
 const { addNode, setBuildNode, updateGhostNode } = Actions
 
+interface GhostNodeProps {
+	canvasRef: React.RefObject<SVGSVGElement>
+}
+
 /**
  * Ghost state shown when drawing new state on canvas
  * Uses mouse cursor for position
  *
  * @returns
  */
-function GhostNodeContainer() {
+function GhostNodeContainer(props: GhostNodeProps) {
+	const { canvasRef } = props
 	const dispatch = useDispatch()
 
 	const { show, data, type } = useSelector((state: ReduxState) => ({
@@ -24,7 +29,7 @@ function GhostNodeContainer() {
 		type: state.toolbar.buildStateType || 'default'
 	}))
 
-	const position = useAlgorithmPosition(show)
+	const position = useAlgorithmPosition(canvasRef, show)
 	console.log(position)
 	const handleTextChange = React.useCallback(
 		(size: number) => dispatch(updateGhostNode({ width: size })),

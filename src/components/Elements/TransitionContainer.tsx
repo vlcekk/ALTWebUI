@@ -11,6 +11,7 @@ import { stateCanvasActions } from '../../reducers/stateCanvas'
 interface Props {
 	/**Id of transition from data */
 	id: string
+	canvasRef: React.RefObject<SVGSVGElement>
 }
 
 const { setInput } = Actions
@@ -75,11 +76,11 @@ const transitionSelector = (id: string) => (state: ReduxState) => {
 }
 
 function TransitionContainer(props: Props) {
-	const { id } = props
+	const { id, canvasRef } = props
 	const dispatch = useDispatch()
 	const state = useSelector(transitionSelector(id))
 
-	const position = useStatePosition(state ? state.useLocalMove : true)
+	const position = useStatePosition(canvasRef, state ? state.useLocalMove : true)
 
 	const tId = state ? state.data.id : ''
 	const tName = state ? state.data.text : ''

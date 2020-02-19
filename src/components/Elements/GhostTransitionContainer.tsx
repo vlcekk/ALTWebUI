@@ -6,13 +6,18 @@ import { ReduxState } from '../../reducers'
 import { getEdgePointsCursor } from '../../utils/positioning'
 import Transition from './Transition'
 
+interface GhostTransitionProps {
+	canvasRef: React.RefObject<SVGSVGElement>
+}
+
 /**
  * Ghost transition shown when drawing new transition on canvas
  * Uses mouse cursor for position
  *
  * @returns
  */
-function GhostTransitionContainer() {
+function GhostTransitionContainer(props: GhostTransitionProps) {
+	const { canvasRef } = props
 	const { data, startState, buildTransition } = useSelector(
 		(state: ReduxState) => {
 			const transition = state.stateData.present.ghostTransition
@@ -32,7 +37,7 @@ function GhostTransitionContainer() {
 		}
 	)
 
-	const position = useStatePosition(buildTransition)
+	const position = useStatePosition(canvasRef, buildTransition)
 	
 	if (!startState || !buildTransition) return null
 

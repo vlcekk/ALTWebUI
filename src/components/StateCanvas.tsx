@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useRef } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import useKeyBindings from '../hooks/useKeyBindings'
 import Canvas from './Canvas'
@@ -37,6 +37,8 @@ const StateCanvas = () => {
 		offset: state.stateCanvas.offset
 	}))
 
+	const canvasRef = useRef<SVGSVGElement>(null)
+
 	useKeyBindings()
 
 	useStateCanvas()
@@ -65,13 +67,13 @@ const StateCanvas = () => {
 
 	return (
 		<Canvas showGrid={showGrid} scale={scale} offset={offset}>
-			<GhostTransition />
+			<GhostTransition canvasRef={canvasRef} />
 			{Object.keys(transitions).map(id => (
-				<Transition key={id} id={id} />
+				<Transition key={id} id={id} canvasRef={canvasRef} />
 			))}
-			<GhostState />
+			<GhostState canvasRef={canvasRef} />
 			{Object.keys(states).map(id => (
-				<State key={id} id={id} />
+				<State key={id} id={id} canvasRef={canvasRef} />
 			))}
 		</Canvas>
 	)

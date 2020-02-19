@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useRef } from 'react'
 import { useSelector } from 'react-redux'
 // import useKeyBindings from '../hooks/useKeyBindings'
 import Canvas from './Canvas'
@@ -20,22 +20,29 @@ const AlgorithmCanvas = () => {
 		})
 	)
 
+	const canvasRef = useRef<SVGSVGElement>(null)
+
 	// useKeyBindings()
 
 	useAlgorithmCanvas()
 
 	return (
-		<Canvas showGrid={showGrid} scale={scale} offset={offset}>
-			<GhostTransition />
+		<Canvas
+			ref={canvasRef}
+			showGrid={showGrid}
+			scale={scale}
+			offset={offset}
+		>
+			<GhostTransition canvasRef={canvasRef} />
 			{Object.keys(transitions).map(id => (
-				<Transition key={id} id={id} />
+			<Transition key={id} id={id} canvasRef={canvasRef} />
 			))}
-			<GhostNode />
+			<GhostNode canvasRef={canvasRef}/>
 			{nodes
 				.valueSeq()
 				.toArray()
 				.map(({ id }) => (
-					<Node key={id} id={id} />
+					<Node key={id} id={id} canvasRef={canvasRef} />
 				))}
 		</Canvas>
 	)

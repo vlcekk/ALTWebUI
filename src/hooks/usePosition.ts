@@ -13,6 +13,7 @@ import { MouseMode } from '../reducers/toolbar'
 
  // TODO create useStatePosition and useCanvasPosition
 const usePosition = (
+	canvas: React.RefObject<SVGSVGElement>,
 	allowChange: boolean,
 	mouseMode: MouseMode,
 	gridOn: boolean,
@@ -21,7 +22,7 @@ const usePosition = (
 ): Position => {
 	const update = allowChange
 	// Get cursor position if the indicator is true
-	const cursor = useCursor(update, mouseMode, gridOn, scale, offset)
+	const cursor = useCursor(canvas, update, mouseMode, gridOn, scale, offset)
 	const [position, setPosition] = React.useState<Position>(cursor)
 
 	React.useLayoutEffect(() => {

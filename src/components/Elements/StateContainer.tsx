@@ -4,7 +4,6 @@ import { batch, useDispatch, useSelector } from 'react-redux'
 import useDrag from '../../hooks/useDrag'
 import useStatePosition from '../../hooks/useStatePosition'
 import useTextSize from '../../hooks/useTextSize'
-import IState from '../../interfaces/State'
 import { hasStateError } from '../../utils/errors'
 
 import { Actions, ReduxState } from '../../reducers'
@@ -25,6 +24,7 @@ const { setPositioningNode: setPositioningState, selectNode: selectState } = sta
 interface Props {
 	/** State id used to get state data */
 	id: string
+	canvasRef: React.RefObject<SVGSVGElement>
 }
 
 /**
@@ -71,7 +71,7 @@ const stateSelector = (id: string) => (state: ReduxState) => {
  * @returns
  */
 function StateContainer(props: Props) {
-	const { id } = props
+	const { id, canvasRef } = props
 	const dispatch = useDispatch()
 	const [isDragging, setDragging] = useDrag()
 	// Indicates mouse moving in drag mode
@@ -97,7 +97,7 @@ function StateContainer(props: Props) {
 
 	// When moving around in drag mode, use local position
 	const useLocalMove = isDragging && isMoving
-	const position = useStatePosition(useLocalMove)
+	const position = useStatePosition(canvasRef, useLocalMove)
 	// Ref to state name
 	const textRef = useTextSize(data.text, handleUpdate, false)
 

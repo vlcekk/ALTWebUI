@@ -22,6 +22,7 @@ const {
 interface Props {
 	/** State id used to get state data */
 	id: string
+	canvasRef: React.RefObject<SVGSVGElement>
 }
 
 /**
@@ -70,7 +71,7 @@ const stateSelector = (id: string) => (state: ReduxState) => {
  * @returns
  */
 function NodeContainer(props: Props) {
-	const { id } = props
+	const { id, canvasRef } = props
 	const dispatch = useDispatch()
 	const [isDragging, setDragging] = useDrag()
 	// Indicates mouse moving in drag mode
@@ -93,7 +94,7 @@ function NodeContainer(props: Props) {
 
 	// When moving around in drag mode, use local position
 	const useLocalMove = isDragging && isMoving
-	const position = useAlgorithmPosition(useLocalMove)
+	const position = useAlgorithmPosition(canvasRef, useLocalMove)
 
 	// Ref to state name
 	const textRef = useTextSize(data?.name ?? '', handleUpdate, false)

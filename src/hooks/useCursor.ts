@@ -1,9 +1,24 @@
 import * as React from 'react'
 
-import Position, { toPosition, snap, add, modX } from '../interfaces/Position'
+import Position, { snap, add, modX } from '../interfaces/Position'
 import { MouseMode } from '../reducers/toolbar'
 
 const GRID_SIZE = 25
+
+const cursorPositionOnCanvas = (
+	canvasRef: React.RefObject<SVGSVGElement>,
+	clientX: number,
+	clientY: number
+): Position => {
+	if (!canvasRef.current) return { x: 0, y: 0 }
+
+	const point = canvasRef.current.createSVGPoint()
+
+	point.x = clientX
+	point.y = clientY
+
+	return point.matrixTransform(canvasRef.current.getScreenCTM()?.inverse())
+}
 
 /**
  * Current cursor position on document
@@ -13,6 +28,7 @@ const GRID_SIZE = 25
  * @returns {Position}
  */
 const useCursor = (
+	canvasRef: React.RefObject<SVGSVGElement>,
 	shouldMove: boolean,
 	mouseMode: MouseMode,
 	gridOn: boolean,
@@ -20,21 +36,26 @@ const useCursor = (
 	offset: Position
 ): Position => {
 	const [position, setPosition] = React.useState<Position>(
-		toPosition(window.clientX, window.clientY)
+		cursorPositionOnCanvas(
+			canvasRef,
+			window.clientX,
+			window.clientY
+		)
 	)
 
 	// Calculates current mouse position
-	const handleSetPosition = React.useCallback(
-		(original: Position) => (e: MouseEvent) => {
-			let current = toPosition(original.x, original.y)
+	const onSetPosition = React.useCallback(
+		(e: MouseEvent) => {
+			if (!canvasRef.current) return
+
+			let current = cursorPositionOnCanvas(
+				canvasRef,
+				e.clientX,
+				e.clientY
+			)
 			// Can move only horizontally or vertically
-			if (mouseMode === 'horizontal') {
-				current.x = e.clientX
-			} else if (mouseMode === 'vertical') {
-				current.y = e.clientY
-			} else {
-				current = toPosition(e.clientX, e.clientY)
-			}
+			if (mouseMode === 'horizontal') current.x = e.clientX
+			else if (mouseMode === 'vertical') current.y = e.clientY
 
 			// Snap to grid
 			if (gridOn) {
@@ -46,7 +67,7 @@ const useCursor = (
 
 			setPosition(current)
 		},
-		[mouseMode, gridOn, scale, offset]
+		[canvasRef, mouseMode, gridOn, scale, offset]
 	)
 
 	React.useLayoutEffect(() => {
@@ -54,19 +75,18 @@ const useCursor = (
 		if (!shouldMove) return
 
 		// Initial position
-		let current = toPosition(window.clientX, window.clientY)
+		let current = position
 		if (gridOn) {
 			current = snap(current, GRID_SIZE)
 		}
 		setPosition(current)
 		// Use handler for move event
-		const onSetPosition = handleSetPosition(current)
 
-		document.addEventListener('mousemove', onSetPosition)
+		canvasRef?.current?.addEventListener('mousemove', onSetPosition)
 		return () => {
-			document.removeEventListener('mousemove', onSetPosition)
+			canvasRef?.current?.removeEventListener('mousemove', onSetPosition)
 		}
-	}, [handleSetPosition, shouldMove, gridOn])
+	}, [canvasRef, onSetPosition, shouldMove, gridOn])
 
 	return position
 }

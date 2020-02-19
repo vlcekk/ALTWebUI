@@ -14,13 +14,18 @@ const {
 	updateGhostState
 } = Actions
 
+interface GhostStateProps {
+	canvasRef: React.RefObject<SVGSVGElement>
+}
+
 /**
  * Ghost state shown when drawing new state on canvas
  * Uses mouse cursor for position
  *
  * @returns
  */
-function GhostStateContainer() {
+function GhostStateContainer(props: GhostStateProps) {
+	const { canvasRef } = props
 	const dispatch = useDispatch()
 
 	const { stateNameId, show, data, type } = useSelector(
@@ -32,7 +37,7 @@ function GhostStateContainer() {
 		})
 	)
 
-	const position = useStatePosition(show)
+	const position = useStatePosition(canvasRef, show)
 
 	const handleTextChange = React.useCallback(
 		state => dispatch(updateGhostState(state)),
