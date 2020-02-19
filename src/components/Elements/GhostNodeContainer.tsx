@@ -30,7 +30,7 @@ function GhostNodeContainer(props: GhostNodeProps) {
 	}))
 
 	const position = useAlgorithmPosition(canvasRef, show)
-	console.log(position)
+	
 	const handleTextChange = React.useCallback(
 		(size: number) => dispatch(updateGhostNode({ width: size })),
 		[dispatch]
