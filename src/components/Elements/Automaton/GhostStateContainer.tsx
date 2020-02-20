@@ -1,10 +1,10 @@
 import * as React from 'react'
 import { batch, useDispatch, useSelector } from 'react-redux'
 
-import useStatePosition from '../../hooks/useStatePosition'
-import useTextSize from '../../hooks/useTextSize'
+import useStatePosition from '../../../hooks/useStatePosition'
+import useTextSize from '../../../hooks/useTextSize'
 
-import { Actions, ReduxState } from '../../reducers'
+import { Actions, ReduxState } from '../../../reducers'
 import State from './State'
 
 const {

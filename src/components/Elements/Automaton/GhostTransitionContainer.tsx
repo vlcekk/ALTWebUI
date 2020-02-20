@@ -1,9 +1,9 @@
 import * as React from 'react'
 import { useSelector } from 'react-redux'
 
-import useStatePosition from '../../hooks/useStatePosition'
-import { ReduxState } from '../../reducers'
-import { getEdgePointsCursor } from '../../utils/positioning'
+import useStatePosition from '../../../hooks/useStatePosition'
+import { ReduxState } from '../../../reducers'
+import { getEdgePointsCursor } from '../../../utils/positioning'
 import Transition from './Transition'
 
 interface GhostTransitionProps {

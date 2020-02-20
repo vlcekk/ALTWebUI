@@ -3,10 +3,10 @@ import * as React from 'react'
 import { Theme } from '@material-ui/core/styles'
 import { makeStyles } from '@material-ui/styles'
 
-import Position from '../../interfaces/Position'
-import ITransition from '../../interfaces/Transition'
-import { getAngle } from '../../utils/positioning'
-import { line, curve, identityCurve } from '../../utils/svg'
+import Position from '../../../interfaces/Position'
+import ITransition from '../../../interfaces/Transition'
+import { getAngle } from '../../../utils/positioning'
+import { line, curve, identityCurve } from '../../../utils/svg'
 
 interface Props {
 	/** Transition element data */

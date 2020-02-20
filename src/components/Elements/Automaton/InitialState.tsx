@@ -4,8 +4,8 @@ import Position, {
 	round,
 	subtract,
 	toPosition
-} from '../../interfaces/Position'
-import { line } from '../../utils/svg'
+} from '../../../interfaces/Position'
+import { line } from '../../../utils/svg'
 
 // Where the initial arrow starts on x
 const BEGIN = -50

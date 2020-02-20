@@ -1,12 +1,12 @@
 import * as React from 'react'
 import { batch, useDispatch, useSelector } from 'react-redux'
 
-import useStatePosition from '../../hooks/useStatePosition'
-import { Actions, ReduxState } from '../../reducers'
-import { getEdgePoints } from '../../utils/positioning'
-import { hasTransitionError } from '../../utils/errors'
+import useStatePosition from '../../../hooks/useStatePosition'
+import { Actions, ReduxState } from '../../../reducers'
+import { getEdgePoints } from '../../../utils/positioning'
+import { hasTransitionError } from '../../../utils/errors'
 import Transition from './Transition'
-import { stateCanvasActions } from '../../reducers/stateCanvas'
+import { stateCanvasActions } from '../../../reducers/stateCanvas'
 
 interface Props {
 	/**Id of transition from data */

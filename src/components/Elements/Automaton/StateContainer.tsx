@@ -1,23 +1,25 @@
 import * as React from 'react'
 import { batch, useDispatch, useSelector } from 'react-redux'
 
-import useDrag from '../../hooks/useDrag'
-import useAlgorithmPosition from '../../hooks/useAlgorithmPosition'
-import useTextSize from '../../hooks/useTextSize'
-import IState from '../../interfaces/State'
+import useDrag from '../../../hooks/useDrag'
+import useStatePosition from '../../../hooks/useStatePosition'
+import useTextSize from '../../../hooks/useTextSize'
+import { hasStateError } from '../../../utils/errors'
 
-import { Actions, ReduxState } from '../../reducers'
-import Node from './Node'
+import { Actions, ReduxState } from '../../../reducers'
+import { stateCanvasActions } from '../../../reducers/stateCanvas'
+import State from './State'
 
 const {
-	updateNode,
-	setPositioningNode,
+	updateState,
 	addTransition,
+	incrementTransitionNameId,
 	updateGhostTransition,
 	setBuildTransition,
-	selectNode,
-	addEdge
+	setInput
 } = Actions
+
+const { setPositioningNode: setPositioningState, selectNode: selectState } = stateCanvasActions
 
 interface Props {
 	/** State id used to get state data */
@@ -28,7 +30,7 @@ interface Props {
 /**
  * Selects attributes from state
  *
- * @param {string} id Selected node's id
+ * @param {string} id Selected state's id
  */
 const stateSelector = (id: string) => (state: ReduxState) => {
 	let hasTransitionSelected = false
@@ -44,22 +46,20 @@ const stateSelector = (id: string) => (state: ReduxState) => {
 	}
 
 	return {
-		data: state.algorithmData.present.nodes.get(id, {
-			id: '',
-			height: 0,
-			width: 0,
-			name: '',
-			params: [],
-			position: { x: 0, y: 0 },
-			resultType: ''
-		}),
-		isSelected: id === state.algorithmCanvas.selectedNode,
+		data: state.stateData.present.states[id],
+		isSelected: id === state.stateCanvas.selectedNode,
+		isInitial: state.stateData.present.initialStates.includes(id),
+		isFinal: state.stateData.present.finalStates.includes(id),
 		hasTransitionSelected,
+		hasError: hasStateError(
+			state.stateData.present.states,
+			state.stateData.present.states[id]
+		),
 		buildTransition: state.toolbar.buildTransition,
-		selectedEdge: state.algorithmCanvas.selectedEdge,
-		ghostTransition: state.algorithmData.present.ghostEdge,
-		cursorMode: state.algorithmCanvas.cursorMode,
-		positioningNode: state.algorithmCanvas.positioningNode
+		selectedTransition: state.stateCanvas.selectedEdge,
+		ghostTransition: state.stateData.present.ghostTransition,
+		transitionNameId: state.stateData.present.transitionNameId,
+		cursorMode: state.stateCanvas.cursorMode
 	}
 }
 
@@ -70,7 +70,7 @@ const stateSelector = (id: string) => (state: ReduxState) => {
  * @param {Props} props
  * @returns
  */
-function NodeContainer(props: Props) {
+function StateContainer(props: Props) {
 	const { id, canvasRef } = props
 	const dispatch = useDispatch()
 	const [isDragging, setDragging] = useDrag()
@@ -78,26 +78,28 @@ function NodeContainer(props: Props) {
 	const [isMoving, setMoving] = React.useState(false)
 	// Binds thi state to update action
 	const handleUpdate = React.useCallback(
-		(size: number) => dispatch(updateNode(id, { width: size })),
+		(size: number) => dispatch(updateState(id, { size })),
 		[dispatch, id]
 	)
 	const {
 		data,
 		isSelected,
+		isInitial,
+		isFinal,
 		hasTransitionSelected,
+		hasError,
 		buildTransition,
-		selectedEdge,
+		selectedTransition,
 		ghostTransition,
-		cursorMode,
-		positioningNode
+		transitionNameId,
+		cursorMode
 	} = useSelector(stateSelector(id))
 
 	// When moving around in drag mode, use local position
 	const useLocalMove = isDragging && isMoving
-	const position = useAlgorithmPosition(canvasRef, useLocalMove)
-
+	const position = useStatePosition(canvasRef, useLocalMove)
 	// Ref to state name
-	const textRef = useTextSize(data?.name ?? '', handleUpdate, false)
+	const textRef = useTextSize(data.text, handleUpdate, false)
 
 	// Disallow click on elements behind
 	const handleClick = React.useCallback(
@@ -113,13 +115,13 @@ function NodeContainer(props: Props) {
 			e.preventDefault()
 			// Allow only in select mode
 			if (cursorMode !== 'select') return
-			if (isDragging && id !== positioningNode) {
+			if (isDragging) {
 				// Signal state is moving
 				setMoving(true)
-				dispatch(setPositioningNode(id))
+				dispatch(setPositioningState(id))
 			}
 		},
-		[dispatch, id, cursorMode, isDragging, positioningNode]
+		[dispatch, id, cursorMode, isDragging]
 	)
 
 	// Drag on hold
@@ -130,10 +132,10 @@ function NodeContainer(props: Props) {
 			if (cursorMode !== 'select') return
 			e.nativeEvent.stopImmediatePropagation()
 			// Signal drag if transition isn't being manipulated
-			if (selectedEdge || buildTransition) return
+			if (selectedTransition || buildTransition) return
 			setDragging(true)
 		},
-		[setDragging, cursorMode, selectedEdge, buildTransition]
+		[setDragging, cursorMode, selectedTransition, buildTransition]
 	)
 
 	// Handle mouse release on state
@@ -144,17 +146,20 @@ function NodeContainer(props: Props) {
 			// If transition is being built
 			if (buildTransition) {
 				// There's alrady start state
-				if (ghostTransition.startNodeId) {
+				if (ghostTransition.startState) {
 					// Creaate transition
 					batch(() => {
 						dispatch(
-							addEdge({
+							addTransition({
 								...ghostTransition,
-								endNodeId: id
+								text: ghostTransition.text + transitionNameId,
+								endState: id
 							})
 						)
 
+						dispatch(incrementTransitionNameId())
 						dispatch(updateGhostTransition({ startState: '' }))
+
 						dispatch(setBuildTransition(false))
 					})
 				} else {
@@ -167,39 +172,44 @@ function NodeContainer(props: Props) {
 				setDragging(false)
 				setMoving(false)
 				batch(() => {
-					dispatch(setPositioningNode(''))
-					dispatch(updateNode(id, { position }))
+					dispatch(setPositioningState(''))
+					dispatch(updateState(id, { position }))
 				})
 			} else {
 				// Select state
 				batch(() => {
-					dispatch(selectNode(id))
+					dispatch(selectState(id))
+					dispatch(setInput(data.text))
 				})
 			}
 		},
 		[
 			dispatch,
 			id,
-			data?.name,
+			data.text,
 			cursorMode,
 			isMoving,
 			setDragging,
 			buildTransition,
 			ghostTransition,
+			transitionNameId,
 			position
 		]
 	)
 
 	return (
-		<Node
+		<State
 			ref={textRef}
-			data={{ ...data, position: isDragging ? position : data.position }}
+			data={useLocalMove ? { ...data, position } : data}
+			isInitial={isInitial}
+			isFinal={isFinal}
 			isSelected={isSelected}
+			hasError={hasError}
 			hasTransitionSelected={hasTransitionSelected}
 			buildTransition={buildTransition}
 			showOverlay={
 				cursorMode === 'select' &&
-				(!buildTransition || ghostTransition.startNodeId === id) &&
+				(!buildTransition || ghostTransition.startState === id) &&
 				!isMoving
 			}
 			onMouseDown={handleMouseDown}
@@ -210,4 +220,4 @@ function NodeContainer(props: Props) {
 	)
 }
 
-export default NodeContainer
+export default StateContainer

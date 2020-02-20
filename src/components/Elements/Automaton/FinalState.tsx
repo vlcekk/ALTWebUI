@@ -1,6 +1,6 @@
 import React from 'react'
 
-import Position from '../../interfaces/Position'
+import Position from '../../../interfaces/Position'
 
 interface Props {
 	/** Show the element */

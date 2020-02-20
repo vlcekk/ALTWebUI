@@ -3,7 +3,7 @@ import * as React from 'react'
 import { Theme } from '@material-ui/core/styles'
 import { makeStyles } from '@material-ui/styles'
 
-import IState from '../../interfaces/State'
+import IState from '../../../interfaces/State'
 import FinalState from './FinalState'
 import InitialState from './InitialState'
 import StateOverlay from './StateOverlay'

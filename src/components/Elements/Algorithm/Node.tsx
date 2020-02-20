@@ -3,7 +3,7 @@ import * as React from 'react'
 import { Theme } from '@material-ui/core/styles'
 import { makeStyles } from '@material-ui/styles'
 
-import AlgorithmNode from '../../interfaces/AlgorithmNode'
+import AlgorithmNode from '../../../interfaces/AlgorithmNode'
 
 interface Props {
 	/** State element data */

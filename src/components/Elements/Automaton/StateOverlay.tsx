@@ -9,8 +9,8 @@ import Position, {
 	round,
 	subtract,
 	toPosition
-} from '../../interfaces/Position'
-import { Actions, ReduxState } from '../../reducers'
+} from '../../../interfaces/Position'
+import { Actions, ReduxState } from '../../../reducers'
 
 interface Props {
 	/** Id of state */

@@ -1,10 +1,10 @@
 import * as React from 'react'
 import { batch, useDispatch, useSelector } from 'react-redux'
 
-import useAlgorithmPosition from '../../hooks/useAlgorithmPosition'
-import useTextSize from '../../hooks/useTextSize'
+import useAlgorithmPosition from '../../../hooks/useAlgorithmPosition'
+import useTextSize from '../../../hooks/useTextSize'
 
-import { Actions, ReduxState } from '../../reducers'
+import { Actions, ReduxState } from '../../../reducers'
 import Node from './Node'
 
 const { addNode, setBuildNode, updateGhostNode } = Actions
