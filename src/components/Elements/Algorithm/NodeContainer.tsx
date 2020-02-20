@@ -4,7 +4,6 @@ import { batch, useDispatch, useSelector } from 'react-redux'
 import useDrag from '../../../hooks/useDrag'
 import useAlgorithmPosition from '../../../hooks/useAlgorithmPosition'
 import useTextSize from '../../../hooks/useTextSize'
-import IState from '../../../interfaces/State'
 
 import { Actions, ReduxState } from '../../../reducers'
 import Node from './Node'
@@ -101,7 +100,7 @@ function NodeContainer(props: Props) {
 
 	// Disallow click on elements behind
 	const handleClick = React.useCallback(
-		(e: React.MouseEvent<SVGCircleElement>) => {
+		(e: React.MouseEvent<SVGRectElement>) => {
 			e.nativeEvent.stopImmediatePropagation()
 		},
 		[]
@@ -109,7 +108,7 @@ function NodeContainer(props: Props) {
 
 	// Dragging state
 	const handleMouseMove = React.useCallback(
-		(e: React.MouseEvent<SVGCircleElement>) => {
+		(e: React.MouseEvent<SVGRectElement>) => {
 			e.preventDefault()
 			// Allow only in select mode
 			if (cursorMode !== 'select') return
@@ -124,7 +123,7 @@ function NodeContainer(props: Props) {
 
 	// Drag on hold
 	const handleMouseDown = React.useCallback(
-		(e: React.MouseEvent<SVGCircleElement>) => {
+		(e: React.MouseEvent<SVGRectElement>) => {
 			e.preventDefault()
 			// Allow only in select mode
 			if (cursorMode !== 'select') return
@@ -138,7 +137,7 @@ function NodeContainer(props: Props) {
 
 	// Handle mouse release on state
 	const handleMouseUp = React.useCallback(
-		(e: React.MouseEvent<SVGCircleElement>) => {
+		(e: React.MouseEvent<SVGRectElement>) => {
 			// Do nothing if not in select mode
 			if (cursorMode !== 'select') return
 			// If transition is being built
@@ -197,11 +196,6 @@ function NodeContainer(props: Props) {
 			isSelected={isSelected}
 			hasTransitionSelected={hasTransitionSelected}
 			buildTransition={buildTransition}
-			showOverlay={
-				cursorMode === 'select' &&
-				(!buildTransition || ghostTransition.startNodeId === id) &&
-				!isMoving
-			}
 			onMouseDown={handleMouseDown}
 			onMouseUp={handleMouseUp}
 			onMouseMove={handleMouseMove}
