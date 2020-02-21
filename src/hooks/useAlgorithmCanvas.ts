@@ -9,7 +9,7 @@ import { algorithmCanvasActions } from '../reducers/algorithmCanvas'
 
 const { setOffset, zoom } = algorithmCanvasActions
 
-const useStateCanvas = () => {
+const useAlgorithmCanvas = (canvasRef: React.RefObject<SVGSVGElement>) => {
 	const dispatch = useDispatch()
 	const { offset, cursorMode } = useSelector((state: ReduxState) => ({
 		offset: state.algorithmCanvas.offset,
@@ -25,7 +25,7 @@ const useStateCanvas = () => {
 		dispatch
 	])
 
-	return useCanvas(offset, cursorMode, dispatchOffset, dispatchZoom)
+	return useCanvas(canvasRef, offset, cursorMode, dispatchOffset, dispatchZoom)
 }
 
-export default useStateCanvas
+export default useAlgorithmCanvas

@@ -41,7 +41,7 @@ const StateCanvas = () => {
 
 	useKeyBindings()
 
-	useStateCanvas()
+	useStateCanvas(canvasRef)
 
 	// Use numbers to differentiate auto-generated names
 	const ghostStateName = ghostState.text + stateNameId

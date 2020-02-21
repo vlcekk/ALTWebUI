@@ -3,12 +3,14 @@ import * as React from 'react'
 import { toPosition, add } from '../interfaces/Position'
 import Position from '../interfaces/Position'
 import { CursorMode } from '../interfaces/Canvas'
+import throttle from '../utils/throttle'
 
 /**
  * Handles SVG canvas zoom, move and cursor modes
  *
  */
 const useCanvas = (
+	canvasRef: React.RefObject<SVGSVGElement>,
 	offset: Position,
 	cursorMode: CursorMode,
 	setOffset: (offset: Position) => any,
@@ -44,27 +46,40 @@ const useCanvas = (
 
 	// Zoom on mouse position
 	const handleWheel = React.useCallback(
-		(e: WheelEvent) => {
+		throttle(50, (e: WheelEvent) => {
 			const mouse = toPosition(e.clientX, e.clientY)
-			const factor = 0.05 * Math.sign(e.deltaY)
+			const factor = 0.1 * Math.sign(e.deltaY)
 
 			setZoom(factor, mouse)
-		},
+		}),
 		[setZoom]
 	)
 
 	React.useLayoutEffect(() => {
-		document.addEventListener('mousemove', handleSetPosition)
-		document.addEventListener('mousedown', handleSetMoving)
-		document.addEventListener('mouseup', handleUnsetMoving)
-		document.addEventListener('wheel', handleWheel)
-		return () => {
-			document.removeEventListener('mousemove', handleSetPosition)
-			document.removeEventListener('mousedown', handleSetMoving)
-			document.removeEventListener('mouseup', handleUnsetMoving)
-			document.removeEventListener('wheel', handleWheel)
+		const canvas = canvasRef.current
+
+		if (canvas) {
+			canvas.addEventListener('mousemove', handleSetPosition)
+			canvas.addEventListener('mousedown', handleSetMoving)
+			canvas.addEventListener('mouseup', handleUnsetMoving)
+			canvas.addEventListener('wheel', handleWheel)
 		}
-	}, [handleSetPosition, handleSetMoving, handleUnsetMoving, handleWheel])
+
+		return () => {
+			if (canvas) {
+				canvas.removeEventListener('mousemove', handleSetPosition)
+				canvas.removeEventListener('mousedown', handleSetMoving)
+				canvas.removeEventListener('mouseup', handleUnsetMoving)
+				canvas.removeEventListener('wheel', handleWheel)
+			}
+		}
+	}, [
+		canvasRef,
+		handleSetPosition,
+		handleSetMoving,
+		handleUnsetMoving,
+		handleWheel
+	])
 }
 
 export default useCanvas

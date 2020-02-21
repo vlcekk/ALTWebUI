@@ -6,10 +6,9 @@ import { stateCanvasActions } from '../reducers/stateCanvas'
 import { ReduxState } from '../reducers'
 import Position from '../interfaces/Position'
 
-
 const { setOffset, zoom } = stateCanvasActions
 
-const useStateCanvas = () => {
+const useStateCanvas = (canvasRef: React.RefObject<SVGSVGElement>) => {
 	const dispatch = useDispatch()
 	const { offset, cursorMode } = useSelector((state: ReduxState) => ({
 		offset: state.stateCanvas.offset,
@@ -25,7 +24,13 @@ const useStateCanvas = () => {
 		dispatch
 	])
 
-	return useCanvas(offset, cursorMode, dispatchOffset, dispatchZoom)
+	return useCanvas(
+		canvasRef,
+		offset,
+		cursorMode,
+		dispatchOffset,
+		dispatchZoom
+	)
 }
 
 export default useStateCanvas

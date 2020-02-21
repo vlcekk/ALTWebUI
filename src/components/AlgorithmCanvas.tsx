@@ -24,7 +24,7 @@ const AlgorithmCanvas = () => {
 
 	// useKeyBindings()
 
-	useAlgorithmCanvas()
+	useAlgorithmCanvas(canvasRef)
 
 	return (
 		<Canvas
