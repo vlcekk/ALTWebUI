@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { batch, useDispatch, useSelector } from 'react-redux'
 
-import useStatePosition from '../../../hooks/useStatePosition'
+import useAlgorithmPosition from '../../../hooks/useAlgorithmPosition'
 import { Actions, ReduxState } from '../../../reducers'
 import { getEdgePoints } from '../../../utils/positioning'
 import { hasTransitionError } from '../../../utils/errors'
@@ -73,7 +73,7 @@ function TransitionContainer(props: Props) {
 	const dispatch = useDispatch()
 	const state = useSelector(edgeSelector(id))
 
-	const position = useStatePosition(canvasRef, state ? state.useLocalMove : true)
+	const position = useAlgorithmPosition(canvasRef, state ? state.useLocalMove : true)
 
 	const tId = state ? state.data.id : ''
 	const tName = state ? state.data.text : ''

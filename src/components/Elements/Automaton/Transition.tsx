@@ -89,7 +89,7 @@ function Transition(props: Props) {
 	} = props
 	const classes = useStyles()
 
-	const id = 'transition_' + data.id
+	const id = 'edge_' + data.id
 
 	let fromP = fromPoint
 	let toP = toPoint

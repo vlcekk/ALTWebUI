@@ -30,7 +30,7 @@ interface Props {
  *
  * @param {string} id Selected node's id
  */
-const stateSelector = (id: string) => (state: ReduxState) => {
+const nodeSelector = (id: string) => (state: ReduxState) => {
 	let hasTransitionSelected = false
 
 	// If there's selected transition
@@ -97,11 +97,15 @@ function NodeContainer(props: Props) {
 		ghostTransition,
 		cursorMode,
 		positioningNode
-	} = useSelector(stateSelector(id))
+	} = useSelector(nodeSelector(id))
 
 	// When moving around in drag mode, use local position
-	const useLocalMove = isDragging && isMoving
-	const position = useAlgorithmPosition(canvasRef, useLocalMove)
+	const isDraggingAndMoving = isDragging && isMoving
+	const position = useAlgorithmPosition(
+		canvasRef,
+		isDraggingAndMoving,
+		data.position
+	)
 
 	// Ref to state name
 	const textRef = useTextSize(data?.name ?? '', handleUpdate, false)
@@ -146,6 +150,7 @@ function NodeContainer(props: Props) {
 				e.clientX,
 				e.clientY
 			)
+
 			setMouseDownOffset(subtract(data.position, cursorPosition))
 		},
 		[
@@ -187,8 +192,8 @@ function NodeContainer(props: Props) {
 			} else if (isMoving) {
 				// State is in drag mode
 				// Stop dragging and set position
-				setDragging(false)
 				setMoving(false)
+				setDragging(false)
 				batch(() => {
 					dispatch(setPositioningNode(''))
 					dispatch(
@@ -197,12 +202,9 @@ function NodeContainer(props: Props) {
 						})
 					)
 				})
-			} else {
-				// Select state
-				batch(() => {
-					dispatch(selectNode(id))
-				})
 			}
+			// Select node
+			else dispatch(selectNode(id))
 		},
 		[
 			dispatch,
@@ -222,9 +224,9 @@ function NodeContainer(props: Props) {
 			ref={textRef}
 			data={{
 				...data,
-				position: isDragging
+				position: isDraggingAndMoving
 					? add(position, mouseDownOffset)
-					: data.position
+					: position
 			}}
 			isSelected={isSelected}
 			hasTransitionSelected={hasTransitionSelected}
