@@ -13,7 +13,6 @@ import { cursorPositionOnCanvas } from '../../../utils/positioning'
 const {
 	updateNode,
 	setPositioningNode,
-	addTransition,
 	updateGhostTransition,
 	setBuildTransition,
 	selectNode,
@@ -156,8 +155,7 @@ function NodeContainer(props: Props) {
 			buildTransition,
 			setMouseDownOffset,
 			canvasRef,
-			data.position.x,
-			data.position.y
+			data.position
 		]
 	)
 
@@ -209,7 +207,6 @@ function NodeContainer(props: Props) {
 		[
 			dispatch,
 			id,
-			data?.name,
 			cursorMode,
 			isMoving,
 			setDragging,
