@@ -7,6 +7,8 @@ import useTextSize from '../../../hooks/useTextSize'
 
 import { Actions, ReduxState } from '../../../reducers'
 import Node from './Node'
+import Position, { add, subtract } from '../../../interfaces/Position'
+import { cursorPositionOnCanvas } from '../../../utils/positioning'
 
 const {
 	updateNode,
@@ -75,6 +77,13 @@ function NodeContainer(props: Props) {
 	const [isDragging, setDragging] = useDrag()
 	// Indicates mouse moving in drag mode
 	const [isMoving, setMoving] = React.useState(false)
+
+	// offset from the center of the rectangle that is set on mousedown
+	const [mouseDownOffset, setMouseDownOffset] = React.useState<Position>({
+		x: 0,
+		y: 0
+	})
+
 	// Binds thi state to update action
 	const handleUpdate = React.useCallback(
 		(size: number) => dispatch(updateNode(id, { width: size })),
@@ -131,8 +140,25 @@ function NodeContainer(props: Props) {
 			// Signal drag if transition isn't being manipulated
 			if (selectedEdge || buildTransition) return
 			setDragging(true)
+
+			// callback is called after the DOM has been rendered, thus canvasRef.current is not undefined
+			const cursorPosition = cursorPositionOnCanvas(
+				canvasRef.current!,
+				e.clientX,
+				e.clientY
+			)
+			setMouseDownOffset(subtract(data.position, cursorPosition))
 		},
-		[setDragging, cursorMode, selectedEdge, buildTransition]
+		[
+			setDragging,
+			cursorMode,
+			selectedEdge,
+			buildTransition,
+			setMouseDownOffset,
+			canvasRef,
+			data.position.x,
+			data.position.y
+		]
 	)
 
 	// Handle mouse release on state
@@ -167,7 +193,11 @@ function NodeContainer(props: Props) {
 				setMoving(false)
 				batch(() => {
 					dispatch(setPositioningNode(''))
-					dispatch(updateNode(id, { position }))
+					dispatch(
+						updateNode(id, {
+							position: add(position, mouseDownOffset)
+						})
+					)
 				})
 			} else {
 				// Select state
@@ -185,14 +215,20 @@ function NodeContainer(props: Props) {
 			setDragging,
 			buildTransition,
 			ghostTransition,
-			position
+			position,
+			mouseDownOffset
 		]
 	)
 
 	return (
 		<Node
 			ref={textRef}
-			data={{ ...data, position: isDragging ? position : data.position }}
+			data={{
+				...data,
+				position: isDragging
+					? add(position, mouseDownOffset)
+					: data.position
+			}}
 			isSelected={isSelected}
 			hasTransitionSelected={hasTransitionSelected}
 			buildTransition={buildTransition}

@@ -15,7 +15,7 @@ const useDrag = (): [
 		setSelected(false)
 	}, [])
 
-	React.useLayoutEffect(() => {
+	React.useEffect(() => {
 		// Do nothing if no state selected
 		if (!selected) return
 

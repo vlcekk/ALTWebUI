@@ -2,23 +2,20 @@ import * as React from 'react'
 
 import Position, { snap, add, modX } from '../interfaces/Position'
 import { MouseMode } from '../reducers/toolbar'
+import { cursorPositionOnCanvas } from '../utils/positioning'
 
 const GRID_SIZE = 25
 
-const cursorPositionOnCanvas = (
+const initialPosition: Position = { x: -1000, y: -1000 }
+
+const cursorPositionFromCanvasRef = (
 	canvasRef: React.RefObject<SVGSVGElement>,
 	clientX: number,
 	clientY: number
-): Position => {
-	if (!canvasRef.current) return { x: 0, y: 0 }
-
-	const point = canvasRef.current.createSVGPoint()
-
-	point.x = clientX
-	point.y = clientY
-
-	return point.matrixTransform(canvasRef.current.getScreenCTM()?.inverse())
-}
+) =>
+	canvasRef.current
+		? cursorPositionOnCanvas(canvasRef.current, clientX, clientY)
+		: initialPosition
 
 /**
  * Current cursor position on document
@@ -35,20 +32,12 @@ const useCursor = (
 	scale: number,
 	offset: Position
 ): Position => {
-	const [position, setPosition] = React.useState<Position>(
-		cursorPositionOnCanvas(
-			canvasRef,
-			window.clientX,
-			window.clientY
-		)
-	)
+	const [position, setPosition] = React.useState<Position>(initialPosition)
 
 	// Calculates current mouse position
 	const onSetPosition = React.useCallback(
 		(e: MouseEvent) => {
-			if (!canvasRef.current) return
-
-			let current = cursorPositionOnCanvas(
+			let current = cursorPositionFromCanvasRef(
 				canvasRef,
 				e.clientX,
 				e.clientY
@@ -70,23 +59,26 @@ const useCursor = (
 		[canvasRef, mouseMode, gridOn, scale, offset]
 	)
 
+	React.useEffect(() => {
+		canvasRef?.current?.addEventListener('mousemove', onSetPosition)
+
+		return () =>
+			canvasRef?.current?.removeEventListener('mousemove', onSetPosition)
+	}, [canvasRef, onSetPosition])
+
 	React.useLayoutEffect(() => {
 		// Update only when should move
 		if (!shouldMove) return
 
 		// Initial position
-		let current = position
-		if (gridOn) {
-			current = snap(current, GRID_SIZE)
-		}
-		setPosition(current)
-		// Use handler for move event
+		const current = cursorPositionFromCanvasRef(
+			canvasRef,
+			window.clientX,
+			window.clientY
+		)
 
-		canvasRef?.current?.addEventListener('mousemove', onSetPosition)
-		return () => {
-			canvasRef?.current?.removeEventListener('mousemove', onSetPosition)
-		}
-	}, [canvasRef, onSetPosition, shouldMove, gridOn])
+		setPosition(gridOn ? current : snap(current, GRID_SIZE))
+	}, [canvasRef, shouldMove, gridOn])
 
 	return position
 }

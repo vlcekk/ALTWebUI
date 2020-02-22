@@ -236,7 +236,7 @@ const useKeyBindings = () => {
 		}
 	}, [])
 
-	React.useLayoutEffect(() => {
+	React.useEffect(() => {
 		document.addEventListener('keydown', handleKey)
 		document.addEventListener('keyup', handleKeyUp)
 		document.addEventListener('contextmenu', handleContextMenu)

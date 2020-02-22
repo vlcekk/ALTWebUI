@@ -66,7 +66,7 @@ const StateCanvas = () => {
 	}
 
 	return (
-		<Canvas showGrid={showGrid} scale={scale} offset={offset}>
+		<Canvas ref={canvasRef} showGrid={showGrid} scale={scale} offset={offset}>
 			<GhostTransition canvasRef={canvasRef} />
 			{Object.keys(transitions).map(id => (
 				<Transition key={id} id={id} canvasRef={canvasRef} />

@@ -1,14 +1,14 @@
 import { StateType } from '../interfaces/State'
 import { ActionsUnion, createAction } from '../utils/redux'
 
-type Algorithm = 'force' | 'layer'
+type PositioningAlgorithm = 'force' | 'layer'
 export type MouseMode = 'vertical' | 'horizontal' | 'default'
 
 export const Actions = {
 	/** Sets input to text */
 	setInput: (text: string) => createAction('setInput', text),
 	/** Sets positioning alg type */
-	setAlgorithm: (value: Algorithm) => createAction('setAlgorithm', value),
+	setAlgorithm: (value: PositioningAlgorithm) => createAction('setAlgorithm', value),
 	/** Sets input to '' */
 	resetInput: () => createAction('resetInput'),
 	/** Add error to errors */
@@ -59,7 +59,7 @@ export interface State {
 	/** Show/hide explore */
 	showExplore: boolean
 	/** Chosen positioning alg */
-	algorithm: Algorithm
+	algorithm: PositioningAlgorithm
 	/** Info snackbar text */
 	confirmText: string
 	/** Show/hide grid */

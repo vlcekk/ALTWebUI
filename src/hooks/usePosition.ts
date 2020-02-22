@@ -26,8 +26,6 @@ const usePosition = (
 	const [position, setPosition] = React.useState<Position>(cursor)
 
 	React.useLayoutEffect(() => {
-		if (!update) return
-
 		// Normalize the cursor position
 		setPosition(normalize(cursor, offset, scale))
 	}, [update, cursor, scale, offset])

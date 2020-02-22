@@ -8,6 +8,7 @@ import './App.css'
 // import StateCanvas from './StateCanvas'
 import AlgorithmCanvas from './AlgorithmCanvas'
 import AlgorithmList from './Toolbar/AlgorithmList'
+import Statemaker from './Statemaker'
 
 const theme = createMuiTheme({
 	typography: {}
@@ -19,11 +20,25 @@ const theme = createMuiTheme({
  * @returns
  */
 function App() {
+	const [app, setApp] = React.useState<boolean>(true)
+
 	return (
 		<ThemeProvider theme={theme}>
 			<CssBaseline />
-			<AlgorithmList />
-			<AlgorithmCanvas />
+			<button
+				style={{ position: 'absolute', right: 0 }}
+				onClick={() => setApp(!app)}
+			>
+				Switch
+			</button>
+			{app ? (
+				<>
+					<AlgorithmList />
+					<AlgorithmCanvas />
+				</>
+			) : (
+				<Statemaker />
+			)}
 		</ThemeProvider>
 	)
 }

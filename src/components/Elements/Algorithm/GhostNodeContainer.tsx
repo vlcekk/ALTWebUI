@@ -23,14 +23,13 @@ function GhostNodeContainer(props: GhostNodeProps) {
 	const { canvasRef } = props
 	const dispatch = useDispatch()
 
-	const { show, data, type } = useSelector((state: ReduxState) => ({
+	const { show, data } = useSelector((state: ReduxState) => ({
 		show: state.algorithmCanvas.buildNode,
-		data: state.algorithmData.present.ghostNode,
-		type: state.toolbar.buildStateType || 'default'
+		data: state.algorithmData.present.ghostNode
 	}))
 
 	const position = useAlgorithmPosition(canvasRef, show)
-	
+
 	const handleTextChange = React.useCallback(
 		(size: number) => dispatch(updateGhostNode({ width: size })),
 		[dispatch]
@@ -54,7 +53,15 @@ function GhostNodeContainer(props: GhostNodeProps) {
 
 			dispatch(setBuildNode(false))
 		})
-	}, [dispatch, position, type, data.name, data.params, data.resultType])
+	}, [
+		dispatch,
+		position,
+		data.name,
+		data.params,
+		data.resultType,
+		data.height,
+		data.width
+	])
 
 	if (!show) return null
 

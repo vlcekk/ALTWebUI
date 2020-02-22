@@ -55,7 +55,7 @@ const useCanvas = (
 		[setZoom]
 	)
 
-	React.useLayoutEffect(() => {
+	React.useEffect(() => {
 		const canvas = canvasRef.current
 
 		if (canvas) {

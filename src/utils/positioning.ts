@@ -145,3 +145,16 @@ export const getEdgePointsCursor = (
 		toPoint: round(cursor)
 	}
 }
+
+export const cursorPositionOnCanvas = (
+	canvas: SVGSVGElement,
+	clientX: number,
+	clientY: number
+): Position => {
+	const point = canvas.createSVGPoint()
+
+	point.x = clientX
+	point.y = clientY
+
+	return point.matrixTransform(canvas.getScreenCTM()?.inverse())
+}
