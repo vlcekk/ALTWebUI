@@ -37,13 +37,13 @@ const AlgorithmCanvas = () => {
 			{Object.keys(transitions).map(id => (
 				<Transition key={id} id={id} canvasRef={canvasRef} />
 			))}
-			<GhostNode canvasRef={canvasRef} />
 			{nodes
 				.valueSeq()
 				.toArray()
 				.map(({ id }) => (
 					<Node key={id} id={id} canvasRef={canvasRef} />
 				))}
+			<GhostNode canvasRef={canvasRef} />
 		</Canvas>
 	)
 }

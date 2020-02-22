@@ -73,7 +73,7 @@ const stateSelector = (id: string) => (state: ReduxState) => {
 function StateContainer(props: Props) {
 	const { id, canvasRef } = props
 	const dispatch = useDispatch()
-	const [isDragging, setDragging] = useDrag()
+	const [isDragging, setDragging] = useDrag(canvasRef)
 	// Indicates mouse moving in drag mode
 	const [isMoving, setMoving] = React.useState(false)
 	// Binds thi state to update action

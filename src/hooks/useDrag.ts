@@ -5,7 +5,7 @@ import * as React from 'react'
  *
  * @returns {[ boolean, React.Dispatch<React.SetStateAction<boolean>> ]}
  */
-const useDrag = (): [
+const useDrag = (canvasRef: React.RefObject<SVGSVGElement>): [
 	boolean,
 	React.Dispatch<React.SetStateAction<boolean>>
 ] => {
@@ -19,11 +19,13 @@ const useDrag = (): [
 		// Do nothing if no state selected
 		if (!selected) return
 
-		document.addEventListener('mouseup', handleDeselect)
+		const canvas = canvasRef.current!
+
+		canvas.addEventListener('mouseup', handleDeselect)
 		return () => {
-			document.removeEventListener('mouseup', handleDeselect)
+			canvas.removeEventListener('mouseup', handleDeselect)
 		}
-	}, [handleDeselect, selected])
+	}, [canvasRef, handleDeselect, selected])
 
 	return [selected, setSelected]
 }
