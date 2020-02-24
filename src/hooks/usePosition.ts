@@ -18,20 +18,11 @@ const usePosition = (
 	mouseMode: MouseMode,
 	gridOn: boolean,
 	scale: number,
-	offset: Position,
-	initialPosition?: Position
+	offset: Position
 ): Position => {
 	const update = allowChange
 	// Get cursor position if the indicator is true
-	const cursor = useCursor(
-		canvas,
-		update,
-		mouseMode,
-		gridOn,
-		scale,
-		offset,
-		initialPosition
-	)
+	const cursor = useCursor(canvas, update, mouseMode, gridOn, scale, offset)
 	const [position, setPosition] = React.useState<Position>(cursor)
 
 	React.useLayoutEffect(() => {

@@ -6,7 +6,7 @@ import { cursorPositionOnCanvas } from '../utils/positioning'
 
 const GRID_SIZE = 25
 
-const defaultInitialPosition: Position = { x: -1000, y: -1000 }
+const defaultPosition: Position = { x: 0, y: 0 }
 
 const cursorPositionFromCanvasRef = (
 	canvasRef: React.RefObject<SVGSVGElement>,
@@ -15,7 +15,7 @@ const cursorPositionFromCanvasRef = (
 ) =>
 	canvasRef.current
 		? cursorPositionOnCanvas(canvasRef.current, clientX, clientY)
-		: defaultInitialPosition
+		: defaultPosition
 
 /**
  * Current cursor position on document
@@ -30,10 +30,9 @@ const useCursor = (
 	mouseMode: MouseMode,
 	gridOn: boolean,
 	scale: number,
-	offset: Position,
-	initialPosition: Position = defaultInitialPosition
+	offset: Position
 ): Position => {
-	const [position, setPosition] = React.useState<Position>(initialPosition)
+	const [position, setPosition] = React.useState<Position>(defaultPosition)
 
 	// Calculates current mouse position
 	const onSetPosition = React.useCallback(
@@ -63,10 +62,6 @@ const useCursor = (
 	)
 
 	React.useEffect(() => {
-		setPosition(initialPosition)
-	}, [initialPosition])
-
-	React.useEffect(() => {
 		canvasRef?.current?.addEventListener('mousemove', onSetPosition)
 
 		return () =>
@@ -84,7 +79,7 @@ const useCursor = (
 		)
 
 		setPosition(gridOn ? snap(current, GRID_SIZE) : current)
-	}, [canvasRef, shouldMove, gridOn, initialPosition])
+	}, [canvasRef, shouldMove, gridOn])
 
 	return position
 }

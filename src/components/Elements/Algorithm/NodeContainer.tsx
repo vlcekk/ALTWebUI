@@ -7,14 +7,14 @@ import useTextSize from '../../../hooks/useTextSize'
 
 import { Actions, ReduxState } from '../../../reducers'
 import Node from './Node'
-import Position, { add, subtract } from '../../../interfaces/Position'
+import Position, {
+	add,
+	subtract,
+	normalize
+} from '../../../interfaces/Position'
 import { cursorPositionOnCanvas } from '../../../utils/positioning'
 
-const {
-	updateNode,
-	setPositioningNode,
-	selectNode
-} = Actions
+const { updateNode, setPositioningNode, selectNode } = Actions
 
 interface Props {
 	/** State id used to get state data */
@@ -55,7 +55,9 @@ const nodeSelector = (id: string) => (state: ReduxState) => {
 		buildEdge: state.algorithmCanvas.buildEdge,
 		selectedEdge: state.algorithmCanvas.selectedEdge,
 		cursorMode: state.algorithmCanvas.cursorMode,
-		positioningNode: state.algorithmCanvas.positioningNode
+		positioningNode: state.algorithmCanvas.positioningNode,
+		offset: state.algorithmCanvas.offset,
+		scale: state.algorithmCanvas.scale
 	}
 }
 
@@ -91,16 +93,14 @@ function NodeContainer(props: Props) {
 		buildEdge,
 		selectedEdge,
 		cursorMode,
-		positioningNode
+		positioningNode,
+		offset,
+		scale
 	} = useSelector(nodeSelector(id))
 
 	// When moving around in drag mode, use local position
 	const isDraggingAndMoving = isDragging && isMoving
-	const position = useAlgorithmPosition(
-		canvasRef,
-		isDraggingAndMoving,
-		data.position
-	)
+	const position = useAlgorithmPosition(canvasRef, isDraggingAndMoving)
 
 	// Ref to state name
 	const textRef = useTextSize(data?.name ?? '', handleUpdate, false)
@@ -149,7 +149,12 @@ function NodeContainer(props: Props) {
 				e.clientY
 			)
 
-			setMouseDownOffset(subtract(data.position, cursorPosition))
+			setMouseDownOffset(
+				subtract(
+					data.position,
+					normalize(cursorPosition, offset, scale)
+				)
+			)
 		},
 		[
 			setDragging,
@@ -158,7 +163,9 @@ function NodeContainer(props: Props) {
 			buildEdge,
 			setMouseDownOffset,
 			canvasRef,
-			data.position
+			data.position,
+			scale,
+			offset
 		]
 	)
 
@@ -166,6 +173,7 @@ function NodeContainer(props: Props) {
 	const handleMouseUp = React.useCallback(
 		(e: React.MouseEvent<SVGRectElement>) => {
 			// Do nothing if not in select mode
+
 			if (cursorMode !== 'select') return
 			// If transition is being built
 			if (isMoving) {
@@ -203,7 +211,7 @@ function NodeContainer(props: Props) {
 				...data,
 				position: isDraggingAndMoving
 					? add(position, mouseDownOffset)
-					: position
+					: data.position
 			}}
 			isSelected={isSelected}
 			hasTransitionSelected={hasTransitionSelected}

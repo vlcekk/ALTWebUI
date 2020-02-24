@@ -8,8 +8,7 @@ import Position from '../interfaces/Position'
 
 const useStatePosition = (
 	canvas: React.RefObject<SVGSVGElement>,
-	allowChange: boolean,
-	initialPosition?: Position
+	allowChange: boolean
 ) => {
 	const { mouseMode, grid, scale, offset } = useSelector(
 		(state: ReduxState) => ({
@@ -20,7 +19,7 @@ const useStatePosition = (
 		})
 	)
 
-	return usePosition(canvas, allowChange, mouseMode, grid, scale, offset, initialPosition)
+	return usePosition(canvas, allowChange, mouseMode, grid, scale, offset)
 }
 
 export default useStatePosition
