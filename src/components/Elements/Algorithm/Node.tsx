@@ -4,7 +4,11 @@ import { Theme } from '@material-ui/core/styles'
 import { makeStyles } from '@material-ui/styles'
 
 import AlgorithmNode from '../../../interfaces/AlgorithmNode'
-import ParamNode from './ParamNode'
+import ParamNode from './ParamNodeContainer'
+import {
+	inputParamNodePosition,
+	outputParamNodePosition
+} from '../../../utils/positioning'
 
 interface Props {
 	/** State element data */
@@ -15,7 +19,7 @@ interface Props {
 	/** Some transition from or to this state is selected */
 	hasTransitionSelected?: boolean
 	/** New transition from this state is being built */
-	buildTransition?: boolean
+	buildEdge?: boolean
 	onClick?: (e: React.MouseEvent<SVGRectElement, MouseEvent>) => void
 	onMouseUp?: (e: React.MouseEvent<SVGRectElement, MouseEvent>) => void
 	onMouseDown?: (e: React.MouseEvent<SVGRectElement, MouseEvent>) => void
@@ -113,19 +117,19 @@ function Node(props: Props, textRef: React.Ref<SVGTextElement>) {
 					{data.name}
 				</tspan>
 			</text>
-			{data.params.map((param, index, { length }) => (
+			{data.params.map((param, index) => (
 				<ParamNode
-					{...param}
 					key={index}
-					x={x}
-					y={y + (index + 1) * height / (length + 1)}
+					nodeId={data.id}
+					{...param}
+					{...inputParamNodePosition(data, index)}
 				/>
 			))}
 			<ParamNode
-				x={x + width}
-				y={y + height / 2}
-				name={'Result'}
+				isOutput
+				nodeId={data.id}
 				type={data.resultType}
+				{...outputParamNodePosition(data)}
 			/>
 		</g>
 	)
@@ -147,7 +151,7 @@ export default React.memo(React.forwardRef(Node), (prevProps, nextProps) => {
 	if (prevProps.onMouseUp !== nextProps.onMouseUp) return false
 	if (prevProps.hasTransitionSelected !== nextProps.hasTransitionSelected)
 		return false
-	if (prevProps.buildTransition !== nextProps.hasTransitionSelected)
+	if (prevProps.buildEdge !== nextProps.hasTransitionSelected)
 		return false
 	return true
 })

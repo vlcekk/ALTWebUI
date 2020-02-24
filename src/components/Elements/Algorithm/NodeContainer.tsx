@@ -13,10 +13,7 @@ import { cursorPositionOnCanvas } from '../../../utils/positioning'
 const {
 	updateNode,
 	setPositioningNode,
-	updateGhostTransition,
-	setBuildTransition,
-	selectNode,
-	addEdge
+	selectNode
 } = Actions
 
 interface Props {
@@ -55,9 +52,8 @@ const nodeSelector = (id: string) => (state: ReduxState) => {
 		}),
 		isSelected: id === state.algorithmCanvas.selectedNode,
 		hasTransitionSelected,
-		buildTransition: state.toolbar.buildTransition,
+		buildEdge: state.algorithmCanvas.buildEdge,
 		selectedEdge: state.algorithmCanvas.selectedEdge,
-		ghostTransition: state.algorithmData.present.ghostEdge,
 		cursorMode: state.algorithmCanvas.cursorMode,
 		positioningNode: state.algorithmCanvas.positioningNode
 	}
@@ -92,9 +88,8 @@ function NodeContainer(props: Props) {
 		data,
 		isSelected,
 		hasTransitionSelected,
-		buildTransition,
+		buildEdge,
 		selectedEdge,
-		ghostTransition,
 		cursorMode,
 		positioningNode
 	} = useSelector(nodeSelector(id))
@@ -123,12 +118,15 @@ function NodeContainer(props: Props) {
 		(e: React.MouseEvent<SVGRectElement>) => {
 			e.preventDefault()
 			// Allow only in select mode
-			if (cursorMode !== 'select') return
-			if (isDragging && id !== positioningNode) {
-				// Signal state is moving
-				setMoving(true)
-				dispatch(setPositioningNode(id))
-			}
+			if (
+				cursorMode !== 'select' ||
+				!isDragging ||
+				id === positioningNode
+			)
+				return
+
+			setMoving(true)
+			dispatch(setPositioningNode(id))
 		},
 		[dispatch, id, cursorMode, isDragging, positioningNode]
 	)
@@ -141,7 +139,7 @@ function NodeContainer(props: Props) {
 			if (cursorMode !== 'select') return
 			e.nativeEvent.stopImmediatePropagation()
 			// Signal drag if transition isn't being manipulated
-			if (selectedEdge || buildTransition) return
+			if (selectedEdge || buildEdge) return
 			setDragging(true)
 
 			// callback is called after the DOM has been rendered, thus canvasRef.current is not undefined
@@ -157,44 +155,25 @@ function NodeContainer(props: Props) {
 			setDragging,
 			cursorMode,
 			selectedEdge,
-			buildTransition,
+			buildEdge,
 			setMouseDownOffset,
 			canvasRef,
 			data.position
 		]
 	)
 
-	// Handle mouse release on state
+	// Handle mouse release on node
 	const handleMouseUp = React.useCallback(
 		(e: React.MouseEvent<SVGRectElement>) => {
 			// Do nothing if not in select mode
 			if (cursorMode !== 'select') return
 			// If transition is being built
-			if (buildTransition) {
-				// There's alrady start state
-				if (ghostTransition.startNodeId) {
-					// Creaate transition
-					batch(() => {
-						dispatch(
-							addEdge({
-								...ghostTransition,
-								endNodeId: id
-							})
-						)
-
-						dispatch(updateGhostTransition({ startState: '' }))
-						dispatch(setBuildTransition(false))
-					})
-				} else {
-					// No start stat ein ghost transition
-					dispatch(updateGhostTransition({ startState: id }))
-				}
-			} else if (isMoving) {
-				// State is in drag mode
+			if (isMoving) {
+				// Node is in drag mode
 				// Stop dragging and set position
 				setMoving(false)
 				setDragging(false)
-				batch(() => {
+				return batch(() => {
 					dispatch(setPositioningNode(''))
 					dispatch(
 						updateNode(id, {
@@ -204,7 +183,7 @@ function NodeContainer(props: Props) {
 				})
 			}
 			// Select node
-			else dispatch(selectNode(id))
+			dispatch(selectNode(id))
 		},
 		[
 			dispatch,
@@ -212,8 +191,6 @@ function NodeContainer(props: Props) {
 			cursorMode,
 			isMoving,
 			setDragging,
-			buildTransition,
-			ghostTransition,
 			position,
 			mouseDownOffset
 		]
@@ -230,7 +207,6 @@ function NodeContainer(props: Props) {
 			}}
 			isSelected={isSelected}
 			hasTransitionSelected={hasTransitionSelected}
-			buildTransition={buildTransition}
 			onMouseDown={handleMouseDown}
 			onMouseUp={handleMouseUp}
 			onMouseMove={handleMouseMove}

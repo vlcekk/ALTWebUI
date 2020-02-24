@@ -68,7 +68,10 @@ export const canvasActionsFactory = <I extends string>(canvasId: I) => ({
 	selectEdge: (id: string) => createCanvasAction(canvasId, 'selectEdge', id),
 	/** Sets the build state mode value */
 	setBuildNode: (value: boolean) =>
-		createCanvasAction(canvasId, 'setBuildNode', value)
+		createCanvasAction(canvasId, 'setBuildNode', value),
+	/** Sets the build edge mode value */
+	setBuildEdge: (value: boolean) =>
+		createCanvasAction(canvasId, 'setBuildEdge', value)
 })
 
 export type CanvasActions = ActionsUnion<
@@ -92,6 +95,8 @@ export interface CanvasState {
 	positioningNode: string
 	/** Build node state */
 	buildNode: boolean
+	/** Build edge state */
+	buildEdge: boolean
 }
 
 export const initialState: CanvasState = {
@@ -102,7 +107,8 @@ export const initialState: CanvasState = {
 	selectedNode: '',
 	selectedEdge: '',
 	positioningNode: '',
-	buildNode: false
+	buildNode: false,
+	buildEdge: false
 }
 
 export const canvasReducerFactory = (canvasId: string) => (
@@ -181,6 +187,12 @@ export const canvasReducerFactory = (canvasId: string) => (
 			return {
 				...state,
 				buildNode: action.payload
+			}
+		}
+		case 'setBuildEdge': {
+			return {
+				...state,
+				buildEdge: action.payload
 			}
 		}
 		default:

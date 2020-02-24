@@ -3,17 +3,17 @@ import { useSelector } from 'react-redux'
 // import useKeyBindings from '../hooks/useKeyBindings'
 import Canvas from './Canvas'
 import Node from './Elements/Algorithm/NodeContainer'
-import Transition from './Elements/Automaton/TransitionContainer'
+import Edge from './Elements/Algorithm/EdgeContainer'
 import GhostNode from './Elements/Algorithm/GhostNodeContainer'
-import GhostTransition from './Elements/Automaton/GhostTransitionContainer'
+import GhostEdge from './Elements/Algorithm/GhostEdgeContainer'
 import useAlgorithmCanvas from '../hooks/useAlgorithmCanvas'
 import { ReduxState } from '../reducers'
 
 const AlgorithmCanvas = () => {
-	const { nodes, transitions, showGrid, scale, offset } = useSelector(
+	const { nodes, edges, showGrid, scale, offset } = useSelector(
 		(state: ReduxState) => ({
 			nodes: state.algorithmData.present.nodes,
-			transitions: state.stateData.present.transitions,
+			edges: state.algorithmData.present.edges,
 			showGrid: state.toolbar.grid,
 			scale: state.algorithmCanvas.scale,
 			offset: state.algorithmCanvas.offset
@@ -33,10 +33,13 @@ const AlgorithmCanvas = () => {
 			scale={scale}
 			offset={offset}
 		>
-			<GhostTransition canvasRef={canvasRef} />
-			{Object.keys(transitions).map(id => (
-				<Transition key={id} id={id} canvasRef={canvasRef} />
-			))}
+			{edges
+				.valueSeq()
+				.toArray()
+				.map(({ id }) => (
+					<Edge key={id} id={id} canvasRef={canvasRef} />
+				))}
+			<GhostEdge canvasRef={canvasRef} />
 			{nodes
 				.valueSeq()
 				.toArray()

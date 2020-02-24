@@ -7,6 +7,7 @@ import Position, {
 	toPosition
 } from '../interfaces/Position'
 import State from '../interfaces/State'
+import AlgorithmNode from '../interfaces/AlgorithmNode'
 
 const MIN_STATE_SIZE = 20
 const BORDER_OFFSET = 4
@@ -158,3 +159,46 @@ export const cursorPositionOnCanvas = (
 
 	return point.matrixTransform(canvas.getScreenCTM()?.inverse())
 }
+
+export const inputParamNodePosition = (
+	node: AlgorithmNode,
+	paramIndex: number
+): Position => {
+	const y = node.position.y - node.height / 2
+
+	return round({
+		x: node.position.x - node.width / 2,
+		y: y + ((paramIndex + 1) * node.height) / (node.params.length + 1)
+	})
+}
+
+export const outputParamNodePosition = (node: AlgorithmNode): Position =>
+	round({
+		x: node.position.x + node.width / 2,
+		y: node.position.y
+	})
+
+export const inputParamNodePointsCursor = (
+	sourceParamName: string,
+	sourceNode: AlgorithmNode,
+	cursor: Position
+): EdgePoints => {
+	const paramIndex = sourceNode.params.findIndex(
+		({ name }) => name === sourceParamName
+	)
+
+	if (paramIndex === -1) throw new Error('Param index not found')
+
+	return {
+		fromPoint: inputParamNodePosition(sourceNode, paramIndex),
+		toPoint: round(cursor)
+	}
+}
+
+export const outputParamNodePointsCursor = (
+	sourceNode: AlgorithmNode,
+	cursor: Position
+): EdgePoints => ({
+	fromPoint: outputParamNodePosition(sourceNode),
+	toPoint: round(cursor)
+})
