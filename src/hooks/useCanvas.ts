@@ -46,7 +46,7 @@ const useCanvas = (
 
 	// Zoom on mouse position
 	const handleWheel = React.useCallback(
-		throttle(50, (e: WheelEvent) => {
+		throttle(16.67, (e: WheelEvent) => {
 			const mouse = toPosition(e.clientX, e.clientY)
 			const factor = 0.1 * Math.sign(e.deltaY)
 

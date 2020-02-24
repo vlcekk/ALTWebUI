@@ -26,7 +26,7 @@ const ParamNodeContainer = (props: ParamNodeContainerProps) => {
 
 	const handleMouseDown = useCallback(() => {
 		if (buildEdge) return
-		
+
 		batch(() => {
 			dispatch(setBuildEdge(true))
 			dispatch(
@@ -51,10 +51,16 @@ const ParamNodeContainer = (props: ParamNodeContainerProps) => {
 
 	const handleMouseUpFactory = (key: 'endNodeId' | 'startNodeId') => () => {
 		if (ghostEdge[key]) return
-		
+
 		batch(() => {
 			dispatch(setBuildEdge(false))
-			dispatch(addEdge({ ...ghostEdge, [key]: nodeId }))
+			dispatch(
+				addEdge({
+					...ghostEdge,
+					[key]: nodeId,
+					endParamName: isOutput ? ghostEdge.endParamName : name ?? ''
+				})
+			)
 		})
 	}
 
