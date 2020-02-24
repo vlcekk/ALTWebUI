@@ -14,7 +14,12 @@ import Position, {
 } from '../../../interfaces/Position'
 import { cursorPositionOnCanvas } from '../../../utils/positioning'
 
-const { updateNode, setPositioningNode, selectNode } = Actions
+const {
+	updateNode,
+	setPositioningNode,
+	selectNode,
+	setMouseDownOffset
+} = Actions
 
 interface Props {
 	/** State id used to get state data */
@@ -57,7 +62,8 @@ const nodeSelector = (id: string) => (state: ReduxState) => {
 		cursorMode: state.algorithmCanvas.cursorMode,
 		positioningNode: state.algorithmCanvas.positioningNode,
 		offset: state.algorithmCanvas.offset,
-		scale: state.algorithmCanvas.scale
+		scale: state.algorithmCanvas.scale,
+		mouseDownOffset: state.algorithmCanvas.mouseDownOffset
 	}
 }
 
@@ -75,12 +81,6 @@ function NodeContainer(props: Props) {
 	// Indicates mouse moving in drag mode
 	const [isMoving, setMoving] = React.useState(false)
 
-	// offset from the center of the rectangle that is set on mousedown
-	const [mouseDownOffset, setMouseDownOffset] = React.useState<Position>({
-		x: 0,
-		y: 0
-	})
-
 	// Binds thi state to update action
 	const handleUpdate = React.useCallback(
 		(size: number) => dispatch(updateNode(id, { width: size })),
@@ -95,7 +95,8 @@ function NodeContainer(props: Props) {
 		cursorMode,
 		positioningNode,
 		offset,
-		scale
+		scale,
+		mouseDownOffset
 	} = useSelector(nodeSelector(id))
 
 	// When moving around in drag mode, use local position
@@ -149,14 +150,17 @@ function NodeContainer(props: Props) {
 				e.clientY
 			)
 
-			setMouseDownOffset(
-				subtract(
-					data.position,
-					normalize(cursorPosition, offset, scale)
+			dispatch(
+				setMouseDownOffset(
+					subtract(
+						data.position,
+						normalize(cursorPosition, offset, scale)
+					)
 				)
 			)
 		},
 		[
+			dispatch,
 			setDragging,
 			cursorMode,
 			selectedEdge,

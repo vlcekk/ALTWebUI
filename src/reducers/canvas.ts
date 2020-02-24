@@ -71,7 +71,10 @@ export const canvasActionsFactory = <I extends string>(canvasId: I) => ({
 		createCanvasAction(canvasId, 'setBuildNode', value),
 	/** Sets the build edge mode value */
 	setBuildEdge: (value: boolean) =>
-		createCanvasAction(canvasId, 'setBuildEdge', value)
+		createCanvasAction(canvasId, 'setBuildEdge', value),
+
+	setMouseDownOffset: (value: Position) =>
+		createCanvasAction(canvasId, 'setMouseDownOffset', value)
 })
 
 export type CanvasActions = ActionsUnion<
@@ -97,6 +100,8 @@ export interface CanvasState {
 	buildNode: boolean
 	/** Build edge state */
 	buildEdge: boolean
+	/** Distance of the mousedown event from the center of the selected node */
+	mouseDownOffset: Position
 }
 
 export const initialState: CanvasState = {
@@ -108,7 +113,8 @@ export const initialState: CanvasState = {
 	selectedEdge: '',
 	positioningNode: '',
 	buildNode: false,
-	buildEdge: false
+	buildEdge: false,
+	mouseDownOffset: { x: 0, y: 0 }
 }
 
 export const canvasReducerFactory = (canvasId: string) => (
@@ -193,6 +199,12 @@ export const canvasReducerFactory = (canvasId: string) => (
 			return {
 				...state,
 				buildEdge: action.payload
+			}
+		}
+		case 'setMouseDownOffset': {
+			return {
+				...state,
+				mouseDownOffset: action.payload
 			}
 		}
 		default:
