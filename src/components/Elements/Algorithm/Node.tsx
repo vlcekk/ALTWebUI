@@ -6,7 +6,7 @@ import { makeStyles } from '@material-ui/styles'
 import AlgorithmNode from '../../../interfaces/AlgorithmNode'
 import ParamNode from './ParamNodeContainer'
 import {
-	inputParamNodePosition,
+	inputParamNodePositionFromIndex,
 	outputParamNodePosition
 } from '../../../utils/positioning'
 
@@ -122,7 +122,7 @@ function Node(props: Props, textRef: React.Ref<SVGTextElement>) {
 					key={index}
 					nodeId={data.id}
 					{...param}
-					{...inputParamNodePosition(data, index)}
+					{...inputParamNodePositionFromIndex(data, index)}
 				/>
 			))}
 			<ParamNode

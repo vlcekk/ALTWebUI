@@ -7,7 +7,7 @@ import useTextSize from '../../../hooks/useTextSize'
 
 import { Actions, ReduxState } from '../../../reducers'
 import Node from './Node'
-import Position, {
+import {
 	add,
 	subtract,
 	normalize
@@ -165,7 +165,6 @@ function NodeContainer(props: Props) {
 			cursorMode,
 			selectedEdge,
 			buildEdge,
-			setMouseDownOffset,
 			canvasRef,
 			data.position,
 			scale,

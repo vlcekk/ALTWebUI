@@ -3,7 +3,6 @@ import { useSelector } from 'react-redux'
 
 import usePosition from './usePosition'
 import { ReduxState } from '../reducers'
-import Position from '../interfaces/Position'
 
 
 const useStatePosition = (

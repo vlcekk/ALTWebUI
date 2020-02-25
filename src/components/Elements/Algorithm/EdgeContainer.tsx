@@ -1,12 +1,16 @@
 import * as React from 'react'
-import { batch, useDispatch, useSelector } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 
 import useAlgorithmPosition from '../../../hooks/useAlgorithmPosition'
-import { Actions, ReduxState } from '../../../reducers'
-import { getEdgePoints } from '../../../utils/positioning'
-import { hasTransitionError } from '../../../utils/errors'
-import Transition from '../Automaton/Transition'
-import { stateCanvasActions } from '../../../reducers/stateCanvas'
+import { ReduxState } from '../../../reducers'
+import {
+	outputParamNodePosition,
+	inputParamNodePositionFromName
+} from '../../../utils/positioning'
+// import { hasTransitionError } from '../../../utils/errors'
+import Edge from './Edge'
+import { algorithmCanvasActions } from '../../../reducers/algorithmCanvas'
+import {  add } from '../../../interfaces/Position'
 
 interface Props {
 	/**Id of transition from data */
@@ -14,123 +18,97 @@ interface Props {
 	canvasRef: React.RefObject<SVGSVGElement>
 }
 
-const { setInput } = Actions
-const { selectEdge: selectTransition } = stateCanvasActions
+const { selectEdge } = algorithmCanvasActions
 
 /**
  * Selects attributes from state
  *
- * @param {string} id Id of the transition
+ * @param {string} id Id of the edge
  */
 const edgeSelector = (id: string) => (state: ReduxState) => {
-	const states = state.stateData.present.states
-	const transitions = Object.values(state.stateData.present.transitions)
-	const transition = state.stateData.present.transitions[id]
-	if (!transition) return null // Transition with id not found
-	const { startState, endState } = transition
+	const nodes = state.algorithmData.present.nodes
+	const edge = state.algorithmData.present.edges.get(id)
+	if (!edge) return null // Transition with id not found
+	const { startNodeId, endNodeId } = edge
 
-	
 	// State is being positioned
-	const positioningState = state.stateCanvas.positioningNode
-	const useLocalMove = [startState, endState].includes(positioningState)
-
-	// Array of transitions going between the same states as this transitions
-	// [...from -> to, ...to -> from]
-	const sameTransitions = [
-		...transitions.filter(
-			t => t.startState === startState && t.endState === endState
-		),
-		...transitions.filter(
-			t => t.startState === endState && t.endState === startState
-		)
-	]
-
-	// Index of current transition on the array
-	const offset =
-		sameTransitions.length === 0
-			? 0
-			: sameTransitions.map(t => t.id).indexOf(id) -
-			  Math.floor(sameTransitions.length / 2)
+	const positioningNode = state.algorithmCanvas.positioningNode
+	const useLocalMove = [startNodeId, endNodeId].includes(positioningNode)
 
 	return {
-		data: transition,
-		isSelected: state.stateCanvas.selectedEdge === id,
-		startState: transition ? states[transition.startState] : undefined,
-		endState: transition ? states[transition.endState] : undefined,
-		hasError: hasTransitionError(
-			state.stateData.present.transitions,
-			transition
-		),
-		cursorMode: state.stateCanvas.cursorMode,
-		positioningState: state.stateCanvas.positioningNode,
-		useLocalMove,
-		offset
+		data: edge,
+		isSelected: state.algorithmCanvas.selectedEdge === id,
+		startNode: nodes.get(startNodeId),
+		endNode: nodes.get(endNodeId),
+		// hasError: hasTransitionError(
+		// 	state.stateData.present.transitions,
+		// 	edge
+		// ),
+		cursorMode: state.algorithmCanvas.cursorMode,
+		positioningNode: state.algorithmCanvas.positioningNode,
+		mouseDownOffset: state.algorithmCanvas.mouseDownOffset,
+		useLocalMove
 	}
 }
 
-function TransitionContainer(props: Props) {
+const EdgeContainer = (props: Props) => {
 	const { id, canvasRef } = props
 	const dispatch = useDispatch()
 	const state = useSelector(edgeSelector(id))
 
-	const position = useAlgorithmPosition(canvasRef, state ? state.useLocalMove : true)
+	const position = useAlgorithmPosition(
+		canvasRef,
+		state?.useLocalMove ?? true
+	)
 
 	const tId = state ? state.data.id : ''
-	const tName = state ? state.data.text : ''
 	const cursorMode = state ? state.cursorMode : 'select'
 	const handleClick = React.useCallback(
 		(e: React.MouseEvent<SVGGElement>) => {
 			e.nativeEvent.stopImmediatePropagation()
 			// Disallow if mode not select
 			if (cursorMode !== 'select') return
-			// Select transition
-			batch(() => {
-				dispatch(selectTransition(tId))
-				dispatch(setInput(tName))
-			})
+			// Select edge
+			dispatch(selectEdge(tId))
 		},
-		[dispatch, tId, tName, cursorMode]
+		[dispatch, tId, cursorMode]
 	)
 
 	if (!state) return null
 
 	const {
 		data,
-		startState,
-		endState,
+		startNode,
+		endNode,
 		isSelected,
-		hasError,
-		positioningState,
+		// hasError,
+		positioningNode,
 		useLocalMove,
-		offset
+		mouseDownOffset
 	} = state
 
 	// Return if start or end states are missing
-	if (!startState || !endState) return null
+	if (!startNode || !endNode) return null
 
-	// Use local position if start or end states are being positioned
+	// Use local position if start or end nodes are being positioned
 	if (useLocalMove) {
-		if (startState.id === positioningState) {
-			startState.position = position
+		if (startNode.id === positioningNode) {
+			startNode.position = add(position, mouseDownOffset)
 		} else {
-			endState.position = position
+			endNode.position = add(position, mouseDownOffset)
 		}
 	}
-	// Find points on the edge of states
-	const points = getEdgePoints(startState, endState)
 
 	return (
-		<Transition
+		<Edge
 			data={data}
-			offset={offset}
-			{...points}
+			fromPoint={outputParamNodePosition(startNode)}
+			toPoint={inputParamNodePositionFromName(endNode, data.endParamName)}
 			isSelected={isSelected}
-			isIdentity={data.startState === data.endState}
-			hasReverseTransition={false}
-			hasError={hasError}
+			// hasError={hasError}
 			onClick={handleClick}
 		/>
 	)
 }
 
-export default TransitionContainer
+export default EdgeContainer
