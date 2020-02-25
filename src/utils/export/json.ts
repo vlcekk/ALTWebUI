@@ -17,8 +17,8 @@ interface ExportData {
  */
 const exportData: ExportFn = data => {
 	let output: ExportData = {
-		initial: data.initialStates.map(s => data.states[s].text),
-		final: data.finalStates.map(s => data.states[s].text),
+		initial: data.initialStates.map(s => data.states[s].name),
+		final: data.finalStates.map(s => data.states[s].name),
 		states: {}
 	}
 	// Create states
@@ -27,7 +27,7 @@ const exportData: ExportFn = data => {
 			...o,
 			states: {
 				...o.states,
-				[s.text]: {}
+				[s.name]: {}
 			}
 		}),
 		output
@@ -40,9 +40,9 @@ const exportData: ExportFn = data => {
 			...o,
 			states: {
 				...o.states,
-				[startState.text]: {
-					...o.states[startState.text],
-					[t.text]: endState.text
+				[startState.name]: {
+					...o.states[startState.name],
+					[t.name]: endState.name
 				}
 			}
 		}

@@ -98,7 +98,7 @@ const importData: ImportFn = (dataString: string) => {
 				const id = uuid.v4()
 				const endStateName = curr.transitions[c]
 				const endState = Object.values(data.states).find(
-					s => s.text === endStateName
+					s => s.name === endStateName
 				)
 
 				if (!endState) {

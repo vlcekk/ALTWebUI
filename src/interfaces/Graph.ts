@@ -133,7 +133,7 @@ const reduceStates = <V extends Vertex>(defaultV: V) => (
 		...defaultV,
 		...{
 			id: curr.id,
-			name: curr.text,
+			name: curr.name,
 			position: { x: undefined, y: undefined }
 		}
 	}
@@ -151,7 +151,7 @@ const mapTransitions = <E extends Edge>(defaultE: E) => (t: Transition): E =>
 		id: t.id,
 		from: t.startState,
 		to: t.endState,
-		name: t.text
+		name: t.name
 	} as E)
 
 /**

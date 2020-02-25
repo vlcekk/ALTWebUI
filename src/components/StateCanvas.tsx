@@ -44,14 +44,14 @@ const StateCanvas = () => {
 	useStateCanvas(canvasRef)
 
 	// Use numbers to differentiate auto-generated names
-	const ghostStateName = ghostState.text + stateNameId
-	const ghostTransitionName = ghostTransition.text + transitionNameId
+	const ghostStateName = ghostState.name + stateNameId
+	const ghostTransitionName = ghostTransition.name + transitionNameId
 
 	// Check if name is already used, otherwise increase number
 	// Used mainly when importing data
 	if (
 		Object.values(states)
-			.map(s => s.text)
+			.map(s => s.name)
 			.includes(ghostStateName)
 	) {
 		dispatch(incrementStateNameId())
@@ -59,7 +59,7 @@ const StateCanvas = () => {
 
 	if (
 		Object.values(transitions)
-			.map(s => s.text)
+			.map(s => s.name)
 			.includes(ghostTransitionName)
 	) {
 		dispatch(incrementTransitionNameId())

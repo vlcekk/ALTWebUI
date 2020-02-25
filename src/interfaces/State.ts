@@ -10,7 +10,7 @@ export type StateType = 'default' | 'initial' | 'final'
  */
 export default interface IState {
 	id: string
-	text: string
+	name: string
 	/** Position on canvas */
 	position: Position
 	/** Size on canvas */

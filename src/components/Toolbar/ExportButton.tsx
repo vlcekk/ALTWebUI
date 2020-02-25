@@ -28,8 +28,8 @@ function ExportButton() {
 			if (
 				(variant === 'txt' || variant === 'txt-fit') &&
 				[
-					...Object.values(data.states).map(s => s.text),
-					...Object.values(data.transitions).map(t => t.text)
+					...Object.values(data.states).map(s => s.name),
+					...Object.values(data.transitions).map(t => t.name)
 				].reduce(
 					(acc, curr) => (acc ? acc : curr.includes('\n')),
 					false

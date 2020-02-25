@@ -13,12 +13,12 @@ type PositionAlg = 'force' | 'layer'
 export const Actions = {
 	/** Creates new state of data of type */
 	addState: (
-		data: { text: string; position: Position; size: number },
+		data: { name: string; position: Position; size: number },
 		type?: StateType
 	) => createAction('addState', { data, type }),
 	/** Creates new transition of data */
 	addTransition: (data: {
-		text: string
+		name: string
 		startState: string
 		endState: string
 	}) => createAction('addTransition', data),
@@ -72,7 +72,7 @@ export const initialState: State = {
 	finalStates: [],
 	ghostState: {
 		id: 'state',
-		text: 'State',
+		name: 'State',
 		position: {
 			x: 0,
 			y: 0
@@ -81,7 +81,7 @@ export const initialState: State = {
 	},
 	ghostTransition: {
 		id: 'transition',
-		text: 'Transition',
+		name: 'Transition',
 		startState: '',
 		endState: ''
 	},

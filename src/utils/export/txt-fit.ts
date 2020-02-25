@@ -29,13 +29,13 @@ const exportData: ExportFn = data => {
 		type: 'FA', // Text file identifier
 		transitionNames: Object.values(data.transitions).reduce(
 			(acc, curr) =>
-				acc.includes(curr.text) ? acc : [...acc, curr.text],
+				acc.includes(curr.name) ? acc : [...acc, curr.name],
 			[] as string[]
 		),
 		states: Object.values(data.states).reduce(
 			(acc, curr) => ({
 				...acc,
-				[curr.text]: {
+				[curr.name]: {
 					initial: false,
 					final: false,
 					transitions: {}
@@ -50,7 +50,7 @@ const exportData: ExportFn = data => {
 		const state = data.states[s]
 		if (!state) continue
 
-		const name = state.text
+		const name = state.name
 		output.states[name].initial = true
 	}
 
@@ -59,7 +59,7 @@ const exportData: ExportFn = data => {
 		const state = data.states[s]
 		if (!state) continue
 
-		const name = state.text
+		const name = state.name
 		output.states[name].final = true
 	}
 
@@ -69,15 +69,15 @@ const exportData: ExportFn = data => {
 		const endState = data.states[t.endState]
 		if (!startState || !endState) continue
 
-		const name = startState.text
+		const name = startState.name
 
 		const transitions = output.states[name].transitions
 		// Split to states by | if there are multiple
 		output.states[name].transitions = {
 			...transitions,
-			[t.text]: transitions[t.text]
-				? transitions[t.text] + '|' + endState.text
-				: endState.text
+			[t.name]: transitions[t.name]
+				? transitions[t.name] + '|' + endState.name
+				: endState.name
 		}
 	}
 

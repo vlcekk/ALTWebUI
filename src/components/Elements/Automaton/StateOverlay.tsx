@@ -73,7 +73,7 @@ function StateOverlay(props: Props) {
 				present: { ghostTransition, transitionNameId }
 			}
 		}: ReduxState) => ({
-			transitionName: ghostTransition.text + transitionNameId
+			transitionName: ghostTransition.name + transitionNameId
 		})
 	)
 
@@ -107,7 +107,7 @@ function StateOverlay(props: Props) {
 			batch(() => {
 				dispatch(
 					addTransition({
-						text: transitionName,
+						name: transitionName,
 						startState: id,
 						endState: id
 					})

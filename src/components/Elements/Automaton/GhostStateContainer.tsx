@@ -44,7 +44,7 @@ function GhostStateContainer(props: GhostStateProps) {
 		[dispatch]
 	)
 
-	const textRef = useTextSize(data.text, handleTextChange)
+	const textRef = useTextSize(data.name, handleTextChange)
 
 	// Create new state on cursor and increase name auto generator counter
 	const handleMouseUp = React.useCallback(() => {
@@ -52,7 +52,7 @@ function GhostStateContainer(props: GhostStateProps) {
 			dispatch(
 				addState(
 					{
-						text: data.text + stateNameId,
+						name: data.name + stateNameId,
 						position,
 						size: data.size
 					},
@@ -63,7 +63,7 @@ function GhostStateContainer(props: GhostStateProps) {
 			dispatch(incrementStateNameId())
 			dispatch(setBuildState(false))
 		})
-	}, [dispatch, position, stateNameId, type, data.text, data.size])
+	}, [dispatch, position, stateNameId, type, data.name, data.size])
 
 	if (!show) return null
 
@@ -72,7 +72,7 @@ function GhostStateContainer(props: GhostStateProps) {
 			ref={textRef}
 			data={{
 				...data,
-				text: data.text + stateNameId,
+				name: data.name + stateNameId,
 				position
 			}}
 			isInitial={type === 'initial'}

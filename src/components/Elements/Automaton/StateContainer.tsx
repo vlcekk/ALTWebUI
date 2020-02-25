@@ -99,7 +99,7 @@ function StateContainer(props: Props) {
 	const useLocalMove = isDragging && isMoving
 	const position = useStatePosition(canvasRef, useLocalMove)
 	// Ref to state name
-	const textRef = useTextSize(data.text, handleUpdate, false)
+	const textRef = useTextSize(data.name, handleUpdate, false)
 
 	// Disallow click on elements behind
 	const handleClick = React.useCallback(
@@ -152,7 +152,7 @@ function StateContainer(props: Props) {
 						dispatch(
 							addTransition({
 								...ghostTransition,
-								text: ghostTransition.text + transitionNameId,
+								name: ghostTransition.name + transitionNameId,
 								endState: id
 							})
 						)
@@ -179,14 +179,14 @@ function StateContainer(props: Props) {
 				// Select state
 				batch(() => {
 					dispatch(selectState(id))
-					dispatch(setInput(data.text))
+					dispatch(setInput(data.name))
 				})
 			}
 		},
 		[
 			dispatch,
 			id,
-			data.text,
+			data.name,
 			cursorMode,
 			isMoving,
 			setDragging,

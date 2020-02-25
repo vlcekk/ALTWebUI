@@ -115,7 +115,7 @@ function State(props: Props, textRef: React.Ref<SVGTextElement>) {
 	const id = 'state_' + data.id
 
 	// Split name to array of lines
-	const lines = data.text.split('\n')
+	const lines = data.name.split('\n')
 	// Calculates the y position of each line, so the lines are not showing over each other
 	const textYPosition = React.useCallback(
 		(i: number) => i * 20 - ((lines.length - 1) * 20) / 2 + 6,
@@ -179,7 +179,7 @@ function State(props: Props, textRef: React.Ref<SVGTextElement>) {
 }
 
 export default React.memo(React.forwardRef(State), (prevProps, nextProps) => {
-	if (prevProps.data.text !== nextProps.data.text) {
+	if (prevProps.data.name !== nextProps.data.name) {
 		return false
 	}
 	if (prevProps.data.position.x !== nextProps.data.position.x) return false

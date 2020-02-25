@@ -112,13 +112,13 @@ function TextInput() {
 				if (selectedState) {
 					dispatch(
 						updateState(selectedState, {
-							text: value
+							name: value
 						})
 					)
 				} else {
 					dispatch(
 						updateTransition(selectedTransition, {
-							text: value
+							name: value
 						})
 					)
 				}
@@ -194,13 +194,13 @@ function TextInput() {
 					if (selectedState) {
 						dispatch(
 							updateState(selectedState, {
-								text: value + '\n'
+								name: value + '\n'
 							})
 						)
 					} else {
 						dispatch(
 							updateTransition(selectedTransition, {
-								text: value + '\n'
+								name: value + '\n'
 							})
 						)
 					}
