@@ -40,7 +40,7 @@ function GhostStateContainer(props: GhostStateProps) {
 	const position = useStatePosition(canvasRef, show)
 
 	const handleTextChange = React.useCallback(
-		state => dispatch(updateGhostState(state)),
+		(size: number) => dispatch(updateGhostState({ size: size / 2 })),
 		[dispatch]
 	)
 

@@ -45,7 +45,7 @@ export function getTextSize(text: string): number {
 	textEl.setAttributeNS(null, 'font-size', '20')
 	textEl.setAttributeNS(null, 'visibility', 'none')
 
-	const size = getSizeFromRef(textEl)
+	const size = getSizeFromRef(textEl) / 2
 	root.removeChild(textEl)
 
 	return size

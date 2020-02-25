@@ -78,7 +78,7 @@ function StateContainer(props: Props) {
 	const [isMoving, setMoving] = React.useState(false)
 	// Binds thi state to update action
 	const handleUpdate = React.useCallback(
-		(size: number) => dispatch(updateState(id, { size })),
+		(size: number) => dispatch(updateState(id, { size: size / 2 })),
 		[dispatch, id]
 	)
 	const {
