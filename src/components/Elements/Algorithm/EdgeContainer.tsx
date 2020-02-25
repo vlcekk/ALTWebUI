@@ -5,7 +5,7 @@ import useAlgorithmPosition from '../../../hooks/useAlgorithmPosition'
 import { ReduxState } from '../../../reducers'
 import {
 	outputParamNodePosition,
-	inputParamNodePositionFromName
+	inputParamNodePosition
 } from '../../../utils/positioning'
 // import { hasTransitionError } from '../../../utils/errors'
 import Edge from './Edge'
@@ -103,7 +103,7 @@ const EdgeContainer = (props: Props) => {
 		<Edge
 			data={data}
 			fromPoint={outputParamNodePosition(startNode)}
-			toPoint={inputParamNodePositionFromName(endNode, data.endParamName)}
+			toPoint={inputParamNodePosition(endNode, data.endParamIndex)}
 			isSelected={isSelected}
 			// hasError={hasError}
 			onClick={handleClick}

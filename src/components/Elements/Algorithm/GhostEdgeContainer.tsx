@@ -45,7 +45,7 @@ const GhostEdgeContainer = (props: GhostEdgeContainerProps) => {
 	const points =
 		startNode !== undefined
 			? outputParamNodePointsCursor(startNode, position)
-			: inputParamNodePointsCursor(data.endParamName, endNode!, position)
+			: inputParamNodePointsCursor(data.endParamIndex, endNode!, position)
 
 	return <Edge data={data} {...points} isGhost={true} />
 }

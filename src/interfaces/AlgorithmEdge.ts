@@ -5,6 +5,6 @@ export default interface AlgorithmEdge {
   type: AlibType
 	startNodeId: string
   endNodeId: string
-  /** Name of param in the end node */
-  endParamName: string
+  /** Index of end param in the end node */
+  endParamIndex: number
 }

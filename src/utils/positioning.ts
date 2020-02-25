@@ -160,7 +160,7 @@ export const cursorPositionOnCanvas = (
 	return point.matrixTransform(canvas.getScreenCTM()?.inverse())
 }
 
-export const inputParamNodePositionFromIndex = (
+export const inputParamNodePosition = (
 	node: AlgorithmNode,
 	paramIndex: number
 ): Position => {
@@ -172,15 +172,6 @@ export const inputParamNodePositionFromIndex = (
 	})
 }
 
-export const inputParamNodePositionFromName = (
-	node: AlgorithmNode,
-	paramName: string
-): Position =>
-	inputParamNodePositionFromIndex(
-		node,
-		node.params.findIndex(({ name }) => name === paramName)
-	)
-
 export const outputParamNodePosition = (node: AlgorithmNode): Position =>
 	round({
 		x: node.position.x + node.width / 2,
@@ -188,26 +179,18 @@ export const outputParamNodePosition = (node: AlgorithmNode): Position =>
 	})
 
 export const inputParamNodePointsCursor = (
-	sourceParamName: string,
-	sourceNode: AlgorithmNode,
-	cursor: Position
-): EdgePoints => {
-	const paramIndex = sourceNode.params.findIndex(
-		({ name }) => name === sourceParamName
-	)
-
-	if (paramIndex === -1) throw new Error('Param index not found')
-
-	return {
-		fromPoint: inputParamNodePositionFromIndex(sourceNode, paramIndex),
-		toPoint: round(cursor)
-	}
-}
-
-export const outputParamNodePointsCursor = (
-	sourceNode: AlgorithmNode,
+	paramIndex: number,
+	node: AlgorithmNode,
 	cursor: Position
 ): EdgePoints => ({
-	fromPoint: outputParamNodePosition(sourceNode),
+	fromPoint: inputParamNodePosition(node, paramIndex),
+	toPoint: round(cursor)
+})
+
+export const outputParamNodePointsCursor = (
+	node: AlgorithmNode,
+	cursor: Position
+): EdgePoints => ({
+	fromPoint: outputParamNodePosition(node),
 	toPoint: round(cursor)
 })

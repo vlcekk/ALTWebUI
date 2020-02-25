@@ -52,7 +52,7 @@ export const initialAlgorithmState: AlgorithmGraphState = {
 		type: '',
 		startNodeId: '',
 		endNodeId: '',
-		endParamName: ''
+		endParamIndex: -1
 	}
 }
 
