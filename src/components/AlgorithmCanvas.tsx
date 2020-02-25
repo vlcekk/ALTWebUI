@@ -1,5 +1,5 @@
-import React, { useRef } from 'react'
-import { useSelector } from 'react-redux'
+import React, { useRef, useCallback } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
 // import useKeyBindings from '../hooks/useKeyBindings'
 import Canvas from './Canvas'
 import Node from './Elements/Algorithm/NodeContainer'
@@ -8,15 +8,20 @@ import GhostNode from './Elements/Algorithm/GhostNodeContainer'
 import GhostEdge from './Elements/Algorithm/GhostEdgeContainer'
 import useAlgorithmCanvas from '../hooks/useAlgorithmCanvas'
 import { ReduxState } from '../reducers'
+import { algorithmCanvasActions } from '../reducers/algorithmCanvas'
+
+const { setBuildEdge } = algorithmCanvasActions
 
 const AlgorithmCanvas = () => {
-	const { nodes, edges, showGrid, scale, offset } = useSelector(
+	const dispatch = useDispatch()
+	const { nodes, edges, showGrid, scale, offset, buildEdge } = useSelector(
 		(state: ReduxState) => ({
 			nodes: state.algorithmData.present.nodes,
 			edges: state.algorithmData.present.edges,
 			showGrid: state.toolbar.grid,
 			scale: state.algorithmCanvas.scale,
-			offset: state.algorithmCanvas.offset
+			offset: state.algorithmCanvas.offset,
+			buildEdge: state.algorithmCanvas.buildEdge
 		})
 	)
 
@@ -26,12 +31,17 @@ const AlgorithmCanvas = () => {
 
 	useAlgorithmCanvas(canvasRef)
 
+	const onMouseUp = useCallback(() => {
+		if (buildEdge) dispatch(setBuildEdge(false))
+	}, [dispatch, buildEdge])
+
 	return (
 		<Canvas
 			ref={canvasRef}
 			showGrid={showGrid}
 			scale={scale}
 			offset={offset}
+			onMouseUp={onMouseUp}
 		>
 			{edges
 				.valueSeq()

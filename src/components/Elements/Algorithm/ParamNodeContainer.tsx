@@ -56,7 +56,10 @@ const ParamNodeContainer = (props: ParamNodeContainerProps) => {
 		})
 	}, [dispatch, nodeId, paramIndex, type, isOutput, buildEdge])
 
-	const handleMouseUpFactory = (key: 'endNodeId' | 'startNodeId') => () => {
+	const handleMouseUpFactory = (key: 'endNodeId' | 'startNodeId') => (
+		e: React.MouseEvent
+	) => {
+		e.stopPropagation()
 		// return if mouseup occured on the same node type
 		if (ghostEdge[key]) return
 
