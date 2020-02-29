@@ -20,6 +20,7 @@ interface CanvasProps extends React.HTMLProps<SVGSVGElement> {
 
 const useStyles = makeStyles({
 	root: {
+		height: '100%',
 		width: '100%',
 		userSelect: 'none'
 	},

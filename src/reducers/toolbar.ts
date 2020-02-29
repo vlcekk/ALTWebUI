@@ -8,7 +8,8 @@ export const Actions = {
 	/** Sets input to text */
 	setInput: (text: string) => createAction('setInput', text),
 	/** Sets positioning alg type */
-	setAlgorithm: (value: PositioningAlgorithm) => createAction('setAlgorithm', value),
+	setAlgorithm: (value: PositioningAlgorithm) =>
+		createAction('setAlgorithm', value),
 	/** Sets input to '' */
 	resetInput: () => createAction('resetInput'),
 	/** Add error to errors */
@@ -38,7 +39,10 @@ export const Actions = {
 	/** Show/hide grid */
 	toggleGrid: () => createAction('toggleGrid'),
 	/** Sets vertical or horizontal only mouse move mode */
-	setMouseMode: (value: MouseMode) => createAction('setMouseMode', value)
+	setMouseMode: (value: MouseMode) => createAction('setMouseMode', value),
+	/** Opens/closes statemaker */
+	setStatemakerOpen: (value: boolean) =>
+		createAction('setStatemakerOpen', value)
 }
 
 export type Actions = ActionsUnion<typeof Actions>
@@ -66,6 +70,8 @@ export interface State {
 	grid: boolean
 	/** Default/horizontal.vertical mouse mode */
 	mouseMode: MouseMode
+	/** Open/close Statemaker dialog */
+	statemakerOpen: boolean
 }
 
 export const initialState: State = {
@@ -78,7 +84,8 @@ export const initialState: State = {
 	algorithm: 'layer',
 	confirmText: '',
 	grid: false,
-	mouseMode: 'default'
+	mouseMode: 'default',
+	statemakerOpen: false
 }
 
 function reducer(state = initialState, action: Actions): State {
@@ -181,6 +188,12 @@ function reducer(state = initialState, action: Actions): State {
 			return {
 				...state,
 				grid: !state.grid
+			}
+		}
+		case 'setStatemakerOpen': {
+			return {
+				...state,
+				statemakerOpen: action.payload
 			}
 		}
 		default:

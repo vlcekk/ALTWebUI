@@ -1,17 +1,31 @@
 import * as React from 'react'
-
-import CssBaseline from '@material-ui/core/CssBaseline'
-import { createMuiTheme } from '@material-ui/core/styles'
-import { ThemeProvider } from '@material-ui/styles'
+import { useSelector, useDispatch } from 'react-redux'
+import {
+	Dialog,
+	makeStyles,
+	createMuiTheme,
+	ThemeProvider,
+	CssBaseline
+} from '@material-ui/core'
 
 import './App.css'
 // import StateCanvas from './StateCanvas'
 import AlgorithmCanvas from './AlgorithmCanvas'
 import AlgorithmList from './Toolbar/AlgorithmList'
 import Statemaker from './Statemaker'
+import { Actions as toolbarActions } from '../reducers/toolbar'
+import { ReduxState } from '../reducers'
+
+const { setStatemakerOpen } = toolbarActions
 
 const theme = createMuiTheme({
 	typography: {}
+})
+
+const useStyles = makeStyles({
+	dialog: {
+		height: '100%'
+	}
 })
 
 /**
@@ -20,25 +34,37 @@ const theme = createMuiTheme({
  * @returns
  */
 function App() {
-	const [app, setApp] = React.useState<boolean>(true)
+	const dispatch = useDispatch()
+	const styles = useStyles()
+
+	const { statemakerOpen } = useSelector((state: ReduxState) => ({
+		statemakerOpen: state.toolbar.statemakerOpen
+	}))
+
+	const handleDialogClose = React.useCallback(
+		() => dispatch(setStatemakerOpen(false)),
+		[dispatch]
+	)
 
 	return (
 		<ThemeProvider theme={theme}>
 			<CssBaseline />
 			<button
 				style={{ position: 'absolute', right: 0 }}
-				onClick={() => setApp(!app)}
+				onClick={() => dispatch(setStatemakerOpen(true))}
 			>
 				Switch
 			</button>
-			{app ? (
-				<>
-					<AlgorithmList />
-					<AlgorithmCanvas />
-				</>
-			) : (
+			<AlgorithmList />
+			<AlgorithmCanvas />
+			<Dialog
+				open={statemakerOpen}
+				maxWidth={'lg'}
+				classes={{ paper: styles.dialog }}
+				onClose={handleDialogClose}
+			>
 				<Statemaker />
-			)}
+			</Dialog>
 		</ThemeProvider>
 	)
 }
