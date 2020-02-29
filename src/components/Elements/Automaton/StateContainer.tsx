@@ -59,7 +59,8 @@ const stateSelector = (id: string) => (state: ReduxState) => {
 		selectedTransition: state.stateCanvas.selectedEdge,
 		ghostTransition: state.stateData.present.ghostTransition,
 		transitionNameId: state.stateData.present.transitionNameId,
-		cursorMode: state.stateCanvas.cursorMode
+		cursorMode: state.stateCanvas.cursorMode,
+		positioningState: state.stateCanvas.positioningNode
 	}
 }
 
@@ -92,7 +93,8 @@ function StateContainer(props: Props) {
 		selectedTransition,
 		ghostTransition,
 		transitionNameId,
-		cursorMode
+		cursorMode,
+		positioningState
 	} = useSelector(stateSelector(id))
 
 	// When moving around in drag mode, use local position
@@ -114,14 +116,14 @@ function StateContainer(props: Props) {
 		(e: React.MouseEvent<SVGCircleElement>) => {
 			e.preventDefault()
 			// Allow only in select mode
-			if (cursorMode !== 'select') return
+			if (cursorMode !== 'select' || id === positioningState) return
 			if (isDragging) {
 				// Signal state is moving
 				setMoving(true)
 				dispatch(setPositioningState(id))
 			}
 		},
-		[dispatch, id, cursorMode, isDragging]
+		[dispatch, id, cursorMode, isDragging, positioningState]
 	)
 
 	// Drag on hold
