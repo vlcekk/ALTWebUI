@@ -1,0 +1,75 @@
+import React, { useCallback, useLayoutEffect, useState } from 'react'
+import { useDispatch, useSelector, batch } from 'react-redux'
+import {
+	Dialog,
+	DialogContent,
+	TextField,
+	DialogActions,
+	Button
+} from '@material-ui/core'
+import { ReduxState } from '../../reducers'
+import { algorithmToolbarActions } from '../../reducers/algorithmToolbar'
+import { algorithmDataActions } from '../../reducers/algorithmData'
+
+const { setStringDialogOpen } = algorithmToolbarActions
+const { updateNode } = algorithmDataActions
+
+const StringInputDialog = () => {
+	const dispatch = useDispatch()
+
+	const [text, setText] = useState<string>('')
+
+	const { open, editedNode } = useSelector((state: ReduxState) => ({
+		open: state.algorithmToolbar.stringDialogOpen,
+		editedNode: state.algorithmData.present.nodes.get(
+			state.algorithmCanvas.selectedNode
+		)
+	}))
+
+	const handleClose = useCallback(
+		() => dispatch(setStringDialogOpen(false)),
+		[dispatch]
+	)
+
+	const handleApply = useCallback(
+		() =>
+			batch(() => {
+				handleClose()
+
+				if (!editedNode) return
+
+				dispatch(updateNode(editedNode.id, { value: text }))
+			}),
+		[dispatch, handleClose, editedNode, text]
+	)
+
+	const handleTextChange = useCallback(
+		(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+			setText(e.target.value),
+		[setText]
+	)
+
+	useLayoutEffect(() => {
+		if (open) setText(editedNode?.value ?? '')
+	}, [open, setText, editedNode])
+
+	if (!editedNode) return null
+
+	return (
+		<Dialog open={open} onClose={handleClose}>
+			<DialogContent>
+				<TextField multiline value={text} onChange={handleTextChange} />
+			</DialogContent>
+			<DialogActions>
+				<Button onClick={handleClose} color="primary">
+					Cancel
+				</Button>
+				<Button onClick={handleApply} color="primary">
+					Apply
+				</Button>
+			</DialogActions>
+		</Dialog>
+	)
+}
+
+export default StringInputDialog

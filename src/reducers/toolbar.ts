@@ -40,9 +40,6 @@ export const Actions = {
 	toggleGrid: () => createAction('toggleGrid'),
 	/** Sets vertical or horizontal only mouse move mode */
 	setMouseMode: (value: MouseMode) => createAction('setMouseMode', value),
-	/** Opens/closes statemaker */
-	setStatemakerOpen: (value: boolean) =>
-		createAction('setStatemakerOpen', value)
 }
 
 export type Actions = ActionsUnion<typeof Actions>
@@ -70,8 +67,6 @@ export interface State {
 	grid: boolean
 	/** Default/horizontal.vertical mouse mode */
 	mouseMode: MouseMode
-	/** Open/close Statemaker dialog */
-	statemakerOpen: boolean
 }
 
 export const initialState: State = {
@@ -84,8 +79,7 @@ export const initialState: State = {
 	algorithm: 'layer',
 	confirmText: '',
 	grid: false,
-	mouseMode: 'default',
-	statemakerOpen: false
+	mouseMode: 'default'
 }
 
 function reducer(state = initialState, action: Actions): State {
@@ -188,12 +182,6 @@ function reducer(state = initialState, action: Actions): State {
 			return {
 				...state,
 				grid: !state.grid
-			}
-		}
-		case 'setStatemakerOpen': {
-			return {
-				...state,
-				statemakerOpen: action.payload
 			}
 		}
 		default:

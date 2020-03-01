@@ -37,6 +37,13 @@ import {
 	algorithmDataActions,
 	algorithmReducer
 } from './algorithmData'
+import {
+	AlgorithmToolbarActions,
+	AlgorithmToolbarState,
+	algorithmToolbarActions,
+	algorithmToolbarReducer,
+	initialAlgorithmToolbarState
+} from './algorithmToolbar'
 
 export const Actions = {
 	...stateCanvasActions,
@@ -44,8 +51,10 @@ export const Actions = {
 	...stateDataActions,
 	...ToolbarActions,
 	...serviceActions,
-	...algorithmDataActions
+	...algorithmDataActions,
+	...algorithmToolbarActions
 }
+
 export type Actions = ActionsUnion<typeof Actions>
 
 export interface ReduxState {
@@ -55,6 +64,7 @@ export interface ReduxState {
 	algorithmData: StateWithHistory<AlgorithmGraphState>
 	toolbar: ToolbarState
 	service: ServiceState
+	algorithmToolbar: AlgorithmToolbarState
 }
 
 export const initialState: ReduxState = {
@@ -79,7 +89,8 @@ export const initialState: ReduxState = {
 		limit: 10
 	},
 	toolbar: initialToolbarState,
-	service: initialServiceState
+	service: initialServiceState,
+	algorithmToolbar: initialAlgorithmToolbarState
 }
 
 /** Main app reducer */
@@ -98,7 +109,8 @@ const reducer = combineReducers<ReduxState>({
 		filter: excludeAction(['updateGhostNode', 'updateGhostEdge'])
 	}),
 	toolbar: toolbarReducer,
-	service: serviceReducer
+	service: serviceReducer,
+	algorithmToolbar: algorithmToolbarReducer
 })
 
 export default reducer

@@ -24,7 +24,11 @@ interface Props {
 	onMouseUp?: (e: React.MouseEvent<SVGRectElement, MouseEvent>) => void
 	onMouseDown?: (e: React.MouseEvent<SVGRectElement, MouseEvent>) => void
 	onMouseMove?: (e: React.MouseEvent<SVGRectElement, MouseEvent>) => void
+	onEdit?: (e: React.MouseEvent<SVGRectElement, MouseEvent>) => void
 }
+
+const EDIT_BUTTON_WIDTH = 40
+const EDIT_BUTTON_HEIGHT = 20
 
 const noneString: 'none' = 'none'
 const useStyles = makeStyles((theme: Theme) => ({
@@ -35,6 +39,9 @@ const useStyles = makeStyles((theme: Theme) => ({
 		},
 		'&:hover > rect': {
 			stroke: theme.palette.primary.light
+		},
+		'&:hover > g': {
+			display: 'block'
 		}
 	},
 	node: {
@@ -58,6 +65,17 @@ const useStyles = makeStyles((theme: Theme) => ({
 		fontFamily: 'Roboto',
 		fontSize: 20,
 		pointerEvents: noneString
+	},
+	editButton: {
+		display: 'none',
+		'&:hover rect': {
+			stroke: theme.palette.primary.light
+		}
+	},
+	editButtonRect: {
+		fill: theme.palette.common.white,
+		stroke: theme.palette.grey[400],
+		strokeWidth: 1
 	}
 }))
 
@@ -78,7 +96,8 @@ function Node(props: Props, textRef: React.Ref<SVGTextElement>) {
 		onClick,
 		onMouseDown,
 		onMouseMove,
-		onMouseUp
+		onMouseUp,
+		onEdit
 	} = props
 	const classes = useStyles()
 
@@ -108,8 +127,6 @@ function Node(props: Props, textRef: React.Ref<SVGTextElement>) {
 			/>
 			<text
 				className={classes.text}
-				x={x}
-				y={y}
 				ref={textRef}
 				alignmentBaseline="middle"
 				textAnchor="middle"
@@ -119,6 +136,25 @@ function Node(props: Props, textRef: React.Ref<SVGTextElement>) {
 					{name}
 				</tspan>
 			</text>
+			{!isGhost && data.nodeType === 'input' && (
+				<g className={classes.editButton} onClick={onEdit}>
+					<rect
+						className={classes.editButtonRect}
+						pointerEvents={'all'}
+						x={data.position.x - EDIT_BUTTON_WIDTH / 2}
+						y={y - EDIT_BUTTON_HEIGHT / 2}
+						height={EDIT_BUTTON_HEIGHT}
+						width={EDIT_BUTTON_WIDTH}
+					/>
+					<text
+						alignmentBaseline="middle"
+						textAnchor="middle"
+						transform={`translate(${data.position.x},${y + 5})`}
+					>
+						Edit
+					</text>
+				</g>
+			)}
 			{data.nodeType !== 'output' && (
 				<ParamNode
 					nodeId={data.id}

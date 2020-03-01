@@ -15,7 +15,8 @@ const {
 	updateNode,
 	setPositioningNode,
 	selectNode,
-	setMouseDownOffset
+	setMouseDownOffset,
+	setStringDialogOpen
 } = Actions
 
 interface Props {
@@ -206,6 +207,11 @@ function NodeContainer(props: Props) {
 		]
 	)
 
+	const handleEdit = React.useCallback(() => batch(() => {
+		dispatch(setStringDialogOpen(true))
+		dispatch(selectNode(id))
+	}), [dispatch, id])
+
 	return (
 		<Node
 			ref={textRef}
@@ -221,6 +227,7 @@ function NodeContainer(props: Props) {
 			onMouseUp={handleMouseUp}
 			onMouseMove={handleMouseMove}
 			onClick={handleClick}
+			onEdit={handleEdit}
 		/>
 	)
 }

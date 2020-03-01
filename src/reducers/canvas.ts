@@ -176,8 +176,7 @@ export const canvasReducerFactory = (canvasId: string) => (
 		case 'selectNode': {
 			return {
 				...state,
-				selectedNode:
-					state.selectedNode === action.payload ? '' : action.payload,
+				selectedNode: action.payload,
 				selectedEdge: ''
 			}
 		}

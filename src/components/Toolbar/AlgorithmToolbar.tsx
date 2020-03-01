@@ -4,6 +4,7 @@ import { useDispatch, batch } from 'react-redux'
 import AlgorithmList from './AlgorithmList'
 import { algorithmDataActions } from '../../reducers/algorithmData'
 import { algorithmCanvasActions } from '../../reducers/algorithmCanvas'
+import StringInputDialog from './StringInputDialog'
 
 const { updateGhostNode } = algorithmDataActions
 const { setBuildNode } = algorithmCanvasActions
@@ -52,6 +53,7 @@ const AlgorithmToolbar = () => {
 			<button onClick={handleStringInputClick}>String input</button>
 			<button>Automaton input</button>
 			<AlgorithmList />
+			<StringInputDialog />
 		</div>
 	)
 }

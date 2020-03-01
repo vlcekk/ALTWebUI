@@ -11,11 +11,11 @@ import {
 import './App.css'
 import AlgorithmCanvas from './AlgorithmCanvas'
 import Statemaker from './Statemaker'
-import { Actions as toolbarActions } from '../reducers/toolbar'
+import { algorithmToolbarActions } from '../reducers/algorithmToolbar'
 import { ReduxState } from '../reducers'
 import AlgorithmToolbar from './Toolbar/AlgorithmToolbar'
 
-const { setStatemakerOpen } = toolbarActions
+const { setStatemakerOpen } = algorithmToolbarActions
 
 const theme = createMuiTheme({
 	typography: {}
@@ -37,7 +37,7 @@ function App() {
 	const styles = useStyles()
 
 	const { statemakerOpen } = useSelector((state: ReduxState) => ({
-		statemakerOpen: state.toolbar.statemakerOpen
+		statemakerOpen: state.algorithmToolbar.statemakerOpen
 	}))
 
 	const handleDialogClose = React.useCallback(
