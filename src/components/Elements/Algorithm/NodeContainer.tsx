@@ -7,12 +7,9 @@ import useTextSize from '../../../hooks/useTextSize'
 
 import { Actions, ReduxState } from '../../../reducers'
 import Node from './Node'
-import {
-	add,
-	subtract,
-	normalize
-} from '../../../interfaces/Position'
+import { add, subtract, normalize } from '../../../interfaces/Position'
 import { cursorPositionOnCanvas } from '../../../utils/positioning'
+import AlgorithmNode from '../../../interfaces/AlgorithmNode'
 
 const {
 	updateNode,
@@ -53,8 +50,10 @@ const nodeSelector = (id: string) => (state: ReduxState) => {
 			name: '',
 			params: [],
 			position: { x: 0, y: 0 },
-			resultType: ''
-		}),
+			resultType: '',
+			nodeType: 'algorithm',
+			value: ''
+		} as AlgorithmNode),
 		isSelected: id === state.algorithmCanvas.selectedNode,
 		hasTransitionSelected,
 		buildEdge: state.algorithmCanvas.buildEdge,

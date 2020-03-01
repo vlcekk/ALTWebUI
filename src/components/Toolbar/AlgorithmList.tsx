@@ -46,16 +46,10 @@ const AlgorithmList = (props: AlgorithmListProps) => {
 										onClick={() =>
 											!buildNode &&
 											batch(() => {
-												const [
-													name
-												] = algorithmName
-													.split('::')
-													.reverse()
-
 												dispatch(setBuildNode(true))
 												dispatch(
 													updateGhostNode({
-														name,
+														name: algorithmName,
 														width: 50,
 														height: 100,
 														...overload

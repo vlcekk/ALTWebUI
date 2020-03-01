@@ -1,10 +1,11 @@
-import React, { useCallback } from 'react'
+import React, { useCallback, useState } from 'react'
 import { useDispatch, useSelector, batch } from 'react-redux'
 
 import ParamNode from './ParamNode'
 import { AlibType } from '../../../interfaces/Algorithms'
 import { Actions, ReduxState } from '../../../reducers'
 import AlgorithmEdge from '../../../interfaces/AlgorithmEdge'
+import useTextSize from '../../../hooks/useTextSize'
 
 const { updateGhostEdge, setBuildEdge, addEdge } = Actions
 
@@ -18,7 +19,7 @@ export interface ParamNodeContainerProps {
 }
 
 const ParamNodeContainer = (props: ParamNodeContainerProps) => {
-	const { nodeId, type, paramIndex } = props
+	const { nodeId, type, paramIndex, name } = props
 
 	const isOutput = paramIndex === undefined
 
@@ -29,6 +30,12 @@ const ParamNodeContainer = (props: ParamNodeContainerProps) => {
 			ghostEdge: state.algorithmData.present.ghostEdge,
 			buildEdge: state.algorithmCanvas.buildEdge
 		})
+	)
+	const [labelWidth, setLabelWidth] = useState<number>(50)
+
+	const handleTextSizeChange = useCallback(
+		(size: number) => setLabelWidth(size),
+		[setLabelWidth]
 	)
 
 	const handleMouseDown = useCallback(() => {
@@ -94,11 +101,15 @@ const ParamNodeContainer = (props: ParamNodeContainerProps) => {
 		[dispatch, ghostEdge, nodeId, isOutput, edges]
 	)
 
+	const textRef = useTextSize((name ?? '') + type, handleTextSizeChange)
+
 	return (
 		<ParamNode
 			{...props}
 			onMouseDown={handleMouseDown}
 			onMouseUp={handleMouseUp}
+			textRef={textRef}
+			labelWidth={labelWidth}
 		/>
 	)
 }

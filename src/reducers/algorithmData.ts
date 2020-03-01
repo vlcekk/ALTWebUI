@@ -45,7 +45,9 @@ export const initialAlgorithmState: AlgorithmGraphState = {
 		name: '',
 		params: [],
 		position: { x: 0, y: 0 },
-		resultType: ''
+		resultType: '',
+		nodeType: 'algorithm',
+		value: ''
 	},
 	ghostEdge: {
 		id: 'ghostEdge',

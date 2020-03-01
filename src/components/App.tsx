@@ -9,12 +9,11 @@ import {
 } from '@material-ui/core'
 
 import './App.css'
-// import StateCanvas from './StateCanvas'
 import AlgorithmCanvas from './AlgorithmCanvas'
-import AlgorithmList from './Toolbar/AlgorithmList'
 import Statemaker from './Statemaker'
 import { Actions as toolbarActions } from '../reducers/toolbar'
 import { ReduxState } from '../reducers'
+import AlgorithmToolbar from './Toolbar/AlgorithmToolbar'
 
 const { setStatemakerOpen } = toolbarActions
 
@@ -55,7 +54,7 @@ function App() {
 			>
 				Switch
 			</button>
-			<AlgorithmList />
+			<AlgorithmToolbar />
 			<AlgorithmCanvas />
 			<Dialog
 				open={statemakerOpen}

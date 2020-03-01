@@ -47,21 +47,15 @@ function GhostNodeContainer(props: GhostNodeProps) {
 					width: data.width,
 					height: data.height,
 					params: data.params,
-					resultType: data.resultType
+					resultType: data.resultType,
+					nodeType: data.nodeType,
+					value: data.value
 				})
 			)
 
 			dispatch(setBuildNode(false))
 		})
-	}, [
-		dispatch,
-		position,
-		data.name,
-		data.params,
-		data.resultType,
-		data.height,
-		data.width
-	])
+	}, [dispatch, position, data])
 
 	if (!show) return null
 

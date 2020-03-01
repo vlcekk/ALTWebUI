@@ -88,6 +88,8 @@ function Node(props: Props, textRef: React.Ref<SVGTextElement>) {
 	const x = data.position.x - data.width / 2
 	const y = data.position.y - data.height / 2
 
+	const [name] = data.name.split('::').reverse()
+
 	return (
 		<g id={id} className={classes.root} data-ghost={isGhost}>
 			<rect
@@ -114,9 +116,16 @@ function Node(props: Props, textRef: React.Ref<SVGTextElement>) {
 				transform={`translate(${data.position.x},${data.position.y})`}
 			>
 				<tspan x={0} y={6}>
-					{data.name}
+					{name}
 				</tspan>
 			</text>
+			{data.nodeType !== 'output' && (
+				<ParamNode
+					nodeId={data.id}
+					type={data.resultType}
+					{...outputParamNodePosition(data)}
+				/>
+			)}
 			{data.params.map((param, index) => (
 				<ParamNode
 					key={index}
@@ -126,11 +135,6 @@ function Node(props: Props, textRef: React.Ref<SVGTextElement>) {
 					{...inputParamNodePosition(data, index)}
 				/>
 			))}
-			<ParamNode
-				nodeId={data.id}
-				type={data.resultType}
-				{...outputParamNodePosition(data)}
-			/>
 		</g>
 	)
 }
@@ -151,7 +155,6 @@ export default React.memo(React.forwardRef(Node), (prevProps, nextProps) => {
 	if (prevProps.onMouseUp !== nextProps.onMouseUp) return false
 	if (prevProps.hasTransitionSelected !== nextProps.hasTransitionSelected)
 		return false
-	if (prevProps.buildEdge !== nextProps.hasTransitionSelected)
-		return false
+	if (prevProps.buildEdge !== nextProps.hasTransitionSelected) return false
 	return true
 })
