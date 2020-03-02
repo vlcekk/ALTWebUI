@@ -20,7 +20,6 @@ const AlgorithmToolbar = () => {
 					updateGhostNode({
 						nodeType: 'input',
 						name: 'String',
-						value: '',
 						params: [],
 						resultType: 'std::string',
 						height: 50
@@ -38,9 +37,25 @@ const AlgorithmToolbar = () => {
 					updateGhostNode({
 						nodeType: 'input',
 						name: 'Automaton',
-						value: '',
 						params: [],
 						resultType: 'Automaton placeholder',
+						height: 50
+					})
+				)
+				dispatch(setBuildNode(true))
+			}),
+		[dispatch]
+	)
+
+	const handleOutputButtonClick = useCallback(
+		() =>
+			batch(() => {
+				dispatch(
+					updateGhostNode({
+						nodeType: 'output',
+						name: 'Output',
+						params: [{ name: 'input', type: 'any' }],
+						resultType: '',
 						height: 50
 					})
 				)
@@ -53,6 +68,7 @@ const AlgorithmToolbar = () => {
 		<div>
 			<button onClick={handleStringInputClick}>String input</button>
 			<button onClick={handleAutomatonInputClick}>Automaton input</button>
+			<button onClick={handleOutputButtonClick}>Output</button>
 			<AlgorithmList />
 			<StringInputDialog />
 			<StatemakerDialog />
