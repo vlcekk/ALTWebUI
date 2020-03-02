@@ -11,6 +11,7 @@ import Position, {
 	toPosition
 } from '../../../interfaces/Position'
 import { Actions, ReduxState } from '../../../reducers'
+import { stateCanvasActions } from '../../../reducers/stateCanvas'
 
 interface Props {
 	/** Id of state */
@@ -26,10 +27,11 @@ interface Props {
 const {
 	updateGhostTransition,
 	setBuildTransition,
-	selectNode: selectState,
 	addTransition,
 	incrementTransitionNameId
 } = Actions
+
+const { selectNode: selectState } = stateCanvasActions 
 
 const noneString: 'none' = 'none' // Used for correct linting
 const useStyles = makeStyles((theme: Theme) => ({

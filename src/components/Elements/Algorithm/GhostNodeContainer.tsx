@@ -48,8 +48,7 @@ function GhostNodeContainer(props: GhostNodeProps) {
 					height: data.height,
 					params: data.params,
 					resultType: data.resultType,
-					nodeType: data.nodeType,
-					value: data.value
+					nodeType: data.nodeType
 				})
 			)
 

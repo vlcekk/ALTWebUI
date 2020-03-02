@@ -3,6 +3,7 @@ import { Map } from 'immutable'
 import { ActionsUnion, createAction } from '../utils/redux'
 import AlgorithmNode from '../interfaces/AlgorithmNode'
 import AlgorithmEdge from '../interfaces/AlgorithmEdge'
+import StateData from '../interfaces/StateData'
 
 export const algorithmDataActions = {
 	addNode: (data: Omit<AlgorithmNode, 'id'>) => createAction('addNode', data),
@@ -23,7 +24,13 @@ export const algorithmDataActions = {
 
 	removeNode: (id: string) => createAction('removeNode', id),
 
-	removeEdge: (id: string) => createAction('removeEdge', id)
+	removeEdge: (id: string) => createAction('removeEdge', id),
+
+	setAutomaton: (id: string, automaton: StateData) =>
+		createAction('setAutomaton', { id, automaton }),
+
+	setInputString: (id: string, value: string) =>
+		createAction('setInputString', { id, value })
 }
 
 export type Actions = ActionsUnion<typeof algorithmDataActions>
@@ -33,6 +40,10 @@ export interface AlgorithmGraphState {
 	edges: Map<string, AlgorithmEdge>
 	ghostNode: AlgorithmNode
 	ghostEdge: AlgorithmEdge
+	/** Maps automaton input node id to StateData value */
+	automatons: Map<string, StateData>
+	/** Maps string input node id to its value */
+	stringValues: Map<string, string>
 }
 
 export const initialAlgorithmState: AlgorithmGraphState = {
@@ -46,8 +57,7 @@ export const initialAlgorithmState: AlgorithmGraphState = {
 		params: [],
 		position: { x: 0, y: 0 },
 		resultType: '',
-		nodeType: 'algorithm',
-		value: ''
+		nodeType: 'algorithm'
 	},
 	ghostEdge: {
 		id: 'ghostEdge',
@@ -55,7 +65,9 @@ export const initialAlgorithmState: AlgorithmGraphState = {
 		startNodeId: '',
 		endNodeId: '',
 		endParamIndex: -1
-	}
+	},
+	automatons: Map<string, StateData>(),
+	stringValues: Map<string, string>()
 }
 
 export const algorithmReducer = (
@@ -129,6 +141,20 @@ export const algorithmReducer = (
 			return {
 				...state,
 				edges: state.edges.remove(id)
+			}
+		}
+		case 'setAutomaton': {
+			const { id, automaton } = action.payload
+			return {
+				...state,
+				automatons: state.automatons.set(id, automaton)
+			}
+		}
+		case 'setInputString': {
+			const { id, value } = action.payload
+			return {
+				...state,
+				stringValues: state.stringValues.set(id, value)
 			}
 		}
 		default: {

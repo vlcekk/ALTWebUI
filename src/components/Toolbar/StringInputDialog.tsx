@@ -12,19 +12,25 @@ import { algorithmToolbarActions } from '../../reducers/algorithmToolbar'
 import { algorithmDataActions } from '../../reducers/algorithmData'
 
 const { setStringDialogOpen } = algorithmToolbarActions
-const { updateNode } = algorithmDataActions
+const { setInputString } = algorithmDataActions
 
 const StringInputDialog = () => {
 	const dispatch = useDispatch()
 
 	const [text, setText] = useState<string>('')
 
-	const { open, editedNode } = useSelector((state: ReduxState) => ({
-		open: state.algorithmToolbar.stringDialogOpen,
-		editedNode: state.algorithmData.present.nodes.get(
-			state.algorithmCanvas.selectedNode
-		)
-	}))
+	const { open, editedNode, nodeValue } = useSelector(
+		(state: ReduxState) => ({
+			open: state.algorithmToolbar.stringDialogOpen,
+			editedNode: state.algorithmData.present.nodes.get(
+				state.algorithmCanvas.selectedNode
+			),
+			nodeValue: state.algorithmData.present.stringValues.get(
+				state.algorithmCanvas.selectedNode,
+				''
+			)
+		})
+	)
 
 	const handleClose = useCallback(
 		() => dispatch(setStringDialogOpen(false)),
@@ -38,7 +44,7 @@ const StringInputDialog = () => {
 
 				if (!editedNode) return
 
-				dispatch(updateNode(editedNode.id, { value: text }))
+				dispatch(setInputString(editedNode.id, text))
 			}),
 		[dispatch, handleClose, editedNode, text]
 	)
@@ -50,8 +56,8 @@ const StringInputDialog = () => {
 	)
 
 	useLayoutEffect(() => {
-		if (open) setText(editedNode?.value ?? '')
-	}, [open, setText, editedNode])
+		if (open) setText(nodeValue)
+	}, [open, setText, nodeValue])
 
 	if (!editedNode) return null
 

@@ -38,7 +38,6 @@ import {
 	algorithmReducer
 } from './algorithmData'
 import {
-	AlgorithmToolbarActions,
 	AlgorithmToolbarState,
 	algorithmToolbarActions,
 	algorithmToolbarReducer,

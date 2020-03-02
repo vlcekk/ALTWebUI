@@ -10,13 +10,23 @@ import Node from './Node'
 import { add, subtract, normalize } from '../../../interfaces/Position'
 import { cursorPositionOnCanvas } from '../../../utils/positioning'
 import AlgorithmNode from '../../../interfaces/AlgorithmNode'
+import StateData from '../../../interfaces/StateData'
+
+const emptyAutomaton: StateData = {
+	states: {},
+	transitions: {},
+	initialStates: [],
+	finalStates: []
+}
 
 const {
 	updateNode,
 	setPositioningNode,
 	selectNode,
 	setMouseDownOffset,
-	setStringDialogOpen
+	setStringDialogOpen,
+	setStatemakerOpen,
+	set
 } = Actions
 
 interface Props {
@@ -52,8 +62,7 @@ const nodeSelector = (id: string) => (state: ReduxState) => {
 			params: [],
 			position: { x: 0, y: 0 },
 			resultType: '',
-			nodeType: 'algorithm',
-			value: ''
+			nodeType: 'algorithm'
 		} as AlgorithmNode),
 		isSelected: id === state.algorithmCanvas.selectedNode,
 		hasTransitionSelected,
@@ -63,7 +72,11 @@ const nodeSelector = (id: string) => (state: ReduxState) => {
 		positioningNode: state.algorithmCanvas.positioningNode,
 		offset: state.algorithmCanvas.offset,
 		scale: state.algorithmCanvas.scale,
-		mouseDownOffset: state.algorithmCanvas.mouseDownOffset
+		mouseDownOffset: state.algorithmCanvas.mouseDownOffset,
+		automaton: state.algorithmData.present.automatons.get(
+			id,
+			emptyAutomaton
+		)
 	}
 }
 
@@ -96,7 +109,8 @@ function NodeContainer(props: Props) {
 		positioningNode,
 		offset,
 		scale,
-		mouseDownOffset
+		mouseDownOffset,
+		automaton
 	} = useSelector(nodeSelector(id))
 
 	// When moving around in drag mode, use local position
@@ -184,7 +198,7 @@ function NodeContainer(props: Props) {
 				// Stop dragging and set position
 				setMoving(false)
 				setDragging(false)
-				return batch(() => {
+				batch(() => {
 					dispatch(setPositioningNode(''))
 					dispatch(
 						updateNode(id, {
@@ -207,10 +221,23 @@ function NodeContainer(props: Props) {
 		]
 	)
 
-	const handleEdit = React.useCallback(() => batch(() => {
-		dispatch(setStringDialogOpen(true))
-		dispatch(selectNode(id))
-	}), [dispatch, id])
+	const handleEdit = React.useCallback(
+		() =>
+			batch(() => {
+				dispatch(selectNode(id))
+
+				switch (data.resultType) {
+					case 'Automaton placeholder':
+						dispatch(set(automaton))
+						dispatch(setStatemakerOpen(true))
+						break
+					case 'std::string':
+						dispatch(setStringDialogOpen(true))
+						break
+				}
+			}),
+		[dispatch, id, data.resultType, automaton]
+	)
 
 	return (
 		<Node
