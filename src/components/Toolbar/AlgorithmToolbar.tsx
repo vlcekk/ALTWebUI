@@ -20,7 +20,6 @@ const AlgorithmToolbar = () => {
 					updateGhostNode({
 						nodeType: 'input',
 						name: 'String',
-						value: '',
 						params: [],
 						resultType: 'std::string',
 						height: 50
@@ -38,7 +37,6 @@ const AlgorithmToolbar = () => {
 					updateGhostNode({
 						nodeType: 'input',
 						name: 'Automaton',
-						value: '',
 						params: [],
 						resultType: 'Automaton placeholder',
 						height: 50

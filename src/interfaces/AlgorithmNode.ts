@@ -6,7 +6,6 @@ export default interface AlgorithmNode {
 	id: string
 	nodeType: AlgorithmNodeType
 	name: string
-	value: string
 	position: Position
 	height: number
 	width: number

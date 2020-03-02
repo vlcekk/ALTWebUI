@@ -11,9 +11,8 @@ import {
 import Statemaker from '../Statemaker'
 import { algorithmToolbarActions } from '../../reducers/algorithmToolbar'
 import { algorithmDataActions } from '../../reducers/algorithmData'
-import exportData from '../../utils/export/txt-fit'
 
-const { updateNode } = algorithmDataActions
+const { setAutomaton } = algorithmDataActions
 const { setStatemakerOpen } = algorithmToolbarActions
 
 const useStyles = makeStyles({
@@ -45,13 +44,8 @@ const StatemakerDialog = () => {
 		() =>
 			batch(() => {
 				handleDialogClose()
-
-				if (editedNode)
-					dispatch(
-						updateNode(editedNode.id, {
-							value: exportData(stateData)
-						})
-					)
+				
+				if (editedNode) dispatch(setAutomaton(editedNode.id, stateData))
 			}),
 		[dispatch, handleDialogClose, editedNode, stateData]
 	)

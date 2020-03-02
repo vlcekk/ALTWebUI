@@ -10,9 +10,14 @@ import Node from './Node'
 import { add, subtract, normalize } from '../../../interfaces/Position'
 import { cursorPositionOnCanvas } from '../../../utils/positioning'
 import AlgorithmNode from '../../../interfaces/AlgorithmNode'
-import importData from '../../../utils/import/txt-fit'
-import positionLayer from '../../../utils/positioning/layered'
-import positionForce from '../../../utils/positioning/force'
+import StateData from '../../../interfaces/StateData'
+
+const emptyAutomaton: StateData = {
+	states: {},
+	transitions: {},
+	initialStates: [],
+	finalStates: []
+}
 
 const {
 	updateNode,
@@ -57,8 +62,7 @@ const nodeSelector = (id: string) => (state: ReduxState) => {
 			params: [],
 			position: { x: 0, y: 0 },
 			resultType: '',
-			nodeType: 'algorithm',
-			value: ''
+			nodeType: 'algorithm'
 		} as AlgorithmNode),
 		isSelected: id === state.algorithmCanvas.selectedNode,
 		hasTransitionSelected,
@@ -69,7 +73,10 @@ const nodeSelector = (id: string) => (state: ReduxState) => {
 		offset: state.algorithmCanvas.offset,
 		scale: state.algorithmCanvas.scale,
 		mouseDownOffset: state.algorithmCanvas.mouseDownOffset,
-		positioningAlgorithm: state.toolbar.algorithm
+		automaton: state.algorithmData.present.automatons.get(
+			id,
+			emptyAutomaton
+		)
 	}
 }
 
@@ -103,7 +110,7 @@ function NodeContainer(props: Props) {
 		offset,
 		scale,
 		mouseDownOffset,
-		positioningAlgorithm
+		automaton
 	} = useSelector(nodeSelector(id))
 
 	// When moving around in drag mode, use local position
@@ -191,7 +198,7 @@ function NodeContainer(props: Props) {
 				// Stop dragging and set position
 				setMoving(false)
 				setDragging(false)
-				return batch(() => {
+				batch(() => {
 					dispatch(setPositioningNode(''))
 					dispatch(
 						updateNode(id, {
@@ -221,14 +228,7 @@ function NodeContainer(props: Props) {
 
 				switch (data.resultType) {
 					case 'Automaton placeholder':
-						const stateData = importData(data.value)
-						debugger
-						const positioningFunction =
-							positioningAlgorithm === 'force'
-								? positionLayer
-								: positionForce
-
-						dispatch(set(positioningFunction(stateData)))
+						dispatch(set(automaton))
 						dispatch(setStatemakerOpen(true))
 						break
 					case 'std::string':
@@ -236,7 +236,7 @@ function NodeContainer(props: Props) {
 						break
 				}
 			}),
-		[dispatch, id, data.resultType, positioningAlgorithm, data.value]
+		[dispatch, id, data.resultType, automaton]
 	)
 
 	return (
