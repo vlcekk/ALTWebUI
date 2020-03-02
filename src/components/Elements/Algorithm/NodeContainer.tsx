@@ -10,13 +10,18 @@ import Node from './Node'
 import { add, subtract, normalize } from '../../../interfaces/Position'
 import { cursorPositionOnCanvas } from '../../../utils/positioning'
 import AlgorithmNode from '../../../interfaces/AlgorithmNode'
+import importData from '../../../utils/import/txt-fit'
+import positionLayer from '../../../utils/positioning/layered'
+import positionForce from '../../../utils/positioning/force'
 
 const {
 	updateNode,
 	setPositioningNode,
 	selectNode,
 	setMouseDownOffset,
-	setStringDialogOpen
+	setStringDialogOpen,
+	setStatemakerOpen,
+	set
 } = Actions
 
 interface Props {
@@ -63,7 +68,8 @@ const nodeSelector = (id: string) => (state: ReduxState) => {
 		positioningNode: state.algorithmCanvas.positioningNode,
 		offset: state.algorithmCanvas.offset,
 		scale: state.algorithmCanvas.scale,
-		mouseDownOffset: state.algorithmCanvas.mouseDownOffset
+		mouseDownOffset: state.algorithmCanvas.mouseDownOffset,
+		positioningAlgorithm: state.toolbar.algorithm
 	}
 }
 
@@ -96,7 +102,8 @@ function NodeContainer(props: Props) {
 		positioningNode,
 		offset,
 		scale,
-		mouseDownOffset
+		mouseDownOffset,
+		positioningAlgorithm
 	} = useSelector(nodeSelector(id))
 
 	// When moving around in drag mode, use local position
@@ -207,10 +214,30 @@ function NodeContainer(props: Props) {
 		]
 	)
 
-	const handleEdit = React.useCallback(() => batch(() => {
-		dispatch(setStringDialogOpen(true))
-		dispatch(selectNode(id))
-	}), [dispatch, id])
+	const handleEdit = React.useCallback(
+		() =>
+			batch(() => {
+				dispatch(selectNode(id))
+
+				switch (data.resultType) {
+					case 'Automaton placeholder':
+						const stateData = importData(data.value)
+						debugger
+						const positioningFunction =
+							positioningAlgorithm === 'force'
+								? positionLayer
+								: positionForce
+
+						dispatch(set(positioningFunction(stateData)))
+						dispatch(setStatemakerOpen(true))
+						break
+					case 'std::string':
+						dispatch(setStringDialogOpen(true))
+						break
+				}
+			}),
+		[dispatch, id, data.resultType, positioningAlgorithm, data.value]
+	)
 
 	return (
 		<Node
