@@ -5,6 +5,7 @@ import AlgorithmList from './AlgorithmList'
 import { algorithmDataActions } from '../../reducers/algorithmData'
 import { algorithmCanvasActions } from '../../reducers/algorithmCanvas'
 import StringInputDialog from './StringInputDialog'
+import StatemakerDialog from './StatemakerDialog'
 
 const { updateGhostNode } = algorithmDataActions
 const { setBuildNode } = algorithmCanvasActions
@@ -36,10 +37,10 @@ const AlgorithmToolbar = () => {
 				dispatch(
 					updateGhostNode({
 						nodeType: 'input',
-						name: '',
+						name: 'Automaton',
 						value: '',
 						params: [],
-						resultType: 'std::string',
+						resultType: 'Automaton placeholder',
 						height: 50
 					})
 				)
@@ -51,9 +52,10 @@ const AlgorithmToolbar = () => {
 	return (
 		<div>
 			<button onClick={handleStringInputClick}>String input</button>
-			<button>Automaton input</button>
+			<button onClick={handleAutomatonInputClick}>Automaton input</button>
 			<AlgorithmList />
 			<StringInputDialog />
+			<StatemakerDialog />
 		</div>
 	)
 }

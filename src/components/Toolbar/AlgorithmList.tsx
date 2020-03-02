@@ -52,6 +52,7 @@ const AlgorithmList = (props: AlgorithmListProps) => {
 														name: algorithmName,
 														width: 50,
 														height: 100,
+														nodeType: 'algorithm',
 														...overload
 													})
 												)

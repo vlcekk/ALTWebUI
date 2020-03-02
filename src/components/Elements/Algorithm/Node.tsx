@@ -192,5 +192,6 @@ export default React.memo(React.forwardRef(Node), (prevProps, nextProps) => {
 	if (prevProps.hasTransitionSelected !== nextProps.hasTransitionSelected)
 		return false
 	if (prevProps.buildEdge !== nextProps.hasTransitionSelected) return false
+	if (prevProps.onEdit !== nextProps.onEdit) return false
 	return true
 })
