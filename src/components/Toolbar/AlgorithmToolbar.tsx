@@ -1,17 +1,22 @@
 import React, { useCallback } from 'react'
-import { useDispatch, batch } from 'react-redux'
+import { useDispatch, useSelector, batch } from 'react-redux'
 
 import AlgorithmList from './AlgorithmList'
 import { algorithmDataActions } from '../../reducers/algorithmData'
 import { algorithmCanvasActions } from '../../reducers/algorithmCanvas'
 import StringInputDialog from './StringInputDialog'
 import StatemakerDialog from './StatemakerDialog'
+import { ReduxState } from '../../reducers'
 
 const { updateGhostNode } = algorithmDataActions
 const { setBuildNode } = algorithmCanvasActions
 
 const AlgorithmToolbar = () => {
 	const dispatch = useDispatch()
+	const { algorithmService, algorithmData } = useSelector((state: ReduxState) => ({
+		algorithmService: state.service.algorithmsService,
+		algorithmData: state.algorithmData.present
+	}))
 
 	const handleStringInputClick = useCallback(
 		() =>
@@ -64,11 +69,16 @@ const AlgorithmToolbar = () => {
 		[dispatch]
 	)
 
+	const handleEvaluate = useCallback(() => {
+		algorithmService.evaluate(algorithmData)
+	}, [algorithmService, algorithmData])
+	
 	return (
 		<div>
 			<button onClick={handleStringInputClick}>String input</button>
 			<button onClick={handleAutomatonInputClick}>Automaton input</button>
 			<button onClick={handleOutputButtonClick}>Output</button>
+			<button onClick={handleEvaluate}>Evaluate</button>
 			<AlgorithmList />
 			<StringInputDialog />
 			<StatemakerDialog />

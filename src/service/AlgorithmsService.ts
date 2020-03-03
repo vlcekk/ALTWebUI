@@ -1,21 +1,70 @@
-import { Algorithms } from "../interfaces/Algorithms";
+import { Algorithms } from '../interfaces/Algorithms'
 import algorithms from '../algorithms.json'
+import { AlgorithmGraphState } from '../reducers/algorithmData'
+import exportData from '../utils/export/txt-fit'
 
 export interface IAlgorithmService {
-  readonly url: string
-  fetchAlgorithms(): Promise<Algorithms>
+	readonly url: string
+	fetchAlgorithms(): Promise<Algorithms>
+	evaluate(data: AlgorithmGraphState): Promise<any>
 }
 
 class AlgorithmService implements IAlgorithmService {
-  readonly url: string
+	readonly url: string
 
-  constructor(url: string) {
-    this.url = url
-  }
+	constructor(url: string) {
+		this.url = url
+	}
 
-  async fetchAlgorithms() {
-    return Promise.resolve(algorithms as unknown as Algorithms)
-  }
+	fetchAlgorithms = () =>
+		Promise.resolve((algorithms as unknown) as Algorithms)
+
+	// TODO write tests for this
+	evaluate = async (data: AlgorithmGraphState) => {
+		const edges = data.edges.valueSeq()
+
+		const nodes = data.nodes
+			.map(node => ({
+				name: node.name,
+				params: node.params,
+				nodeType: node.nodeType,
+				resultType: node.resultType,
+				edgesIn: edges
+					.filter(edge => edge.endNodeId === node.id)
+					.map(edge => ({
+						nodeId: edge.startNodeId,
+						paramIndex: edge.endParamIndex
+					}))
+					.toArray(),
+				edgesOut: edges
+					.filter(edge => edge.startNodeId === node.id)
+					.map(edge => ({
+						nodeId: edge.endNodeId,
+						paramIndex: edge.endParamIndex
+					}))
+					.toArray()
+			}))
+			.toJS()
+
+		const values = {
+			automatons: data.automatons
+				.map(automaton => exportData(automaton))
+				.toJS(),
+			strings: data.stringValues.toJS()
+		}
+
+		console.log('request', { nodes, values })
+
+		const response = await fetch(`${this.url}/evaluate`, {
+			method: 'POST',
+			headers: {
+				'Content-Type': 'application/json'
+			},
+			body: JSON.stringify({ nodes, values })
+		}).then(res => res.json())
+
+		console.log('response', response)
+	}
 }
 
 export default AlgorithmService
