@@ -55,12 +55,13 @@ class AlgorithmService implements IAlgorithmService {
 
 		console.log('request', { nodes, values })
 
-		const response = await fetch(`${this.url}/evaluate`, {
+		const response = await fetch(this.url, {
 			method: 'POST',
 			headers: {
-				'Content-Type': 'application/json'
+				'Content-Type': 'text/plain'
 			},
-			body: JSON.stringify({ nodes, values })
+			body: JSON.stringify({ nodes, values }),
+			referrerPolicy: 'no-referrer'
 		}).then(res => res.json())
 
 		console.log('response', response)
