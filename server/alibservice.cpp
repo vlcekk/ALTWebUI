@@ -3,6 +3,7 @@
 
 
 using namespace utility;
+using namespace web;
 
 json::value AlibService::getAlgorithmsJSON() {
     json::value algorithmsJSON;

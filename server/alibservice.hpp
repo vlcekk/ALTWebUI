@@ -3,15 +3,14 @@
 
 #include <cpprest/json.h>
 
-using namespace web;
 
 class AlibService {
 public:
-    static json::value getAlgorithmsJSON();
+    static web::json::value getAlgorithmsJSON();
 
 private:
-    static json::value getAlgorithmOverloadsJSON(const ext::pair<std::string, ext::vector<std::string>> & algorithm);
-    static json::value getAlgorithmOverloadJSON(const abstraction::AlgorithmFullInfo & info);
+    static web::json::value getAlgorithmOverloadsJSON(const ext::pair<std::string, ext::vector<std::string>> & algorithm);
+    static web::json::value getAlgorithmOverloadJSON(const abstraction::AlgorithmFullInfo & info);
 };
 
 

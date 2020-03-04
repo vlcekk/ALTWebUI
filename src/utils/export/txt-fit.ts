@@ -26,7 +26,7 @@ interface ExportData {
  */
 const exportData: ExportFn = data => {
 	let output: ExportData = {
-		type: 'FA', // Text file identifier
+		type: 'ENFA', // Text file identifier
 		transitionNames: Object.values(data.transitions).reduce(
 			(acc, curr) =>
 				acc.includes(curr.name) ? acc : [...acc, curr.name],

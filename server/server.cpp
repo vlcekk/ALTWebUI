@@ -1,7 +1,3 @@
-//
-// Created by michael on 2/6/20.
-//
-
 #include <registry/Registry.h>
 #include "server.hpp"
 #include "alibservice.hpp"
@@ -19,15 +15,15 @@ Server::Server(const utility::string_t & url) : listener(url) {
     });
 
     listener.support(methods::POST, [](const http_request & request) {
-        http_response response(200);
+        request.extract_json(true).then([=](const json::value & body) {
+            http_response response(status_codes::OK);
 
-        // TODO disable this in production
-        response.headers().add(U("Access-Control-Allow-Origin"), U("http://localhost:3000"));
-        json::value value;
-        value[U("foo")] = json::value::string(U("bar"));
-        response.set_body(value);
+            // TODO disable this in production
+            response.headers().add(U("Access-Control-Allow-Origin"), U("http://localhost:3000"));
+            response.set_body(body);
 
-        request.reply(response);
+            request.reply(response);
+        });
     });
 }
 
