@@ -23,7 +23,7 @@ const AlgorithmToolbar = () => {
 			batch(() => {
 				dispatch(
 					updateGhostNode({
-						nodeType: 'input',
+						nodeType: 'inputString',
 						name: 'String',
 						params: [],
 						resultType: 'std::string',
@@ -40,10 +40,10 @@ const AlgorithmToolbar = () => {
 			batch(() => {
 				dispatch(
 					updateGhostNode({
-						nodeType: 'input',
+						nodeType: 'inputAutomaton',
 						name: 'Automaton',
 						params: [],
-						resultType: 'Automaton placeholder',
+						resultType: 'automaton::EpsilonNFA<object::Object, object::Object>',
 						height: 50
 					})
 				)

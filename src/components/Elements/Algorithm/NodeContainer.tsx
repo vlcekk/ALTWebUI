@@ -227,7 +227,7 @@ function NodeContainer(props: Props) {
 				dispatch(selectNode(id))
 
 				switch (data.resultType) {
-					case 'Automaton placeholder':
+					case 'automaton::EpsilonNFA<object::Object, object::Object>':
 						dispatch(set(automaton))
 						dispatch(setStatemakerOpen(true))
 						break

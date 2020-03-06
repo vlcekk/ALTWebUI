@@ -136,25 +136,27 @@ function Node(props: Props, textRef: React.Ref<SVGTextElement>) {
 					{name}
 				</tspan>
 			</text>
-			{!isGhost && data.nodeType === 'input' && (
-				<g className={classes.editButton} onClick={onEdit}>
-					<rect
-						className={classes.editButtonRect}
-						pointerEvents={'all'}
-						x={data.position.x - EDIT_BUTTON_WIDTH / 2}
-						y={y - EDIT_BUTTON_HEIGHT / 2}
-						height={EDIT_BUTTON_HEIGHT}
-						width={EDIT_BUTTON_WIDTH}
-					/>
-					<text
-						alignmentBaseline="middle"
-						textAnchor="middle"
-						transform={`translate(${data.position.x},${y + 5})`}
-					>
-						Edit
-					</text>
-				</g>
-			)}
+			{!isGhost &&
+				(data.nodeType === 'inputString' ||
+					data.nodeType === 'inputAutomaton') && (
+					<g className={classes.editButton} onClick={onEdit}>
+						<rect
+							className={classes.editButtonRect}
+							pointerEvents={'all'}
+							x={data.position.x - EDIT_BUTTON_WIDTH / 2}
+							y={y - EDIT_BUTTON_HEIGHT / 2}
+							height={EDIT_BUTTON_HEIGHT}
+							width={EDIT_BUTTON_WIDTH}
+						/>
+						<text
+							alignmentBaseline="middle"
+							textAnchor="middle"
+							transform={`translate(${data.position.x},${y + 5})`}
+						>
+							Edit
+						</text>
+					</g>
+				)}
 			{data.nodeType !== 'output' && (
 				<ParamNode
 					nodeId={data.id}

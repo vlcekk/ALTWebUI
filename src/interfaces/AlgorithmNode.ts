@@ -1,7 +1,7 @@
 import { AlgorithmParam, AlibType } from './Algorithms'
 import Position from '../interfaces/Position'
 
-export type AlgorithmNodeType = 'input' | 'output' | 'algorithm'
+export type AlgorithmNodeType = 'inputString' | 'inputAutomaton' | 'output' | 'algorithm'
 export default interface AlgorithmNode {
 	id: string
 	nodeType: AlgorithmNodeType

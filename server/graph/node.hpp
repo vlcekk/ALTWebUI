@@ -13,9 +13,12 @@ class Edge;
 
 class Node : public std::__enable_shared_from_this<Node> {
 public:
-    Node(std::string id, std::string algorithmName) : id(std::move(id)), algorithmName(std::move(algorithmName)),
-                                                      params() {}
+    Node(std::string algorithmName) : algorithmName(std::move(algorithmName)),
+                                      params() {}
+
     void addEdgeOut(const std::shared_ptr<Edge> & edge);
+
+    void addEdgeIn(const std::shared_ptr<Edge> & edge);
 
     bool removeEdgeIn(const std::shared_ptr<Edge> & edge);
 
@@ -26,7 +29,7 @@ public:
     void evaluate(abstraction::TemporariesHolder & environment);
 
 private:
-    const std::string id, algorithmName;
+    const algorithmName;
     std::set<std::shared_ptr<Edge>> edgesIn, edgesOut;
     ext::vector<std::shared_ptr<abstraction::Value>> params;
     std::shared_ptr<abstraction::Value> result;
