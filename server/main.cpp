@@ -1,11 +1,11 @@
 #include <iostream>
+#include <memory>
 #include <registry/Registry.h>
 #include "server.hpp"
-#include "alibservice.hpp"
+#include "graph/abstractnode.hpp"
 
-
-int main ( ) {
-    const auto url = U("http://localhost:3001");
+int main() {
+    const auto url = "http://localhost:3001";
 
     Server server(url);
 

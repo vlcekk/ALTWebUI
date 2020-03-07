@@ -1,7 +1,7 @@
 #include "./edge.hpp"
 
 
-std::shared_ptr<Node> Edge::getNode() const {
+std::shared_ptr<AbstractNode> Edge::getNode() const {
     return drain;
 }
 

@@ -1,6 +1,8 @@
 #include <registry/Registry.h>
+#include <exception>
 #include "server.hpp"
 #include "alibservice.hpp"
+#include "./graph/algorithmgraph.hpp"
 
 
 Server::Server(const utility::string_t & url) : listener(url) {
@@ -17,6 +19,8 @@ Server::Server(const utility::string_t & url) : listener(url) {
     listener.support(methods::POST, [](const http_request & request) {
         request.extract_json(true).then([=](const json::value & body) {
             http_response response(status_codes::OK);
+
+            AlgorithmGraph g(body.as_object());
 
             // TODO disable this in production
             response.headers().add(U("Access-Control-Allow-Origin"), U("http://localhost:3000"));

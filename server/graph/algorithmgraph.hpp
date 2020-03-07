@@ -2,8 +2,8 @@
 // Created by michael on 3/5/20.
 //
 
-#ifndef ALIB_WEB_GRAPH_HPP
-#define ALIB_WEB_GRAPH_HPP
+#ifndef ALIB_WEB_ALGORITHMGRAPH_HPP
+#define ALIB_WEB_ALGORITHMGRAPH_HPP
 
 #include <exception>
 #include <map>
@@ -11,7 +11,7 @@
 #include <utility>
 #include <cpprest/json.h>
 #include <abstraction/ValueHolder.hpp>
-#include "node.hpp"
+#include "abstractnode.hpp"
 #include "edge.hpp"
 
 
@@ -20,36 +20,45 @@ public:
     explicit GraphException(const std::string & msg) : std::logic_error(msg) {}
 };
 
-class Graph {
+class AlgorithmGraph {
 public:
-    Graph(web::json::object & json) : nodes() {
+    explicit AlgorithmGraph(web::json::object json) : nodes() {
         auto & algorithmNodes = json["algorithmNodes"].as_object();
         auto & automatons = json["inputs"]["automatons"].as_object();
-        auto & strings = json["inputs"]["string"].as_object();
+        auto & strings = json["inputs"]["strings"].as_object();
         auto & outputs = json["outputs"].as_object();
 
         for (auto & inputJson : automatons) {
             const auto & id = inputJson.first;
             auto & nodeObject = inputJson.second.as_object();
 
-            std::shared_ptr<Node> node = std::make_shared<Node>(Node("string::Parse", 0));
+            std::shared_ptr<AbstractNode> node = std::make_shared<AbstractNode>(, 0);
+            auto value = std::make_shared<abstraction::ValueHolder<std::string>>(
+                    std::string(nodeObject["value"].as_string()), true);
+            node->setParam(value, 0);
             node->setTemplateParam("automaton::Automaton", 0);
-            node->setParam(
-                    std::make_shared<abstraction::ValueHolder<std::string>>(
-                            std::string(nodeObject["value"].as_string()), true), 0);
+
+            nodes[id] = node;
 
             createChildNodes(node, nodeObject["edgesOut"].as_array(), algorithmNodes, outputs);
         }
 
         for (auto & inputJson : strings) {
-            
+            const auto & id = inputJson.first;
+            auto & nodeObject = inputJson.second.as_object();
+
+            std::shared_ptr<AbstractNode> node = std::make_shared<AbstractNode>(AbstractNode("string::Compose", 0));
+
+
+            createChildNodes(node, nodeObject["edgesOut"].as_array(), algorithmNodes, outputs);
         }
+
     }
 
 private:
-    std::map<std::string, std::shared_ptr<Node>> nodes;
+    std::map<std::string, std::shared_ptr<AbstractNode>> nodes;
 
-    void createChildNodes(const std::shared_ptr<Node> & node, web::json::array & edgesJson,
+    void createChildNodes(const std::shared_ptr<AbstractNode> & node, web::json::array & edgesJson,
                           web::json::object & algorithmNodes,
                           web::json::object & outputNodes) {
         for (auto & edgeJson : edgesJson) {
@@ -66,7 +75,7 @@ private:
             auto getNodeResult = getOrCreateNode(childId, childJson.as_object());
             auto childNode = getNodeResult.first;
 
-            node->addEdgeOut(std::make_shared<Edge>(Edge(childNode, paramIndex)));
+            node->addEdgeOut(std::make_shared<Edge>(childNode, paramIndex));
 
             // don't create childNodes for output node or if the childNode already existed
             if (isOutput || !getNodeResult.second) continue;
@@ -79,22 +88,23 @@ private:
         }
     }
 
-    std::pair<std::shared_ptr<Node>, bool> getOrCreateNode(const std::string & id, web::json::object & nodeJson) {
+    std::pair<std::shared_ptr<AbstractNode>, bool> getOrCreateNode(const std::string & id, web::json::object & nodeJson) {
         bool isNew = false;
-        std::shared_ptr<Node> childNode;
+        std::shared_ptr<AbstractNode> childNode;
 
         const auto & nodeIterator = nodes.find(id);
 
         if (nodeIterator == nodes.end()) {
-            childNode = std::make_shared<Node>(Node(nodeJson["name"].as_string(), nodeJson["degree"].as_integer()));
+            auto & nameJson = nodeJson["name"];
+            childNode = std::make_shared<AbstractNode>(nameJson.is_null() ? "" : nameJson.as_string(), nodeJson["degree"].as_integer());
             nodes[id] = childNode;
             isNew = true;
         }
         else childNode = nodeIterator->second;
 
-        return std::pair<std::shared_ptr<Node>, bool>(childNode, isNew);
+        return std::pair<std::shared_ptr<AbstractNode>, bool>(childNode, isNew);
     }
 };
 
 
-#endif //ALIB_WEB_GRAPH_HPP
+#endif //ALIB_WEB_ALGORITHMGRAPH_HPP

@@ -4,7 +4,7 @@ project(alib_web)
 set(CMAKE_CXX_STANDARD 17)
 
 add_executable(alib_web
-        server/main.cpp server/server.cpp server/server.hpp server/alibservice.cpp server/alibservice.hpp server/graph/node.cpp server/graph/node.hpp server/graph/edge.cpp server/graph/edge.hpp server/graph/graph.cpp server/graph/graph.hpp)
+        server/main.cpp server/server.cpp server/server.hpp server/alibservice.cpp server/alibservice.hpp server/graph/abstractnode.cpp server/graph/abstractnode.hpp server/graph/edge.cpp server/graph/edge.hpp server/graph/algorithmgraph.cpp server/graph/algorithmgraph.hpp server/graph/automatonnode.cpp server/graph/automatonnode.hpp server/graph/algorithmnode.cpp server/graph/algorithmnode.hpp server/graph/stringnode.cpp server/graph/stringnode.hpp server/graph/outputnode.cpp server/graph/outputnode.hpp)
 
 find_library(CPPREST_LIB cpprest)
 find_package(Boost REQUIRED COMPONENTS random system thread filesystem chrono atomic date_time regex)
