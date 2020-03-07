@@ -13,13 +13,6 @@ export interface IAlgorithmService {
 }
 
 const mapEdges = (node: AlgorithmNode, edges: Seq.Indexed<AlgorithmEdge>) => ({
-	edgesIn: edges
-		.filter(edge => edge.endNodeId === node.id)
-		.map(edge => ({
-			nodeId: edge.startNodeId,
-			paramIndex: edge.endParamIndex
-		}))
-		.toArray(),
 	edgesOut: edges
 		.filter(edge => edge.startNodeId === node.id)
 		.map(edge => ({
@@ -46,6 +39,7 @@ class AlgorithmService implements IAlgorithmService {
 		const nodes = data.nodes.map(node => ({
 			name: node.name,
 			nodeType: node.nodeType,
+			degree: node.params.length,
 			...mapEdges(node, edges)
 		}))
 
@@ -60,7 +54,8 @@ class AlgorithmService implements IAlgorithmService {
 
 					return {
 						edgesOut: node.edgesOut,
-						value: automatonString
+						value: automatonString,
+						degree: node.degree
 					}
 				})
 				.toJS(),
@@ -68,6 +63,7 @@ class AlgorithmService implements IAlgorithmService {
 				.filter(node => node.nodeType === 'inputString')
 				.map((node, id) => ({
 					edgesOut: node.edgesOut,
+					degree: node.degree,
 					value: data.stringValues.get(id, '')
 				}))
 				.toJS()
@@ -76,7 +72,7 @@ class AlgorithmService implements IAlgorithmService {
 		const outputs = nodes
 			.filter(node => node.nodeType === 'output')
 			.map(node => ({
-				edgesIn: node.edgesIn
+				degree: node.degree
 			}))
 			.toJS()
 
@@ -84,8 +80,8 @@ class AlgorithmService implements IAlgorithmService {
 			.filter(node => node.nodeType === 'algorithm')
 			.map(node => ({
 				name: node.name,
-				edgesIn: node.edgesIn,
-				edgesOut: node.edgesOut
+				edgesOut: node.edgesOut,
+				degree: node.degree
 			}))
 			.toJS()
 

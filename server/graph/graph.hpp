@@ -5,59 +5,94 @@
 #ifndef ALIB_WEB_GRAPH_HPP
 #define ALIB_WEB_GRAPH_HPP
 
+#include <exception>
 #include <map>
 #include <memory>
 #include <utility>
 #include <cpprest/json.h>
+#include <abstraction/ValueHolder.hpp>
 #include "node.hpp"
 #include "edge.hpp"
 
 
+class GraphException : public std::logic_error {
+public:
+    explicit GraphException(const std::string & msg) : std::logic_error(msg) {}
+};
+
 class Graph {
 public:
     Graph(web::json::object & json) : nodes() {
-        auto & jsonNodes = json["nodes"].as_object();
-        auto & automatons = json["values"]["automatons"].as_object();
-        auto & strings = json["values"]["string"].as_object();
+        auto & algorithmNodes = json["algorithmNodes"].as_object();
+        auto & automatons = json["inputs"]["automatons"].as_object();
+        auto & strings = json["inputs"]["string"].as_object();
+        auto & outputs = json["outputs"].as_object();
 
-        createNodes(jsonNodes);
+        for (auto & inputJson : automatons) {
+            const auto & id = inputJson.first;
+            auto & nodeObject = inputJson.second.as_object();
+
+            std::shared_ptr<Node> node = std::make_shared<Node>(Node("string::Parse", 0));
+            node->setTemplateParam("automaton::Automaton", 0);
+            node->setParam(
+                    std::make_shared<abstraction::ValueHolder<std::string>>(
+                            std::string(nodeObject["value"].as_string()), true), 0);
+
+            createChildNodes(node, nodeObject["edgesOut"].as_array(), algorithmNodes, outputs);
+        }
+
+        for (auto & inputJson : strings) {
+            
+        }
     }
 
 private:
     std::map<std::string, std::shared_ptr<Node>> nodes;
 
-    void createNodes(web::json::object & jsonNodes) {
-        for (auto & jsonNode : jsonNodes) {
-            const auto & id = jsonNode.first;
-            auto & nodeObject = jsonNode.second.as_object();
+    void createChildNodes(const std::shared_ptr<Node> & node, web::json::array & edgesJson,
+                          web::json::object & algorithmNodes,
+                          web::json::object & outputNodes) {
+        for (auto & edgeJson : edgesJson) {
+            const auto & childId = edgeJson["nodeId"].as_string();
+            const auto & paramIndex = edgeJson["paramIndex"].as_integer();
+            bool isOutput = false;
 
-            auto & nodeType = nodeObject["nodeType"].as_string();
+            auto & childJson = algorithmNodes[childId];
+            if (childJson.is_null()) {
+                childJson = outputNodes[childId];
+                isOutput = true;
+            }
 
-            nodes[id] = std::make_shared<Node>(Node(nodeObject["name"].as_string()));
+            auto getNodeResult = getOrCreateNode(childId, childJson.as_object());
+            auto childNode = getNodeResult.first;
+
+            node->addEdgeOut(std::make_shared<Edge>(Edge(childNode, paramIndex)));
+
+            // don't create childNodes for output node or if the childNode already existed
+            if (isOutput || !getNodeResult.second) continue;
+
+            auto & childEdgesJson = childJson["edgesOut"].as_array();
+
+            if (childEdgesJson.size() == 0) throw GraphException("Algorithm node: '" + childId + "' has unused output");
+
+            createChildNodes(childNode, childJson["edgesOut"].as_array(), algorithmNodes, outputNodes);
         }
-
-        linkNodes(jsonNodes);
     }
 
-    void linkNodes(web::json::object & jsonNodes) {
-        for (auto & jsonNode : jsonNodes) {
-            const auto & id = jsonNode.first;
-            auto & nodeObject = jsonNode.second.as_object();
+    std::pair<std::shared_ptr<Node>, bool> getOrCreateNode(const std::string & id, web::json::object & nodeJson) {
+        bool isNew = false;
+        std::shared_ptr<Node> childNode;
 
-            auto node = nodes[id];
-            auto & edgesOut = nodeObject["edgesOut"].as_array();
+        const auto & nodeIterator = nodes.find(id);
 
-            for (auto & jsonEdge : edgesOut) {
-                const auto & drainId = jsonEdge["nodeId"].as_string();
-                const auto & paramIndex = jsonEdge["paramIndex"].as_integer();
-
-                auto drainNode = nodes[drainId];
-                auto edge = std::make_shared<Edge>(Edge(node, drainNode, paramIndex));
-
-                node->addEdgeOut(edge);
-                drainNode->addEdgeIn(edge);
-            }
+        if (nodeIterator == nodes.end()) {
+            childNode = std::make_shared<Node>(Node(nodeJson["name"].as_string(), nodeJson["degree"].as_integer()));
+            nodes[id] = childNode;
+            isNew = true;
         }
+        else childNode = nodeIterator->second;
+
+        return std::pair<std::shared_ptr<Node>, bool>(childNode, isNew);
     }
 };
 

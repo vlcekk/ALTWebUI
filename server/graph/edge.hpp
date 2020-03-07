@@ -11,16 +11,14 @@ class Node;
 
 class Edge : public std::__enable_shared_from_this<Edge> {
 public:
-    explicit Edge(std::shared_ptr<Node> source, std::shared_ptr<Node> drain, int paramIndex) : source(std::move(source)), drain(std::move(drain)), paramIndex(paramIndex) {}
+    explicit Edge(std::shared_ptr<Node> node, int paramIndex) : drain(std::move(node)), paramIndex(paramIndex) {}
 
-    std::shared_ptr<Node> getSource() const;
-
-    std::shared_ptr<Node> getDrain() const;
+    std::shared_ptr<Node> getNode() const;
 
     int getParamIndex() const;
 
 private:
-    std::shared_ptr<Node> source, drain;
+    std::shared_ptr<Node> drain;
     const int paramIndex;
 };
 
