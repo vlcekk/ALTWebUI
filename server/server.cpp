@@ -1,9 +1,11 @@
 #include <registry/Registry.h>
-#include <exception>
 #include "server.hpp"
 #include "alibservice.hpp"
 #include "./graph/algorithmgraph.hpp"
 
+
+using namespace web;
+using namespace http;
 
 Server::Server(const utility::string_t & url) : listener(url) {
     listener.support(methods::GET, [](const http_request & request) {

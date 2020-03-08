@@ -12,16 +12,6 @@ export interface IAlgorithmService {
 	evaluate(data: AlgorithmGraphState): Promise<any>
 }
 
-const mapEdges = (node: AlgorithmNode, edges: Seq.Indexed<AlgorithmEdge>) => ({
-	edgesOut: edges
-		.filter(edge => edge.startNodeId === node.id)
-		.map(edge => ({
-			nodeId: edge.endNodeId,
-			paramIndex: edge.endParamIndex
-		}))
-		.toArray()
-})
-
 class AlgorithmService implements IAlgorithmService {
 	readonly url: string
 
@@ -34,13 +24,19 @@ class AlgorithmService implements IAlgorithmService {
 
 	// TODO write tests for this
 	evaluate = async (data: AlgorithmGraphState) => {
-		const edges = data.edges.valueSeq()
+		const edges = data.edges
+			.valueSeq()
+			.map(edge => ({
+				from: edge.startNodeId,
+				to: edge.endNodeId,
+				paramIndex: edge.endParamIndex
+			}))
+			.toArray()
 
 		const nodes = data.nodes.map(node => ({
 			name: node.name,
 			nodeType: node.nodeType,
-			degree: node.params.length,
-			...mapEdges(node, edges)
+			degree: node.params.length
 		}))
 
 		const inputs = {
@@ -53,7 +49,6 @@ class AlgorithmService implements IAlgorithmService {
 						: ''
 
 					return {
-						edgesOut: node.edgesOut,
 						value: automatonString,
 						degree: node.degree
 					}
@@ -62,7 +57,6 @@ class AlgorithmService implements IAlgorithmService {
 			strings: nodes
 				.filter(node => node.nodeType === 'inputString')
 				.map((node, id) => ({
-					edgesOut: node.edgesOut,
 					degree: node.degree,
 					value: data.stringValues.get(id, '')
 				}))
@@ -80,19 +74,18 @@ class AlgorithmService implements IAlgorithmService {
 			.filter(node => node.nodeType === 'algorithm')
 			.map(node => ({
 				name: node.name,
-				edgesOut: node.edgesOut,
 				degree: node.degree
 			}))
 			.toJS()
 
-		console.log('request', { algorithmNodes, inputs, outputs })
+		console.log('request', { algorithmNodes, inputs, outputs, edges })
 
 		const response = await fetch(this.url, {
 			method: 'POST',
 			headers: {
 				'Content-Type': 'text/plain'
 			},
-			body: JSON.stringify({ algorithmNodes, inputs, outputs }),
+			body: JSON.stringify({ algorithmNodes, inputs, outputs, edges }),
 			referrerPolicy: 'no-referrer'
 		}).then(res => res.json())
 

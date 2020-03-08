@@ -7,6 +7,7 @@
 
 #include <string>
 #include <utility>
+#include <cpprest/json.h>
 #include "abstractnode.hpp"
 
 
@@ -15,7 +16,10 @@ public:
     AlgorithmNode(std::string algorithmName, int degree) : AbstractNode(degree),
                                                            algorithmName(std::move(algorithmName)) {}
 
-    bool isOutput() const final {
+    explicit AlgorithmNode(web::json::object & jsonObject) : AlgorithmNode(jsonObject["name"].as_string(),
+                                                                           jsonObject["degree"].as_integer()) {}
+
+    [[nodiscard]] bool isOutput() const final {
         return false;
     }
 

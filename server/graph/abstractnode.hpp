@@ -11,13 +11,11 @@ class Edge;
 #include "edge.hpp"
 
 
-class AbstractNode : public std::enable_shared_from_this<AbstractNode> {
+class AbstractNode {
 public:
-    explicit AbstractNode(int degree) : degree(degree), templateParams(degree), params(degree) {}
+    explicit AbstractNode(int degree) : degree(degree), params(degree) {}
 
-    void addEdgeOut(const std::shared_ptr<Edge> & edge) {
-        edges.insert(edge);
-    }
+    void createEdge(const std::shared_ptr<AbstractNode> & to, int paramIndex);
 
     virtual void evaluate(abstraction::TemporariesHolder & environment) {
 
@@ -27,17 +25,14 @@ public:
 
 protected:
     int degree;
-    std::set<std::shared_ptr<Edge>> edges;
+    ext::vector<Edge> edges;
     ext::vector<std::shared_ptr<abstraction::Value>> params;
 
     void setParam(const std::shared_ptr<abstraction::Value> & value, int index) {
         params.insert(params.begin() + index, value);
     }
 
-    void passResultToChilds(const shared_ptr<abstraction::Value> & result) {
-        for (const auto & edge : edges)
-            edge->getNode()->setParam(result, edge->getParamIndex());
-    }
+    void passResultToChilds(const std::shared_ptr<abstraction::Value> & result);
 };
 
 

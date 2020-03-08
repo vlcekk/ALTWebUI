@@ -8,6 +8,7 @@
 #include <string>
 #include <utility>
 #include <abstraction/ValueHolder.hpp>
+#include <cpprest/json.h>
 #include "abstractnode.hpp"
 
 
@@ -18,7 +19,9 @@ public:
                 std::string(value), true), 0);
     }
 
-    bool isOutput() const final {
+    explicit StringNode(web::json::object & jsonObject) : StringNode(jsonObject["value"].as_string()) {}
+
+    [[nodiscard]] bool isOutput() const final {
         return false;
     }
 

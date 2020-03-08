@@ -2,7 +2,7 @@
 
 
 std::shared_ptr<AbstractNode> Edge::getNode() const {
-    return drain;
+    return node;
 }
 
 int Edge::getParamIndex() const {

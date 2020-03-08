@@ -5,17 +5,20 @@
 #ifndef ALIB_WEB_OUTPUTNODE_HPP
 #define ALIB_WEB_OUTPUTNODE_HPP
 
+#include <cpprest/json.h>
 #include "abstractnode.hpp"
 
 class OutputNode : public AbstractNode {
 public:
     OutputNode() : AbstractNode(1) {}
 
-    bool isOutput() const final {
+    explicit OutputNode(web::json::object & jsonObject) : OutputNode() {}
+
+    [[nodiscard]] bool isOutput() const final {
         return true;
     }
 
-    std::string getResult() const {
+    [[nodiscard]] std::string getResult() const {
         return result;
     }
 

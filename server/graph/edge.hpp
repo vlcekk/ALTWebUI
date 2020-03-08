@@ -9,16 +9,16 @@ class AbstractNode;
 #include "abstractnode.hpp"
 
 
-class Edge : public std::enable_shared_from_this<Edge> {
+class Edge {
 public:
-    explicit Edge(std::shared_ptr<AbstractNode> node, int paramIndex) : drain(std::move(node)), paramIndex(paramIndex) {}
+    explicit Edge(std::shared_ptr<AbstractNode> node, int paramIndex) : node(std::move(node)), paramIndex(paramIndex) {}
 
     std::shared_ptr<AbstractNode> getNode() const;
 
     int getParamIndex() const;
 
 private:
-    std::shared_ptr<AbstractNode> drain;
+    std::shared_ptr<AbstractNode> node;
     const int paramIndex;
 };
 
