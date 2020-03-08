@@ -8,19 +8,24 @@
 #include <string>
 #include <utility>
 #include <cpprest/json.h>
+#include <common/EvalHelper.h>
 #include "abstractnode.hpp"
 
 
 class AlgorithmNode : public AbstractNode {
 public:
-    AlgorithmNode(std::string algorithmName, int degree) : AbstractNode(degree),
-                                                           algorithmName(std::move(algorithmName)) {}
+    AlgorithmNode(const std::string & id, std::string algorithmName, int degree)
+        : AbstractNode(id, degree), algorithmName(std::move(algorithmName)) {}
 
-    explicit AlgorithmNode(web::json::object & jsonObject) : AlgorithmNode(jsonObject["name"].as_string(),
-                                                                           jsonObject["degree"].as_integer()) {}
+    explicit AlgorithmNode(const std::string & id, web::json::object & jsonObject)
+            : AlgorithmNode(id,jsonObject["name"].as_string(),jsonObject["degree"].as_integer()) {}
 
     [[nodiscard]] bool isOutput() const final {
         return false;
+    }
+
+    void evaluate(abstraction::TemporariesHolder & environment) override {
+        auto result = abstraction::EvalHelper::evalAlgorithm(environment, algorithmName, {}, params, abstraction::AlgorithmCategories::AlgorithmCategory::NONE);
     }
 
 private:

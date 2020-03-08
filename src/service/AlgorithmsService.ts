@@ -2,9 +2,6 @@ import { Algorithms } from '../interfaces/Algorithms'
 import algorithms from '../algorithms.json'
 import { AlgorithmGraphState } from '../reducers/algorithmData'
 import exportData from '../utils/export/txt-fit'
-import AlgorithmNode from '../interfaces/AlgorithmNode'
-import AlgorithmEdge from '../interfaces/AlgorithmEdge'
-import { Seq } from 'immutable'
 
 export interface IAlgorithmService {
 	readonly url: string

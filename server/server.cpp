@@ -1,4 +1,5 @@
 #include <registry/Registry.h>
+#include <cpprest/json.h>
 #include "server.hpp"
 #include "alibservice.hpp"
 #include "./graph/algorithmgraph.hpp"
@@ -22,11 +23,16 @@ Server::Server(const utility::string_t & url) : listener(url) {
         request.extract_json(true).then([=](const json::value & body) {
             http_response response(status_codes::OK);
 
-            AlgorithmGraph g(body.as_object());
+            auto outputMap = AlgorithmGraph(body.as_object()).evaluate();
+
+            json::value outputJson;
+
+            for (const auto & outputEntry : *outputMap)
+                outputJson[outputEntry.first] = json::value::string(outputEntry.second);
 
             // TODO disable this in production
             response.headers().add(U("Access-Control-Allow-Origin"), U("http://localhost:3000"));
-            response.set_body(body);
+            response.set_body(outputJson);
 
             request.reply(response);
         });

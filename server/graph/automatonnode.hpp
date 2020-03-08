@@ -16,9 +16,9 @@ public:
     using StringNode::StringNode;
 
     void evaluate(abstraction::TemporariesHolder & environment) override {
-        auto result = abstraction::EvalHelper::evalAlgorithm(environment, "string::Parse", {"automaton::Automaton"},
-                                                             params,
-                                                             abstraction::AlgorithmCategories::AlgorithmCategory::NONE);
+        auto result =
+                abstraction::EvalHelper::evalAlgorithm(environment, "string::Parse", {"automaton::Automaton"},
+                                                       params,abstraction::AlgorithmCategories::AlgorithmCategory::NONE);
 
         passResultToChilds(result);
     }

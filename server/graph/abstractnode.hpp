@@ -7,23 +7,43 @@ class Edge;
 #include <utility>
 #include <alib/vector>
 #include <abstraction/Value.hpp>
-#include <common/EvalHelper.h>
+#include <abstraction/TemporariesHolder.h>
 #include "edge.hpp"
+#include "../exception.hpp"
 
 
 class AbstractNode {
 public:
-    explicit AbstractNode(int degree) : degree(degree), params(degree) {}
+    AbstractNode(const std::string & id, int degree) : id(id), degree(degree), params(degree) {}
 
     void createEdge(const std::shared_ptr<AbstractNode> & to, int paramIndex);
 
-    virtual void evaluate(abstraction::TemporariesHolder & environment) {
+    const std::string & getId() const {
+        return id;
+    }
 
+    int getDegree() const {
+        return degree;
+    }
+
+    int decrementDegree() {
+        return --degree;
+    }
+
+    const ext::vector<Edge> & getEdges() const {
+        return edges;
+    }
+
+    virtual void evaluate(abstraction::TemporariesHolder & environment) = 0;
+
+    virtual std::string & getResult() {
+        throw NotImplementedException("Method is not implemented");
     }
 
     virtual bool isOutput() const = 0;
 
 protected:
+    const std::string id;
     int degree;
     ext::vector<Edge> edges;
     ext::vector<std::shared_ptr<abstraction::Value>> params;
