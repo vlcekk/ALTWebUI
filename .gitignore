@@ -11,11 +11,15 @@
 
 #cmake
 *cmake-build-debug
-/alib_web*
 CMakeCache.txt
 cmake_install.cmake
 Makefile
-/CMakeFiles
+*CMakeFiles
+
+#cmake targets
+alib_web*
+catch_tests
+libalib_web_server.a
 
 # misc
 .DS_Store
