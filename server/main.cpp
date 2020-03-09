@@ -1,8 +1,6 @@
 #include <iostream>
 #include <memory>
-#include <registry/Registry.h>
 #include "server.hpp"
-#include "graph/abstractnode.hpp"
 
 int main() {
     const auto url = "http://localhost:3001";
