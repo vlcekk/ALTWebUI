@@ -1,5 +1,5 @@
 add_library(alib_web_server
-        server.cpp server.hpp alibservice.cpp alibservice.hpp graph/abstractnode.cpp graph/abstractnode.hpp graph/edge.cpp graph/edge.hpp graph/algorithmgraph.cpp graph/algorithmgraph.hpp graph/automatonnode.cpp graph/automatonnode.hpp graph/algorithmnode.cpp graph/algorithmnode.hpp graph/stringnode.cpp graph/stringnode.hpp graph/outputnode.cpp graph/outputnode.hpp exception.cpp exception.hpp)
+        server.cpp server.hpp alibservice.cpp alibservice.hpp graph/abstractnode.cpp graph/abstractnode.hpp graph/edge.cpp graph/edge.hpp graph/automatonnode.hpp graph/algorithmnode.hpp graph/stringnode.hpp graph/outputnode.hpp exception.cpp exception.hpp graph/nodesfromjsonbuilder.hpp graph/topsort.hpp graph/algorithmgraphevaluator.hpp)
 
 find_library(CPPREST_LIB cpprest)
 find_package(Boost REQUIRED COMPONENTS random system thread filesystem chrono atomic date_time regex)

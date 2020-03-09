@@ -1,8 +1,10 @@
 #include <registry/Registry.h>
 #include <cpprest/json.h>
+#include <graph/nodesfromjsonbuilder.hpp>
+#include <graph/algorithmgraphevaluator.hpp>
+#include <graph/topsort.hpp>
 #include "server.hpp"
 #include "alibservice.hpp"
-#include "./graph/algorithmgraph.hpp"
 
 
 using namespace web;
@@ -23,7 +25,8 @@ Server::Server(const utility::string_t & url) : listener(url) {
         request.extract_json(true).then([=](const json::value & body) {
             http_response response(status_codes::OK);
 
-            auto outputMap = AlgorithmGraph(body.as_object()).evaluate();
+            auto nodeMap = NodesFromJSONBuilder::NodesFromBody(body.as_object());
+            auto outputMap = AlgorithmGraphEvaluator(topSort(*nodeMap)).evaluate();
 
             json::value outputJson;
 

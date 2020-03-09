@@ -7,7 +7,7 @@ set(alib2_include_dir ${alib2_include_dir}/algorithms-library)
 set(alib2_libs_dir /usr/lib)
 file(GLOB alib2_lib_files ${alib2_libs_dir}/libalib2*.so)
 
-add_executable(catch_tests algorithmgraphtest.cpp main.cpp)
+add_executable(catch_tests nodesfromjsonbuildertest.cpp main.cpp)
 
 target_link_libraries(catch_tests
         ${CPPREST_LIB}
