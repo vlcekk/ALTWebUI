@@ -3,11 +3,10 @@
 
 #include <stdexcept>
 
-
-class NotImplementedException : public std::logic_error {
+class NotImplementedException : public std::logic_error
+{
 public:
-    explicit NotImplementedException(const char * msg) : std::logic_error(msg) {}
+    explicit NotImplementedException(const char *msg) : std::logic_error(msg) {}
 };
-
 
 #endif //ALIB_WEB_EXCEPTION_HPP

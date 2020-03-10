@@ -8,3 +8,10 @@ std::shared_ptr<AbstractNode> Edge::getNode() const {
 int Edge::getParamIndex() const {
     return paramIndex;
 }
+
+bool Edge::operator < (const Edge & other) const {
+    return paramIndex == other.paramIndex
+        ? node->getId() < other.getNode()->getId()
+        : paramIndex < other.paramIndex;
+}
+

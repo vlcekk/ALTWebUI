@@ -17,6 +17,8 @@ public:
 
     int getParamIndex() const;
 
+    bool operator < (const Edge & other) const;
+
 private:
     std::shared_ptr<AbstractNode> node;
     const int paramIndex;

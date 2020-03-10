@@ -14,7 +14,7 @@ class Edge;
 
 class AbstractNode {
 public:
-    AbstractNode(const std::string & id, int degree) : id(id), degree(degree), params(degree) {}
+    AbstractNode(const std::string & id, int degree) : id(id), degree(degree) {}
 
     void createEdge(const std::shared_ptr<AbstractNode> & to, int paramIndex);
 
@@ -30,8 +30,12 @@ public:
         return --degree;
     }
 
-    const ext::vector<Edge> & getEdges() const {
+    const std::set<Edge> & getEdges() const {
         return edges;
+    }
+
+    const ext::vector<std::shared_ptr<abstraction::Value>> & getParams() const {
+        return params;
     }
 
     virtual void evaluate(abstraction::TemporariesHolder & environment) = 0;
@@ -45,7 +49,7 @@ public:
 protected:
     const std::string id;
     int degree;
-    ext::vector<Edge> edges;
+    std::set<Edge> edges;
     ext::vector<std::shared_ptr<abstraction::Value>> params;
 
     void setParam(const std::shared_ptr<abstraction::Value> & value, int index) {

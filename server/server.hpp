@@ -1,7 +1,9 @@
 #ifndef ALIB_WEB_SERVER_HPP
 #define ALIB_WEB_SERVER_HPP
 
+#include <map>
 #include <cpprest/http_listener.h>
+#include <cpprest/http_msg.h>
 
 class Server {
 public:
@@ -13,6 +15,7 @@ public:
 
 private:
     web::http::experimental::listener::http_listener listener;
+    std::map<int, web::http::http_request> requestMap;
 };
 
 
