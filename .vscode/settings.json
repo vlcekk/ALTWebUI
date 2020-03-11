@@ -4,5 +4,9 @@
 		"latex",
 		"plaintext"
 	],
-	"typescript.tsdk": "node_modules/typescript/lib"
+	"typescript.tsdk": "node_modules/typescript/lib",
+	"C_Cpp.default.configurationProvider": "vector-of-bool.cmake-tools",
+	"files.associations": {
+		"vector": "cpp"
+	}
 }

@@ -29,14 +29,11 @@ private:
     bool output;
 };
 
-template<typename T>
-std::vector<T> reverse(const std::vector<T> & vec) {
-    std::vector<T> reversed(vec.size());
-
-    for (auto it = vec.rbegin(); it != vec.rend(); ++it)
-        reversed.push_back(*it);
-
-    return reversed;
+template <typename T>
+void swapIndexes(std::vector<T> & vec, int i, int j) {
+    auto tmp = vec[i];
+    vec[i] = vec[j];
+    vec[j] = tmp;
 }
 
 std::map<std::string, std::shared_ptr<AbstractNode>> nodesToMap(const std::vector<std::shared_ptr<AbstractNode>>& nodes) {
@@ -84,7 +81,7 @@ TEST_CASE("Topsort join") {
 
     std::vector<std::shared_ptr<AbstractNode>> nodes {
             std::make_shared<DummyNode>(0),
-            std::make_shared<DummyNode>(1, true),
+            std::make_shared<DummyNode>(2, true),
             std::make_shared<DummyNode>(0),
     };
 
@@ -93,9 +90,8 @@ TEST_CASE("Topsort join") {
 
     auto nodeMap = nodesToMap(nodes);
 
-    auto tmp = nodes[0];
-    nodes[0] = nodes[2];
-    nodes[2] = tmp;
+    swapIndexes(nodes, 0, 2);
+    swapIndexes(nodes, 1, 2);
 
     auto nodeQueue = topSort(nodeMap);
 
@@ -136,8 +132,12 @@ TEST_CASE("Topsort multiple components") {
     nodes[3]->createEdge(nodes[4], 0);
     nodes[4]->createEdge(nodes[5], 0);
 
+    swapIndexes(nodes, 0, 3);
+    swapIndexes(nodes, 1, 4);
+    swapIndexes(nodes, 2, 5);
+
     auto nodeMap = nodesToMap(nodes);
     auto nodeQueue = topSort(nodeMap);
 
-    checkQueue(nodeQueue, reverse(nodes));
+    checkQueue(nodeQueue, nodes);
 }
