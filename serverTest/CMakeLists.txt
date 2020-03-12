@@ -1,2 +1,2 @@
-add_executable(catch_tests nodesfromjsonbuildertest.cpp main.cpp topsorttest.cpp)
+add_executable(catch_tests nodesfromjsonbuildertest.cpp main.cpp topsorttest.cpp algorithmevaluatortest.cpp)
 target_link_libraries(catch_tests alib_web_server)

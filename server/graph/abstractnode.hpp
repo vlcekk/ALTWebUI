@@ -16,6 +16,8 @@ class AbstractNode {
 public:
     AbstractNode(const std::string & id, int degree) : id(id), degree(degree) {}
 
+    virtual ~AbstractNode() = default;
+
     void createEdge(const std::shared_ptr<AbstractNode> & to, int paramIndex);
 
     const std::string & getId() const {

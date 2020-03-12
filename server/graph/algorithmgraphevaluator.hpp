@@ -17,18 +17,22 @@ public:
 
 class AlgorithmGraphEvaluator : public IAlgorithmEvaluator {
 public:
-    explicit AlgorithmGraphEvaluator(std::shared_ptr<std::queue<std::shared_ptr<AbstractNode>>> nodeQueue) : nodeQueue(std::move(nodeQueue)) {}
+    explicit AlgorithmGraphEvaluator(std::shared_ptr<std::queue<std::shared_ptr<AbstractNode>>> nodeQueue)
+        : nodeQueue(std::move(nodeQueue)), result(nullptr) {}
 
     std::shared_ptr<std::map<std::string, std::string>> evaluate() override {
-        if (!result->empty()) return result;
+        if (result) return result;
 
         cli::Environment environment;
         result = std::make_shared<std::map<std::string, std::string>>();
 
-        for (auto & node = nodeQueue->front(); !nodeQueue->empty(); nodeQueue->pop(), node = nodeQueue->front()) {
-            node->evaluate(environment);
+        while (!nodeQueue->empty()) {
+            auto node = nodeQueue->front();
 
+            node->evaluate(environment);
             if (node->isOutput()) (*result)[node->getId()] = node->getResult();
+
+            nodeQueue->pop();
         }
 
         return result;
