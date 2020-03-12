@@ -26,6 +26,7 @@ public:
 
     void evaluate(abstraction::TemporariesHolder & environment) override {
         auto result = abstraction::EvalHelper::evalAlgorithm(environment, algorithmName, {}, params, abstraction::AlgorithmCategories::AlgorithmCategory::NONE);
+        passResultToChilds(result);
     }
 
 private:

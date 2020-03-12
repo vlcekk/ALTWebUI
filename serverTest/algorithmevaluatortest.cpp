@@ -3,23 +3,17 @@
 #include <utility>
 #include <memory>
 #include <queue>
-#include <registry/Registry.h>
 #include <abstraction/ValueHolder.hpp>
+#include "utility.hpp"
 #include "graph/algorithmgraphevaluator.hpp"
 #include "graph/abstractnode.hpp"
+#include "graph/automatonnode.hpp"
+#include "graph/algorithmnode.hpp"
+#include "graph/outputnode.hpp"
 
 
-
-int abstractValueToInt(std::shared_ptr<abstraction::Value> val) {
-    std::shared_ptr<abstraction::OperationAbstraction> op = abstraction::Registry::getValuePrinterAbstraction(
-            val->getType());
-
-    std::ostringstream oss;
-    op->attachInput(val, 0);
-    op->attachInput(std::make_shared<abstraction::ValueHolder<std::ostream &>>(oss, false), 1);
-    if (!op->eval())
-        throw "This shouldn't happen";
-    return stoi(oss.str());
+int abstractValueToInt(const std::shared_ptr<abstraction::Value> & val) {
+    return stoi(abstractValueToString(val));
 }
 
 std::string toString(int val) {
@@ -142,4 +136,23 @@ TEST_CASE("Evaluate graph with multiple inputs and outputs") {
     REQUIRE(result->size() == 2);
     REQUIRE((*result)["3"] == "4");
     REQUIRE((*result)["4"] == "3");
+}
+
+TEST_CASE("Evaluate automaton") {
+    auto automatonNode = std::make_shared<AutomatonNode>("1", "NFA 0 1\n>0 0|1 1\n<1 - -\n");
+    auto algorithmNode = std::make_shared<AlgorithmNode>("2", "automaton::determinize::Determinize", 1);
+    auto outputNode = std::make_shared<OutputNode>("3");
+
+    automatonNode->createEdge(algorithmNode, 0);
+    algorithmNode->createEdge(outputNode, 0);
+
+    auto queue = std::make_shared<std::queue<std::shared_ptr<AbstractNode>>>();
+
+    queue->push(automatonNode);
+    queue->push(algorithmNode);
+    queue->push(outputNode);
+
+    auto result = AlgorithmGraphEvaluator(queue).evaluate();
+
+    REQUIRE(result->size() == 1);
 }

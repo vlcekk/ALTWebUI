@@ -23,7 +23,7 @@ public:
         return true;
     }
 
-    [[nodiscard]] std::string getResult() const {
+    [[nodiscard]] std::string & getResult() override {
         return result;
     }
 
@@ -39,7 +39,10 @@ public:
         if (!op->eval())
             throw std::logic_error("This probably shouldn't happen");
 
-        result = oss.str();
+        auto streamString = oss.str();
+
+        // remove newline
+        result = streamString.substr(0, streamString.length() > 0 ? streamString.length() - 1 : 0);
     }
 
 private:

@@ -1,19 +1,8 @@
 #include <cpprest/json.h>
 #include "catch.hpp"
+#include "utility.hpp"
 #include "graph/nodesfromjsonbuilder.hpp"
 
-
-std::string abstractValueToString(std::shared_ptr<abstraction::Value> val) {
-    std::shared_ptr<abstraction::OperationAbstraction> op = abstraction::Registry::getValuePrinterAbstraction(
-            val->getType());
-
-    std::ostringstream oss;
-    op->attachInput(val, 0);
-    op->attachInput(std::make_shared<abstraction::ValueHolder<std::ostream &>>(oss, false), 1);
-    if (!op->eval())
-        throw "This shouldn't happen";
-    return oss.str();
-}
 
 void checkParams(const ext::vector<std::shared_ptr<abstraction::Value>> & a,
                  const ext::vector<std::shared_ptr<abstraction::Value>> & b) {
