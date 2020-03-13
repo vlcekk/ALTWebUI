@@ -11,6 +11,7 @@ import validateJSONBASIC from '../validation/json'
 import validateJSONXSTATE from '../validation/json-xstate'
 import validateTXT from '../validation/txt'
 import validateTXTFIT from '../validation/txt-fit'
+import { automatonTypes, AutomatonType } from '../export/txt-fit'
 
 type VariantData = { variant: FileVariant; errors: string[] }
 
@@ -40,8 +41,8 @@ const getVariant = (data: string, filetype: string): VariantData => {
 		const txtType = data.slice(0, 2)
 		const arr = data.split('\n').map(l => l.split('\t'))
 
-		// fit has specific first two letter - FA
-		if (txtType === 'FA') {
+		// fit has specific automaton type at the start
+		if (automatonTypes.includes(txtType as AutomatonType)) {
 			variant = 'txt-fit'
 			errors = [...errors, ...validateTXTFIT(arr)]
 		} else {

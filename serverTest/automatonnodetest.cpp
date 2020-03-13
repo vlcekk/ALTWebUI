@@ -1,7 +1,7 @@
 #include <string>
 #include <environment/Environment.h>
-#include <registry/Registry.h>
 #include "catch.hpp"
+#include "utility.hpp"
 #include "graph/automatonnode.hpp"
 #include "graph/abstractnode.hpp"
 
@@ -27,13 +27,5 @@ TEST_CASE("AutomatonNode evaluate") {
     cli::Environment environment;
     node.evaluate(environment);
 
-    auto value = mockNode->getParams()[0];
-
-    std::shared_ptr<abstraction::OperationAbstraction> op = abstraction::Registry::getValuePrinterAbstraction(value->getType());
-    std::ostringstream oss;
-    op->attachInput(value, 0);
-    op->attachInput(std::make_shared<abstraction::ValueHolder<std::ostream &>>(oss,false),1);
-
-    REQUIRE(op->eval());
-    REQUIRE(oss.str() =="(NFA states = {0, 1}inputAlphabet = {0, 1}initialState = 0finalStates = {1}transitions = {((0, 0), 0), ((0, 0), 1), ((0, 1), 1)})\n");
+    REQUIRE(abstractValueToString(mockNode->getParams()[0]) =="(NFA states = {0, 1}inputAlphabet = {0, 1}initialState = 0finalStates = {1}transitions = {((0, 0), 0), ((0, 0), 1), ((0, 1), 1)})\n");
 }

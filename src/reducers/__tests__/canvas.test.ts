@@ -1,9 +1,14 @@
-import CanvasReducerFactory, { initialState, ActionsFactory, CanvasState } from '../canvas'
+import { initialState, canvasActionsFactory, CanvasState, canvasReducerFactory } from '../canvas'
 
 describe('canvas reducer', () => {
+	const canvasId = 'id'
+	
+	const reducer = canvasReducerFactory(canvasId)
+	const actions = canvasActionsFactory(canvasId)
+
 	it('sets cursor', () => {
 		expect(
-			CanvasReducerFactory(initialState, ActionsFactory.setCursor({ x: 10, y: 10 }))
+			reducer(initialState, actions.setCursor({ x: 10, y: 10 }))
 		).toEqual({
 			...initialState,
 			cursor: { x: 10, y: 10 }
@@ -12,7 +17,7 @@ describe('canvas reducer', () => {
 
 	it('sets offset', () => {
 		expect(
-			CanvasReducerFactory(initialState, ActionsFactory.setOffset({ x: 10, y: 10 }))
+			reducer(initialState, actions.setOffset({ x: 10, y: 10 }))
 		).toEqual({
 			...initialState,
 			offset: { x: 10, y: 10 }
@@ -20,14 +25,14 @@ describe('canvas reducer', () => {
 	})
 
 	it('sets cursor mode', () => {
-		expect(CanvasReducerFactory(initialState, ActionsFactory.setCursorMode('select'))).toEqual({
+		expect(reducer(initialState, actions.setCursorMode('select'))).toEqual({
 			...initialState,
 			cursorMode: 'select'
 		} as CanvasState)
 	})
 
 	it('sets positioning state', () => {
-		expect(CanvasReducerFactory(initialState, ActionsFactory.setPositioningState('x'))).toEqual(
+		expect(reducer(initialState, actions.setPositioningNode('x'))).toEqual(
 			{
 				...initialState,
 				positioningNode: 'x'
@@ -37,7 +42,7 @@ describe('canvas reducer', () => {
 
 	it('correctly zooms', () => {
 		expect(
-			CanvasReducerFactory(initialState, ActionsFactory.zoom(0.1, { x: 100, y: 100 }))
+			reducer(initialState, actions.zoom(0.1, { x: 100, y: 100 }))
 		).toEqual({
 			...initialState,
 			scale: 1.1,
@@ -46,7 +51,7 @@ describe('canvas reducer', () => {
 	})
 
 	it('correctly zooms to center', () => {
-		expect(CanvasReducerFactory(initialState, ActionsFactory.zoom(0.1))).toEqual({
+		expect(reducer(initialState, actions.zoom(0.1))).toEqual({
 			...initialState,
 			scale: 1.1,
 			offset: { x: 0, y: 0 }
@@ -55,58 +60,58 @@ describe('canvas reducer', () => {
 
 	it("doesn't zoom over 3", () => {
 		expect(
-			CanvasReducerFactory(initialState, ActionsFactory.zoom(2.1, { x: 100, y: 100 }))
+			reducer(initialState, actions.zoom(2.1, { x: 100, y: 100 }))
 		).toEqual(initialState)
 	})
 
 	it("doesn't zoom under 0.15", () => {
 		expect(
-			CanvasReducerFactory(initialState, ActionsFactory.zoom(-0.86, { x: 100, y: 100 }))
+			reducer(initialState, actions.zoom(-0.86, { x: 100, y: 100 }))
 		).toEqual(initialState)
 	})
 
 	it('correctly deselects', () => {
-		expect(CanvasReducerFactory(initialState, ActionsFactory.deselect())).toEqual({
+		expect(reducer(initialState, actions.deselect())).toEqual({
 			...initialState,
 			selectedNode: '',
 			selectedEdge: '',
-			ghostTransition: {
-				...initialState.ghostTransition,
-				startState: '',
-				endState: ''
-			}
+			// ghostTransition: {
+			// 	...initialState.ghostTransition,
+			// 	startState: '',
+			// 	endState: ''
+			// }
 		} as CanvasState)
 	})
 
-	it('correctly updates ghost state', () => {
-		expect(
-			CanvasReducerFactory(initialState, ActionsFactory.updateGhostState({ size: 25 }))
-		).toEqual({
-			...initialState,
-			ghostState: {
-				...initialState.ghostState,
-				size: 25
-			}
-		} as CanvasState)
-	})
+	// it('correctly updates ghost state', () => {
+	// 	expect(
+	// 		reducer(initialState, actions.updateGhostState({ size: 25 }))
+	// 	).toEqual({
+	// 		...initialState,
+	// 		ghostState: {
+	// 			...initialState.ghostState,
+	// 			size: 25
+	// 		}
+	// 	} as CanvasState)
+	// })
 
-	it('correctly updates ghost transition', () => {
-		expect(
-			CanvasReducerFactory(
-				initialState,
-				ActionsFactory.updateGhostTransition({ startState: 'x' })
-			)
-		).toEqual({
-			...initialState,
-			ghostTransition: {
-				...initialState.ghostTransition,
-				startState: 'x'
-			}
-		} as CanvasState)
-	})
+	// it('correctly updates ghost transition', () => {
+	// 	expect(
+	// 		reducer(
+	// 			initialState,
+	// 			actions.updateGhostTransition({ startState: 'x' })
+	// 		)
+	// 	).toEqual({
+	// 		...initialState,
+	// 		ghostTransition: {
+	// 			...initialState.ghostTransition,
+	// 			startState: 'x'
+	// 		}
+	// 	} as CanvasState)
+	// })
 
 	it('correctly selects state', () => {
-		expect(CanvasReducerFactory(initialState, ActionsFactory.selectState('x'))).toEqual({
+		expect(reducer(initialState, actions.selectNode('x'))).toEqual({
 			...initialState,
 			selectedNode: 'x'
 		} as CanvasState)
@@ -114,12 +119,12 @@ describe('canvas reducer', () => {
 
 	it('correctly deselects state', () => {
 		expect(
-			CanvasReducerFactory(
+			reducer(
 				{
 					...initialState,
-					selectedState: 'x'
+					selectedNode: 'x'
 				},
-				ActionsFactory.selectState('x')
+				actions.selectNode('x')
 			)
 		).toEqual({
 			...initialState,
@@ -128,7 +133,7 @@ describe('canvas reducer', () => {
 	})
 
 	it('correctly selects transition', () => {
-		expect(CanvasReducerFactory(initialState, ActionsFactory.selectTransition('x'))).toEqual({
+		expect(reducer(initialState, actions.selectEdge('x'))).toEqual({
 			...initialState,
 			selectedEdge: 'x'
 		} as CanvasState)
@@ -136,12 +141,12 @@ describe('canvas reducer', () => {
 
 	it('correctly deselects transition', () => {
 		expect(
-			CanvasReducerFactory(
+			reducer(
 				{
 					...initialState,
-					selectedTransition: 'x'
+					selectedEdge: 'x'
 				},
-				ActionsFactory.selectTransition('x')
+				actions.selectEdge('x')
 			)
 		).toEqual({
 			...initialState,
@@ -149,17 +154,17 @@ describe('canvas reducer', () => {
 		} as CanvasState)
 	})
 
-	it('correctly increases state id', () => {
-		expect(CanvasReducerFactory(initialState, ActionsFactory.incrementStateNameId())).toEqual({
-			...initialState,
-			stateNameId: 2
-		} as CanvasState)
-	})
+	// it('correctly increases state id', () => {
+	// 	expect(reducer(initialState, actions.incrementStateNameId())).toEqual({
+	// 		...initialState,
+	// 		stateNameId: 2
+	// 	} as CanvasState)
+	// })
 
-	it('correctly increases transition id', () => {
-		expect(CanvasReducerFactory(initialState, ActionsFactory.incrementTransitionNameId())).toEqual({
-			...initialState,
-			transitionNameId: 2
-		} as CanvasState)
-	})
+	// it('correctly increases transition id', () => {
+	// 	expect(reducer(initialState, actions.incrementTransitionNameId())).toEqual({
+	// 		...initialState,
+	// 		transitionNameId: 2
+	// 	} as CanvasState)
+	// })
 })

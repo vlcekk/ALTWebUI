@@ -31,20 +31,20 @@ export function createCanvasAction<I extends string, T extends string, P>(
 	payload?: P
 ): CanvasActionWithPayload<I, T, P>
 
-export function createCanvasAction<I extends string, T extends string, P>(
-	canvasId: I,
-	type: T,
-	payload?: P
+export function createCanvasAction<IdType extends string, ActionType extends string, PayloadType>(
+	canvasId: IdType,
+	type: ActionType,
+	payload?: PayloadType
 ) {
 	return {
 		canvasId,
 		...(payload === undefined
-			? createAction<T>(type)
-			: createAction<T, P>(type, payload))
+			? createAction<ActionType>(type)
+			: createAction<ActionType, PayloadType>(type, payload))
 	}
 }
 
-export const canvasActionsFactory = <I extends string>(canvasId: I) => ({
+export const canvasActionsFactory = <IdType extends string>(canvasId: IdType) => ({
 	/** Sets cursor to position */
 	setCursor: (value: Position) =>
 		createCanvasAction(canvasId, 'setCursor', value),

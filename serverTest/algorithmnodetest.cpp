@@ -1,6 +1,5 @@
 #include <string>
 #include <environment/Environment.h>
-#include <registry/Registry.h>
 #include "catch.hpp"
 #include "utility.hpp"
 #include "graph/automatonnode.hpp"

@@ -7,6 +7,9 @@
 	"typescript.tsdk": "node_modules/typescript/lib",
 	"C_Cpp.default.configurationProvider": "vector-of-bool.cmake-tools",
 	"files.associations": {
-		"vector": "cpp"
+		"vector": "cpp",
+		"*.ipp": "cpp",
+		"bitset": "cpp",
+		"string_view": "cpp"
 	}
 }
