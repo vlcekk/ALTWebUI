@@ -149,10 +149,9 @@ const NodeContainer = (props: Props) => {
 	// Drag on hold
 	const handleMouseDown = React.useCallback(
 		(e: React.MouseEvent<SVGRectElement>) => {
-			console.log('mouseDown')
 			e.preventDefault()
-			// Allow only in select mode
-			if (cursorMode !== 'select') return
+			// Allow only in select mode or only if the node is not already being moved
+			if (cursorMode !== 'select' || isDraggingAndMoving) return
 			e.nativeEvent.stopImmediatePropagation()
 			// Signal drag if transition isn't being manipulated
 			if (selectedEdge || buildEdge) return
@@ -183,7 +182,8 @@ const NodeContainer = (props: Props) => {
 			canvasRef,
 			data.position,
 			scale,
-			offset
+			offset,
+			isDraggingAndMoving
 		]
 	)
 
