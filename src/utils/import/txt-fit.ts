@@ -27,11 +27,11 @@ const importData: ImportFn = (dataString: string) => {
 		states: {},
 		transitions: {}
 	}
-	// Ignore FA id and get transitions
+	// Ignore Automaton type id and get transitions
 	const transitionNames = importData[0].slice(1)
 
-	// 				t1	t2			t3
-	// [>][<]state 	- 	tostate 	-
+	//              t1  t2                  t3
+	// [>][<]state 	- 	tostate1 | tostat2 	-
 	const states: ImportState[] = importData.slice(1).map(s => {
 		const id = uuid.v4()
 		let name: string = s[0]
@@ -52,9 +52,19 @@ const importData: ImportFn = (dataString: string) => {
 		// Get transitions
 		const transitions = s
 			.slice(1)
+			.map(val => val.split('|'))
 			.reduce(
-				(acc, curr, i) =>
-					curr === '-' ? acc : { ...acc, [transitionNames[i]]: curr },
+				(acc, transitionDestStates, transitionIndex) =>
+					transitionDestStates.reduce(
+						(nestedAcc, transitionDestState) =>
+							transitionDestState === '-'
+								? nestedAcc
+								: {
+										...nestedAcc,
+										[transitionNames[transitionIndex]]: transitionDestState
+								  },
+						acc
+					),
 				{}
 			)
 

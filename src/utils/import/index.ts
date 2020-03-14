@@ -38,11 +38,10 @@ const getVariant = (data: string, filetype: string): VariantData => {
 			errors = [...errors, ...validateJSONBASIC(obj)]
 		}
 	} else if (filetype === 'txt') {
-		const txtType = data.slice(0, 2)
 		const arr = data.split('\n').map(l => l.split('\t'))
 
 		// fit has specific automaton type at the start
-		if (automatonTypes.includes(txtType as AutomatonType)) {
+		if (automatonTypes.some(automatonType => data.startsWith(automatonType))) {
 			variant = 'txt-fit'
 			errors = [...errors, ...validateTXTFIT(arr)]
 		} else {

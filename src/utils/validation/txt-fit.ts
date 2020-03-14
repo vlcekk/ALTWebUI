@@ -1,5 +1,6 @@
 import { validateTypesName, validateStringArr } from '../validation'
 import { ValidateFn } from '../../interfaces/Transformations'
+import { automatonTypes } from '../export/txt-fit'
 
 /**
  * Validate txt-fit file
@@ -15,10 +16,11 @@ const validate: ValidateFn<any> = data => {
 	}
 
 	const id = data[0][0]
+	
 	// Check for file identifier
-	if (id !== 'FA') {
-		return [...errors, 'Data identifier type is not FA']
-	}
+	if (!automatonTypes.some(automatonType => automatonType === id)) 
+		return [...errors, `Unknown data identifier "${id}"`]
+	
 
 	const transitionNames = data[0].slice(1)
 	const transitionCount = transitionNames.length
