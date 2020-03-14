@@ -4,6 +4,7 @@ import { ActionsUnion, createAction } from '../utils/redux'
 import AlgorithmNode from '../interfaces/AlgorithmNode'
 import AlgorithmEdge from '../interfaces/AlgorithmEdge'
 import StateData from '../interfaces/StateData'
+import { classifyAutomaton } from '../utils/export/txt-fit'
 
 export const algorithmDataActions = {
 	addNode: (data: Omit<AlgorithmNode, 'id'>) => createAction('addNode', data),
@@ -147,6 +148,10 @@ export const algorithmReducer = (
 			const { id, automaton } = action.payload
 			return {
 				...state,
+				nodes: state.nodes.update(id, node => ({
+					...node,
+					resultType: classifyAutomaton(automaton)
+				})),
 				automatons: state.automatons.set(id, automaton)
 			}
 		}

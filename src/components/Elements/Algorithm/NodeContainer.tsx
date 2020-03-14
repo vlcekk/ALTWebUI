@@ -87,7 +87,7 @@ const nodeSelector = (id: string) => (state: ReduxState) => {
  * @param {Props} props
  * @returns
  */
-function NodeContainer(props: Props) {
+const NodeContainer = (props: Props) => {
 	const { id, canvasRef } = props
 	const dispatch = useDispatch()
 	const [isDragging, setDragging] = useDrag(canvasRef)
@@ -149,6 +149,7 @@ function NodeContainer(props: Props) {
 	// Drag on hold
 	const handleMouseDown = React.useCallback(
 		(e: React.MouseEvent<SVGRectElement>) => {
+			console.log('mouseDown')
 			e.preventDefault()
 			// Allow only in select mode
 			if (cursorMode !== 'select') return
@@ -189,15 +190,16 @@ function NodeContainer(props: Props) {
 	// Handle mouse release on node
 	const handleMouseUp = React.useCallback(
 		(e: React.MouseEvent<SVGRectElement>) => {
+			e.preventDefault()
 			// Do nothing if not in select mode
-
 			if (cursorMode !== 'select') return
+
+			setDragging(false)
 			// If transition is being built
 			if (isMoving) {
 				// Node is in drag mode
 				// Stop dragging and set position
 				setMoving(false)
-				setDragging(false)
 				batch(() => {
 					dispatch(setPositioningNode(''))
 					dispatch(
@@ -226,12 +228,12 @@ function NodeContainer(props: Props) {
 			batch(() => {
 				dispatch(selectNode(id))
 
-				switch (data.resultType) {
-					case 'automaton::EpsilonNFA<object::Object, object::Object>':
+				switch (data.nodeType) {
+					case 'inputAutomaton':
 						dispatch(set(automaton))
 						dispatch(setStatemakerOpen(true))
 						break
-					case 'std::string':
+					case 'inputString':
 						dispatch(setStringDialogOpen(true))
 						break
 				}
