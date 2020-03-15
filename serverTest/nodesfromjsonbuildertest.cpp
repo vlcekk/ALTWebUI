@@ -348,3 +348,38 @@ TEST_CASE("Graph with fork gets correctly constructed") {
     checkNodes(*((*nodeMap)["2"]), *node2);
     checkNodes(*((*nodeMap)["1"]), *node1);
 }
+
+TEST_CASE("Graph with Automaton and Dot ouputs") {
+    web::json::object json = web::json::value::parse("{"
+                                                     "  \"algorithmNodes\": {},"
+                                                     "  \"inputs\": {"
+                                                     "    \"automatons\": {"
+                                                     "      \"1\": {"
+                                                     "        \"value\": \"ENFA\\tTransition1\\nState1\\tState2\\nState2\\t-\","
+                                                     "        \"degree\": 0"
+                                                     "      }"
+                                                     "    },"
+                                                     "    \"strings\": {}"
+                                                     "  },"
+                                                     "  \"outputs\": {"
+                                                     "    \"2\": {"
+                                                     "      \"degree\": 1"
+                                                     "    },"
+                                                     "    \"3\": {"
+                                                     "      \"degree\": 1"
+                                                     "    }"
+                                                     "  },"
+                                                     "  \"edges\": ["
+                                                     "    {"
+                                                     "      \"from\": \"1\","
+                                                     "      \"to\": \"2\","
+                                                     "      \"paramIndex\": 0"
+                                                     "    },"
+                                                     "    {"
+                                                     "      \"from\": \"1\","
+                                                     "      \"to\": \"3\","
+                                                     "      \"paramIndex\": 0"
+                                                     "    }"
+                                                     "  ]"
+                                                     "}").as_object();
+}

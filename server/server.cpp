@@ -15,7 +15,7 @@ Server::Server(const utility::string_t & url) : listener(url) {
         http_response response(200);
 
         // TODO disable this in production
-        response.headers().add(U("Access-Control-Allow-Origin"), U("http://localhost:3000"));
+        response.headers().add(U("Access-Control-Allow-Origin"), U("*"));
         response.set_body(AlibService::getAlgorithmsJSON());
 
         request.reply(response);
@@ -34,7 +34,7 @@ Server::Server(const utility::string_t & url) : listener(url) {
                 outputJson[outputEntry.first] = json::value::string(outputEntry.second);
 
             // TODO disable this in production
-            response.headers().add(U("Access-Control-Allow-Origin"), U("http://localhost:3000"));
+            response.headers().add(U("Access-Control-Allow-Origin"), U("*"));
             response.set_body(outputJson);
 
             request.reply(response);

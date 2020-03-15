@@ -10,6 +10,7 @@
 #include <registry/Registry.h>
 #include <abstraction/ValueHolder.hpp>
 #include <abstraction/TemporariesHolder.h>
+#include "utility.hpp"
 #include "abstractnode.hpp"
 
 
@@ -28,24 +29,13 @@ public:
     }
 
     void evaluate(abstraction::TemporariesHolder & environment) override {
-        auto value = params[0];
-
-        std::shared_ptr<abstraction::OperationAbstraction> op = abstraction::Registry::getValuePrinterAbstraction(value->getType());
-
-        std::ostringstream oss;
-        op->attachInput(value,0);
-        op->attachInput(std::make_shared<abstraction::ValueHolder<std::ostream &>>(oss,false),1);
-
-        if (!op->eval())
-            throw std::logic_error("This probably shouldn't happen");
-
-        auto streamString = oss.str();
+        auto str = abstractValueToString(params[0]);
 
         // remove newline
-        result = streamString.substr(0, streamString.length() > 0 ? streamString.length() - 1 : 0);
+        result = str.substr(0, str.length() > 0 ? str.length() - 1 : 0);
     }
 
-private:
+protected:
     std::string result;
 };
 

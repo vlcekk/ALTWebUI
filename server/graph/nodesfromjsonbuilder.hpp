@@ -16,6 +16,8 @@
 #include "automatonnode.hpp"
 #include "stringnode.hpp"
 #include "outputnode.hpp"
+#include "automatonoutputnode.hpp"
+#include "dotoutputnode.hpp"
 
 
 class NodesFromJSONBuilderException : public std::logic_error {
@@ -33,6 +35,10 @@ public:
 
     virtual INodesFromJSONBuilder & withOutputs(web::json::object & outputsJson) = 0;
 
+    virtual INodesFromJSONBuilder & withAutomatonOutputs(web::json::object & outputsJson) = 0;
+
+    virtual INodesFromJSONBuilder & withDotOutputs(web::json::object & outputsJson) = 0;
+
     virtual INodesFromJSONBuilder & withEdges(web::json::array & edgesJson) = 0;
 
     virtual std::shared_ptr<std::map<std::string, std::shared_ptr<AbstractNode>>> get() = 0;
@@ -43,10 +49,12 @@ public:
     NodesFromJSONBuilder() : nodes(std::make_shared<std::map<std::string, std::shared_ptr<AbstractNode>>>()) {}
 
     static std::shared_ptr<std::map<std::string, std::shared_ptr<AbstractNode>>> NodesFromBody(web::json::object body) {
-        auto & automatons = body["inputs"]["automatons"].as_object();
-        auto & strings = body["inputs"]["strings"].as_object();
+        auto & automatons = body["automatons"].as_object();
+        auto & strings = body["strings"].as_object();
         auto & algorithmNodes = body["algorithmNodes"].as_object();
         auto & outputs = body["outputs"].as_object();
+        auto & automatonOutputs = body["automatonOutputs"].as_object();
+        auto & dotOutputs = body["dotOutputs"].as_object();
         auto & edges = body["edges"].as_array();
 
         return NodesFromJSONBuilder()
@@ -54,6 +62,8 @@ public:
                 .withStrings(strings)
                 .withAlgorithmNodes(algorithmNodes)
                 .withOutputs(outputs)
+                .withAutomatonOutputs(automatonOutputs)
+                .withDotOutputs(dotOutputs)
                 .withEdges(edges)
                 .get();
     }
@@ -75,6 +85,16 @@ public:
 
     INodesFromJSONBuilder & withOutputs(web::json::object & outputsJson) override {
         createNodes<OutputNode>(outputsJson);
+        return *this;
+    }
+
+    INodesFromJSONBuilder & withAutomatonOutputs(web::json::object & automatonOutputsJson) override {
+        createNodes<AutomatonOutputNode>(automatonOutputsJson);
+        return *this;
+    }
+
+    INodesFromJSONBuilder & withDotOutputs(web::json::object & dotOutputsJson) override {
+        createNodes<DotOutputNode>(dotOutputsJson);
         return *this;
     }
 

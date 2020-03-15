@@ -36,29 +36,28 @@ class AlgorithmService implements IAlgorithmService {
 			degree: node.params.length
 		}))
 
-		const inputs = {
-			automatons: nodes
-				.filter(node => node.nodeType === 'inputAutomaton')
-				.map((node, id) => {
-					const automatonData = data.automatons.get(id)
-					const automatonString = automatonData
-						? exportData(automatonData)
-						: ''
+		const automatonsInputs = nodes
+			.filter(node => node.nodeType === 'inputAutomaton')
+			.map((node, id) => {
+				const automatonData = data.automatons.get(id)
+				const automatonString = automatonData
+					? exportData(automatonData)
+					: ''
 
-					return {
-						value: automatonString,
-						degree: node.degree
-					}
-				})
-				.toJS(),
-			strings: nodes
-				.filter(node => node.nodeType === 'inputString')
-				.map((node, id) => ({
-					degree: node.degree,
-					value: data.stringValues.get(id, '')
-				}))
-				.toJS()
-		}
+				return {
+					value: automatonString,
+					degree: node.degree
+				}
+			})
+			.toJS()
+
+		const stringInputs = nodes
+			.filter(node => node.nodeType === 'inputString')
+			.map((node, id) => ({
+				degree: node.degree,
+				value: data.stringValues.get(id, '')
+			}))
+			.toJS()
 
 		const outputs = nodes
 			.filter(node => node.nodeType === 'output')
@@ -75,14 +74,26 @@ class AlgorithmService implements IAlgorithmService {
 			}))
 			.toJS()
 
-		console.log('request', { algorithmNodes, inputs, outputs, edges })
+		console.log('request', {
+			algorithmNodes,
+			automatonsInputs,
+			stringInputs,
+			outputs,
+			edges
+		})
 
 		const response = await fetch(this.url, {
 			method: 'POST',
 			headers: {
 				'Content-Type': 'text/plain'
 			},
-			body: JSON.stringify({ algorithmNodes, inputs, outputs, edges }),
+			body: JSON.stringify({
+				algorithmNodes,
+				automatonsInputs,
+				stringInputs,
+				outputs,
+				edges
+			}),
 			referrerPolicy: 'no-referrer'
 		}).then(res => res.json())
 
