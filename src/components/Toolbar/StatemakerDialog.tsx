@@ -17,7 +17,8 @@ const { setStatemakerOpen } = algorithmToolbarActions
 
 const useStyles = makeStyles({
 	dialog: {
-		height: '100%'
+		height: '100%',
+		width: '100%'
 	}
 })
 
