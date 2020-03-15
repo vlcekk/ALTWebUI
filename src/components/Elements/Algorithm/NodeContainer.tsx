@@ -238,7 +238,7 @@ const NodeContainer = (props: Props) => {
 						break
 				}
 			}),
-		[dispatch, id, data.resultType, automaton]
+		[dispatch, id, data.nodeType, automaton]
 	)
 
 	return (
