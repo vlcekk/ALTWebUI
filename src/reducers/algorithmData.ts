@@ -5,6 +5,7 @@ import AlgorithmNode from '../interfaces/AlgorithmNode'
 import AlgorithmEdge from '../interfaces/AlgorithmEdge'
 import StateData from '../interfaces/StateData'
 import { classifyAutomaton } from '../utils/export/txt-fit'
+import { automanAlibTypeMap } from '../interfaces/AutomatonTypes'
 
 export const algorithmDataActions = {
 	addNode: (data: Omit<AlgorithmNode, 'id'>) => createAction('addNode', data),
@@ -150,7 +151,7 @@ export const algorithmReducer = (
 				...state,
 				nodes: state.nodes.update(id, node => ({
 					...node,
-					resultType: classifyAutomaton(automaton)
+					resultType: automanAlibTypeMap[classifyAutomaton(automaton)]
 				})),
 				automatons: state.automatons.set(id, automaton)
 			}
