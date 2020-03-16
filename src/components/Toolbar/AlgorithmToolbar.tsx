@@ -7,6 +7,7 @@ import { algorithmCanvasActions } from '../../reducers/algorithmCanvas'
 import StringInputDialog from './StringInputDialog'
 import StatemakerDialog from './StatemakerDialog'
 import { ReduxState } from '../../reducers'
+import { automanAlibTypeMap } from '../../interfaces/AutomatonTypes'
 
 const { updateGhostNode } = algorithmDataActions
 const { setBuildNode } = algorithmCanvasActions
@@ -43,7 +44,7 @@ const AlgorithmToolbar = () => {
 						nodeType: 'inputAutomaton',
 						name: 'Automaton',
 						params: [],
-						resultType: 'automaton::EpsilonNFA<object::Object, object::Object>',
+						resultType: automanAlibTypeMap['DFA'],
 						height: 50
 					})
 				)
@@ -69,6 +70,8 @@ const AlgorithmToolbar = () => {
 		[dispatch]
 	)
 
+	const handle
+
 	const handleEvaluate = useCallback(() => {
 		algorithmService.evaluate(algorithmData)
 	}, [algorithmService, algorithmData])
@@ -78,6 +81,8 @@ const AlgorithmToolbar = () => {
 			<button onClick={handleStringInputClick}>String input</button>
 			<button onClick={handleAutomatonInputClick}>Automaton input</button>
 			<button onClick={handleOutputButtonClick}>Output</button>
+			<button onClick={}>Automaton Output</button>
+			<button onClick={}>Dot Output</button>
 			<button onClick={handleEvaluate}>Evaluate</button>
 			<AlgorithmList />
 			<StringInputDialog />
