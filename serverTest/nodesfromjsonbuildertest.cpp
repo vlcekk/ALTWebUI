@@ -350,36 +350,78 @@ TEST_CASE("Graph with fork gets correctly constructed") {
 }
 
 TEST_CASE("Graph with Automaton and Dot ouputs") {
-    web::json::object json = web::json::value::parse("{"
-                                                     "  \"algorithmNodes\": {},"
-                                                     "  \"inputs\": {"
-                                                     "    \"automatons\": {"
-                                                     "      \"1\": {"
-                                                     "        \"value\": \"ENFA\\tTransition1\\nState1\\tState2\\nState2\\t-\","
-                                                     "        \"degree\": 0"
-                                                     "      }"
-                                                     "    },"
-                                                     "    \"strings\": {}"
-                                                     "  },"
-                                                     "  \"outputs\": {"
-                                                     "    \"2\": {"
-                                                     "      \"degree\": 1"
-                                                     "    },"
-                                                     "    \"3\": {"
-                                                     "      \"degree\": 1"
-                                                     "    }"
-                                                     "  },"
-                                                     "  \"edges\": ["
-                                                     "    {"
-                                                     "      \"from\": \"1\","
-                                                     "      \"to\": \"2\","
-                                                     "      \"paramIndex\": 0"
-                                                     "    },"
-                                                     "    {"
-                                                     "      \"from\": \"1\","
-                                                     "      \"to\": \"3\","
-                                                     "      \"paramIndex\": 0"
-                                                     "    }"
-                                                     "  ]"
+    web::json::object json = web::json::value::parse("{\n"
+                                                     "  \"algorithmNodes\": {\n"
+                                                     "    \"2\": {\n"
+                                                     "      \"name\": \"automaton::determinize::Determinize\",\n"
+                                                     "      \"degree\": 1\n"
+                                                     "    }\n"
+                                                     "  },\n"
+                                                     "  \"automatonInputs\": {\n"
+                                                     "    \"1\": {\n"
+                                                     "      \"value\": \"NFA\\t1\\t0\\n>0\\t1|0\\t0\\n<1\\t-\\t-\",\n"
+                                                     "      \"degree\": 0\n"
+                                                     "    }\n"
+                                                     "  },\n"
+                                                     "  \"stringInputs\": {},\n"
+                                                     "  \"outputs\": {},\n"
+                                                     "  \"automatonOutputs\": {\n"
+                                                     "    \"3\": {\n"
+                                                     "      \"degree\": 1\n"
+                                                     "    }\n"
+                                                     "  },\n"
+                                                     "  \"dotOutputs\": {\n"
+                                                     "    \"4\": {\n"
+                                                     "      \"degree\": 1\n"
+                                                     "    }\n"
+                                                     "  },\n"
+                                                     "  \"edges\": [\n"
+                                                     "    {\n"
+                                                     "      \"from\": \"1\",\n"
+                                                     "      \"to\": \"2\",\n"
+                                                     "      \"paramIndex\": 0\n"
+                                                     "    },\n"
+                                                     "    {\n"
+                                                     "      \"from\": \"2\",\n"
+                                                     "      \"to\": \"4\",\n"
+                                                     "      \"paramIndex\": 0\n"
+                                                     "    },\n"
+                                                     "    {\n"
+                                                     "      \"from\": \"2\",\n"
+                                                     "      \"to\": \"3\",\n"
+                                                     "      \"paramIndex\": 0\n"
+                                                     "    }\n"
+                                                     "  ]\n"
                                                      "}").as_object();
+
+    auto & automatons = json["automatonInputs"].as_object();
+    auto & strings = json["stringInputs"].as_object();
+    auto & algorithmNodes = json["algorithmNodes"].as_object();
+    auto & outputs = json["outputs"].as_object();
+    auto & automatonOutputs = json["automatonOutputs"].as_object();
+    auto & dotOutputs = json["dotOutputs"].as_object();
+    auto & edges = json["edges"].as_array();
+
+    auto nodeMap = NodesFromJSONBuilder()
+            .withAutomatons(automatons)
+            .withStrings(strings)
+            .withAlgorithmNodes(algorithmNodes)
+            .withOutputs(outputs)
+            .withAutomatonOutputs(automatonOutputs)
+            .withDotOutputs(dotOutputs)
+            .withEdges(edges)
+            .get();
+
+    auto node1 = std::make_shared<AutomatonNode>("1", "NFA	1\t0\n>0\t1|0\t0\n<1\t-\t-");
+    auto node2 = std::make_shared<AlgorithmNode>("2", "automaton::determinize::Determinize", 1);
+    auto node3 = std::make_shared<AutomatonOutputNode>("3");
+    auto node4 = std::make_shared<DotOutputNode>("4");
+
+    node1->createEdge(node2, 0);
+    node2->createEdge(node3, 0);
+    node2->createEdge(node4, 0);
+
+    checkNodes(*((*nodeMap)["3"]), *node3);
+    checkNodes(*((*nodeMap)["2"]), *node2);
+    checkNodes(*((*nodeMap)["1"]), *node1);
 }

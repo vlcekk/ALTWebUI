@@ -46,6 +46,8 @@ export interface AlgorithmGraphState {
 	automatons: Map<string, StateData>
 	/** Maps string input node id to its value */
 	stringValues: Map<string, string>
+	/** Maps string output node id to its value */
+	outputValues: Map<string, string>
 }
 
 export const initialAlgorithmState: AlgorithmGraphState = {
@@ -69,7 +71,8 @@ export const initialAlgorithmState: AlgorithmGraphState = {
 		endParamIndex: -1
 	},
 	automatons: Map<string, StateData>(),
-	stringValues: Map<string, string>()
+	stringValues: Map<string, string>(),
+	outputValues: Map<string, string>()
 }
 
 export const algorithmReducer = (

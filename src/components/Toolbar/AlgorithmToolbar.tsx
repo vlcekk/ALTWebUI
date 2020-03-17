@@ -8,81 +8,114 @@ import StringInputDialog from './StringInputDialog'
 import StatemakerDialog from './StatemakerDialog'
 import { ReduxState } from '../../reducers'
 import { automanAlibTypeMap } from '../../interfaces/AutomatonTypes'
+import { AlgorithmNodeType } from '../../interfaces/AlgorithmNode'
+import { AlibType, AlgorithmParam } from '../../interfaces/Algorithms'
+import { automatonTypes } from '../../utils/export/txt-fit'
 
 const { updateGhostNode } = algorithmDataActions
 const { setBuildNode } = algorithmCanvasActions
 
 const AlgorithmToolbar = () => {
 	const dispatch = useDispatch()
-	const { algorithmService, algorithmData } = useSelector((state: ReduxState) => ({
-		algorithmService: state.service.algorithmsService,
-		algorithmData: state.algorithmData.present
-	}))
+	const { algorithmService, algorithmData } = useSelector(
+		(state: ReduxState) => ({
+			algorithmService: state.service.algorithmsService,
+			algorithmData: state.algorithmData.present
+		})
+	)
 
-	const handleStringInputClick = useCallback(
-		() =>
+	const handleButtonClick = useCallback(
+		(
+			nodeType: AlgorithmNodeType,
+			name: string,
+			resultType: AlibType,
+			params: AlgorithmParam[]
+		) =>
 			batch(() => {
 				dispatch(
 					updateGhostNode({
-						nodeType: 'inputString',
-						name: 'String',
-						params: [],
-						resultType: 'std::string',
-						height: 50
+						nodeType,
+						name,
+						params,
+						resultType,
+						height: 100
 					})
 				)
 				dispatch(setBuildNode(true))
 			}),
 		[dispatch]
+	)
+
+	const handleStringInputClick = useCallback(
+		() =>
+			handleButtonClick(
+				'inputString',
+				'String',
+				'std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >',
+				[]
+			),
+		[handleButtonClick]
 	)
 
 	const handleAutomatonInputClick = useCallback(
 		() =>
-			batch(() => {
-				dispatch(
-					updateGhostNode({
-						nodeType: 'inputAutomaton',
-						name: 'Automaton',
-						params: [],
-						resultType: automanAlibTypeMap['DFA'],
-						height: 50
-					})
-				)
-				dispatch(setBuildNode(true))
-			}),
-		[dispatch]
+			handleButtonClick(
+				'inputAutomaton',
+				'Automaton',
+				automanAlibTypeMap['DFA'],
+				[]
+			),
+		[handleButtonClick]
 	)
 
 	const handleOutputButtonClick = useCallback(
 		() =>
-			batch(() => {
-				dispatch(
-					updateGhostNode({
-						nodeType: 'output',
-						name: 'Output',
-						params: [{ name: 'input', type: 'any' }],
-						resultType: '',
-						height: 50
-					})
-				)
-				dispatch(setBuildNode(true))
-			}),
-		[dispatch]
+			handleButtonClick('output', 'Output', '', [
+				{ name: 'input', type: 'any' }
+			]),
+		[handleButtonClick]
 	)
 
-	const handle
+	const handleAutomatonOutputClick = useCallback(
+		() =>
+			handleButtonClick('outputAutomaton', 'Automaton output', '', [
+				{
+					name: 'automaton',
+					type: automatonTypes.reduce(
+						(acc, type, index, arr) =>
+							index === arr.length - 1
+								? automanAlibTypeMap[type]
+								: `${automanAlibTypeMap[type]} | ${acc}`,
+						''
+					)
+				}
+			]),
+		[handleButtonClick]
+	)
+
+	const handleDotOutputClick = useCallback(() =>
+		handleButtonClick('outputDot', 'Dot Output', '', [
+			{
+				name: 'input',
+				type:
+					'std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >'
+			}
+		]), [handleButtonClick]
+	)
 
 	const handleEvaluate = useCallback(() => {
 		algorithmService.evaluate(algorithmData)
 	}, [algorithmService, algorithmData])
-	
+
 	return (
 		<div>
 			<button onClick={handleStringInputClick}>String input</button>
 			<button onClick={handleAutomatonInputClick}>Automaton input</button>
 			<button onClick={handleOutputButtonClick}>Output</button>
-			<button onClick={}>Automaton Output</button>
-			<button onClick={}>Dot Output</button>
+			<button onClick={handleAutomatonOutputClick}>
+				Automaton Output
+			</button>
+			<button onClick={handleDotOutputClick}>Dot Output</button>
 			<button onClick={handleEvaluate}>Evaluate</button>
 			<AlgorithmList />
 			<StringInputDialog />

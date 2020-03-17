@@ -36,7 +36,7 @@ class AlgorithmService implements IAlgorithmService {
 			degree: node.params.length
 		}))
 
-		const automatonsInputs = nodes
+		const automatonInputs = nodes
 			.filter(node => node.nodeType === 'inputAutomaton')
 			.map((node, id) => {
 				const automatonData = data.automatons.get(id)
@@ -74,11 +74,27 @@ class AlgorithmService implements IAlgorithmService {
 			}))
 			.toJS()
 
+		const automatonOutputs = nodes
+			.filter(node => node.nodeType === 'outputAutomaton')
+			.map(node => ({
+				degree: node.degree
+			}))
+			.toJS()
+
+		const dotOutputs = nodes
+			.filter(node => node.nodeType === 'outputDot')
+			.map(node => ({
+				degree: node.degree
+			}))
+			.toJS()
+
 		console.log('request', {
 			algorithmNodes,
-			automatonsInputs,
+			automatonInputs,
 			stringInputs,
 			outputs,
+			automatonOutputs,
+			dotOutputs,
 			edges
 		})
 
@@ -89,9 +105,11 @@ class AlgorithmService implements IAlgorithmService {
 			},
 			body: JSON.stringify({
 				algorithmNodes,
-				automatonsInputs,
+				automatonInputs,
 				stringInputs,
 				outputs,
+				automatonOutputs,
+				dotOutputs,
 				edges
 			}),
 			referrerPolicy: 'no-referrer'

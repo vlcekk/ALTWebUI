@@ -49,8 +49,8 @@ public:
     NodesFromJSONBuilder() : nodes(std::make_shared<std::map<std::string, std::shared_ptr<AbstractNode>>>()) {}
 
     static std::shared_ptr<std::map<std::string, std::shared_ptr<AbstractNode>>> NodesFromBody(web::json::object body) {
-        auto & automatons = body["automatons"].as_object();
-        auto & strings = body["strings"].as_object();
+        auto & automatonInputs = body["automatonInputs"].as_object();
+        auto & stringInputs = body["stringInputs"].as_object();
         auto & algorithmNodes = body["algorithmNodes"].as_object();
         auto & outputs = body["outputs"].as_object();
         auto & automatonOutputs = body["automatonOutputs"].as_object();
@@ -58,8 +58,8 @@ public:
         auto & edges = body["edges"].as_array();
 
         return NodesFromJSONBuilder()
-                .withAutomatons(automatons)
-                .withStrings(strings)
+                .withAutomatons(automatonInputs)
+                .withStrings(stringInputs)
                 .withAlgorithmNodes(algorithmNodes)
                 .withOutputs(outputs)
                 .withAutomatonOutputs(automatonOutputs)
