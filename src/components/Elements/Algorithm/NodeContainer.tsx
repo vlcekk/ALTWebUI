@@ -9,8 +9,12 @@ import { Actions, ReduxState } from '../../../reducers'
 import Node from './Node'
 import { add, subtract, normalize } from '../../../interfaces/Position'
 import { cursorPositionOnCanvas } from '../../../utils/positioning'
-import AlgorithmNode from '../../../interfaces/AlgorithmNode'
+import AlgorithmNode, {
+	isOutputNode,
+	isInputNode
+} from '../../../interfaces/AlgorithmNode'
 import StateData from '../../../interfaces/StateData'
+import importData from '../../../utils/import/txt-fit'
 
 const emptyAutomaton: StateData = {
 	states: {},
@@ -26,7 +30,9 @@ const {
 	setMouseDownOffset,
 	setStringDialogOpen,
 	setStatemakerOpen,
-	set
+	set,
+	setDotDialogOpen,
+	setDotDialogContent
 } = Actions
 
 interface Props {
@@ -76,7 +82,8 @@ const nodeSelector = (id: string) => (state: ReduxState) => {
 		automaton: state.algorithmData.present.automatons.get(
 			id,
 			emptyAutomaton
-		)
+		),
+		outputValue: state.algorithmData.present.outputValues.get(id)
 	}
 }
 
@@ -110,7 +117,8 @@ const NodeContainer = (props: Props) => {
 		offset,
 		scale,
 		mouseDownOffset,
-		automaton
+		automaton,
+		outputValue
 	} = useSelector(nodeSelector(id))
 
 	// When moving around in drag mode, use local position
@@ -231,7 +239,7 @@ const NodeContainer = (props: Props) => {
 				switch (data.nodeType) {
 					case 'inputAutomaton':
 						dispatch(set(automaton))
-						dispatch(setStatemakerOpen(true))
+						dispatch(setStatemakerOpen(true, true))
 						break
 					case 'inputString':
 						dispatch(setStringDialogOpen(true))
@@ -240,6 +248,25 @@ const NodeContainer = (props: Props) => {
 			}),
 		[dispatch, id, data.nodeType, automaton]
 	)
+
+	const handleView = React.useCallback(() => {
+		if (!outputValue) return
+
+		switch (data.nodeType) {
+			case 'outputAutomaton': {
+				batch(() => {
+					dispatch(set(importData(outputValue)))
+					dispatch(setStatemakerOpen(true, false))
+				})
+				break
+			}
+			case 'outputDot':
+				batch(() => {
+					dispatch(setDotDialogContent(outputValue))
+					dispatch(setDotDialogOpen(true))
+				})
+		}
+	}, [dispatch, data.nodeType, outputValue])
 
 	return (
 		<Node
@@ -252,11 +279,17 @@ const NodeContainer = (props: Props) => {
 			}}
 			isSelected={isSelected}
 			hasTransitionSelected={hasTransitionSelected}
+			showEditButton={isInputNode(data.nodeType)}
+			showViewButton={
+				outputValue !== undefined && isOutputNode(data.nodeType)
+			}
+			hasOutput={!isOutputNode(data.nodeType)}
 			onMouseDown={handleMouseDown}
 			onMouseUp={handleMouseUp}
 			onMouseMove={handleMouseMove}
 			onClick={handleClick}
 			onEdit={handleEdit}
+			onView={handleView}
 		/>
 	)
 }

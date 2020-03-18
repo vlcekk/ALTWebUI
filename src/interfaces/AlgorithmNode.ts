@@ -1,18 +1,30 @@
 import { AlgorithmParam, AlibType } from './Algorithms'
-import Position from '../interfaces/Position'
+import Position from './Position'
 
-export type AlgorithmNodeType =
-	| 'inputString'
-	| 'inputAutomaton'
-	| 'output'
-	| 'outputString'
-	| 'outputDot'
-	| 'outputAutomaton'
-	| 'algorithm'
-	
+export const inputNodeTypes = ['inputString', 'inputAutomaton'] as const
+
+export type InputNodeType = typeof inputNodeTypes[number]
+
+export const outputNodeTypes = [
+	'output',
+	'outputString',
+	'outputDot',
+	'outputAutomaton'
+] as const
+
+export type OutputNodeType = typeof outputNodeTypes[number]
+
+export type NodeType = 'algorithm' | InputNodeType | OutputNodeType
+
+export const isInputNode = (nodeType: NodeType): nodeType is InputNodeType =>
+	inputNodeTypes.includes(nodeType as InputNodeType)
+
+export const isOutputNode = (nodeType: NodeType): nodeType is OutputNodeType =>
+	outputNodeTypes.includes(nodeType as OutputNodeType)
+
 export default interface AlgorithmNode {
 	id: string
-	nodeType: AlgorithmNodeType
+	nodeType: NodeType
 	name: string
 	position: Position
 	height: number

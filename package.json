@@ -8,6 +8,7 @@
 		"@material-ui/icons": "^4.9.1",
 		"@material-ui/styles": "^4.9.0",
 		"file-saver": "^2.0.1",
+		"graphviz-react": "^1.0.4",
 		"immutable": "^4.0.0-rc.12",
 		"ramda": "^0.26.1",
 		"react": "^16.13.0",

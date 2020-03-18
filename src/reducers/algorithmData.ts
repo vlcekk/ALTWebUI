@@ -32,7 +32,10 @@ export const algorithmDataActions = {
 		createAction('setAutomaton', { id, automaton }),
 
 	setInputString: (id: string, value: string) =>
-		createAction('setInputString', { id, value })
+		createAction('setInputString', { id, value }),
+
+	setOutputValues: (values: Map<string, string>) =>
+		createAction('setOutputValues', values)
 }
 
 export type Actions = ActionsUnion<typeof algorithmDataActions>
@@ -164,6 +167,12 @@ export const algorithmReducer = (
 			return {
 				...state,
 				stringValues: state.stringValues.set(id, value)
+			}
+		}
+		case 'setOutputValues': {
+			return { 
+				...state, 
+				outputValues: action.payload
 			}
 		}
 		default: {

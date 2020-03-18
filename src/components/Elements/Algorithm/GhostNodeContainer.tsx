@@ -6,6 +6,7 @@ import useTextSize from '../../../hooks/useTextSize'
 
 import { Actions, ReduxState } from '../../../reducers'
 import Node from './Node'
+import { isOutputNode } from '../../../interfaces/AlgorithmNode'
 
 const { addNode, setBuildNode, updateGhostNode } = Actions
 
@@ -64,6 +65,7 @@ function GhostNodeContainer(props: GhostNodeProps) {
 			data={{ ...data, position }}
 			isGhost={true}
 			onMouseUp={handleMouseUp}
+			hasOutput={!isOutputNode(data.nodeType)}
 		/>
 	)
 }

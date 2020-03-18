@@ -9,6 +9,7 @@ import {
 	inputParamNodePosition,
 	outputParamNodePosition
 } from '../../../utils/positioning'
+import { SVGButton } from '../../SVGButton'
 
 interface Props {
 	/** State element data */
@@ -18,13 +19,15 @@ interface Props {
 	hasError?: boolean
 	/** Some transition from or to this state is selected */
 	hasTransitionSelected?: boolean
-	/** New transition from this state is being built */
-	buildEdge?: boolean
+	showEditButton?: boolean
+	showViewButton?: boolean
+	hasOutput?: boolean
 	onClick?: (e: React.MouseEvent<SVGRectElement, MouseEvent>) => void
 	onMouseUp?: (e: React.MouseEvent<SVGRectElement, MouseEvent>) => void
 	onMouseDown?: (e: React.MouseEvent<SVGRectElement, MouseEvent>) => void
 	onMouseMove?: (e: React.MouseEvent<SVGRectElement, MouseEvent>) => void
-	onEdit?: (e: React.MouseEvent<SVGRectElement, MouseEvent>) => void
+	onEdit?: (e: React.MouseEvent<SVGGElement, MouseEvent>) => void
+	onView?: (e: React.MouseEvent<SVGGElement, MouseEvent>) => void
 }
 
 const EDIT_BUTTON_WIDTH = 40
@@ -93,11 +96,15 @@ function Node(props: Props, textRef: React.Ref<SVGTextElement>) {
 		hasTransitionSelected,
 		isGhost,
 		isSelected,
+		showEditButton,
+		showViewButton,
+		hasOutput,
 		onClick,
 		onMouseDown,
 		onMouseMove,
 		onMouseUp,
-		onEdit
+		onEdit,
+		onView
 	} = props
 	const classes = useStyles()
 
@@ -136,28 +143,27 @@ function Node(props: Props, textRef: React.Ref<SVGTextElement>) {
 					{name}
 				</tspan>
 			</text>
-			{!isGhost &&
-				(data.nodeType === 'inputString' ||
-					data.nodeType === 'inputAutomaton') && (
-					<g className={classes.editButton} onClick={onEdit}>
-						<rect
-							className={classes.editButtonRect}
-							pointerEvents={'all'}
-							x={data.position.x - EDIT_BUTTON_WIDTH / 2}
-							y={y - EDIT_BUTTON_HEIGHT / 2}
-							height={EDIT_BUTTON_HEIGHT}
-							width={EDIT_BUTTON_WIDTH}
-						/>
-						<text
-							alignmentBaseline="middle"
-							textAnchor="middle"
-							transform={`translate(${data.position.x},${y + 5})`}
-						>
-							Edit
-						</text>
-					</g>
-				)}
-			{data.nodeType !== 'output' && (
+			{showEditButton && (
+				<SVGButton
+					x={data.position.x}
+					y={y}
+					height={EDIT_BUTTON_HEIGHT}
+					width={EDIT_BUTTON_WIDTH}
+					text={'Edit'}
+					onClick={onEdit}
+				/>
+			)}
+			{showViewButton && (
+				<SVGButton
+					x={data.position.x}
+					y={y}
+					height={EDIT_BUTTON_HEIGHT}
+					width={EDIT_BUTTON_WIDTH}
+					text={'View'}
+					onClick={onView}
+				/>
+			)}
+			{hasOutput && (
 				<ParamNode
 					nodeId={data.id}
 					type={data.resultType}
@@ -193,7 +199,10 @@ export default React.memo(React.forwardRef(Node), (prevProps, nextProps) => {
 	if (prevProps.onMouseUp !== nextProps.onMouseUp) return false
 	if (prevProps.hasTransitionSelected !== nextProps.hasTransitionSelected)
 		return false
-	if (prevProps.buildEdge !== nextProps.hasTransitionSelected) return false
 	if (prevProps.onEdit !== nextProps.onEdit) return false
+	if (prevProps.onView !== nextProps.onView) return false
+	if (prevProps.showEditButton !== nextProps.showEditButton) return false
+	if (prevProps.showViewButton !== nextProps.showViewButton) return false
+	if (prevProps.hasOutput !== nextProps.hasOutput) return false
 	return true
 })

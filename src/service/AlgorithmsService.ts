@@ -1,3 +1,4 @@
+import { Map } from 'immutable'
 import { Algorithms } from '../interfaces/Algorithms'
 import algorithms from '../algorithms.json'
 import { AlgorithmGraphState } from '../reducers/algorithmData'
@@ -6,7 +7,7 @@ import exportData from '../utils/export/txt-fit'
 export interface IAlgorithmService {
 	readonly url: string
 	fetchAlgorithms(): Promise<Algorithms>
-	evaluate(data: AlgorithmGraphState): Promise<any>
+	evaluate(data: AlgorithmGraphState): Promise<Map<string, string>>
 }
 
 class AlgorithmService implements IAlgorithmService {
@@ -20,7 +21,8 @@ class AlgorithmService implements IAlgorithmService {
 		Promise.resolve((algorithms as unknown) as Algorithms)
 
 	// TODO write tests for this
-	evaluate = async (data: AlgorithmGraphState) => {
+	evaluate = async (data: AlgorithmGraphState): Promise<Map<string, string>> => {
+		
 		const edges = data.edges
 			.valueSeq()
 			.map(edge => ({
@@ -30,7 +32,7 @@ class AlgorithmService implements IAlgorithmService {
 			}))
 			.toArray()
 
-		const nodes = data.nodes.map(node => ({
+		const nodes = data.nodes.toSeq().map(node => ({
 			name: node.name,
 			nodeType: node.nodeType,
 			degree: node.params.length
@@ -87,17 +89,7 @@ class AlgorithmService implements IAlgorithmService {
 				degree: node.degree
 			}))
 			.toJS()
-
-		console.log('request', {
-			algorithmNodes,
-			automatonInputs,
-			stringInputs,
-			outputs,
-			automatonOutputs,
-			dotOutputs,
-			edges
-		})
-
+			
 		const response = await fetch(this.url, {
 			method: 'POST',
 			headers: {
@@ -111,11 +103,10 @@ class AlgorithmService implements IAlgorithmService {
 				automatonOutputs,
 				dotOutputs,
 				edges
-			}),
-			referrerPolicy: 'no-referrer'
+			})
 		}).then(res => res.json())
 
-		console.log('response', response)
+		return Map<string, string>(response)
 	}
 }
 

@@ -8,11 +8,12 @@ import StringInputDialog from './StringInputDialog'
 import StatemakerDialog from './StatemakerDialog'
 import { ReduxState } from '../../reducers'
 import { automanAlibTypeMap } from '../../interfaces/AutomatonTypes'
-import { AlgorithmNodeType } from '../../interfaces/AlgorithmNode'
+import { NodeType } from '../../interfaces/AlgorithmNode'
 import { AlibType, AlgorithmParam } from '../../interfaces/Algorithms'
 import { automatonTypes } from '../../utils/export/txt-fit'
+import { DotDialog } from './DotDialog'
 
-const { updateGhostNode } = algorithmDataActions
+const { updateGhostNode, setOutputValues } = algorithmDataActions
 const { setBuildNode } = algorithmCanvasActions
 
 const AlgorithmToolbar = () => {
@@ -26,7 +27,7 @@ const AlgorithmToolbar = () => {
 
 	const handleButtonClick = useCallback(
 		(
-			nodeType: AlgorithmNodeType,
+			nodeType: NodeType,
 			name: string,
 			resultType: AlibType,
 			params: AlgorithmParam[]
@@ -93,19 +94,23 @@ const AlgorithmToolbar = () => {
 		[handleButtonClick]
 	)
 
-	const handleDotOutputClick = useCallback(() =>
-		handleButtonClick('outputDot', 'Dot Output', '', [
-			{
-				name: 'input',
-				type:
-					'std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >'
-			}
-		]), [handleButtonClick]
+	const handleDotOutputClick = useCallback(
+		() =>
+			handleButtonClick('outputDot', 'Dot Output', '', [
+				{
+					name: 'input',
+					type:
+						'std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >'
+				}
+			]),
+		[handleButtonClick]
 	)
 
-	const handleEvaluate = useCallback(() => {
-		algorithmService.evaluate(algorithmData)
-	}, [algorithmService, algorithmData])
+	const handleEvaluate = useCallback(async () => {
+		dispatch(
+			setOutputValues(await algorithmService.evaluate(algorithmData))
+		)
+	}, [dispatch, algorithmService, algorithmData])
 
 	return (
 		<div>
@@ -120,6 +125,7 @@ const AlgorithmToolbar = () => {
 			<AlgorithmList />
 			<StringInputDialog />
 			<StatemakerDialog />
+			<DotDialog />
 		</div>
 	)
 }
