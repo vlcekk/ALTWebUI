@@ -970,32 +970,6 @@
       "params": [
         {
           "name": "object",
-          "type": "automaton::CompactDFA<object::Object, object::Object>"
-        },
-        {
-          "name": "element",
-          "type": "object::Object"
-        }
-      ],
-      "resultType": "bool"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
-          "type": "automaton::CompactDFA<object::Object, object::Object>"
-        },
-        {
-          "name": "data",
-          "type": "ext::set<object::Object, std::less<void>, std::allocator<object::Object> >"
-        }
-      ],
-      "resultType": "automaton::CompactDFA<object::Object, object::Object>"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
           "type": "automaton::CompactNFA<object::Object, object::Object>"
         },
         {
@@ -1017,14 +991,16 @@
         }
       ],
       "resultType": "automaton::CompactNFA<object::Object, object::Object>"
-    }
-  ],
-  "automaton::FinalStates::empty": [
+    },
     {
       "params": [
         {
           "name": "object",
           "type": "automaton::CompactDFA<object::Object, object::Object>"
+        },
+        {
+          "name": "element",
+          "type": "object::Object"
         }
       ],
       "resultType": "bool"
@@ -1033,7 +1009,31 @@
       "params": [
         {
           "name": "object",
+          "type": "automaton::CompactDFA<object::Object, object::Object>"
+        },
+        {
+          "name": "data",
+          "type": "ext::set<object::Object, std::less<void>, std::allocator<object::Object> >"
+        }
+      ],
+      "resultType": "automaton::CompactDFA<object::Object, object::Object>"
+    }
+  ],
+  "automaton::FinalStates::empty": [
+    {
+      "params": [
+        {
+          "name": "object",
           "type": "automaton::CompactNFA<object::Object, object::Object>"
+        }
+      ],
+      "resultType": "bool"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "automaton::CompactDFA<object::Object, object::Object>"
         }
       ],
       "resultType": "bool"
@@ -1044,24 +1044,6 @@
       "params": [
         {
           "name": "object",
-          "type": "automaton::CompactDFA<object::Object, object::Object>"
-        }
-      ],
-      "resultType": "ext::set<object::Object, std::less<void>, std::allocator<object::Object> >"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
-          "type": "automaton::CompactDFA<object::Object, object::Object>"
-        }
-      ],
-      "resultType": "ext::set<object::Object, std::less<void>, std::allocator<object::Object> >"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
           "type": "automaton::CompactNFA<object::Object, object::Object>"
         }
       ],
@@ -1072,6 +1054,24 @@
         {
           "name": "object",
           "type": "automaton::CompactNFA<object::Object, object::Object>"
+        }
+      ],
+      "resultType": "ext::set<object::Object, std::less<void>, std::allocator<object::Object> >"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "automaton::CompactDFA<object::Object, object::Object>"
+        }
+      ],
+      "resultType": "ext::set<object::Object, std::less<void>, std::allocator<object::Object> >"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "automaton::CompactDFA<object::Object, object::Object>"
         }
       ],
       "resultType": "ext::set<object::Object, std::less<void>, std::allocator<object::Object> >"
@@ -1082,32 +1082,6 @@
       "params": [
         {
           "name": "object",
-          "type": "automaton::CompactDFA<object::Object, object::Object>"
-        },
-        {
-          "name": "element",
-          "type": "object::Object"
-        }
-      ],
-      "resultType": "bool"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
-          "type": "automaton::CompactDFA<object::Object, object::Object>"
-        },
-        {
-          "name": "data",
-          "type": "ext::set<object::Object, std::less<void>, std::allocator<object::Object> >"
-        }
-      ],
-      "resultType": "automaton::CompactDFA<object::Object, object::Object>"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
           "type": "automaton::CompactNFA<object::Object, object::Object>"
         },
         {
@@ -1129,6 +1103,32 @@
         }
       ],
       "resultType": "automaton::CompactNFA<object::Object, object::Object>"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "automaton::CompactDFA<object::Object, object::Object>"
+        },
+        {
+          "name": "element",
+          "type": "object::Object"
+        }
+      ],
+      "resultType": "bool"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "automaton::CompactDFA<object::Object, object::Object>"
+        },
+        {
+          "name": "data",
+          "type": "ext::set<object::Object, std::less<void>, std::allocator<object::Object> >"
+        }
+      ],
+      "resultType": "automaton::CompactDFA<object::Object, object::Object>"
     }
   ],
   "automaton::FinalStates::set": [
@@ -1136,19 +1136,6 @@
       "params": [
         {
           "name": "object",
-          "type": "automaton::CompactDFA<object::Object, object::Object>"
-        },
-        {
-          "name": "data",
-          "type": "ext::set<object::Object, std::less<void>, std::allocator<object::Object> >"
-        }
-      ],
-      "resultType": "automaton::CompactDFA<object::Object, object::Object>"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
           "type": "automaton::CompactNFA<object::Object, object::Object>"
         },
         {
@@ -1157,6 +1144,19 @@
         }
       ],
       "resultType": "automaton::CompactNFA<object::Object, object::Object>"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "automaton::CompactDFA<object::Object, object::Object>"
+        },
+        {
+          "name": "data",
+          "type": "ext::set<object::Object, std::less<void>, std::allocator<object::Object> >"
+        }
+      ],
+      "resultType": "automaton::CompactDFA<object::Object, object::Object>"
     }
   ],
   "automaton::InitialState::get": [
@@ -1164,24 +1164,6 @@
       "params": [
         {
           "name": "object",
-          "type": "automaton::CompactDFA<object::Object, object::Object>"
-        }
-      ],
-      "resultType": "object::Object"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
-          "type": "automaton::CompactDFA<object::Object, object::Object>"
-        }
-      ],
-      "resultType": "object::Object"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
           "type": "automaton::CompactNFA<object::Object, object::Object>"
         }
       ],
@@ -1192,6 +1174,24 @@
         {
           "name": "object",
           "type": "automaton::CompactNFA<object::Object, object::Object>"
+        }
+      ],
+      "resultType": "object::Object"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "automaton::CompactDFA<object::Object, object::Object>"
+        }
+      ],
+      "resultType": "object::Object"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "automaton::CompactDFA<object::Object, object::Object>"
         }
       ],
       "resultType": "object::Object"
@@ -1202,7 +1202,7 @@
       "params": [
         {
           "name": "object",
-          "type": "automaton::CompactDFA<object::Object, object::Object>"
+          "type": "automaton::CompactNFA<object::Object, object::Object>"
         },
         {
           "name": "element",
@@ -1215,7 +1215,7 @@
       "params": [
         {
           "name": "object",
-          "type": "automaton::CompactNFA<object::Object, object::Object>"
+          "type": "automaton::CompactDFA<object::Object, object::Object>"
         },
         {
           "name": "element",
@@ -1230,32 +1230,6 @@
       "params": [
         {
           "name": "object",
-          "type": "automaton::CompactDFA<object::Object, object::Object>"
-        },
-        {
-          "name": "element",
-          "type": "object::Object"
-        }
-      ],
-      "resultType": "bool"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
-          "type": "automaton::CompactDFA<object::Object, object::Object>"
-        },
-        {
-          "name": "data",
-          "type": "ext::set<object::Object, std::less<void>, std::allocator<object::Object> >"
-        }
-      ],
-      "resultType": "automaton::CompactDFA<object::Object, object::Object>"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
           "type": "automaton::CompactNFA<object::Object, object::Object>"
         },
         {
@@ -1277,14 +1251,16 @@
         }
       ],
       "resultType": "automaton::CompactNFA<object::Object, object::Object>"
-    }
-  ],
-  "automaton::InputAlphabet::empty": [
+    },
     {
       "params": [
         {
           "name": "object",
           "type": "automaton::CompactDFA<object::Object, object::Object>"
+        },
+        {
+          "name": "element",
+          "type": "object::Object"
         }
       ],
       "resultType": "bool"
@@ -1293,7 +1269,31 @@
       "params": [
         {
           "name": "object",
+          "type": "automaton::CompactDFA<object::Object, object::Object>"
+        },
+        {
+          "name": "data",
+          "type": "ext::set<object::Object, std::less<void>, std::allocator<object::Object> >"
+        }
+      ],
+      "resultType": "automaton::CompactDFA<object::Object, object::Object>"
+    }
+  ],
+  "automaton::InputAlphabet::empty": [
+    {
+      "params": [
+        {
+          "name": "object",
           "type": "automaton::CompactNFA<object::Object, object::Object>"
+        }
+      ],
+      "resultType": "bool"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "automaton::CompactDFA<object::Object, object::Object>"
         }
       ],
       "resultType": "bool"
@@ -1304,24 +1304,6 @@
       "params": [
         {
           "name": "object",
-          "type": "automaton::CompactDFA<object::Object, object::Object>"
-        }
-      ],
-      "resultType": "ext::set<object::Object, std::less<void>, std::allocator<object::Object> >"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
-          "type": "automaton::CompactDFA<object::Object, object::Object>"
-        }
-      ],
-      "resultType": "ext::set<object::Object, std::less<void>, std::allocator<object::Object> >"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
           "type": "automaton::CompactNFA<object::Object, object::Object>"
         }
       ],
@@ -1332,6 +1314,24 @@
         {
           "name": "object",
           "type": "automaton::CompactNFA<object::Object, object::Object>"
+        }
+      ],
+      "resultType": "ext::set<object::Object, std::less<void>, std::allocator<object::Object> >"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "automaton::CompactDFA<object::Object, object::Object>"
+        }
+      ],
+      "resultType": "ext::set<object::Object, std::less<void>, std::allocator<object::Object> >"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "automaton::CompactDFA<object::Object, object::Object>"
         }
       ],
       "resultType": "ext::set<object::Object, std::less<void>, std::allocator<object::Object> >"
@@ -1342,32 +1342,6 @@
       "params": [
         {
           "name": "object",
-          "type": "automaton::CompactDFA<object::Object, object::Object>"
-        },
-        {
-          "name": "element",
-          "type": "object::Object"
-        }
-      ],
-      "resultType": "bool"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
-          "type": "automaton::CompactDFA<object::Object, object::Object>"
-        },
-        {
-          "name": "data",
-          "type": "ext::set<object::Object, std::less<void>, std::allocator<object::Object> >"
-        }
-      ],
-      "resultType": "automaton::CompactDFA<object::Object, object::Object>"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
           "type": "automaton::CompactNFA<object::Object, object::Object>"
         },
         {
@@ -1389,6 +1363,32 @@
         }
       ],
       "resultType": "automaton::CompactNFA<object::Object, object::Object>"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "automaton::CompactDFA<object::Object, object::Object>"
+        },
+        {
+          "name": "element",
+          "type": "object::Object"
+        }
+      ],
+      "resultType": "bool"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "automaton::CompactDFA<object::Object, object::Object>"
+        },
+        {
+          "name": "data",
+          "type": "ext::set<object::Object, std::less<void>, std::allocator<object::Object> >"
+        }
+      ],
+      "resultType": "automaton::CompactDFA<object::Object, object::Object>"
     }
   ],
   "automaton::InputAlphabet::set": [
@@ -1396,19 +1396,6 @@
       "params": [
         {
           "name": "object",
-          "type": "automaton::CompactDFA<object::Object, object::Object>"
-        },
-        {
-          "name": "data",
-          "type": "ext::set<object::Object, std::less<void>, std::allocator<object::Object> >"
-        }
-      ],
-      "resultType": "automaton::CompactDFA<object::Object, object::Object>"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
           "type": "automaton::CompactNFA<object::Object, object::Object>"
         },
         {
@@ -1417,6 +1404,19 @@
         }
       ],
       "resultType": "automaton::CompactNFA<object::Object, object::Object>"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "automaton::CompactDFA<object::Object, object::Object>"
+        },
+        {
+          "name": "data",
+          "type": "ext::set<object::Object, std::less<void>, std::allocator<object::Object> >"
+        }
+      ],
+      "resultType": "automaton::CompactDFA<object::Object, object::Object>"
     }
   ],
   "automaton::States::add": [
@@ -1424,32 +1424,6 @@
       "params": [
         {
           "name": "object",
-          "type": "automaton::CompactDFA<object::Object, object::Object>"
-        },
-        {
-          "name": "element",
-          "type": "object::Object"
-        }
-      ],
-      "resultType": "bool"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
-          "type": "automaton::CompactDFA<object::Object, object::Object>"
-        },
-        {
-          "name": "data",
-          "type": "ext::set<object::Object, std::less<void>, std::allocator<object::Object> >"
-        }
-      ],
-      "resultType": "automaton::CompactDFA<object::Object, object::Object>"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
           "type": "automaton::CompactNFA<object::Object, object::Object>"
         },
         {
@@ -1471,14 +1445,16 @@
         }
       ],
       "resultType": "automaton::CompactNFA<object::Object, object::Object>"
-    }
-  ],
-  "automaton::States::empty": [
+    },
     {
       "params": [
         {
           "name": "object",
           "type": "automaton::CompactDFA<object::Object, object::Object>"
+        },
+        {
+          "name": "element",
+          "type": "object::Object"
         }
       ],
       "resultType": "bool"
@@ -1487,7 +1463,31 @@
       "params": [
         {
           "name": "object",
+          "type": "automaton::CompactDFA<object::Object, object::Object>"
+        },
+        {
+          "name": "data",
+          "type": "ext::set<object::Object, std::less<void>, std::allocator<object::Object> >"
+        }
+      ],
+      "resultType": "automaton::CompactDFA<object::Object, object::Object>"
+    }
+  ],
+  "automaton::States::empty": [
+    {
+      "params": [
+        {
+          "name": "object",
           "type": "automaton::CompactNFA<object::Object, object::Object>"
+        }
+      ],
+      "resultType": "bool"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "automaton::CompactDFA<object::Object, object::Object>"
         }
       ],
       "resultType": "bool"
@@ -1498,24 +1498,6 @@
       "params": [
         {
           "name": "object",
-          "type": "automaton::CompactDFA<object::Object, object::Object>"
-        }
-      ],
-      "resultType": "ext::set<object::Object, std::less<void>, std::allocator<object::Object> >"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
-          "type": "automaton::CompactDFA<object::Object, object::Object>"
-        }
-      ],
-      "resultType": "ext::set<object::Object, std::less<void>, std::allocator<object::Object> >"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
           "type": "automaton::CompactNFA<object::Object, object::Object>"
         }
       ],
@@ -1526,6 +1508,24 @@
         {
           "name": "object",
           "type": "automaton::CompactNFA<object::Object, object::Object>"
+        }
+      ],
+      "resultType": "ext::set<object::Object, std::less<void>, std::allocator<object::Object> >"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "automaton::CompactDFA<object::Object, object::Object>"
+        }
+      ],
+      "resultType": "ext::set<object::Object, std::less<void>, std::allocator<object::Object> >"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "automaton::CompactDFA<object::Object, object::Object>"
         }
       ],
       "resultType": "ext::set<object::Object, std::less<void>, std::allocator<object::Object> >"
@@ -1536,32 +1536,6 @@
       "params": [
         {
           "name": "object",
-          "type": "automaton::CompactDFA<object::Object, object::Object>"
-        },
-        {
-          "name": "element",
-          "type": "object::Object"
-        }
-      ],
-      "resultType": "bool"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
-          "type": "automaton::CompactDFA<object::Object, object::Object>"
-        },
-        {
-          "name": "data",
-          "type": "ext::set<object::Object, std::less<void>, std::allocator<object::Object> >"
-        }
-      ],
-      "resultType": "automaton::CompactDFA<object::Object, object::Object>"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
           "type": "automaton::CompactNFA<object::Object, object::Object>"
         },
         {
@@ -1583,6 +1557,32 @@
         }
       ],
       "resultType": "automaton::CompactNFA<object::Object, object::Object>"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "automaton::CompactDFA<object::Object, object::Object>"
+        },
+        {
+          "name": "element",
+          "type": "object::Object"
+        }
+      ],
+      "resultType": "bool"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "automaton::CompactDFA<object::Object, object::Object>"
+        },
+        {
+          "name": "data",
+          "type": "ext::set<object::Object, std::less<void>, std::allocator<object::Object> >"
+        }
+      ],
+      "resultType": "automaton::CompactDFA<object::Object, object::Object>"
     }
   ],
   "automaton::States::set": [
@@ -1590,19 +1590,6 @@
       "params": [
         {
           "name": "object",
-          "type": "automaton::CompactDFA<object::Object, object::Object>"
-        },
-        {
-          "name": "data",
-          "type": "ext::set<object::Object, std::less<void>, std::allocator<object::Object> >"
-        }
-      ],
-      "resultType": "automaton::CompactDFA<object::Object, object::Object>"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
           "type": "automaton::CompactNFA<object::Object, object::Object>"
         },
         {
@@ -1611,6 +1598,19 @@
         }
       ],
       "resultType": "automaton::CompactNFA<object::Object, object::Object>"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "automaton::CompactDFA<object::Object, object::Object>"
+        },
+        {
+          "name": "data",
+          "type": "ext::set<object::Object, std::less<void>, std::allocator<object::Object> >"
+        }
+      ],
+      "resultType": "automaton::CompactDFA<object::Object, object::Object>"
     }
   ],
   "automaton::convert::ToGrammar": [
@@ -4379,60 +4379,6 @@
       "resultType": "automaton::MultiInitialStateNFA<object::Object, ext::pair<object::Object, object::Object> >"
     }
   ],
-  "automaton::transform::AutomataUnion": [
-    {
-      "params": [
-        {
-          "name": "first",
-          "type": "automaton::EpsilonNFA<object::Object, object::Object>"
-        },
-        {
-          "name": "second",
-          "type": "automaton::EpsilonNFA<object::Object, object::Object>"
-        }
-      ],
-      "resultType": "automaton::MultiInitialStateEpsilonNFA<object::Object, ext::pair<object::Object, unsigned int> >"
-    },
-    {
-      "params": [
-        {
-          "name": "first",
-          "type": "automaton::NFA<object::Object, object::Object>"
-        },
-        {
-          "name": "second",
-          "type": "automaton::NFA<object::Object, object::Object>"
-        }
-      ],
-      "resultType": "automaton::MultiInitialStateNFA<object::Object, ext::pair<object::Object, unsigned int> >"
-    },
-    {
-      "params": [
-        {
-          "name": "first",
-          "type": "automaton::DFA<object::Object, object::Object>"
-        },
-        {
-          "name": "second",
-          "type": "automaton::DFA<object::Object, object::Object>"
-        }
-      ],
-      "resultType": "automaton::MultiInitialStateNFA<object::Object, ext::pair<object::Object, unsigned int> >"
-    },
-    {
-      "params": [
-        {
-          "name": "first",
-          "type": "automaton::NFTA<object::Object, object::Object>"
-        },
-        {
-          "name": "second",
-          "type": "automaton::NFTA<object::Object, object::Object>"
-        }
-      ],
-      "resultType": "automaton::NFTA<object::Object, ext::pair<object::Object, unsigned int> >"
-    }
-  ],
   "automaton::transform::AutomataUnionCartesianProduct": [
     {
       "params": [
@@ -6502,6 +6448,12 @@
     {
       "params": null,
       "resultType": "unsigned int"
+    }
+  ],
+  "debug::Segfault": [
+    {
+      "params": null,
+      "resultType": "int"
     }
   ],
   "grammar::AddRawRule": [
@@ -11886,7 +11838,7 @@
       "params": [
         {
           "name": "arg0",
-          "type": "string::LinearString<object::Object>"
+          "type": "tree::UnrankedTree<object::Object>"
         }
       ],
       "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
@@ -11895,7 +11847,7 @@
       "params": [
         {
           "name": "arg0",
-          "type": "tree::UnrankedTree<object::Object>"
+          "type": "string::LinearString<object::Object>"
         }
       ],
       "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
@@ -12501,87 +12453,6 @@
       "params": [
         {
           "name": "arg0",
-          "type": "string::CyclicString<object::Object>"
-        }
-      ],
-      "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
-          "type": "string::LinearString<object::Object>"
-        }
-      ],
-      "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
-          "type": "ext::vector<object::Object, std::allocator<object::Object> >"
-        }
-      ],
-      "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
-          "type": "ext::set<object::Object, std::less<void>, std::allocator<object::Object> >"
-        }
-      ],
-      "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
-          "type": "ext::pair<object::Object, object::Object>"
-        }
-      ],
-      "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
-          "type": "automaton::DFA<object::Object, object::Object>"
-        }
-      ],
-      "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
-          "type": "automaton::MultiInitialStateNFA<object::Object, object::Object>"
-        }
-      ],
-      "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
-          "type": "automaton::EpsilonNFA<object::Object, object::Object>"
-        }
-      ],
-      "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
-          "type": "automaton::NFA<object::Object, object::Object>"
-        }
-      ],
-      "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
           "type": "object::Void"
         }
       ],
@@ -12591,34 +12462,7 @@
       "params": [
         {
           "name": "arg0",
-          "type": "rte::FormalRTE<object::Object>"
-        }
-      ],
-      "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
           "type": "bool"
-        }
-      ],
-      "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
-          "type": "unsigned int"
-        }
-      ],
-      "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
-          "type": "int"
         }
       ],
       "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
@@ -12654,6 +12498,168 @@
       "params": [
         {
           "name": "arg0",
+          "type": "int"
+        }
+      ],
+      "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "unsigned int"
+        }
+      ],
+      "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "tree::UnrankedPattern<object::Object>"
+        }
+      ],
+      "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "tree::UnrankedTree<object::Object>"
+        }
+      ],
+      "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "tree::UnrankedNonlinearPattern<object::Object>"
+        }
+      ],
+      "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "tree::RankedNonlinearPattern<object::Object>"
+        }
+      ],
+      "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "tree::RankedTree<object::Object>"
+        }
+      ],
+      "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "tree::RankedPattern<object::Object>"
+        }
+      ],
+      "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "ext::pair<object::Object, object::Object>"
+        }
+      ],
+      "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "ext::vector<object::Object, std::allocator<object::Object> >"
+        }
+      ],
+      "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "ext::set<object::Object, std::less<void>, std::allocator<object::Object> >"
+        }
+      ],
+      "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "rte::FormalRTE<object::Object>"
+        }
+      ],
+      "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "string::CyclicString<object::Object>"
+        }
+      ],
+      "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "string::LinearString<object::Object>"
+        }
+      ],
+      "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "automaton::DFA<object::Object, object::Object>"
+        }
+      ],
+      "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "automaton::EpsilonNFA<object::Object, object::Object>"
+        }
+      ],
+      "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "automaton::NFA<object::Object, object::Object>"
+        }
+      ],
+      "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "automaton::MultiInitialStateNFA<object::Object, object::Object>"
+        }
+      ],
+      "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
           "type": "regexp::FormalRegExp<object::Object>"
         }
       ],
@@ -12672,7 +12678,7 @@
       "params": [
         {
           "name": "arg0",
-          "type": "label::FailStateLabel"
+          "type": "alphabet::InitialSymbol"
         }
       ],
       "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
@@ -12681,7 +12687,7 @@
       "params": [
         {
           "name": "arg0",
-          "type": "label::InitialStateLabel"
+          "type": "common::symbol_or_epsilon<object::Object>"
         }
       ],
       "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
@@ -12690,7 +12696,7 @@
       "params": [
         {
           "name": "arg0",
-          "type": "label::FinalStateLabel"
+          "type": "alphabet::StartSymbol"
         }
       ],
       "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
@@ -12699,7 +12705,7 @@
       "params": [
         {
           "name": "arg0",
-          "type": "tree::UnrankedTree<object::Object>"
+          "type": "alphabet::NonlinearVariableSymbol<object::Object>"
         }
       ],
       "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
@@ -12708,7 +12714,7 @@
       "params": [
         {
           "name": "arg0",
-          "type": "tree::UnrankedPattern<object::Object>"
+          "type": "alphabet::BottomOfTheStackSymbol"
         }
       ],
       "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
@@ -12717,7 +12723,7 @@
       "params": [
         {
           "name": "arg0",
-          "type": "tree::UnrankedNonlinearPattern<object::Object>"
+          "type": "common::ranked_symbol<object::Object>"
         }
       ],
       "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
@@ -12726,7 +12732,7 @@
       "params": [
         {
           "name": "arg0",
-          "type": "tree::RankedPattern<object::Object>"
+          "type": "alphabet::VariablesBarSymbol"
         }
       ],
       "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
@@ -12735,7 +12741,7 @@
       "params": [
         {
           "name": "arg0",
-          "type": "tree::RankedTree<object::Object>"
+          "type": "alphabet::BlankSymbol"
         }
       ],
       "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
@@ -12744,7 +12750,7 @@
       "params": [
         {
           "name": "arg0",
-          "type": "tree::RankedNonlinearPattern<object::Object>"
+          "type": "alphabet::BarSymbol"
         }
       ],
       "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
@@ -12753,7 +12759,7 @@
       "params": [
         {
           "name": "arg0",
-          "type": "grammar::LeftLG<object::Object, object::Object>"
+          "type": "alphabet::WildcardSymbol"
         }
       ],
       "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
@@ -12762,88 +12768,7 @@
       "params": [
         {
           "name": "arg0",
-          "type": "grammar::RightRG<object::Object, object::Object>"
-        }
-      ],
-      "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
-          "type": "grammar::LeftRG<object::Object, object::Object>"
-        }
-      ],
-      "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
-          "type": "grammar::RightLG<object::Object, object::Object>"
-        }
-      ],
-      "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
-          "type": "grammar::EpsilonFreeCFG<object::Object, object::Object>"
-        }
-      ],
-      "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
-          "type": "grammar::LG<object::Object, object::Object>"
-        }
-      ],
-      "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
-          "type": "grammar::GNF<object::Object, object::Object>"
-        }
-      ],
-      "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
-          "type": "grammar::CNF<object::Object, object::Object>"
-        }
-      ],
-      "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
-          "type": "grammar::CFG<object::Object, object::Object>"
-        }
-      ],
-      "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
-          "type": "grammar::CSG<object::Object>"
-        }
-      ],
-      "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
-          "type": "grammar::NonContractingGrammar<object::Object>"
+          "type": "alphabet::EndSymbol"
         }
       ],
       "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
@@ -12870,7 +12795,7 @@
       "params": [
         {
           "name": "arg0",
-          "type": "alphabet::VariablesBarSymbol"
+          "type": "grammar::LeftLG<object::Object, object::Object>"
         }
       ],
       "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
@@ -12879,7 +12804,7 @@
       "params": [
         {
           "name": "arg0",
-          "type": "alphabet::BottomOfTheStackSymbol"
+          "type": "grammar::LeftRG<object::Object, object::Object>"
         }
       ],
       "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
@@ -12888,7 +12813,7 @@
       "params": [
         {
           "name": "arg0",
-          "type": "alphabet::EndSymbol"
+          "type": "grammar::RightRG<object::Object, object::Object>"
         }
       ],
       "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
@@ -12897,7 +12822,7 @@
       "params": [
         {
           "name": "arg0",
-          "type": "alphabet::NonlinearVariableSymbol<object::Object>"
+          "type": "grammar::RightLG<object::Object, object::Object>"
         }
       ],
       "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
@@ -12906,7 +12831,7 @@
       "params": [
         {
           "name": "arg0",
-          "type": "common::symbol_or_epsilon<object::Object>"
+          "type": "grammar::NonContractingGrammar<object::Object>"
         }
       ],
       "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
@@ -12915,7 +12840,7 @@
       "params": [
         {
           "name": "arg0",
-          "type": "alphabet::WildcardSymbol"
+          "type": "grammar::CSG<object::Object>"
         }
       ],
       "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
@@ -12924,7 +12849,7 @@
       "params": [
         {
           "name": "arg0",
-          "type": "alphabet::BlankSymbol"
+          "type": "grammar::GNF<object::Object, object::Object>"
         }
       ],
       "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
@@ -12933,7 +12858,7 @@
       "params": [
         {
           "name": "arg0",
-          "type": "common::ranked_symbol<object::Object>"
+          "type": "grammar::CFG<object::Object, object::Object>"
         }
       ],
       "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
@@ -12942,7 +12867,7 @@
       "params": [
         {
           "name": "arg0",
-          "type": "alphabet::StartSymbol"
+          "type": "grammar::LG<object::Object, object::Object>"
         }
       ],
       "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
@@ -12951,7 +12876,7 @@
       "params": [
         {
           "name": "arg0",
-          "type": "alphabet::BarSymbol"
+          "type": "grammar::EpsilonFreeCFG<object::Object, object::Object>"
         }
       ],
       "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
@@ -12960,7 +12885,34 @@
       "params": [
         {
           "name": "arg0",
-          "type": "alphabet::InitialSymbol"
+          "type": "grammar::CNF<object::Object, object::Object>"
+        }
+      ],
+      "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "label::FinalStateLabel"
+        }
+      ],
+      "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "label::FailStateLabel"
+        }
+      ],
+      "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "label::InitialStateLabel"
         }
       ],
       "resultType": "std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >"
@@ -14752,7 +14704,7 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::UnrankedTree<object::Object>"
+          "type": "tree::PrefixBarTree<object::Object>"
         },
         {
           "name": "element",
@@ -14765,14 +14717,14 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::UnrankedTree<object::Object>"
+          "type": "tree::PrefixBarTree<object::Object>"
         },
         {
           "name": "data",
           "type": "ext::set<object::Object, std::less<void>, std::allocator<object::Object> >"
         }
       ],
-      "resultType": "tree::UnrankedTree<object::Object>"
+      "resultType": "tree::PrefixBarTree<object::Object>"
     },
     {
       "params": [
@@ -14804,7 +14756,7 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::PrefixBarTree<object::Object>"
+          "type": "tree::UnrankedTree<object::Object>"
         },
         {
           "name": "element",
@@ -14817,14 +14769,14 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::PrefixBarTree<object::Object>"
+          "type": "tree::UnrankedTree<object::Object>"
         },
         {
           "name": "data",
           "type": "ext::set<object::Object, std::less<void>, std::allocator<object::Object> >"
         }
       ],
-      "resultType": "tree::PrefixBarTree<object::Object>"
+      "resultType": "tree::UnrankedTree<object::Object>"
     },
     {
       "params": [
@@ -14856,32 +14808,6 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::PostfixRankedTree<object::Object>"
-        },
-        {
-          "name": "element",
-          "type": "common::ranked_symbol<object::Object>"
-        }
-      ],
-      "resultType": "bool"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
-          "type": "tree::PostfixRankedTree<object::Object>"
-        },
-        {
-          "name": "data",
-          "type": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
-        }
-      ],
-      "resultType": "tree::PostfixRankedTree<object::Object>"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
           "type": "tree::PrefixRankedTree<object::Object>"
         },
         {
@@ -14908,7 +14834,7 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::RankedPattern<object::Object>"
+          "type": "tree::PostfixRankedTree<object::Object>"
         },
         {
           "name": "element",
@@ -14921,20 +14847,20 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::RankedPattern<object::Object>"
+          "type": "tree::PostfixRankedTree<object::Object>"
         },
         {
           "name": "data",
           "type": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
         }
       ],
-      "resultType": "tree::RankedPattern<object::Object>"
+      "resultType": "tree::PostfixRankedTree<object::Object>"
     },
     {
       "params": [
         {
           "name": "object",
-          "type": "tree::PrefixRankedPattern<object::Object>"
+          "type": "tree::RankedNonlinearPattern<object::Object>"
         },
         {
           "name": "element",
@@ -14947,92 +14873,14 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::PrefixRankedPattern<object::Object>"
+          "type": "tree::RankedNonlinearPattern<object::Object>"
         },
         {
           "name": "data",
           "type": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
         }
       ],
-      "resultType": "tree::PrefixRankedPattern<object::Object>"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
-          "type": "tree::PrefixRankedBarNonlinearPattern<object::Object>"
-        },
-        {
-          "name": "element",
-          "type": "common::ranked_symbol<object::Object>"
-        }
-      ],
-      "resultType": "bool"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
-          "type": "tree::PrefixRankedBarNonlinearPattern<object::Object>"
-        },
-        {
-          "name": "data",
-          "type": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
-        }
-      ],
-      "resultType": "tree::PrefixRankedBarNonlinearPattern<object::Object>"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
-          "type": "tree::PrefixRankedBarTree<object::Object>"
-        },
-        {
-          "name": "element",
-          "type": "common::ranked_symbol<object::Object>"
-        }
-      ],
-      "resultType": "bool"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
-          "type": "tree::PrefixRankedBarTree<object::Object>"
-        },
-        {
-          "name": "data",
-          "type": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
-        }
-      ],
-      "resultType": "tree::PrefixRankedBarTree<object::Object>"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
-          "type": "tree::UnorderedRankedPattern<object::Object>"
-        },
-        {
-          "name": "element",
-          "type": "common::ranked_symbol<object::Object>"
-        }
-      ],
-      "resultType": "bool"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
-          "type": "tree::UnorderedRankedPattern<object::Object>"
-        },
-        {
-          "name": "data",
-          "type": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
-        }
-      ],
-      "resultType": "tree::UnorderedRankedPattern<object::Object>"
+      "resultType": "tree::RankedNonlinearPattern<object::Object>"
     },
     {
       "params": [
@@ -15090,7 +14938,7 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::RankedNonlinearPattern<object::Object>"
+          "type": "tree::UnorderedRankedTree<object::Object>"
         },
         {
           "name": "element",
@@ -15103,14 +14951,144 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::RankedNonlinearPattern<object::Object>"
+          "type": "tree::UnorderedRankedTree<object::Object>"
         },
         {
           "name": "data",
           "type": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
         }
       ],
-      "resultType": "tree::RankedNonlinearPattern<object::Object>"
+      "resultType": "tree::UnorderedRankedTree<object::Object>"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "tree::PrefixRankedBarNonlinearPattern<object::Object>"
+        },
+        {
+          "name": "element",
+          "type": "common::ranked_symbol<object::Object>"
+        }
+      ],
+      "resultType": "bool"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "tree::PrefixRankedBarNonlinearPattern<object::Object>"
+        },
+        {
+          "name": "data",
+          "type": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
+        }
+      ],
+      "resultType": "tree::PrefixRankedBarNonlinearPattern<object::Object>"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "tree::RankedPattern<object::Object>"
+        },
+        {
+          "name": "element",
+          "type": "common::ranked_symbol<object::Object>"
+        }
+      ],
+      "resultType": "bool"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "tree::RankedPattern<object::Object>"
+        },
+        {
+          "name": "data",
+          "type": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
+        }
+      ],
+      "resultType": "tree::RankedPattern<object::Object>"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "tree::PrefixRankedPattern<object::Object>"
+        },
+        {
+          "name": "element",
+          "type": "common::ranked_symbol<object::Object>"
+        }
+      ],
+      "resultType": "bool"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "tree::PrefixRankedPattern<object::Object>"
+        },
+        {
+          "name": "data",
+          "type": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
+        }
+      ],
+      "resultType": "tree::PrefixRankedPattern<object::Object>"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "tree::PrefixRankedBarTree<object::Object>"
+        },
+        {
+          "name": "element",
+          "type": "common::ranked_symbol<object::Object>"
+        }
+      ],
+      "resultType": "bool"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "tree::PrefixRankedBarTree<object::Object>"
+        },
+        {
+          "name": "data",
+          "type": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
+        }
+      ],
+      "resultType": "tree::PrefixRankedBarTree<object::Object>"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "tree::UnorderedRankedPattern<object::Object>"
+        },
+        {
+          "name": "element",
+          "type": "common::ranked_symbol<object::Object>"
+        }
+      ],
+      "resultType": "bool"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "tree::UnorderedRankedPattern<object::Object>"
+        },
+        {
+          "name": "data",
+          "type": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
+        }
+      ],
+      "resultType": "tree::UnorderedRankedPattern<object::Object>"
     },
     {
       "params": [
@@ -15137,32 +15115,6 @@
         }
       ],
       "resultType": "tree::PrefixRankedBarPattern<object::Object>"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
-          "type": "tree::UnorderedRankedTree<object::Object>"
-        },
-        {
-          "name": "element",
-          "type": "common::ranked_symbol<object::Object>"
-        }
-      ],
-      "resultType": "bool"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
-          "type": "tree::UnorderedRankedTree<object::Object>"
-        },
-        {
-          "name": "data",
-          "type": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
-        }
-      ],
-      "resultType": "tree::UnorderedRankedTree<object::Object>"
     }
   ],
   "tree::GeneralAlphabet::empty": [
@@ -15170,7 +15122,7 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::UnrankedTree<object::Object>"
+          "type": "tree::PrefixBarTree<object::Object>"
         }
       ],
       "resultType": "bool"
@@ -15188,7 +15140,7 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::PrefixBarTree<object::Object>"
+          "type": "tree::UnrankedTree<object::Object>"
         }
       ],
       "resultType": "bool"
@@ -15206,15 +15158,6 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::PostfixRankedTree<object::Object>"
-        }
-      ],
-      "resultType": "bool"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
           "type": "tree::PrefixRankedTree<object::Object>"
         }
       ],
@@ -15224,7 +15167,7 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::RankedPattern<object::Object>"
+          "type": "tree::PostfixRankedTree<object::Object>"
         }
       ],
       "resultType": "bool"
@@ -15233,34 +15176,7 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::PrefixRankedPattern<object::Object>"
-        }
-      ],
-      "resultType": "bool"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
-          "type": "tree::PrefixRankedBarNonlinearPattern<object::Object>"
-        }
-      ],
-      "resultType": "bool"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
-          "type": "tree::PrefixRankedBarTree<object::Object>"
-        }
-      ],
-      "resultType": "bool"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
-          "type": "tree::UnorderedRankedPattern<object::Object>"
+          "type": "tree::RankedNonlinearPattern<object::Object>"
         }
       ],
       "resultType": "bool"
@@ -15287,7 +15203,52 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::RankedNonlinearPattern<object::Object>"
+          "type": "tree::UnorderedRankedTree<object::Object>"
+        }
+      ],
+      "resultType": "bool"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "tree::PrefixRankedBarNonlinearPattern<object::Object>"
+        }
+      ],
+      "resultType": "bool"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "tree::RankedPattern<object::Object>"
+        }
+      ],
+      "resultType": "bool"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "tree::PrefixRankedPattern<object::Object>"
+        }
+      ],
+      "resultType": "bool"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "tree::PrefixRankedBarTree<object::Object>"
+        }
+      ],
+      "resultType": "bool"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "tree::UnorderedRankedPattern<object::Object>"
         }
       ],
       "resultType": "bool"
@@ -15297,15 +15258,6 @@
         {
           "name": "object",
           "type": "tree::PrefixRankedBarPattern<object::Object>"
-        }
-      ],
-      "resultType": "bool"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
-          "type": "tree::UnorderedRankedTree<object::Object>"
         }
       ],
       "resultType": "bool"
@@ -15316,7 +15268,7 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::UnrankedTree<object::Object>"
+          "type": "tree::PrefixBarTree<object::Object>"
         }
       ],
       "resultType": "ext::set<object::Object, std::less<void>, std::allocator<object::Object> >"
@@ -15325,7 +15277,7 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::UnrankedTree<object::Object>"
+          "type": "tree::PrefixBarTree<object::Object>"
         }
       ],
       "resultType": "ext::set<object::Object, std::less<void>, std::allocator<object::Object> >"
@@ -15352,7 +15304,7 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::PrefixBarTree<object::Object>"
+          "type": "tree::UnrankedTree<object::Object>"
         }
       ],
       "resultType": "ext::set<object::Object, std::less<void>, std::allocator<object::Object> >"
@@ -15361,16 +15313,7 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::PrefixBarTree<object::Object>"
-        }
-      ],
-      "resultType": "ext::set<object::Object, std::less<void>, std::allocator<object::Object> >"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
-          "type": "tree::UnrankedNonlinearPattern<object::Object>"
+          "type": "tree::UnrankedTree<object::Object>"
         }
       ],
       "resultType": "ext::set<object::Object, std::less<void>, std::allocator<object::Object> >"
@@ -15388,19 +15331,10 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::PostfixRankedTree<object::Object>"
+          "type": "tree::UnrankedNonlinearPattern<object::Object>"
         }
       ],
-      "resultType": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
-          "type": "tree::PostfixRankedTree<object::Object>"
-        }
-      ],
-      "resultType": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
+      "resultType": "ext::set<object::Object, std::less<void>, std::allocator<object::Object> >"
     },
     {
       "params": [
@@ -15424,7 +15358,7 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::RankedPattern<object::Object>"
+          "type": "tree::PostfixRankedTree<object::Object>"
         }
       ],
       "resultType": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
@@ -15433,7 +15367,7 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::RankedPattern<object::Object>"
+          "type": "tree::PostfixRankedTree<object::Object>"
         }
       ],
       "resultType": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
@@ -15442,7 +15376,7 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::PrefixRankedPattern<object::Object>"
+          "type": "tree::RankedNonlinearPattern<object::Object>"
         }
       ],
       "resultType": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
@@ -15451,61 +15385,7 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::PrefixRankedPattern<object::Object>"
-        }
-      ],
-      "resultType": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
-          "type": "tree::PrefixRankedBarNonlinearPattern<object::Object>"
-        }
-      ],
-      "resultType": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
-          "type": "tree::PrefixRankedBarNonlinearPattern<object::Object>"
-        }
-      ],
-      "resultType": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
-          "type": "tree::PrefixRankedBarTree<object::Object>"
-        }
-      ],
-      "resultType": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
-          "type": "tree::PrefixRankedBarTree<object::Object>"
-        }
-      ],
-      "resultType": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
-          "type": "tree::UnorderedRankedPattern<object::Object>"
-        }
-      ],
-      "resultType": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
-          "type": "tree::UnorderedRankedPattern<object::Object>"
+          "type": "tree::RankedNonlinearPattern<object::Object>"
         }
       ],
       "resultType": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
@@ -15550,7 +15430,7 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::RankedNonlinearPattern<object::Object>"
+          "type": "tree::UnorderedRankedTree<object::Object>"
         }
       ],
       "resultType": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
@@ -15559,7 +15439,97 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::RankedNonlinearPattern<object::Object>"
+          "type": "tree::UnorderedRankedTree<object::Object>"
+        }
+      ],
+      "resultType": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "tree::PrefixRankedBarNonlinearPattern<object::Object>"
+        }
+      ],
+      "resultType": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "tree::PrefixRankedBarNonlinearPattern<object::Object>"
+        }
+      ],
+      "resultType": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "tree::RankedPattern<object::Object>"
+        }
+      ],
+      "resultType": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "tree::RankedPattern<object::Object>"
+        }
+      ],
+      "resultType": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "tree::PrefixRankedPattern<object::Object>"
+        }
+      ],
+      "resultType": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "tree::PrefixRankedPattern<object::Object>"
+        }
+      ],
+      "resultType": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "tree::PrefixRankedBarTree<object::Object>"
+        }
+      ],
+      "resultType": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "tree::PrefixRankedBarTree<object::Object>"
+        }
+      ],
+      "resultType": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "tree::UnorderedRankedPattern<object::Object>"
+        }
+      ],
+      "resultType": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "tree::UnorderedRankedPattern<object::Object>"
         }
       ],
       "resultType": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
@@ -15578,24 +15548,6 @@
         {
           "name": "object",
           "type": "tree::PrefixRankedBarPattern<object::Object>"
-        }
-      ],
-      "resultType": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
-          "type": "tree::UnorderedRankedTree<object::Object>"
-        }
-      ],
-      "resultType": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
-          "type": "tree::UnorderedRankedTree<object::Object>"
         }
       ],
       "resultType": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
@@ -15606,7 +15558,7 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::UnrankedTree<object::Object>"
+          "type": "tree::PrefixBarTree<object::Object>"
         },
         {
           "name": "element",
@@ -15619,14 +15571,14 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::UnrankedTree<object::Object>"
+          "type": "tree::PrefixBarTree<object::Object>"
         },
         {
           "name": "data",
           "type": "ext::set<object::Object, std::less<void>, std::allocator<object::Object> >"
         }
       ],
-      "resultType": "tree::UnrankedTree<object::Object>"
+      "resultType": "tree::PrefixBarTree<object::Object>"
     },
     {
       "params": [
@@ -15658,7 +15610,7 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::PrefixBarTree<object::Object>"
+          "type": "tree::UnrankedTree<object::Object>"
         },
         {
           "name": "element",
@@ -15671,14 +15623,14 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::PrefixBarTree<object::Object>"
+          "type": "tree::UnrankedTree<object::Object>"
         },
         {
           "name": "data",
           "type": "ext::set<object::Object, std::less<void>, std::allocator<object::Object> >"
         }
       ],
-      "resultType": "tree::PrefixBarTree<object::Object>"
+      "resultType": "tree::UnrankedTree<object::Object>"
     },
     {
       "params": [
@@ -15710,32 +15662,6 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::PostfixRankedTree<object::Object>"
-        },
-        {
-          "name": "element",
-          "type": "common::ranked_symbol<object::Object>"
-        }
-      ],
-      "resultType": "bool"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
-          "type": "tree::PostfixRankedTree<object::Object>"
-        },
-        {
-          "name": "data",
-          "type": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
-        }
-      ],
-      "resultType": "tree::PostfixRankedTree<object::Object>"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
           "type": "tree::PrefixRankedTree<object::Object>"
         },
         {
@@ -15762,7 +15688,7 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::RankedPattern<object::Object>"
+          "type": "tree::PostfixRankedTree<object::Object>"
         },
         {
           "name": "element",
@@ -15775,20 +15701,20 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::RankedPattern<object::Object>"
+          "type": "tree::PostfixRankedTree<object::Object>"
         },
         {
           "name": "data",
           "type": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
         }
       ],
-      "resultType": "tree::RankedPattern<object::Object>"
+      "resultType": "tree::PostfixRankedTree<object::Object>"
     },
     {
       "params": [
         {
           "name": "object",
-          "type": "tree::PrefixRankedPattern<object::Object>"
+          "type": "tree::RankedNonlinearPattern<object::Object>"
         },
         {
           "name": "element",
@@ -15801,92 +15727,14 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::PrefixRankedPattern<object::Object>"
+          "type": "tree::RankedNonlinearPattern<object::Object>"
         },
         {
           "name": "data",
           "type": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
         }
       ],
-      "resultType": "tree::PrefixRankedPattern<object::Object>"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
-          "type": "tree::PrefixRankedBarNonlinearPattern<object::Object>"
-        },
-        {
-          "name": "element",
-          "type": "common::ranked_symbol<object::Object>"
-        }
-      ],
-      "resultType": "bool"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
-          "type": "tree::PrefixRankedBarNonlinearPattern<object::Object>"
-        },
-        {
-          "name": "data",
-          "type": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
-        }
-      ],
-      "resultType": "tree::PrefixRankedBarNonlinearPattern<object::Object>"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
-          "type": "tree::PrefixRankedBarTree<object::Object>"
-        },
-        {
-          "name": "element",
-          "type": "common::ranked_symbol<object::Object>"
-        }
-      ],
-      "resultType": "bool"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
-          "type": "tree::PrefixRankedBarTree<object::Object>"
-        },
-        {
-          "name": "data",
-          "type": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
-        }
-      ],
-      "resultType": "tree::PrefixRankedBarTree<object::Object>"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
-          "type": "tree::UnorderedRankedPattern<object::Object>"
-        },
-        {
-          "name": "element",
-          "type": "common::ranked_symbol<object::Object>"
-        }
-      ],
-      "resultType": "bool"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
-          "type": "tree::UnorderedRankedPattern<object::Object>"
-        },
-        {
-          "name": "data",
-          "type": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
-        }
-      ],
-      "resultType": "tree::UnorderedRankedPattern<object::Object>"
+      "resultType": "tree::RankedNonlinearPattern<object::Object>"
     },
     {
       "params": [
@@ -15944,7 +15792,7 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::RankedNonlinearPattern<object::Object>"
+          "type": "tree::UnorderedRankedTree<object::Object>"
         },
         {
           "name": "element",
@@ -15957,14 +15805,144 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::RankedNonlinearPattern<object::Object>"
+          "type": "tree::UnorderedRankedTree<object::Object>"
         },
         {
           "name": "data",
           "type": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
         }
       ],
-      "resultType": "tree::RankedNonlinearPattern<object::Object>"
+      "resultType": "tree::UnorderedRankedTree<object::Object>"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "tree::PrefixRankedBarNonlinearPattern<object::Object>"
+        },
+        {
+          "name": "element",
+          "type": "common::ranked_symbol<object::Object>"
+        }
+      ],
+      "resultType": "bool"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "tree::PrefixRankedBarNonlinearPattern<object::Object>"
+        },
+        {
+          "name": "data",
+          "type": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
+        }
+      ],
+      "resultType": "tree::PrefixRankedBarNonlinearPattern<object::Object>"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "tree::RankedPattern<object::Object>"
+        },
+        {
+          "name": "element",
+          "type": "common::ranked_symbol<object::Object>"
+        }
+      ],
+      "resultType": "bool"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "tree::RankedPattern<object::Object>"
+        },
+        {
+          "name": "data",
+          "type": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
+        }
+      ],
+      "resultType": "tree::RankedPattern<object::Object>"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "tree::PrefixRankedPattern<object::Object>"
+        },
+        {
+          "name": "element",
+          "type": "common::ranked_symbol<object::Object>"
+        }
+      ],
+      "resultType": "bool"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "tree::PrefixRankedPattern<object::Object>"
+        },
+        {
+          "name": "data",
+          "type": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
+        }
+      ],
+      "resultType": "tree::PrefixRankedPattern<object::Object>"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "tree::PrefixRankedBarTree<object::Object>"
+        },
+        {
+          "name": "element",
+          "type": "common::ranked_symbol<object::Object>"
+        }
+      ],
+      "resultType": "bool"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "tree::PrefixRankedBarTree<object::Object>"
+        },
+        {
+          "name": "data",
+          "type": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
+        }
+      ],
+      "resultType": "tree::PrefixRankedBarTree<object::Object>"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "tree::UnorderedRankedPattern<object::Object>"
+        },
+        {
+          "name": "element",
+          "type": "common::ranked_symbol<object::Object>"
+        }
+      ],
+      "resultType": "bool"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "tree::UnorderedRankedPattern<object::Object>"
+        },
+        {
+          "name": "data",
+          "type": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
+        }
+      ],
+      "resultType": "tree::UnorderedRankedPattern<object::Object>"
     },
     {
       "params": [
@@ -15991,32 +15969,6 @@
         }
       ],
       "resultType": "tree::PrefixRankedBarPattern<object::Object>"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
-          "type": "tree::UnorderedRankedTree<object::Object>"
-        },
-        {
-          "name": "element",
-          "type": "common::ranked_symbol<object::Object>"
-        }
-      ],
-      "resultType": "bool"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
-          "type": "tree::UnorderedRankedTree<object::Object>"
-        },
-        {
-          "name": "data",
-          "type": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
-        }
-      ],
-      "resultType": "tree::UnorderedRankedTree<object::Object>"
     }
   ],
   "tree::GeneralAlphabet::set": [
@@ -16024,14 +15976,14 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::UnrankedTree<object::Object>"
+          "type": "tree::PrefixBarTree<object::Object>"
         },
         {
           "name": "data",
           "type": "ext::set<object::Object, std::less<void>, std::allocator<object::Object> >"
         }
       ],
-      "resultType": "tree::UnrankedTree<object::Object>"
+      "resultType": "tree::PrefixBarTree<object::Object>"
     },
     {
       "params": [
@@ -16050,14 +16002,14 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::PrefixBarTree<object::Object>"
+          "type": "tree::UnrankedTree<object::Object>"
         },
         {
           "name": "data",
           "type": "ext::set<object::Object, std::less<void>, std::allocator<object::Object> >"
         }
       ],
-      "resultType": "tree::PrefixBarTree<object::Object>"
+      "resultType": "tree::UnrankedTree<object::Object>"
     },
     {
       "params": [
@@ -16076,19 +16028,6 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::PostfixRankedTree<object::Object>"
-        },
-        {
-          "name": "data",
-          "type": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
-        }
-      ],
-      "resultType": "tree::PostfixRankedTree<object::Object>"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
           "type": "tree::PrefixRankedTree<object::Object>"
         },
         {
@@ -16102,66 +16041,27 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::RankedPattern<object::Object>"
+          "type": "tree::PostfixRankedTree<object::Object>"
         },
         {
           "name": "data",
           "type": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
         }
       ],
-      "resultType": "tree::RankedPattern<object::Object>"
+      "resultType": "tree::PostfixRankedTree<object::Object>"
     },
     {
       "params": [
         {
           "name": "object",
-          "type": "tree::PrefixRankedPattern<object::Object>"
+          "type": "tree::RankedNonlinearPattern<object::Object>"
         },
         {
           "name": "data",
           "type": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
         }
       ],
-      "resultType": "tree::PrefixRankedPattern<object::Object>"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
-          "type": "tree::PrefixRankedBarNonlinearPattern<object::Object>"
-        },
-        {
-          "name": "data",
-          "type": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
-        }
-      ],
-      "resultType": "tree::PrefixRankedBarNonlinearPattern<object::Object>"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
-          "type": "tree::PrefixRankedBarTree<object::Object>"
-        },
-        {
-          "name": "data",
-          "type": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
-        }
-      ],
-      "resultType": "tree::PrefixRankedBarTree<object::Object>"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
-          "type": "tree::UnorderedRankedPattern<object::Object>"
-        },
-        {
-          "name": "data",
-          "type": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
-        }
-      ],
-      "resultType": "tree::UnorderedRankedPattern<object::Object>"
+      "resultType": "tree::RankedNonlinearPattern<object::Object>"
     },
     {
       "params": [
@@ -16193,14 +16093,79 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::RankedNonlinearPattern<object::Object>"
+          "type": "tree::UnorderedRankedTree<object::Object>"
         },
         {
           "name": "data",
           "type": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
         }
       ],
-      "resultType": "tree::RankedNonlinearPattern<object::Object>"
+      "resultType": "tree::UnorderedRankedTree<object::Object>"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "tree::PrefixRankedBarNonlinearPattern<object::Object>"
+        },
+        {
+          "name": "data",
+          "type": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
+        }
+      ],
+      "resultType": "tree::PrefixRankedBarNonlinearPattern<object::Object>"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "tree::RankedPattern<object::Object>"
+        },
+        {
+          "name": "data",
+          "type": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
+        }
+      ],
+      "resultType": "tree::RankedPattern<object::Object>"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "tree::PrefixRankedPattern<object::Object>"
+        },
+        {
+          "name": "data",
+          "type": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
+        }
+      ],
+      "resultType": "tree::PrefixRankedPattern<object::Object>"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "tree::PrefixRankedBarTree<object::Object>"
+        },
+        {
+          "name": "data",
+          "type": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
+        }
+      ],
+      "resultType": "tree::PrefixRankedBarTree<object::Object>"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "tree::UnorderedRankedPattern<object::Object>"
+        },
+        {
+          "name": "data",
+          "type": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
+        }
+      ],
+      "resultType": "tree::UnorderedRankedPattern<object::Object>"
     },
     {
       "params": [
@@ -16214,19 +16179,6 @@
         }
       ],
       "resultType": "tree::PrefixRankedBarPattern<object::Object>"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
-          "type": "tree::UnorderedRankedTree<object::Object>"
-        },
-        {
-          "name": "data",
-          "type": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
-        }
-      ],
-      "resultType": "tree::UnorderedRankedTree<object::Object>"
     }
   ],
   "tree::NonlinearAlphabet::add": [
@@ -16260,7 +16212,7 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::PrefixRankedBarNonlinearPattern<object::Object>"
+          "type": "tree::RankedNonlinearPattern<object::Object>"
         },
         {
           "name": "element",
@@ -16273,14 +16225,14 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::PrefixRankedBarNonlinearPattern<object::Object>"
+          "type": "tree::RankedNonlinearPattern<object::Object>"
         },
         {
           "name": "data",
           "type": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
         }
       ],
-      "resultType": "tree::PrefixRankedBarNonlinearPattern<object::Object>"
+      "resultType": "tree::RankedNonlinearPattern<object::Object>"
     },
     {
       "params": [
@@ -16312,7 +16264,7 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::RankedNonlinearPattern<object::Object>"
+          "type": "tree::PrefixRankedBarNonlinearPattern<object::Object>"
         },
         {
           "name": "element",
@@ -16325,14 +16277,14 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::RankedNonlinearPattern<object::Object>"
+          "type": "tree::PrefixRankedBarNonlinearPattern<object::Object>"
         },
         {
           "name": "data",
           "type": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
         }
       ],
-      "resultType": "tree::RankedNonlinearPattern<object::Object>"
+      "resultType": "tree::PrefixRankedBarNonlinearPattern<object::Object>"
     }
   ],
   "tree::NonlinearAlphabet::empty": [
@@ -16349,7 +16301,7 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::PrefixRankedBarNonlinearPattern<object::Object>"
+          "type": "tree::RankedNonlinearPattern<object::Object>"
         }
       ],
       "resultType": "bool"
@@ -16367,7 +16319,7 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::RankedNonlinearPattern<object::Object>"
+          "type": "tree::PrefixRankedBarNonlinearPattern<object::Object>"
         }
       ],
       "resultType": "bool"
@@ -16396,7 +16348,7 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::PrefixRankedBarNonlinearPattern<object::Object>"
+          "type": "tree::RankedNonlinearPattern<object::Object>"
         }
       ],
       "resultType": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
@@ -16405,7 +16357,7 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::PrefixRankedBarNonlinearPattern<object::Object>"
+          "type": "tree::RankedNonlinearPattern<object::Object>"
         }
       ],
       "resultType": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
@@ -16432,7 +16384,7 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::RankedNonlinearPattern<object::Object>"
+          "type": "tree::PrefixRankedBarNonlinearPattern<object::Object>"
         }
       ],
       "resultType": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
@@ -16441,7 +16393,7 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::RankedNonlinearPattern<object::Object>"
+          "type": "tree::PrefixRankedBarNonlinearPattern<object::Object>"
         }
       ],
       "resultType": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
@@ -16478,7 +16430,7 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::PrefixRankedBarNonlinearPattern<object::Object>"
+          "type": "tree::RankedNonlinearPattern<object::Object>"
         },
         {
           "name": "element",
@@ -16491,14 +16443,14 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::PrefixRankedBarNonlinearPattern<object::Object>"
+          "type": "tree::RankedNonlinearPattern<object::Object>"
         },
         {
           "name": "data",
           "type": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
         }
       ],
-      "resultType": "tree::PrefixRankedBarNonlinearPattern<object::Object>"
+      "resultType": "tree::RankedNonlinearPattern<object::Object>"
     },
     {
       "params": [
@@ -16530,7 +16482,7 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::RankedNonlinearPattern<object::Object>"
+          "type": "tree::PrefixRankedBarNonlinearPattern<object::Object>"
         },
         {
           "name": "element",
@@ -16543,14 +16495,14 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::RankedNonlinearPattern<object::Object>"
+          "type": "tree::PrefixRankedBarNonlinearPattern<object::Object>"
         },
         {
           "name": "data",
           "type": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
         }
       ],
-      "resultType": "tree::RankedNonlinearPattern<object::Object>"
+      "resultType": "tree::PrefixRankedBarNonlinearPattern<object::Object>"
     }
   ],
   "tree::NonlinearAlphabet::set": [
@@ -16571,14 +16523,14 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::PrefixRankedBarNonlinearPattern<object::Object>"
+          "type": "tree::RankedNonlinearPattern<object::Object>"
         },
         {
           "name": "data",
           "type": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
         }
       ],
-      "resultType": "tree::PrefixRankedBarNonlinearPattern<object::Object>"
+      "resultType": "tree::RankedNonlinearPattern<object::Object>"
     },
     {
       "params": [
@@ -16597,14 +16549,14 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::RankedNonlinearPattern<object::Object>"
+          "type": "tree::PrefixRankedBarNonlinearPattern<object::Object>"
         },
         {
           "name": "data",
           "type": "ext::set<common::ranked_symbol<object::Object>, std::less<void>, std::allocator<common::ranked_symbol<object::Object> > >"
         }
       ],
-      "resultType": "tree::RankedNonlinearPattern<object::Object>"
+      "resultType": "tree::PrefixRankedBarNonlinearPattern<object::Object>"
     }
   ],
   "tree::SubtreeWildcard::get": [
@@ -16648,6 +16600,60 @@
       "params": [
         {
           "name": "object",
+          "type": "tree::RankedNonlinearPattern<object::Object>"
+        }
+      ],
+      "resultType": "common::ranked_symbol<object::Object>"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "tree::RankedNonlinearPattern<object::Object>"
+        }
+      ],
+      "resultType": "common::ranked_symbol<object::Object>"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "tree::PrefixRankedNonlinearPattern<object::Object>"
+        }
+      ],
+      "resultType": "common::ranked_symbol<object::Object>"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "tree::PrefixRankedNonlinearPattern<object::Object>"
+        }
+      ],
+      "resultType": "common::ranked_symbol<object::Object>"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "tree::PrefixRankedBarNonlinearPattern<object::Object>"
+        }
+      ],
+      "resultType": "common::ranked_symbol<object::Object>"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "tree::PrefixRankedBarNonlinearPattern<object::Object>"
+        }
+      ],
+      "resultType": "common::ranked_symbol<object::Object>"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
           "type": "tree::RankedPattern<object::Object>"
         }
       ],
@@ -16684,24 +16690,6 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::PrefixRankedBarNonlinearPattern<object::Object>"
-        }
-      ],
-      "resultType": "common::ranked_symbol<object::Object>"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
-          "type": "tree::PrefixRankedBarNonlinearPattern<object::Object>"
-        }
-      ],
-      "resultType": "common::ranked_symbol<object::Object>"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
           "type": "tree::UnorderedRankedPattern<object::Object>"
         }
       ],
@@ -16712,42 +16700,6 @@
         {
           "name": "object",
           "type": "tree::UnorderedRankedPattern<object::Object>"
-        }
-      ],
-      "resultType": "common::ranked_symbol<object::Object>"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
-          "type": "tree::PrefixRankedNonlinearPattern<object::Object>"
-        }
-      ],
-      "resultType": "common::ranked_symbol<object::Object>"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
-          "type": "tree::PrefixRankedNonlinearPattern<object::Object>"
-        }
-      ],
-      "resultType": "common::ranked_symbol<object::Object>"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
-          "type": "tree::RankedNonlinearPattern<object::Object>"
-        }
-      ],
-      "resultType": "common::ranked_symbol<object::Object>"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
-          "type": "tree::RankedNonlinearPattern<object::Object>"
         }
       ],
       "resultType": "common::ranked_symbol<object::Object>"
@@ -16802,6 +16754,45 @@
       "params": [
         {
           "name": "object",
+          "type": "tree::RankedNonlinearPattern<object::Object>"
+        },
+        {
+          "name": "element",
+          "type": "common::ranked_symbol<object::Object>"
+        }
+      ],
+      "resultType": "bool"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "tree::PrefixRankedNonlinearPattern<object::Object>"
+        },
+        {
+          "name": "element",
+          "type": "common::ranked_symbol<object::Object>"
+        }
+      ],
+      "resultType": "bool"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
+          "type": "tree::PrefixRankedBarNonlinearPattern<object::Object>"
+        },
+        {
+          "name": "element",
+          "type": "common::ranked_symbol<object::Object>"
+        }
+      ],
+      "resultType": "bool"
+    },
+    {
+      "params": [
+        {
+          "name": "object",
           "type": "tree::RankedPattern<object::Object>"
         },
         {
@@ -16828,46 +16819,7 @@
       "params": [
         {
           "name": "object",
-          "type": "tree::PrefixRankedBarNonlinearPattern<object::Object>"
-        },
-        {
-          "name": "element",
-          "type": "common::ranked_symbol<object::Object>"
-        }
-      ],
-      "resultType": "bool"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
           "type": "tree::UnorderedRankedPattern<object::Object>"
-        },
-        {
-          "name": "element",
-          "type": "common::ranked_symbol<object::Object>"
-        }
-      ],
-      "resultType": "bool"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
-          "type": "tree::PrefixRankedNonlinearPattern<object::Object>"
-        },
-        {
-          "name": "element",
-          "type": "common::ranked_symbol<object::Object>"
-        }
-      ],
-      "resultType": "bool"
-    },
-    {
-      "params": [
-        {
-          "name": "object",
-          "type": "tree::RankedNonlinearPattern<object::Object>"
         },
         {
           "name": "element",
@@ -17547,87 +17499,6 @@
       "params": [
         {
           "name": "arg0",
-          "type": "ext::multimap<object::Object, object::Object, std::less<void>, std::allocator<std::pair<object::Object const, object::Object> > >"
-        }
-      ],
-      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
-          "type": "ext::tree<object::Object>"
-        }
-      ],
-      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
-          "type": "ext::list<object::Object, std::allocator<object::Object> >"
-        }
-      ],
-      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
-          "type": "ext::trie<object::Object, object::Object>"
-        }
-      ],
-      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
-          "type": "ext::deque<object::Object, std::allocator<object::Object> >"
-        }
-      ],
-      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
-          "type": "ext::vector<object::Object, std::allocator<object::Object> >"
-        }
-      ],
-      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
-          "type": "ext::map<object::Object, object::Object, std::less<void>, std::allocator<std::pair<object::Object const, object::Object> > >"
-        }
-      ],
-      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
-          "type": "ext::set<object::Object, std::less<void>, std::allocator<object::Object> >"
-        }
-      ],
-      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
-          "type": "ext::pair<object::Object, object::Object>"
-        }
-      ],
-      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
           "type": "object::Void"
         }
       ],
@@ -17637,34 +17508,16 @@
       "params": [
         {
           "name": "arg0",
-          "type": "bool"
-        }
-      ],
-      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
-          "type": "unsigned int"
-        }
-      ],
-      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
-          "type": "int"
-        }
-      ],
-      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
           "type": "double"
+        }
+      ],
+      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "bool"
         }
       ],
       "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
@@ -17692,6 +17545,105 @@
         {
           "name": "arg0",
           "type": "unsigned long"
+        }
+      ],
+      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "int"
+        }
+      ],
+      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "unsigned int"
+        }
+      ],
+      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "ext::pair<object::Object, object::Object>"
+        }
+      ],
+      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "ext::vector<object::Object, std::allocator<object::Object> >"
+        }
+      ],
+      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "ext::trie<object::Object, object::Object>"
+        }
+      ],
+      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "ext::multimap<object::Object, object::Object, std::less<void>, std::allocator<std::pair<object::Object const, object::Object> > >"
+        }
+      ],
+      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "ext::set<object::Object, std::less<void>, std::allocator<object::Object> >"
+        }
+      ],
+      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "ext::list<object::Object, std::allocator<object::Object> >"
+        }
+      ],
+      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "ext::deque<object::Object, std::allocator<object::Object> >"
+        }
+      ],
+      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "ext::map<object::Object, object::Object, std::less<void>, std::allocator<std::pair<object::Object const, object::Object> > >"
+        }
+      ],
+      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "ext::tree<object::Object>"
         }
       ],
       "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
@@ -17754,6 +17706,141 @@
       "params": [
         {
           "name": "arg0",
+          "type": "tree::PrefixBarTree<object::Object>"
+        }
+      ],
+      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "tree::UnrankedPattern<object::Object>"
+        }
+      ],
+      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "tree::UnrankedTree<object::Object>"
+        }
+      ],
+      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "tree::UnrankedNonlinearPattern<object::Object>"
+        }
+      ],
+      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "tree::PrefixRankedTree<object::Object>"
+        }
+      ],
+      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "tree::PostfixRankedTree<object::Object>"
+        }
+      ],
+      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "tree::RankedNonlinearPattern<object::Object>"
+        }
+      ],
+      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "tree::PrefixRankedNonlinearPattern<object::Object>"
+        }
+      ],
+      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "tree::RankedTree<object::Object>"
+        }
+      ],
+      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "tree::PrefixRankedBarNonlinearPattern<object::Object>"
+        }
+      ],
+      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "tree::RankedPattern<object::Object>"
+        }
+      ],
+      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "tree::PrefixRankedPattern<object::Object>"
+        }
+      ],
+      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "tree::PrefixRankedBarTree<object::Object>"
+        }
+      ],
+      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "tree::PrefixRankedBarPattern<object::Object>"
+        }
+      ],
+      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "rte::FormalRTE<object::Object>"
+        }
+      ],
+      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
           "type": "string::CyclicString<object::Object>"
         }
       ],
@@ -17781,7 +17868,7 @@
       "params": [
         {
           "name": "arg0",
-          "type": "indexes::arbology::CompressedBitParallelTreeIndex<object::Object>"
+          "type": "indexes::arbology::NonlinearCompressedBitParallelTreeIndex<object::Object>"
         }
       ],
       "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
@@ -17799,7 +17886,7 @@
       "params": [
         {
           "name": "arg0",
-          "type": "indexes::arbology::NonlinearCompressedBitParallelTreeIndex<object::Object>"
+          "type": "indexes::arbology::FullAndLinearIndex<object::Object, indexes::stringology::PositionHeap>"
         }
       ],
       "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
@@ -17808,7 +17895,34 @@
       "params": [
         {
           "name": "arg0",
-          "type": "indexes::arbology::FullAndLinearIndex<object::Object, indexes::stringology::PositionHeap>"
+          "type": "indexes::arbology::CompressedBitParallelTreeIndex<object::Object>"
+        }
+      ],
+      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "indexes::stringology::BitSetIndex<object::Object, 64ul>"
+        }
+      ],
+      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "indexes::stringology::BitParallelIndex<object::Object>"
+        }
+      ],
+      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "indexes::stringology::SuffixArray<object::Object>"
         }
       ],
       "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
@@ -17826,7 +17940,7 @@
       "params": [
         {
           "name": "arg0",
-          "type": "indexes::stringology::SuffixArray<object::Object>"
+          "type": "indexes::stringology::PositionHeap<object::Object>"
         }
       ],
       "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
@@ -17862,33 +17976,6 @@
       "params": [
         {
           "name": "arg0",
-          "type": "indexes::stringology::BitSetIndex<object::Object, 64ul>"
-        }
-      ],
-      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
-          "type": "indexes::stringology::PositionHeap<object::Object>"
-        }
-      ],
-      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
-          "type": "indexes::stringology::BitParallelIndex<object::Object>"
-        }
-      ],
-      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
           "type": "automaton::OneTapeDTM<object::Object, object::Object>"
         }
       ],
@@ -17898,7 +17985,52 @@
       "params": [
         {
           "name": "arg0",
-          "type": "automaton::RealTimeHeightDeterministicDPDA<object::Object, object::Object, object::Object>"
+          "type": "automaton::DFTA<object::Object, object::Object>"
+        }
+      ],
+      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "automaton::NFTA<object::Object, object::Object>"
+        }
+      ],
+      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "automaton::SinglePopDPDA<object::Object, object::Object, object::Object>"
+        }
+      ],
+      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "automaton::DPDA<object::Object, object::Object, object::Object>"
+        }
+      ],
+      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "automaton::SinglePopNPDA<object::Object, object::Object, object::Object>"
+        }
+      ],
+      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "automaton::InputDrivenNPDA<object::Object, object::Object, object::Object>"
         }
       ],
       "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
@@ -17908,15 +18040,6 @@
         {
           "name": "arg0",
           "type": "automaton::NPDTA<object::Object, object::Object, object::Object, object::Object>"
-        }
-      ],
-      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
-          "type": "automaton::NPDA<object::Object, object::Object, object::Object>"
         }
       ],
       "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
@@ -17943,43 +18066,16 @@
       "params": [
         {
           "name": "arg0",
+          "type": "automaton::RealTimeHeightDeterministicDPDA<object::Object, object::Object, object::Object>"
+        }
+      ],
+      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
           "type": "automaton::RealTimeHeightDeterministicNPDA<object::Object, object::Object, object::Object>"
-        }
-      ],
-      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
-          "type": "automaton::DPDA<object::Object, object::Object, object::Object>"
-        }
-      ],
-      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
-          "type": "automaton::InputDrivenNPDA<object::Object, object::Object, object::Object>"
-        }
-      ],
-      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
-          "type": "automaton::SinglePopNPDA<object::Object, object::Object, object::Object>"
-        }
-      ],
-      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
-          "type": "automaton::SinglePopDPDA<object::Object, object::Object, object::Object>"
         }
       ],
       "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
@@ -17997,7 +18093,7 @@
       "params": [
         {
           "name": "arg0",
-          "type": "automaton::MultiInitialStateEpsilonNFA<object::Object, object::Object>"
+          "type": "automaton::NPDA<object::Object, object::Object, object::Object>"
         }
       ],
       "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
@@ -18024,25 +18120,16 @@
       "params": [
         {
           "name": "arg0",
-          "type": "automaton::ExtendedNFA<object::Object, object::Object>"
-        }
-      ],
-      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
-          "type": "automaton::MultiInitialStateNFA<object::Object, object::Object>"
-        }
-      ],
-      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
           "type": "automaton::EpsilonNFA<object::Object, object::Object>"
+        }
+      ],
+      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "automaton::ExtendedNFA<object::Object, object::Object>"
         }
       ],
       "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
@@ -18060,7 +18147,7 @@
       "params": [
         {
           "name": "arg0",
-          "type": "automaton::NFTA<object::Object, object::Object>"
+          "type": "automaton::MultiInitialStateNFA<object::Object, object::Object>"
         }
       ],
       "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
@@ -18069,16 +18156,7 @@
       "params": [
         {
           "name": "arg0",
-          "type": "automaton::DFTA<object::Object, object::Object>"
-        }
-      ],
-      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
-          "type": "rte::FormalRTE<object::Object>"
+          "type": "automaton::MultiInitialStateEpsilonNFA<object::Object, object::Object>"
         }
       ],
       "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
@@ -18105,7 +18183,7 @@
       "params": [
         {
           "name": "arg0",
-          "type": "label::FailStateLabel"
+          "type": "alphabet::InitialSymbol"
         }
       ],
       "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
@@ -18114,7 +18192,7 @@
       "params": [
         {
           "name": "arg0",
-          "type": "label::InitialStateLabel"
+          "type": "alphabet::StartSymbol"
         }
       ],
       "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
@@ -18123,7 +18201,7 @@
       "params": [
         {
           "name": "arg0",
-          "type": "label::FinalStateLabel"
+          "type": "alphabet::NonlinearVariableSymbol<object::Object>"
         }
       ],
       "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
@@ -18132,7 +18210,7 @@
       "params": [
         {
           "name": "arg0",
-          "type": "tree::UnrankedTree<object::Object>"
+          "type": "alphabet::BottomOfTheStackSymbol"
         }
       ],
       "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
@@ -18141,7 +18219,7 @@
       "params": [
         {
           "name": "arg0",
-          "type": "tree::UnrankedPattern<object::Object>"
+          "type": "common::ranked_symbol<object::Object>"
         }
       ],
       "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
@@ -18150,7 +18228,7 @@
       "params": [
         {
           "name": "arg0",
-          "type": "tree::PrefixBarTree<object::Object>"
+          "type": "alphabet::VariablesBarSymbol"
         }
       ],
       "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
@@ -18159,7 +18237,7 @@
       "params": [
         {
           "name": "arg0",
-          "type": "tree::UnrankedNonlinearPattern<object::Object>"
+          "type": "alphabet::BlankSymbol"
         }
       ],
       "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
@@ -18168,7 +18246,7 @@
       "params": [
         {
           "name": "arg0",
-          "type": "tree::PostfixRankedTree<object::Object>"
+          "type": "alphabet::BarSymbol"
         }
       ],
       "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
@@ -18177,7 +18255,7 @@
       "params": [
         {
           "name": "arg0",
-          "type": "tree::PrefixRankedTree<object::Object>"
+          "type": "alphabet::WildcardSymbol"
         }
       ],
       "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
@@ -18186,169 +18264,7 @@
       "params": [
         {
           "name": "arg0",
-          "type": "tree::RankedPattern<object::Object>"
-        }
-      ],
-      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
-          "type": "tree::PrefixRankedPattern<object::Object>"
-        }
-      ],
-      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
-          "type": "tree::PrefixRankedBarNonlinearPattern<object::Object>"
-        }
-      ],
-      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
-          "type": "tree::PrefixRankedBarTree<object::Object>"
-        }
-      ],
-      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
-          "type": "tree::PrefixRankedNonlinearPattern<object::Object>"
-        }
-      ],
-      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
-          "type": "tree::RankedTree<object::Object>"
-        }
-      ],
-      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
-          "type": "tree::RankedNonlinearPattern<object::Object>"
-        }
-      ],
-      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
-          "type": "tree::PrefixRankedBarPattern<object::Object>"
-        }
-      ],
-      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
-          "type": "grammar::LeftLG<object::Object, object::Object>"
-        }
-      ],
-      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
-          "type": "grammar::RightRG<object::Object, object::Object>"
-        }
-      ],
-      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
-          "type": "grammar::LeftRG<object::Object, object::Object>"
-        }
-      ],
-      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
-          "type": "grammar::RightLG<object::Object, object::Object>"
-        }
-      ],
-      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
-          "type": "grammar::EpsilonFreeCFG<object::Object, object::Object>"
-        }
-      ],
-      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
-          "type": "grammar::LG<object::Object, object::Object>"
-        }
-      ],
-      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
-          "type": "grammar::GNF<object::Object, object::Object>"
-        }
-      ],
-      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
-          "type": "grammar::CNF<object::Object, object::Object>"
-        }
-      ],
-      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
-          "type": "grammar::CFG<object::Object, object::Object>"
-        }
-      ],
-      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
-          "type": "grammar::CSG<object::Object>"
-        }
-      ],
-      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
-    },
-    {
-      "params": [
-        {
-          "name": "arg0",
-          "type": "grammar::NonContractingGrammar<object::Object>"
+          "type": "alphabet::EndSymbol"
         }
       ],
       "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
@@ -18375,7 +18291,7 @@
       "params": [
         {
           "name": "arg0",
-          "type": "alphabet::VariablesBarSymbol"
+          "type": "grammar::LeftLG<object::Object, object::Object>"
         }
       ],
       "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
@@ -18384,7 +18300,7 @@
       "params": [
         {
           "name": "arg0",
-          "type": "alphabet::BottomOfTheStackSymbol"
+          "type": "grammar::LeftRG<object::Object, object::Object>"
         }
       ],
       "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
@@ -18393,7 +18309,7 @@
       "params": [
         {
           "name": "arg0",
-          "type": "alphabet::EndSymbol"
+          "type": "grammar::RightRG<object::Object, object::Object>"
         }
       ],
       "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
@@ -18402,7 +18318,7 @@
       "params": [
         {
           "name": "arg0",
-          "type": "alphabet::NonlinearVariableSymbol<object::Object>"
+          "type": "grammar::RightLG<object::Object, object::Object>"
         }
       ],
       "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
@@ -18411,7 +18327,7 @@
       "params": [
         {
           "name": "arg0",
-          "type": "alphabet::WildcardSymbol"
+          "type": "grammar::NonContractingGrammar<object::Object>"
         }
       ],
       "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
@@ -18420,7 +18336,7 @@
       "params": [
         {
           "name": "arg0",
-          "type": "alphabet::BlankSymbol"
+          "type": "grammar::CSG<object::Object>"
         }
       ],
       "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
@@ -18429,7 +18345,7 @@
       "params": [
         {
           "name": "arg0",
-          "type": "common::ranked_symbol<object::Object>"
+          "type": "grammar::GNF<object::Object, object::Object>"
         }
       ],
       "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
@@ -18438,7 +18354,7 @@
       "params": [
         {
           "name": "arg0",
-          "type": "alphabet::StartSymbol"
+          "type": "grammar::CFG<object::Object, object::Object>"
         }
       ],
       "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
@@ -18447,7 +18363,7 @@
       "params": [
         {
           "name": "arg0",
-          "type": "alphabet::BarSymbol"
+          "type": "grammar::LG<object::Object, object::Object>"
         }
       ],
       "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
@@ -18456,7 +18372,43 @@
       "params": [
         {
           "name": "arg0",
-          "type": "alphabet::InitialSymbol"
+          "type": "grammar::EpsilonFreeCFG<object::Object, object::Object>"
+        }
+      ],
+      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "grammar::CNF<object::Object, object::Object>"
+        }
+      ],
+      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "label::FinalStateLabel"
+        }
+      ],
+      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "label::FailStateLabel"
+        }
+      ],
+      "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
+    },
+    {
+      "params": [
+        {
+          "name": "arg0",
+          "type": "label::InitialStateLabel"
         }
       ],
       "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
@@ -18483,7 +18435,7 @@
       "params": [
         {
           "name": "arg0",
-          "type": "indexes::stringology::CompactSuffixAutomatonTerminatingSymbol<object::Object>"
+          "type": "indexes::SuffixTrieTerminatingSymbol"
         }
       ],
       "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
@@ -18492,7 +18444,7 @@
       "params": [
         {
           "name": "arg0",
-          "type": "indexes::SuffixTrieTerminatingSymbol"
+          "type": "indexes::stringology::CompactSuffixAutomatonTerminatingSymbol<object::Object>"
         }
       ],
       "resultType": "ext::deque<sax::Token, std::allocator<sax::Token> >"
