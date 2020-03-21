@@ -1,3 +1,9 @@
+jest.mock('uuid', () => {
+	let id = 0
+	return { v4: () => (++id).toString(), reset: () => (id = 0) }
+})
+
+import uuid from 'uuid'
 import importData from '../txt-fit'
 
 import StateData from '../../../interfaces/StateData'
@@ -89,21 +95,65 @@ export const data: StateData = {
 	finalStates: ['1', '2']
 }
 
-export const file: string = `FA	t1	t2	t3	t4
+export const file: string = `DFA	t1	t2	t3	t4
 ><s1	s2	s1	-	-
 <s2	-	-	s3	-
 s3	-	-	-	-
 s4	-	-	s5	s1`
 
-describe('import txt-fit', () => {
-	afterEach(() => {
-		jest.resetModules()
-	})
-	beforeEach(() => {
-		jest.mock('uuid')
-	})
+const NFA: StateData = {
+	states: {
+		1: {
+			id: '1',
+			name: 'a',
+			position: { x: 0, y: 0 },
+			size: 0
+		},
+		2: {
+			id: '2',
+			name: 'b',
+			position: { x: 0, y: 0 },
+			size: 0
+		}
+	},
+	transitions: {
+		3: {
+			id: '3',
+			name: '1',
+			startState: '1',
+			endState: '2'
+		},
+		4: {
+			id: '4',
+			name: '1',
+			startState: '1',
+			endState: '1'
+		},
+		5: {
+			id: '5',
+			name: '0',
+			startState: '1',
+			endState: '2'
+		}
+	},
+	initialStates: ['1'],
+	finalStates: ['2']
+}
 
-	it('converts', () => {
+const NFAFile = `NFA	1	0
+>a	b|a	a
+<b	-	-`
+
+describe('import txt-fit', () => {
+	beforeEach(() => (uuid as any).reset())
+
+	it('converts DFA', () => {
 		expect(importData(file)).toEqual(data)
 	})
+
+	it('converts NFA', () => {
+		expect(importData(NFAFile)).toEqual(NFA)
+	})
+
+	afterAll(() => jest.resetModules())
 })

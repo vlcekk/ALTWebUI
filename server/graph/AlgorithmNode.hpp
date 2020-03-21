@@ -9,7 +9,7 @@
 #include <utility>
 #include <cpprest/json.h>
 #include <common/EvalHelper.h>
-#include "abstractnode.hpp"
+#include "AbstractNode.hpp"
 
 
 class AlgorithmNode : public AbstractNode {

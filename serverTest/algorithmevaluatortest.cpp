@@ -5,11 +5,11 @@
 #include <queue>
 #include <abstraction/ValueHolder.hpp>
 #include "utility.hpp"
-#include "graph/algorithmgraphevaluator.hpp"
-#include "graph/abstractnode.hpp"
-#include "graph/automatonnode.hpp"
-#include "graph/algorithmnode.hpp"
-#include "graph/outputnode.hpp"
+#include "graph/AlgorithmGraphEvaluator.hpp"
+#include "graph/AbstractNode.hpp"
+#include "graph/AutomatonNode.hpp"
+#include "graph/AlgorithmNode.hpp"
+#include "graph/OutputNode.hpp"
 
 
 int abstractValueToInt(const std::shared_ptr<abstraction::Value> & val) {

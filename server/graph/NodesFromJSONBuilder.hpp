@@ -11,13 +11,13 @@
 #include <memory>
 #include <stdexcept>
 #include <cpprest/json.h>
-#include "abstractnode.hpp"
-#include "algorithmnode.hpp"
-#include "automatonnode.hpp"
-#include "stringnode.hpp"
-#include "outputnode.hpp"
-#include "automatonoutputnode.hpp"
-#include "dotoutputnode.hpp"
+#include "AbstractNode.hpp"
+#include "AlgorithmNode.hpp"
+#include "AutomatonNode.hpp"
+#include "StringNode.hpp"
+#include "OutputNode.hpp"
+#include "AutomatonOutputNode.hpp"
+#include "DotOutputNode.hpp"
 
 
 class NodesFromJSONBuilderException : public std::logic_error {

@@ -5,7 +5,7 @@
 #include <common/EvalHelper.h>
 #include <cpprest/json.h>
 #include "utility.hpp"
-#include "outputnode.hpp"
+#include "OutputNode.hpp"
 
 
 class AutomatonOutputNode : public OutputNode {

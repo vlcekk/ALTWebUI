@@ -1,4 +1,4 @@
-#include "./edge.hpp"
+#include "Edge.hpp"
 
 
 std::shared_ptr<AbstractNode> Edge::getNode() const {

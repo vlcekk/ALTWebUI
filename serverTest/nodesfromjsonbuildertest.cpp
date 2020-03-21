@@ -1,7 +1,7 @@
 #include <cpprest/json.h>
 #include "catch.hpp"
 #include "utility.hpp"
-#include "graph/nodesfromjsonbuilder.hpp"
+#include "graph/NodesFromJSONBuilder.hpp"
 
 
 void checkParams(const ext::vector<std::shared_ptr<abstraction::Value>> & a,

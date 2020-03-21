@@ -6,7 +6,7 @@ class AbstractNode;
 #include <utility>
 #include <memory>
 #include <abstraction/Value.hpp>
-#include "abstractnode.hpp"
+#include "AbstractNode.hpp"
 
 
 class Edge {

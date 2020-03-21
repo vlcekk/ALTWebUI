@@ -8,7 +8,7 @@ class Edge;
 #include <alib/vector>
 #include <abstraction/Value.hpp>
 #include <abstraction/TemporariesHolder.h>
-#include "edge.hpp"
+#include "Edge.hpp"
 #include "../exception.hpp"
 
 

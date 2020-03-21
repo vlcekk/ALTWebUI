@@ -9,7 +9,7 @@
 #include <utility>
 #include <abstraction/ValueHolder.hpp>
 #include <cpprest/json.h>
-#include "abstractnode.hpp"
+#include "AbstractNode.hpp"
 
 
 class StringNode : public AbstractNode {

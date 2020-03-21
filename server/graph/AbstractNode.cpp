@@ -1,4 +1,4 @@
-#include "abstractnode.hpp"
+#include "AbstractNode.hpp"
 
 
 void AbstractNode::createEdge(const std::shared_ptr<AbstractNode> & to, int paramIndex) {

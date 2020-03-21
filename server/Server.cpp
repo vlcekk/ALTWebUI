@@ -1,10 +1,10 @@
 #include <registry/Registry.h>
 #include <cpprest/json.h>
-#include <graph/nodesfromjsonbuilder.hpp>
-#include <graph/algorithmgraphevaluator.hpp>
-#include <graph/topsort.hpp>
-#include "server.hpp"
-#include "alibservice.hpp"
+#include <graph/NodesFromJSONBuilder.hpp>
+#include <graph/AlgorithmGraphEvaluator.hpp>
+#include <graph/topSort.hpp>
+#include "Server.hpp"
+#include "alibService.hpp"
 
 
 using namespace web;

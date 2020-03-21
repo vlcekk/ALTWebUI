@@ -2,8 +2,8 @@
 #include <environment/Environment.h>
 #include "catch.hpp"
 #include "utility.hpp"
-#include "graph/automatonnode.hpp"
-#include "graph/abstractnode.hpp"
+#include "graph/AutomatonNode.hpp"
+#include "graph/AbstractNode.hpp"
 
 
 class AutomatonTestNodeMock : public AbstractNode {

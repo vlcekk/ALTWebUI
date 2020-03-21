@@ -6,8 +6,8 @@
 #include <stack>
 #include <queue>
 #include <stdexcept>
-#include "abstractnode.hpp"
-#include "edge.hpp"
+#include "AbstractNode.hpp"
+#include "Edge.hpp"
 
 
 class TopSortException : public std::logic_error {

@@ -8,7 +8,7 @@
 #include <string>
 #include <utility>
 #include <common/EvalHelper.h>
-#include "stringnode.hpp"
+#include "StringNode.hpp"
 
 
 class AutomatonNode : public StringNode {

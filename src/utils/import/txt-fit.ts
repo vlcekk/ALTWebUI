@@ -8,9 +8,7 @@ interface ImportState {
 	name: string
 	initial: boolean
 	final: boolean
-	transitions: {
-		[key: string]: string
-	}
+	transitions: { endState: string; name: string }[]
 }
 
 /**
@@ -50,23 +48,12 @@ const importData: ImportFn = (dataString: string) => {
 		}
 
 		// Get transitions
-		const transitions = s
-			.slice(1)
-			.map(val => val.split('|'))
-			.reduce(
-				(acc, transitionDestStates, transitionIndex) =>
-					transitionDestStates.reduce(
-						(nestedAcc, transitionDestState) =>
-							transitionDestState === '-'
-								? nestedAcc
-								: {
-										...nestedAcc,
-										[transitionNames[transitionIndex]]: transitionDestState
-								  },
-						acc
-					),
-				{}
-			)
+		const transitions = s.slice(1).flatMap((val, index) =>
+			val.split('|').map(endState => ({
+				endState,
+				name: transitionNames[index]
+			}))
+		)
 
 		return {
 			id,
@@ -104,9 +91,9 @@ const importData: ImportFn = (dataString: string) => {
 	data.transitions = states.reduce(
 		(acc, curr) => ({
 			...acc,
-			...Object.keys(curr.transitions).reduce((a, c) => {
+			...curr.transitions.reduce((a, c) => {
 				const id = uuid.v4()
-				const endStateName = curr.transitions[c]
+				const endStateName = c.endState
 				const endState = Object.values(data.states).find(
 					s => s.name === endStateName
 				)
@@ -119,7 +106,7 @@ const importData: ImportFn = (dataString: string) => {
 					...a,
 					[id]: {
 						id,
-						name: c,
+						name: c.name,
 						startState: curr.id,
 						endState: endState.id
 					}

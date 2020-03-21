@@ -3,8 +3,8 @@
 #include <memory>
 #include <utility>
 #include <queue>
-#include "graph/abstractnode.hpp"
-#include "graph/topsort.hpp"
+#include "graph/AbstractNode.hpp"
+#include "graph/topSort.hpp"
 
 
 int nextId = 0;

@@ -1,14 +1,17 @@
 #include <iostream>
 #include <memory>
-#include "server.hpp"
+#include "Server.hpp"
+#include "Config.hpp"
 
 int main() {
-    const auto url = "http://localhost:3001";
+    std:: ifstream configStream;
+    configStream.open("server-config.json");
+    JSONConfig config = JSONConfig(configStream);
 
-    Server server(url);
+    Server server(config.getUrl());
 
     server.start();
-    std::cout << "Server running at " << url << std::endl;
+    std::cout << "Server running at " << config.getUrl() << std::endl;
     std::string blank;
     std::getline(std::cin, blank);
     server.stop().wait();
