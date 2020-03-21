@@ -4,7 +4,7 @@
 #include "Config.hpp"
 
 int main() {
-    std:: ifstream configStream;
+    std::ifstream configStream;
     configStream.open("server-config.json");
     JSONConfig config = JSONConfig(configStream);
 
