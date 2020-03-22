@@ -22,7 +22,7 @@
 	},
 	"scripts": {
 		"start": "react-scripts start",
-		"build": "react-scripts build",
+		"build": "GENERATE_SOURCEMAP=false react-scripts build",
 		"doc": "typedoc",
 		"test": "react-scripts test",
 		"test:coverage": "react-scripts test --watchAll --coverage --no-cache",
