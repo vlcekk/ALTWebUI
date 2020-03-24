@@ -3,12 +3,14 @@ services:
   webui:
     build: 
       dockerfile: ./Dockerfile.client
+      context: .
     ports:
       - "8090:80"                                   # host:container
     restart: always
   alib_web:
     build:
       dockerfile: ./Dockerfile.server
+      context: .
     ports:
       - "80:3001"
     restart: always
