@@ -3,8 +3,8 @@ FROM alpine:3.9 AS builder-npm
 ADD . /app
 WORKDIR /app
 RUN apk add --no-cache nodejs npm && \
-	npm install && \
-	npm run build
+		npm install && \
+		npm run build
 
 # -----------------------------------------------------------------------------
 
