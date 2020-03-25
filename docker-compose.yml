@@ -1,13 +1,13 @@
 version: '3'
 services:
-  client:
+  webui:
     build: 
       dockerfile: ./Dockerfile.client
       context: .
     ports:
       - "8090:80"                                   # host:container
     restart: always
-  server:
+  alib_web:
     build:
       dockerfile: ./Dockerfile.server
       context: .
