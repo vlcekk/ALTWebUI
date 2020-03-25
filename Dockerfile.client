@@ -2,7 +2,7 @@ FROM alpine:3.9 AS builder-npm
 
 ADD . /app
 WORKDIR /app
-RUN echo '{ "apiUrl": "https://webui.alt.pecka.me/api" }' > ./src/config.json
+RUN echo '{ "apiUrl": "/api" }' > ./src/config.json
 RUN apk add --no-cache nodejs npm && \
 		npm install && \
 		npm run build
