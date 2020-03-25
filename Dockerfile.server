@@ -8,15 +8,13 @@ COPY serverTest serverTest
 
 
 RUN apt update && \
-		apt install -y curl gnupg net-tools
+		apt install -y curl gnupg
 RUN echo 'deb https://repository.alt.pecka.me/debian buster main' >> /etc/apt/sources.list && \
 		curl https://alt.pecka.me/assets/alt.key | apt-key add -
 RUN	apt update && \
 		apt install -y build-essential cmake libcpprest-dev algorithms-library-dev-snapshot
 RUN cmake . && \
 		cmake --build . --target alib_web
-RUN ip=$(ifconfig eth0 | grep 'inet ' | tr -s [:blank:] | cut -d' ' -f3) && \
-		echo { \"url\": \"http://$ip:3001\" } > server-config.json
 
 EXPOSE 3001
-CMD [ "./alib_web" ]
+ENTRYPOINT [ "/app/alib_web", "3001" ]

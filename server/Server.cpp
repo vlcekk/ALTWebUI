@@ -10,7 +10,7 @@
 using namespace web;
 using namespace http;
 
-Server::Server(const utility::string_t & url) : listener(url) {
+Server::Server(const uri & url) : listener(url) {
     listener.support(methods::GET, [](const http_request & request) {
         http_response response(200);
 

@@ -7,7 +7,7 @@
 
 class Server {
 public:
-    explicit Server(const utility::string_t & url);
+    explicit Server(const web::uri & url);
 
     pplx::task<void> start();
 
