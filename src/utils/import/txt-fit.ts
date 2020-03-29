@@ -32,17 +32,26 @@ const closingSymbolMap: { [key: string]: string } = {
 	'{': '}'
 }
 
-const parseStateName = (stateString: string) => {
-	const closingSymbol = ['(', '[', '{'].includes(stateString[0])
-		? closingSymbolMap[stateString[0]]
-		: /\s/
+const parseParenStateName = (stateString: string) => {
+	const endIndex = stateString.search(closingSymbolMap[stateString[0]])
+	return parseToIndex(stateString, endIndex)
+}
 
+const parseStateName = (stateString: string) => {
+	if (['(', '[', '{'].includes(stateString[0]))
+		return parseParenStateName(stateString)
+
+	const closingSymbol = stateString.match(/^[^\s]+\|/) ? '|' : /\s/
 	const endIndex = stateString.search(closingSymbol)
 
-	if (endIndex === -1)
-		throw new Error(`Could not parse stateName from ${stateString}`)
+	const parseResult = parseToIndex(
+		stateString,
+		endIndex !== -1 ? endIndex : stateString.length - 1
+	)
 
-	return parseToIndex(stateString, endIndex)
+	parseResult.parsed = parseResult.parsed.trim()
+
+	return parseResult
 }
 
 const _parseTransitions = (
@@ -58,7 +67,8 @@ const _parseTransitions = (
 		throw new Error(
 			`Missing transition entry for transition value ${transitionName}`
 		)
-	if (transitionNames.length === 0) throw new Error(`Transition entry too long`)
+	if (transitionNames.length === 0)
+		throw new Error(`Transition entry too long`)
 
 	const { parsed, remaining } = parseStateName(trimmedStateString)
 
@@ -99,24 +109,21 @@ const importData: ImportFn = (dataString: string) => {
 	// [>][<]state 	- 	tostate1 | tostat2 	-
 	const states: ImportState[] = importData.slice(1).map(stateString => {
 		const id = uuid.v4()
-		let nameStartIndex = 0
 		let initial: boolean = false
 		let final: boolean = false
 
 		// Initial id > is first char
 		if (stateString[0] === '>') {
 			initial = true
-			++nameStartIndex
+			stateString = stateString.slice(1)
 		}
 		// Final id < is next first char
 		if (stateString[0] === '<') {
 			final = true
-			++nameStartIndex
+			stateString = stateString.slice(1)
 		}
 
-		const { parsed: name, remaining } = parseStateName(
-			stateString.slice(nameStartIndex)
-		)
+		const { parsed: name, remaining } = parseStateName(stateString)
 
 		// Get transitions
 		const transitions = parseTransitions(remaining, transitionNames)
@@ -178,7 +185,7 @@ const importData: ImportFn = (dataString: string) => {
 				}
 			}, {})
 		}),
-		{} as TransitionMap
+		{}
 	)
 
 	return data

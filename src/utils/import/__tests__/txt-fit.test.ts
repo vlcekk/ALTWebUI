@@ -14,36 +14,21 @@ import Transition from '../../../interfaces/Transition'
 type StateMap = Map<State>
 type TransitionMap = Map<Transition>
 
-const state1: State = {
-	id: '1',
-	name: 's1',
-	position: { x: 0, y: 0 },
-	size: 0
-}
-const state2: State = {
-	id: '2',
-	name: 's2',
-	position: { x: 0, y: 0 },
-	size: 0
-}
-const state3: State = {
-	id: '3',
-	name: 's3',
-	position: { x: 0, y: 0 },
-	size: 0
-}
-const state4: State = {
-	id: '4',
-	name: 's4',
-	position: { x: 0, y: 0 },
-	size: 0
-}
-const stateMap: StateMap = {
-	1: state1,
-	2: state2,
-	3: state3,
-	4: state4
-}
+const stateMapFactory = (...args: { id: string; name: string }[]): StateMap =>
+	args.reduce(
+		(acc, val) => ({
+			...acc,
+			[val.id]: { ...val, position: { x: 0, y: 0 }, size: 0 }
+		}),
+		{}
+	)
+
+const stateMap = stateMapFactory(
+	{ id: '1', name: 's1' },
+	{ id: '2', name: 's2' },
+	{ id: '3', name: 's3' },
+	{ id: '4', name: 's4' }
+)
 
 const transition1: Transition = {
 	id: '5',
@@ -102,20 +87,7 @@ s3	-	-	-	-
 s4	-	-	s5	s1`
 
 const NFA: StateData = {
-	states: {
-		1: {
-			id: '1',
-			name: 'a',
-			position: { x: 0, y: 0 },
-			size: 0
-		},
-		2: {
-			id: '2',
-			name: 'b',
-			position: { x: 0, y: 0 },
-			size: 0
-		}
-	},
+	states: stateMapFactory({ id: '1', name: 'a' }, { id: '2', name: 'b' }),
 	transitions: {
 		3: {
 			id: '3',
@@ -133,7 +105,7 @@ const NFA: StateData = {
 			id: '5',
 			name: '0',
 			startState: '1',
-			endState: '2'
+			endState: '1'
 		}
 	},
 	initialStates: ['1'],
@@ -143,6 +115,41 @@ const NFA: StateData = {
 const NFAFile = `NFA	1	0
 >a	b|a	a
 <b	-	-`
+
+const setDFA: StateData = {
+	states: stateMapFactory(
+		{ id: '1', name: '{a}' },
+		{ id: '2', name: '{a, b}' }
+	),
+	transitions: {
+		3: {
+			id: '3',
+			name: '0',
+			startState: '1',
+			endState: '1'
+		},
+		4: {
+			id: '4',
+			name: '1',
+			startState: '1',
+			endState: '2'
+		},
+		5: {
+			id: '5',
+			name: '0',
+			startState: '2',
+			endState: '1'
+		},
+		6: {
+			id: '6',
+			name: '1',
+			startState: '2',
+			endState: '2'
+		}
+	},
+	initialStates: ['1'],
+	finalStates: ['2']
+}
 
 const DFASetFile = `DFA 0 1
 >{a} {a} {a, b}
@@ -157,6 +164,10 @@ describe('import txt-fit', () => {
 
 	it('converts NFA', () => {
 		expect(importData(NFAFile)).toEqual(NFA)
+	})
+
+	it('converts DFA with set syntax', () => {
+		expect(importData(DFASetFile)).toEqual(setDFA)
 	})
 
 	afterAll(() => jest.resetModules())
