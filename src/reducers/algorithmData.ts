@@ -62,6 +62,7 @@ export const initialAlgorithmState: AlgorithmGraphState = {
 		width: 0,
 		name: '',
 		params: [],
+		templateParams: [],
 		position: { x: 0, y: 0 },
 		resultType: '',
 		nodeType: 'algorithm'

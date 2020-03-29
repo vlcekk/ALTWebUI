@@ -8,13 +8,15 @@ class Edge;
 #include <alib/vector>
 #include <abstraction/Value.hpp>
 #include <abstraction/TemporariesHolder.h>
+#include <cpprest/json.h>
 #include "Edge.hpp"
 #include "../exception.hpp"
 
 
 class AbstractNode {
 public:
-    AbstractNode(const std::string & id, int degree) : id(id), degree(degree) {}
+    AbstractNode(const std::string & id, int degree, const ext::vector<std::string> & templateParams = {})
+        : id(id), degree(degree), templateParams(templateParams) {}
 
     virtual ~AbstractNode() = default;
 
@@ -53,6 +55,7 @@ protected:
     int degree;
     std::set<Edge> edges;
     ext::vector<std::shared_ptr<abstraction::Value>> params;
+    ext::vector<std::string> templateParams;
 
     void setParam(const std::shared_ptr<abstraction::Value> & value, int index) {
         params.insert(params.begin() + index, value);

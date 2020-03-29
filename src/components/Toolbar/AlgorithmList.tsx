@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { useDispatch, useSelector, batch } from 'react-redux'
 import { makeStyles, List, ListItem, ListItemText } from '@material-ui/core'
 import { Actions, ReduxState } from '../../reducers'
-import { Overload, Algorithms } from '../../interfaces/Algorithms'
+import { Overload, Algorithm } from '../../interfaces/Algorithms'
 
 const { setBuildNode, updateGhostNode } = Actions
 
@@ -14,13 +14,12 @@ const AlgorithmList = (props: AlgorithmListProps) => {
 	const dispatch = useDispatch()
 	const classes = useStyles()
 
-	const [algorithms, setAlgorithms] = useState<Algorithms>({})
+	const [algorithms, setAlgorithms] = useState<Algorithm[]>([])
 
 	const state = useSelector((state: ReduxState) => ({
 		algorithmsService: state.service.algorithmsService,
 		buildNode: state.algorithmCanvas.buildNode
 	}))
-
 	const { algorithmsService, buildNode } = state
 
 	useEffect(() => {
@@ -37,38 +36,46 @@ const AlgorithmList = (props: AlgorithmListProps) => {
 			}}
 		>
 			<ul>
-				{algorithms !== undefined &&
-					Object.keys(algorithms).flatMap(
-						(algorithmName: string, algorithmIndex: number) =>
-							algorithms[algorithmName].map(
-								(overload: Overload, overloadIndex: number) => (
-									<li // TODO optimize this using useCallback
-										onClick={() =>
-											!buildNode &&
-											batch(() => {
-												dispatch(setBuildNode(true))
-												dispatch(
-													updateGhostNode({
-														name: algorithmName,
-														width: 50,
-														height: 100,
-														nodeType: 'algorithm',
-														...overload
-													})
-												)
+				{algorithms.flatMap((algorithm, algorithmIndex) => {
+					
+					return algorithm.overloads.map(
+						(overload: Overload, overloadIndex: number) => (
+							<li // TODO optimize this using useCallback
+								onClick={() =>
+									!buildNode &&
+									batch(() => {
+										dispatch(setBuildNode(true))
+										dispatch(
+											updateGhostNode({
+												name: algorithm.name,
+												templateParams: algorithm.templateParams,
+												width: 50,
+												height: 100,
+												nodeType: 'algorithm',
+												...overload
 											})
-										}
-										key={
-											// doesn't work for algorithms with more than 100 overloads
-											algorithmIndex * 1000 +
-											overloadIndex
-										}
-									>
-										<p>{algorithmName}</p>
-									</li>
-								)
-							)
-					)}
+										)
+									})
+								}
+								key={
+									// doesn't work for algorithms with more than 99 overloads
+									algorithmIndex * 1000 + overloadIndex
+								}
+							>
+								<p>
+									{algorithm.name +
+										algorithm.templateParams
+											.reduce(
+												(acc, typeParam) =>
+													`${acc}, @${typeParam}`,
+												''
+											)
+											.slice(1)}
+								</p>
+							</li>
+						)
+					)
+				})}
 			</ul>
 		</div>
 	)

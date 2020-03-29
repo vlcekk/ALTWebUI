@@ -108,7 +108,7 @@ const reducer = combineReducers<ReduxState>({
 		filter: excludeAction(['updateGhostNode', 'updateGhostEdge'])
 	}),
 	toolbar: toolbarReducer,
-	service: serviceReducer,
+	service: serviceReducer as any,
 	algorithmToolbar: algorithmToolbarReducer
 })
 

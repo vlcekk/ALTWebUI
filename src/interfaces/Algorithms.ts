@@ -1,4 +1,5 @@
 export type AlibType = string
+export type AlibTemplateType = string
 
 export interface AlgorithmParam {
   name: string
@@ -10,6 +11,8 @@ export interface Overload {
   resultType: AlibType
 }
 
-export interface Algorithms {
-  [name: string]: Overload[]
+export interface Algorithm {
+  name: string
+  templateParams: AlibTemplateType[]
+  overloads: Overload[]
 }

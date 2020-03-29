@@ -1,4 +1,4 @@
-import { AlgorithmParam, AlibType } from './Algorithms'
+import { AlgorithmParam, AlibType, AlibTemplateType } from './Algorithms'
 import Position from './Position'
 
 export const inputNodeTypes = ['inputString', 'inputAutomaton'] as const
@@ -30,5 +30,6 @@ export default interface AlgorithmNode {
 	height: number
 	width: number
 	params: AlgorithmParam[]
+	templateParams: AlibTemplateType[]
 	resultType: AlibType
 }

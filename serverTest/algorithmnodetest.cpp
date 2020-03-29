@@ -1,8 +1,9 @@
 #include <string>
+#include <stdexcept>
 #include <environment/Environment.h>
 #include "catch.hpp"
 #include "utility.hpp"
-#include "graph/AutomatonNode.hpp"
+#include "graph/AlgorithmNode.hpp"
 #include "graph/AbstractNode.hpp"
 
 
@@ -10,7 +11,14 @@ class AlgorithmTestNodeMock : public AbstractNode {
 public:
     AlgorithmTestNodeMock() : AbstractNode("", 0) {}
 
-    void evaluate(abstraction::TemporariesHolder & environment) override {}
+    explicit AlgorithmTestNodeMock(const std::string & value) : AbstractNode("", 0) {
+        this->setParam(std::make_shared<abstraction::ValueHolder<std::string>>(
+                std::string(value), true), 0);
+    }
+
+    void evaluate(abstraction::TemporariesHolder & environment) override {
+        passResultToChilds(params[0]);
+    }
 
     [[nodiscard]] bool isOutput() const override {
         return false;
@@ -19,13 +27,17 @@ public:
 
 TEST_CASE("AlgorithmNode evaluate") {
     std::string automaton = "NFA 0 1\n>0 0|1 1\n<1 - -\n";
-    AutomatonNode node("1", automaton);
-    auto mockNode = std::make_shared<AlgorithmTestNodeMock>();
+    auto node = std::make_shared<AlgorithmNode>("1", "string::Parse", 0, ext::vector<std::string> { "automaton::Automaton" });
+    auto mockInputNode = std::make_shared<AlgorithmTestNodeMock>(automaton);
+    auto mockOutputNode = std::make_shared<AlgorithmTestNodeMock>();
 
-    node.createEdge(mockNode, 0);
+    mockInputNode->createEdge(node, 0);
+    node->createEdge(mockOutputNode, 0);
 
     cli::Environment environment;
-    node.evaluate(environment);
+    mockInputNode->evaluate(environment);
+    node->evaluate(environment);
 
-    REQUIRE(abstractValueToString(mockNode->getParams()[0]) =="(NFA states = {0, 1}inputAlphabet = {0, 1}initialState = 0finalStates = {1}transitions = {((0, 0), 0), ((0, 0), 1), ((0, 1), 1)})\n");
+
+    REQUIRE(abstractValueToString(mockOutputNode->getParams()[0]) =="(NFA states = {0, 1}inputAlphabet = {0, 1}initialState = 0finalStates = {1}transitions = {((0, 0), 0), ((0, 0), 1), ((0, 1), 1)})\n");
 }

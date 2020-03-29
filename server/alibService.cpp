@@ -6,17 +6,36 @@ using namespace utility;
 using namespace web;
 
 json::value AlibService::getAlgorithmsJSON() {
-    json::value algorithmsJSON;
+    auto algorithmsJSON = json::value::array();
 
     for (const auto & algorithm : abstraction::Registry::listAlgorithms())
-       algorithmsJSON[U(algorithm.first)] = AlibService::getAlgorithmOverloadsJSON(algorithm);
+       algorithmsJSON[algorithmsJSON.size()] = AlibService::getAlgorithmJSON(algorithm);
 
     return algorithmsJSON;
 }
 
 
+web::json::value AlibService::getAlgorithmJSON(const ext::pair<std::string, ext::vector<std::string>> & algorithm) {
+    auto algorithmJSON = json::value::object();
+
+    algorithmJSON["name"] = json::value::string(algorithm.first);
+    algorithmJSON["templateParams"] = AlibService::getTypeParamsJSON(algorithm.second);
+    algorithmJSON["overloads"] = AlibService::getAlgorithmOverloadsJSON(algorithm);
+
+    return algorithmJSON;
+}
+
+web::json::value AlibService::getTypeParamsJSON(const ext::vector<std::string> & typeParams) {
+    auto typeParamsJSON = json::value::array();
+
+    for (const auto & typeParam : typeParams)
+        typeParamsJSON[typeParamsJSON.size()] = json::value::string(typeParam);
+
+    return typeParamsJSON;
+}
+
 json::value AlibService::getAlgorithmOverloadsJSON(const ext::pair<std::string, ext::vector<std::string>> & algorithm) {
-    json::value overloadsJSON;
+    auto overloadsJSON = json::value::array();
 
     for (const auto & overload : abstraction::Registry::listOverloads(algorithm.first, algorithm.second))
         overloadsJSON[overloadsJSON.size()] = AlibService::getAlgorithmOverloadJSON(std::get<0>(overload));
@@ -25,8 +44,8 @@ json::value AlibService::getAlgorithmOverloadsJSON(const ext::pair<std::string, 
 }
 
 json::value AlibService::getAlgorithmOverloadJSON(const abstraction::AlgorithmFullInfo & info) {
-    json::value overloadJSON;
-    json::value paramsJSON;
+    auto overloadJSON = json::value::object();
+    auto paramsJSON = json::value::array();
 
     const auto & params = info.getParams();
     const auto & paramsNames = info.getParamNames();

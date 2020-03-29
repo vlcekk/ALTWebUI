@@ -14,18 +14,21 @@
 
 class AlgorithmNode : public AbstractNode {
 public:
-    AlgorithmNode(const std::string & id, std::string algorithmName, int degree)
-        : AbstractNode(id, degree), algorithmName(std::move(algorithmName)) {}
+    AlgorithmNode(const std::string & id, std::string algorithmName, int degree, const ext::vector<std::string> & templateParams = {})
+        : AbstractNode(id, degree, templateParams), algorithmName(std::move(algorithmName)) {}
 
     explicit AlgorithmNode(const std::string & id, web::json::object & jsonObject)
-            : AlgorithmNode(id,jsonObject["name"].as_string(),jsonObject["degree"].as_integer()) {}
+            : AlgorithmNode(id,jsonObject["name"].as_string(),jsonObject["degree"].as_integer()) {
+        for (const auto & templateParam : jsonObject["templateParams"].as_array())
+            this->templateParams.push_back(templateParam.as_string());
+    }
 
     [[nodiscard]] bool isOutput() const final {
         return false;
     }
 
     void evaluate(abstraction::TemporariesHolder & environment) override {
-        auto result = abstraction::EvalHelper::evalAlgorithm(environment, algorithmName, {}, params, abstraction::AlgorithmCategories::AlgorithmCategory::NONE);
+        auto result = abstraction::EvalHelper::evalAlgorithm(environment, algorithmName, templateParams, params, abstraction::AlgorithmCategories::AlgorithmCategory::NONE);
         passResultToChilds(result);
     }
 

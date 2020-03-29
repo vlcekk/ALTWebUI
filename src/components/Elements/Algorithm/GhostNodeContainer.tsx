@@ -48,6 +48,7 @@ function GhostNodeContainer(props: GhostNodeProps) {
 					width: data.width,
 					height: data.height,
 					params: data.params,
+					templateParams: data.templateParams,
 					resultType: data.resultType,
 					nodeType: data.nodeType
 				})
