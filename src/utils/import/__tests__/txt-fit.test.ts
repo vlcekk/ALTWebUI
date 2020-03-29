@@ -144,6 +144,10 @@ const NFAFile = `NFA	1	0
 >a	b|a	a
 <b	-	-`
 
+const DFASetFile = `DFA 0 1
+>{a} {a} {a, b}
+<{a, b} {a} {a, b}`
+
 describe('import txt-fit', () => {
 	beforeEach(() => (uuid as any).reset())
 
