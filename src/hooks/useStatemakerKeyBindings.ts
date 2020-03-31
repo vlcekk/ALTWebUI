@@ -5,6 +5,7 @@ import { ActionCreators } from 'redux-undo'
 import { saveState, loadState } from '../utils/persist'
 import { Actions, ReduxState } from '../reducers'
 import { stateCanvasActions } from '../reducers/stateCanvas'
+import { canvasReducerFactory } from '../reducers/canvas'
 
 
 const { deselect } = stateCanvasActions
@@ -30,7 +31,7 @@ const {
  * Manages all global keyboard events and mouse events
  *
  */
-const useKeyBindings = () => {
+const useKeyBindings = <T extends HTMLElement>(elementRef: React.RefObject<T>) => {
 	const dispatch = useDispatch()
 
 	const state = useSelector((state: ReduxState) => ({
@@ -237,19 +238,23 @@ const useKeyBindings = () => {
 	}, [])
 
 	React.useEffect(() => {
-		document.addEventListener('keydown', handleKey)
-		document.addEventListener('keyup', handleKeyUp)
-		document.addEventListener('contextmenu', handleContextMenu)
-		document.addEventListener('wheel', handleWheel, { passive: false })
-		document.addEventListener('click', handleDeselect)
+		if (!elementRef.current) return
+
+		const element = elementRef.current
+
+		element.addEventListener('keydown', handleKey)
+		element.addEventListener('keyup', handleKeyUp)
+		element.addEventListener('contextmenu', handleContextMenu)
+		element.addEventListener('wheel', handleWheel, { passive: false })
+		element.addEventListener('click', handleDeselect)
 		return () => {
-			document.removeEventListener('keydown', handleKey)
-			document.removeEventListener('keyup', handleKeyUp)
-			document.removeEventListener('contextmenu', handleContextMenu)
-			document.removeEventListener('wheel', handleWheel)
-			document.removeEventListener('click', handleDeselect)
+			element.removeEventListener('keydown', handleKey)
+			element.removeEventListener('keyup', handleKeyUp)
+			element.removeEventListener('contextmenu', handleContextMenu)
+			element.removeEventListener('wheel', handleWheel)
+			element.removeEventListener('click', handleDeselect)
 		}
-	}, [handleKey, handleKeyUp, handleContextMenu, handleDeselect, handleWheel])
+	}, [elementRef, handleKey, handleKeyUp, handleContextMenu, handleDeselect, handleWheel])
 }
 
 export default useKeyBindings

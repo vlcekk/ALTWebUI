@@ -62,14 +62,11 @@ test('Classify MISNFA', () => {
 })
 
 const MISENFA: StateData = JSON.parse(JSON.stringify(MISNFA))
-MISENFA.transitions = {
-	...NFA.transitions,
-	3: {
-		id: '3',
-		startState: '1',
-		endState: '2',
-		name: '#E'
-	}
+MISENFA.transitions[3] = {
+	id: '3',
+	startState: '1',
+	endState: '2',
+	name: '#E'
 }
 
 test('Classify MISENFA', () => {

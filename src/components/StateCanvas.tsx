@@ -1,6 +1,5 @@
 import React, { useRef } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import useKeyBindings from '../hooks/useKeyBindings'
 import Canvas from './Canvas'
 import State from './Elements/Automaton/StateContainer'
 import Transition from './Elements/Automaton/TransitionContainer'
@@ -38,8 +37,6 @@ const StateCanvas = () => {
 	}))
 
 	const canvasRef = useRef<SVGSVGElement>(null)
-
-	useKeyBindings()
 
 	useStateCanvas(canvasRef)
 

@@ -65,7 +65,7 @@ const Canvas = React.forwardRef<SVGSVGElement, CanvasProps>(
 		const transform = `scale(${scale}), ${translate}`
 
 		return (
-			<svg ref={ref} id="canvas" className={classes.root} onMouseUp={onMouseUp}>
+			<svg ref={ref} className={classes.root} onMouseUp={onMouseUp}>
 				<g transform={transform}>
 					<defs className={classes.gridPattern}>
 						<pattern
