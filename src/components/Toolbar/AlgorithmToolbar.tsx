@@ -10,7 +10,7 @@ import { ReduxState } from '../../reducers'
 import { automanAlibTypeMap } from '../../interfaces/AutomatonTypes'
 import { NodeType } from '../../interfaces/AlgorithmNode'
 import { AlibType, AlgorithmParam } from '../../interfaces/Algorithms'
-import { automatonTypes } from '../../utils/export/txt-fit'
+import { automatonTypes } from '../../interfaces/AutomatonTypes'
 import { DotDialog } from './DotDialog'
 
 const { updateGhostNode, setOutputValues } = algorithmDataActions

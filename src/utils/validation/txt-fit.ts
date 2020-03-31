@@ -1,6 +1,6 @@
 import { validateTypesName, validateStringArr } from '../validation'
 import { ValidateFn } from '../../interfaces/Transformations'
-import { automatonTypes } from '../export/txt-fit'
+import { automatonTypes } from '../../interfaces/AutomatonTypes'
 
 /**
  * Validate txt-fit file

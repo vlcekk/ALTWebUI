@@ -11,7 +11,7 @@ import validateJSONBASIC from '../validation/json'
 import validateJSONXSTATE from '../validation/json-xstate'
 import validateTXT from '../validation/txt'
 import validateTXTFIT from '../validation/txt-fit'
-import { automatonTypes } from '../export/txt-fit'
+import { automatonTypes } from '../../interfaces/AutomatonTypes'
 
 type VariantData = { variant: FileVariant; errors: string[] }
 

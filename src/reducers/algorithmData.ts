@@ -4,8 +4,7 @@ import { ActionsUnion, createAction } from '../utils/redux'
 import AlgorithmNode from '../interfaces/AlgorithmNode'
 import AlgorithmEdge from '../interfaces/AlgorithmEdge'
 import StateData from '../interfaces/StateData'
-import { classifyAutomaton } from '../utils/export/txt-fit'
-import { automanAlibTypeMap } from '../interfaces/AutomatonTypes'
+import { automanAlibTypeMap, classifyAutomaton } from '../interfaces/AutomatonTypes'
 
 export const algorithmDataActions = {
 	addNode: (data: Omit<AlgorithmNode, 'id'>) => createAction('addNode', data),
