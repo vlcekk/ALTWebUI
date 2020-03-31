@@ -153,7 +153,7 @@ const setDFA: StateData = {
 
 const DFASetFile = `DFA 0 1
 >{a} {a} {a, b}
-<{a, b} {a} {a, b}`
+<{a, b} {a} {a, b}\n\n`
 
 describe('import txt-fit', () => {
 	beforeEach(() => (uuid as any).reset())

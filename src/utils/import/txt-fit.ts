@@ -95,7 +95,7 @@ const parseTransitions = (
  * @returns
  */
 const importData: ImportFn = (dataString: string) => {
-	const importData = dataString.split('\n').map(str => str.trim())
+	const importData = dataString.trim().split('\n').map(str => str.trim())
 	const data: StateData = {
 		initialStates: [],
 		finalStates: [],
