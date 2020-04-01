@@ -2,8 +2,7 @@ import * as React from 'react'
 import { createMuiTheme, ThemeProvider, CssBaseline } from '@material-ui/core'
 
 import './App.css'
-import AlgorithmCanvas from './AlgorithmCanvas'
-import AlgorithmToolbar from './Toolbar/AlgorithmToolbar'
+import { Webui } from './Webui'
 
 const theme = createMuiTheme({
 	typography: {}
@@ -17,8 +16,7 @@ const theme = createMuiTheme({
 const App = () => (
 	<ThemeProvider theme={theme}>
 		<CssBaseline />
-		<AlgorithmToolbar />
-		<AlgorithmCanvas />
+		<Webui />
 	</ThemeProvider>
 )
 

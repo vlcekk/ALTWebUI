@@ -5,7 +5,6 @@ import { ActionCreators } from 'redux-undo'
 import { saveState, loadState } from '../utils/persist'
 import { Actions, ReduxState } from '../reducers'
 import { stateCanvasActions } from '../reducers/stateCanvas'
-import { canvasReducerFactory } from '../reducers/canvas'
 
 
 const { deselect } = stateCanvasActions

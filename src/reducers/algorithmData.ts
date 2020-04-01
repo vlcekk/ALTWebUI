@@ -4,7 +4,10 @@ import { ActionsUnion, createAction } from '../utils/redux'
 import AlgorithmNode from '../interfaces/AlgorithmNode'
 import AlgorithmEdge from '../interfaces/AlgorithmEdge'
 import StateData from '../interfaces/StateData'
-import { automanAlibTypeMap, classifyAutomaton } from '../interfaces/AutomatonTypes'
+import {
+	automanAlibTypeMap,
+	classifyAutomaton
+} from '../interfaces/AutomatonTypes'
 
 export const algorithmDataActions = {
 	addNode: (data: Omit<AlgorithmNode, 'id'>) => createAction('addNode', data),
@@ -34,7 +37,10 @@ export const algorithmDataActions = {
 		createAction('setInputString', { id, value }),
 
 	setOutputValues: (values: Map<string, string>) =>
-		createAction('setOutputValues', values)
+		createAction('setOutputValues', values),
+
+	deleteNode: (id: string) => createAction('deleteNode', id),
+	deleteEdge: (id: string) => createAction('deleteEdge', id)
 }
 
 export type Actions = ActionsUnion<typeof algorithmDataActions>
@@ -170,9 +176,21 @@ export const algorithmReducer = (
 			}
 		}
 		case 'setOutputValues': {
-			return { 
-				...state, 
+			return {
+				...state,
 				outputValues: action.payload
+			}
+		}
+		case 'deleteNode': {
+			return {
+				...state,
+				nodes: state.nodes.delete(action.payload)
+			}
+		}
+		case 'deleteNode': {
+			return {
+				...state,
+				edges: state.edges.delete(action.payload)
 			}
 		}
 		default: {
