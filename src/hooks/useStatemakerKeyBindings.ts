@@ -6,7 +6,6 @@ import { saveState, loadState } from '../utils/persist'
 import { Actions, ReduxState } from '../reducers'
 import { stateCanvasActions } from '../reducers/stateCanvas'
 
-
 const { deselect } = stateCanvasActions
 
 const {
@@ -30,7 +29,9 @@ const {
  * Manages all global keyboard events and mouse events
  *
  */
-const useKeyBindings = <T extends HTMLElement>(elementRef: React.RefObject<T>) => {
+const useKeyBindings = <T extends HTMLElement>(
+	elementRef: React.RefObject<T>
+) => {
 	const dispatch = useDispatch()
 
 	const state = useSelector((state: ReduxState) => ({
@@ -69,12 +70,17 @@ const useKeyBindings = <T extends HTMLElement>(elementRef: React.RefObject<T>) =
 	}, [dispatch, selectedState, selectedTransition])
 
 	// Reset selection
-	const handleDeselect = React.useCallback(() => {
-		batch(() => {
-			dispatch(deselect())
-			dispatch(reset())
-		})
-	}, [dispatch])
+	const handleDeselect = React.useCallback(
+		(e?: MouseEvent) => {
+			// hack to stop this event from firing, for some reason this listener is fired in capture mode and can't be changed to bubbling mode
+			if ((e?.target as any).tagName !== 'circle')
+				batch(() => {
+					dispatch(deselect())
+					dispatch(reset())
+				})
+		},
+		[dispatch]
+	)
 
 	// Identifier if there is ongoing action on canvas
 	const ongoingAction =
@@ -253,7 +259,14 @@ const useKeyBindings = <T extends HTMLElement>(elementRef: React.RefObject<T>) =
 			element.removeEventListener('wheel', handleWheel)
 			element.removeEventListener('click', handleDeselect)
 		}
-	}, [elementRef, handleKey, handleKeyUp, handleContextMenu, handleDeselect, handleWheel])
+	}, [
+		elementRef,
+		handleKey,
+		handleKeyUp,
+		handleContextMenu,
+		handleDeselect,
+		handleWheel
+	])
 }
 
 export default useKeyBindings

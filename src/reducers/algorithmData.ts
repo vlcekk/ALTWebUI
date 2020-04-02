@@ -187,7 +187,7 @@ export const algorithmReducer = (
 				nodes: state.nodes.delete(action.payload)
 			}
 		}
-		case 'deleteNode': {
+		case 'deleteEdge': {
 			return {
 				...state,
 				edges: state.edges.delete(action.payload)

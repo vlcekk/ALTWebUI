@@ -1,8 +1,8 @@
 import React, { useRef } from 'react'
 import { useAlgorithmKeybinds } from '../hooks/useAlgorithmKeybinds'
 import { makeStyles } from '@material-ui/core'
-import AlgorithmList from './Toolbar/AlgorithmList'
 import AlgorithmCanvas from './AlgorithmCanvas'
+import AlgorithmToolbar from './Toolbar/AlgorithmToolbar'
 
 const useStyles = makeStyles({
 	root: {
@@ -13,14 +13,14 @@ const useStyles = makeStyles({
 })
 
 export const Webui = () => {
-	const ref = useRef<HTMLDivElement>(null)
+	const ref = useRef<HTMLElement>(document.body)
 	const classes = useStyles()
 
 	useAlgorithmKeybinds(ref)
 
 	return (
-		<div ref={ref} className={classes.root}>
-			<AlgorithmList />
+		<div className={classes.root}>
+			<AlgorithmToolbar />
 			<AlgorithmCanvas />
 		</div>
 	)

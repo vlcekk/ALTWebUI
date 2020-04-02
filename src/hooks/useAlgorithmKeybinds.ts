@@ -26,7 +26,7 @@ export const useAlgorithmKeybinds = <T extends HTMLElement>(
 	const handleKeyDown = useCallback(
 		(e: KeyboardEvent) => {
 			switch (e.key) {
-				case 'delete':
+				case 'Delete':
 					handleDelete()
 					break
 			}
