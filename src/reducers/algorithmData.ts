@@ -184,7 +184,11 @@ export const algorithmReducer = (
 		case 'deleteNode': {
 			return {
 				...state,
-				nodes: state.nodes.delete(action.payload)
+				nodes: state.nodes.delete(action.payload),
+				edges: state.edges.filter(
+					({ startNodeId, endNodeId }) =>
+						![startNodeId, endNodeId].includes(action.payload)
+				)
 			}
 		}
 		case 'deleteEdge': {

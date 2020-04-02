@@ -43,5 +43,5 @@ export const useAlgorithmKeybinds = <T extends HTMLElement>(
 		return () => {
 			element.removeEventListener('keydown', handleKeyDown)
 		}
-	}, [elementRef.current, handleKeyDown])
+	}, [elementRef, handleKeyDown])
 }
