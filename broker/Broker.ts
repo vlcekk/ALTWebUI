@@ -52,13 +52,22 @@ export class Broker {
 	}
 
 	private listenForResponses = async () => {
-		for await (const [msg] of this.pull) {
-			const response: Message = JSON.parse(msg.toString())
+		for await (const messageParts of this.pull) {
+			const message = messageParts.reduce(
+				(acc, part) => acc + part.toString(),
+				''
+			)
+			const response: Message = JSON.parse(message)
 
 			const callback = this.callbackMap.get(response.taskId)
 			this.callbackMap.delete(response.taskId)
 
-			callback?.(response.payload)
+			if (!callback)
+				throw new Error(
+					`Could not find callback for taskId ${response.taskId}`
+				)
+
+			callback(response.payload)
 		}
 	}
 }

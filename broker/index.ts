@@ -27,18 +27,17 @@ server.post('/', async (req, res) => {
 	}
 })
 
-;(async () => {
-	await broker.run(PUSH_SOCK_PORT, PULL_SOCK_PORT)
+process.on('SIGINT', () => {
+	console.log('Closing sockets')
+	broker.close()
+	process.exit(0)
+})
+
+broker.run(PUSH_SOCK_PORT, PULL_SOCK_PORT).then(() => {
 	console.log(`Push socket bound to port ${PUSH_SOCK_PORT}`)
 	console.log(`Pull socket bound to port ${PULL_SOCK_PORT}`)
 
 	server.listen(PORT, () => {
 		console.log(`Server listening on port ${PORT}`)
 	})
-
-	process.on('SIGINT', () => {
-		console.log('Closing sockets')
-		broker.close()
-		process.exit(0)
-	})
-})()
+})
