@@ -4,7 +4,8 @@
 	"description": "Master MQ server for alib webui backend",
 	"main": "index.js",
 	"scripts": {
-		"start": "ts-node index.ts"
+		"start": "ts-node index.ts",
+		"build": "tsc"
 	},
 	"repository": {
 		"type": "git",

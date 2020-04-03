@@ -5,17 +5,28 @@
 	"version": "0.2.0",
 	"configurations": [
 		{
-      "name": "Debug CRA Tests",
-      "type": "node",
-      "request": "launch",
-      "runtimeExecutable": "${workspaceRoot}/node_modules/.bin/react-scripts",
-      "args": ["test", "--runInBand", "--no-cache", "--watchAll=false"],
-      "cwd": "${workspaceRoot}",
-      "protocol": "inspector",
-      "console": "integratedTerminal",
-      "internalConsoleOptions": "neverOpen",
-      "env": { "CI": "true" },
-      "disableOptimisticBPs": true
-    }
+			"type": "node",
+			"request": "launch",
+			"protocol": "inspector",
+			"name": "Debug Broker",
+			"sourceMaps": true,
+			"cwd": "${workspaceFolder}/broker",
+			"runtimeArgs": ["--nolazy", "-r", "ts-node/register"],
+			"args": ["index.ts"],
+			"skipFiles": ["<node_internals>/**"]
+		},
+		{
+			"name": "Debug CRA Tests",
+			"type": "node",
+			"request": "launch",
+			"runtimeExecutable": "${workspaceRoot}/node_modules/.bin/react-scripts",
+			"args": ["test", "--runInBand", "--no-cache", "--watchAll"],
+			"cwd": "${workspaceRoot}",
+			"protocol": "inspector",
+			"console": "integratedTerminal",
+			"internalConsoleOptions": "neverOpen",
+			"env": { "CI": "true" },
+			"disableOptimisticBPs": true
+		}
 	]
 }
