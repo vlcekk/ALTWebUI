@@ -16,7 +16,7 @@ Server::Server(const uri & url) : listener(url) {
 
         // TODO disable this in production
         response.headers().add(U("Access-Control-Allow-Origin"), U("http://localhost:3000"));
-        response.set_body(AlibService::getAlgorithmsJSON());
+        response.set_body(AlibService::getAlgorithmsJSON().toStyledString());
 
         request.reply(response);
     });

@@ -1,12 +1,11 @@
 #include <registry/Registry.h>
+#include <json/json.h>
 #include "alibService.hpp"
 
 
-using namespace utility;
-using namespace web;
 
-json::value AlibService::getAlgorithmsJSON() {
-    auto algorithmsJSON = json::value::array();
+Json::Value AlibService::getAlgorithmsJSON() {
+    Json::Value algorithmsJSON(Json::arrayValue);
 
     for (const auto & algorithm : abstraction::Registry::listAlgorithms())
        algorithmsJSON[algorithmsJSON.size()] = AlibService::getAlgorithmJSON(algorithm);
@@ -15,27 +14,27 @@ json::value AlibService::getAlgorithmsJSON() {
 }
 
 
-web::json::value AlibService::getAlgorithmJSON(const ext::pair<std::string, ext::vector<std::string>> & algorithm) {
-    auto algorithmJSON = json::value::object();
+Json::Value AlibService::getAlgorithmJSON(const ext::pair<std::string, ext::vector<std::string>> & algorithm) {
+    Json::Value algorithmJSON(Json::objectValue);
 
-    algorithmJSON["name"] = json::value::string(algorithm.first);
+    algorithmJSON["name"] = algorithm.first;
     algorithmJSON["templateParams"] = AlibService::getTypeParamsJSON(algorithm.second);
     algorithmJSON["overloads"] = AlibService::getAlgorithmOverloadsJSON(algorithm);
 
     return algorithmJSON;
 }
 
-web::json::value AlibService::getTypeParamsJSON(const ext::vector<std::string> & typeParams) {
-    auto typeParamsJSON = json::value::array();
+Json::Value AlibService::getTypeParamsJSON(const ext::vector<std::string> & typeParams) {
+    Json::Value typeParamsJSON(Json::arrayValue);
 
     for (const auto & typeParam : typeParams)
-        typeParamsJSON[typeParamsJSON.size()] = json::value::string(typeParam);
+        typeParamsJSON[typeParamsJSON.size()] =typeParam;
 
     return typeParamsJSON;
 }
 
-json::value AlibService::getAlgorithmOverloadsJSON(const ext::pair<std::string, ext::vector<std::string>> & algorithm) {
-    auto overloadsJSON = json::value::array();
+Json::Value AlibService::getAlgorithmOverloadsJSON(const ext::pair<std::string, ext::vector<std::string>> & algorithm) {
+    Json::Value overloadsJSON(Json::arrayValue);
 
     for (const auto & overload : abstraction::Registry::listOverloads(algorithm.first, algorithm.second))
         overloadsJSON[overloadsJSON.size()] = AlibService::getAlgorithmOverloadJSON(std::get<0>(overload));
@@ -43,9 +42,9 @@ json::value AlibService::getAlgorithmOverloadsJSON(const ext::pair<std::string, 
     return overloadsJSON;
 }
 
-json::value AlibService::getAlgorithmOverloadJSON(const abstraction::AlgorithmFullInfo & info) {
-    auto overloadJSON = json::value::object();
-    auto paramsJSON = json::value::array();
+Json::Value AlibService::getAlgorithmOverloadJSON(const abstraction::AlgorithmFullInfo & info) {
+    Json::Value overloadJSON(Json::objectValue);
+    Json::Value paramsJSON(Json::arrayValue);
 
     const auto & params = info.getParams();
     const auto & paramsNames = info.getParamNames();
@@ -53,10 +52,10 @@ json::value AlibService::getAlgorithmOverloadJSON(const abstraction::AlgorithmFu
     auto paramsNamesIterator = paramsNames.cbegin();
 
     while (paramsIterator != params.cend() || paramsNamesIterator != paramsNames.cend()) {
-        json::value paramJSON;
+        Json::Value paramJSON(Json::objectValue);;
 
-        paramJSON[U("name")] = json::value::string(U(*paramsNamesIterator));
-        paramJSON[U("type")] = json::value::string(U(std::get<0>(*paramsIterator)));
+        paramJSON["name"] = *paramsNamesIterator;
+        paramJSON["type"] = std::get<0>(*paramsIterator);
 
         paramsJSON[paramsJSON.size()] = paramJSON;
 
@@ -64,8 +63,8 @@ json::value AlibService::getAlgorithmOverloadJSON(const abstraction::AlgorithmFu
         ++paramsNamesIterator;
     }
 
-    overloadJSON[U("resultType")] = json::value::string(U(info.getResult().first));
-    overloadJSON[U("params")] = paramsJSON;
+    overloadJSON["resultType"] = info.getResult().first;
+    overloadJSON["params"] = paramsJSON;
 
     return overloadJSON;
 }
