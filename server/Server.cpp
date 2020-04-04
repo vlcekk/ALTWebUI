@@ -32,14 +32,14 @@ Server::Server(const uri & url) : listener(url) {
             auto nodeMap = NodesFromJSONBuilder::NodesFromBody(bodyJson);
             auto outputMap = AlgorithmGraphEvaluator(topSort(*nodeMap)).evaluate();
 
-            json::value outputJson;
+            Json::Value outputJson;
 
             for (const auto & outputEntry : *outputMap)
-                outputJson[outputEntry.first] = json::value::string(outputEntry.second);
+                outputJson[outputEntry.first] = outputEntry.second;
 
             // TODO disable this in production
             response.headers().add(U("Access-Control-Allow-Origin"), U("http://localhost:3000"));
-            response.set_body(outputJson);
+            response.set_body(outputJson.toStyledString());
 
             request.reply(response);
         });
