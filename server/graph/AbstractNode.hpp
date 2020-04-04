@@ -22,7 +22,7 @@ public:
     AbstractNode(const std::string & id, const Json::Value & json) : AbstractNode(id, json["degree"].asInt()) {
         const Json::Value & templateParamsJSON = json["templateParams"];
 
-        if (!templateParamsJSON.isArray() || !templateParamsJSON.isNull())
+        if (!templateParamsJSON.isArray() && !templateParamsJSON.isNull())
             throw std::invalid_argument("templateParams in JSON are not of JSON type array or null");
 
         for (const Json::Value & templateParam : templateParamsJSON) {

@@ -14,7 +14,7 @@
 
 class StringNode : public AbstractNode {
 public:
-    explicit StringNode(const std::string & id, const std::string & value) : AbstractNode(id, 0) {
+    StringNode(const std::string & id, const std::string & value, int degree) : AbstractNode(id, degree) {
        setParam(std::make_shared<abstraction::ValueHolder<std::string>>(
                 std::string(value), true), 0);
     }

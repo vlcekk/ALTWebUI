@@ -48,23 +48,15 @@ class NodesFromJSONBuilder : public INodesFromJSONBuilder {
 public:
     NodesFromJSONBuilder() : nodes(std::make_shared<std::map<std::string, std::shared_ptr<AbstractNode>>>()) {}
 
-    static std::shared_ptr<std::map<std::string, std::shared_ptr<AbstractNode>>> NodesFromBody(const Json::Value body) {
-        auto & automatonInputs = body["automatonInputs"];
-        auto & stringInputs = body["stringInputs"];
-        auto & algorithmNodes = body["algorithmNodes"];
-        auto & outputs = body["outputs"];
-        auto & automatonOutputs = body["automatonOutputs"];
-        auto & dotOutputs = body["dotOutputs"];
-        auto & edges = body["edges"];
-
+    static std::shared_ptr<std::map<std::string, std::shared_ptr<AbstractNode>>> NodesFromBody(const Json::Value & body) {
         return NodesFromJSONBuilder()
-                .withAutomatons(automatonInputs)
-                .withStrings(stringInputs)
-                .withAlgorithmNodes(algorithmNodes)
-                .withOutputs(outputs)
-                .withAutomatonOutputs(automatonOutputs)
-                .withDotOutputs(dotOutputs)
-                .withEdges(edges)
+                .withAutomatons(body["automatonInputs"])
+                .withStrings(body["stringInputs"])
+                .withAlgorithmNodes(body["algorithmNodes"])
+                .withOutputs(body["outputs"])
+                .withAutomatonOutputs(body["automatonOutputs"])
+                .withDotOutputs(body["dotOutputs"])
+                .withEdges(body["edges"])
                 .get();
     }
 
@@ -122,7 +114,7 @@ private:
                 (*nodes)[nodeId] = std::make_shared<NodeType>(nodeId, nodeObject);
             }
         }
-        catch (web::json::json_exception & e) {
+        catch (Json::Exception::exception & e) {
             std::cerr << e.what() << std::endl;
             throw NodesFromJSONBuilderException("Invalid nodes JSON");
         }

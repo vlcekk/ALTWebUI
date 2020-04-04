@@ -139,7 +139,7 @@ TEST_CASE("Evaluate graph with multiple inputs and outputs") {
 }
 
 TEST_CASE("Evaluate automaton") {
-    auto automatonNode = std::make_shared<AutomatonNode>("1", "NFA 0 1\n>0 0|1 1\n<1 - -\n");
+    auto automatonNode = std::make_shared<AutomatonNode>("1", "NFA 0 1\n>0 0|1 1\n<1 - -\n", 0);
     auto algorithmNode = std::make_shared<AlgorithmNode>("2", "automaton::determinize::Determinize", 1);
     auto outputNode = std::make_shared<OutputNode>("3");
 

@@ -19,7 +19,7 @@ public:
 
 TEST_CASE("AutomatonNode evaluate") {
     std::string automaton = "NFA 0 1\n>0 0|1 1\n<1 - -\n";
-    AutomatonNode node("1", automaton);
+    AutomatonNode node("1", automaton, 0);
     auto mockNode = std::make_shared<AutomatonTestNodeMock>();
 
     node.createEdge(mockNode, 0);
