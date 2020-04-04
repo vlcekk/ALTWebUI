@@ -3,12 +3,11 @@
 #include "alibService.hpp"
 
 
-
 Json::Value AlibService::getAlgorithmsJSON() {
     Json::Value algorithmsJSON(Json::arrayValue);
 
     for (const auto & algorithm : abstraction::Registry::listAlgorithms())
-       algorithmsJSON[algorithmsJSON.size()] = AlibService::getAlgorithmJSON(algorithm);
+       algorithmsJSON.append(AlibService::getAlgorithmJSON(algorithm));
 
     return algorithmsJSON;
 }
@@ -28,7 +27,7 @@ Json::Value AlibService::getTypeParamsJSON(const ext::vector<std::string> & type
     Json::Value typeParamsJSON(Json::arrayValue);
 
     for (const auto & typeParam : typeParams)
-        typeParamsJSON[typeParamsJSON.size()] =typeParam;
+        typeParamsJSON.append(typeParam);
 
     return typeParamsJSON;
 }
@@ -37,7 +36,7 @@ Json::Value AlibService::getAlgorithmOverloadsJSON(const ext::pair<std::string, 
     Json::Value overloadsJSON(Json::arrayValue);
 
     for (const auto & overload : abstraction::Registry::listOverloads(algorithm.first, algorithm.second))
-        overloadsJSON[overloadsJSON.size()] = AlibService::getAlgorithmOverloadJSON(std::get<0>(overload));
+        overloadsJSON.append(AlibService::getAlgorithmOverloadJSON(std::get<0>(overload)));
 
     return overloadsJSON;
 }
@@ -57,7 +56,7 @@ Json::Value AlibService::getAlgorithmOverloadJSON(const abstraction::AlgorithmFu
         paramJSON["name"] = *paramsNamesIterator;
         paramJSON["type"] = std::get<0>(*paramsIterator);
 
-        paramsJSON[paramsJSON.size()] = paramJSON;
+        paramsJSON.append(paramJSON);
 
         ++paramsIterator;
         ++paramsNamesIterator;

@@ -5,10 +5,11 @@ class Edge;
 
 #include <string>
 #include <utility>
+#include <stdexcept>
 #include <alib/vector>
 #include <abstraction/Value.hpp>
 #include <abstraction/TemporariesHolder.h>
-#include <cpprest/json.h>
+#include <json/json.h>
 #include "Edge.hpp"
 #include "../exception.hpp"
 
@@ -17,6 +18,20 @@ class AbstractNode {
 public:
     AbstractNode(const std::string & id, int degree, const ext::vector<std::string> & templateParams = {})
         : id(id), degree(degree), templateParams(templateParams) {}
+
+    AbstractNode(const std::string & id, const Json::Value & json) : AbstractNode(id, json["degree"].asInt()) {
+        const Json::Value & templateParamsJSON = json["templateParams"];
+
+        if (!templateParamsJSON.isArray() || !templateParamsJSON.isNull())
+            throw std::invalid_argument("templateParams in JSON are not of JSON type array or null");
+
+        for (const Json::Value & templateParam : templateParamsJSON) {
+            if (!templateParam.isString())
+                throw std::invalid_argument("templateParam is not of type string");
+
+            this->templateParams.push_back(templateParam.asString());
+        }
+    }
 
     virtual ~AbstractNode() = default;
 

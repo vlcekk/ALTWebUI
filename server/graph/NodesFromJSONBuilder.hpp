@@ -10,7 +10,7 @@
 #include <utility>
 #include <memory>
 #include <stdexcept>
-#include <cpprest/json.h>
+#include <json/json.h>
 #include "AbstractNode.hpp"
 #include "AlgorithmNode.hpp"
 #include "AutomatonNode.hpp"
@@ -27,19 +27,19 @@ public:
 
 class INodesFromJSONBuilder {
 public:
-    virtual INodesFromJSONBuilder & withAutomatons(web::json::object & automatonsJson) = 0;
+    virtual INodesFromJSONBuilder & withAutomatons(const Json::Value & automatonsJson) = 0;
 
-    virtual INodesFromJSONBuilder & withStrings(web::json::object & stringNodesJson) = 0;
+    virtual INodesFromJSONBuilder & withStrings(const Json::Value & stringNodesJson) = 0;
 
-    virtual INodesFromJSONBuilder & withAlgorithmNodes(web::json::object & algorithmNodesJson) = 0;
+    virtual INodesFromJSONBuilder & withAlgorithmNodes(const Json::Value & algorithmNodesJson) = 0;
 
-    virtual INodesFromJSONBuilder & withOutputs(web::json::object & outputsJson) = 0;
+    virtual INodesFromJSONBuilder & withOutputs(const Json::Value & outputsJson) = 0;
 
-    virtual INodesFromJSONBuilder & withAutomatonOutputs(web::json::object & outputsJson) = 0;
+    virtual INodesFromJSONBuilder & withAutomatonOutputs(const Json::Value & outputsJson) = 0;
 
-    virtual INodesFromJSONBuilder & withDotOutputs(web::json::object & outputsJson) = 0;
+    virtual INodesFromJSONBuilder & withDotOutputs(const Json::Value & outputsJson) = 0;
 
-    virtual INodesFromJSONBuilder & withEdges(web::json::array & edgesJson) = 0;
+    virtual INodesFromJSONBuilder & withEdges(const Json::Value & edgesJson) = 0;
 
     virtual std::shared_ptr<std::map<std::string, std::shared_ptr<AbstractNode>>> get() = 0;
 };
@@ -48,14 +48,14 @@ class NodesFromJSONBuilder : public INodesFromJSONBuilder {
 public:
     NodesFromJSONBuilder() : nodes(std::make_shared<std::map<std::string, std::shared_ptr<AbstractNode>>>()) {}
 
-    static std::shared_ptr<std::map<std::string, std::shared_ptr<AbstractNode>>> NodesFromBody(web::json::object body) {
-        auto & automatonInputs = body["automatonInputs"].as_object();
-        auto & stringInputs = body["stringInputs"].as_object();
-        auto & algorithmNodes = body["algorithmNodes"].as_object();
-        auto & outputs = body["outputs"].as_object();
-        auto & automatonOutputs = body["automatonOutputs"].as_object();
-        auto & dotOutputs = body["dotOutputs"].as_object();
-        auto & edges = body["edges"].as_array();
+    static std::shared_ptr<std::map<std::string, std::shared_ptr<AbstractNode>>> NodesFromBody(const Json::Value body) {
+        auto & automatonInputs = body["automatonInputs"];
+        auto & stringInputs = body["stringInputs"];
+        auto & algorithmNodes = body["algorithmNodes"];
+        auto & outputs = body["outputs"];
+        auto & automatonOutputs = body["automatonOutputs"];
+        auto & dotOutputs = body["dotOutputs"];
+        auto & edges = body["edges"];
 
         return NodesFromJSONBuilder()
                 .withAutomatons(automatonInputs)
@@ -68,37 +68,37 @@ public:
                 .get();
     }
 
-    INodesFromJSONBuilder & withAutomatons(web::json::object & automatonsJson) override {
+    INodesFromJSONBuilder & withAutomatons(const Json::Value & automatonsJson) override {
         createNodes<AutomatonNode>(automatonsJson);
         return *this;
     }
 
-    INodesFromJSONBuilder & withStrings(web::json::object & stringNodesJson) override {
+    INodesFromJSONBuilder & withStrings(const Json::Value & stringNodesJson) override {
         createNodes<StringNode>(stringNodesJson);
         return *this;
     }
 
-    INodesFromJSONBuilder & withAlgorithmNodes(web::json::object & algorithmNodesJson) override {
+    INodesFromJSONBuilder & withAlgorithmNodes(const Json::Value & algorithmNodesJson) override {
         createNodes<AlgorithmNode>(algorithmNodesJson);
         return *this;
     }
 
-    INodesFromJSONBuilder & withOutputs(web::json::object & outputsJson) override {
+    INodesFromJSONBuilder & withOutputs(const Json::Value & outputsJson) override {
         createNodes<OutputNode>(outputsJson);
         return *this;
     }
 
-    INodesFromJSONBuilder & withAutomatonOutputs(web::json::object & automatonOutputsJson) override {
+    INodesFromJSONBuilder & withAutomatonOutputs(const Json::Value & automatonOutputsJson) override {
         createNodes<AutomatonOutputNode>(automatonOutputsJson);
         return *this;
     }
 
-    INodesFromJSONBuilder & withDotOutputs(web::json::object & dotOutputsJson) override {
+    INodesFromJSONBuilder & withDotOutputs(const Json::Value & dotOutputsJson) override {
         createNodes<DotOutputNode>(dotOutputsJson);
         return *this;
     }
 
-    INodesFromJSONBuilder & withEdges(web::json::array & edgesJson) override {
+    INodesFromJSONBuilder & withEdges(const Json::Value & edgesJson) override {
         linkNodes(edgesJson);
         return *this;
     }
@@ -111,13 +111,15 @@ private:
     std::shared_ptr<std::map<std::string, std::shared_ptr<AbstractNode>>> nodes;
 
     template <class NodeType>
-    void createNodes(web::json::object & nodesJson) {
-        try {
-            for (auto & nodeJson : nodesJson) {
-                const auto & id = nodeJson.first;
-                auto & nodeObject = nodeJson.second.as_object();
+    void createNodes(const Json::Value & nodesJson) {
 
-                (*nodes)[id] = std::make_shared<NodeType>(id, nodeObject);;
+        try {
+            for (const auto & nodeId : nodesJson.getMemberNames()) {
+                const auto & nodeObject = nodesJson[nodeId];
+
+                if (!nodeObject.isObject()) throw NodesFromJSONBuilderException("Node " + nodeId + " is not a JSON object");
+
+                (*nodes)[nodeId] = std::make_shared<NodeType>(nodeId, nodeObject);
             }
         }
         catch (web::json::json_exception & e) {
@@ -126,12 +128,13 @@ private:
         }
     }
 
-    void linkNodes(web::json::array & edgesJson) {
+    void linkNodes(const Json::Value & edgesJson) {
+        if (!edgesJson.isArray()) throw NodesFromJSONBuilderException("Edges must be of JSON type array");
         try {
             for (auto & edgeJson : edgesJson) {
-                const auto & startNodeId = edgeJson["from"].as_string();
-                const auto & endNodeId = edgeJson["to"].as_string();
-                const auto & paramIndex = edgeJson["paramIndex"].as_integer();
+                const auto & startNodeId = edgeJson["from"].asString();
+                const auto & endNodeId = edgeJson["to"].asString();
+                const auto & paramIndex = edgeJson["paramIndex"].asInt();
 
                 const auto & startNodeIterator = nodes->find(startNodeId);
                 const auto & endNodeIterator = nodes->find(endNodeId);
@@ -144,7 +147,8 @@ private:
                 startNodeIterator->second->createEdge(endNodeIterator->second, paramIndex);
             }
         }
-        catch (web::json::json_exception & e) {
+
+        catch (const Json::Exception::exception & e) {
             std::cerr << e.what() << std::endl;
             throw NodesFromJSONBuilderException("Invalid edges JSON");
         }

@@ -7,8 +7,8 @@
 
 #include <string>
 #include <utility>
-#include <cpprest/json.h>
 #include <common/EvalHelper.h>
+#include <json/json.h>
 #include "AbstractNode.hpp"
 
 
@@ -17,13 +17,11 @@ public:
     AlgorithmNode(const std::string & id, std::string algorithmName, int degree, const ext::vector<std::string> & templateParams = {})
         : AbstractNode(id, degree, templateParams), algorithmName(std::move(algorithmName)) {}
 
-    explicit AlgorithmNode(const std::string & id, web::json::object & jsonObject)
-            : AlgorithmNode(id,jsonObject["name"].as_string(),jsonObject["degree"].as_integer()) {
-        for (const auto & templateParam : jsonObject["templateParams"].as_array())
-            this->templateParams.push_back(templateParam.as_string());
-    }
+    AlgorithmNode(const std::string & id, const Json::Value & jsonObject)
+        : AbstractNode(id, jsonObject), algorithmName(jsonObject["name"].asString()) {}
 
-    [[nodiscard]] bool isOutput() const final {
+
+    [[nodiscard]] bool isOutput() const  {
         return false;
     }
 

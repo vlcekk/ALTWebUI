@@ -6,7 +6,7 @@
 #define ALIB_WEB_OUTPUTNODE_HPP
 
 #include <stdexcept>
-#include <cpprest/json.h>
+#include <json/json.h>
 #include <registry/Registry.h>
 #include <abstraction/ValueHolder.hpp>
 #include <abstraction/TemporariesHolder.h>
@@ -18,7 +18,7 @@ class OutputNode : public AbstractNode {
 public:
     explicit OutputNode(const std::string & id) : AbstractNode(id, 1) {}
 
-    explicit OutputNode(const std::string & id, web::json::object & jsonObject) : OutputNode(id) {}
+    explicit OutputNode(const std::string & id, const Json::Value & jsonObject) : AbstractNode(id, jsonObject) {}
 
     [[nodiscard]] bool isOutput() const final {
         return true;

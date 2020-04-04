@@ -1,5 +1,6 @@
 #include <registry/Registry.h>
 #include <cpprest/json.h>
+#include <json/json.h>
 #include <graph/NodesFromJSONBuilder.hpp>
 #include <graph/AlgorithmGraphEvaluator.hpp>
 #include <graph/topSort.hpp>
@@ -25,7 +26,10 @@ Server::Server(const uri & url) : listener(url) {
         request.extract_json(true).then([=](const json::value & body) {
             http_response response(status_codes::OK);
 
-            auto nodeMap = NodesFromJSONBuilder::NodesFromBody(body.as_object());
+            Json::Value bodyJson;
+            Json::Reader().parse(body.serialize(), bodyJson);
+
+            auto nodeMap = NodesFromJSONBuilder::NodesFromBody(bodyJson);
             auto outputMap = AlgorithmGraphEvaluator(topSort(*nodeMap)).evaluate();
 
             json::value outputJson;

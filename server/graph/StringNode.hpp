@@ -8,7 +8,7 @@
 #include <string>
 #include <utility>
 #include <abstraction/ValueHolder.hpp>
-#include <cpprest/json.h>
+#include <json/json.h>
 #include "AbstractNode.hpp"
 
 
@@ -19,7 +19,10 @@ public:
                 std::string(value), true), 0);
     }
 
-    StringNode(const std::string & id, web::json::object & jsonObject) : StringNode(id, jsonObject["value"].as_string()) {}
+    StringNode(const std::string & id, const Json::Value & jsonObject) : AbstractNode(id, jsonObject) {
+        setParam(std::make_shared<abstraction::ValueHolder<std::string>>(
+                jsonObject["value"].asString(), true), 0);
+    }
 
     [[nodiscard]] bool isOutput() const final {
         return false;
