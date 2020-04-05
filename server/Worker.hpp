@@ -30,18 +30,18 @@ public:
             Json::Value json;
             std::string jsonString = static_cast<char *>(message.data());
             jsonReader.parse(jsonString, json);
-            auto & payload = json["payload"];
 
-            auto nodeMap = NodesFromJSONBuilder::NodesFromBody(payload);
+            auto nodeMap = NodesFromJSONBuilder::NodesFromBody(json["payload"]);
             auto outputMap = AlgorithmGraphEvaluator(topSort(*nodeMap)).evaluate();
 
+            Json::Value outputJson;
             for (const auto & outputEntry : *outputMap)
-                payload[outputEntry.first] = outputEntry.second;
+                outputJson[outputEntry.first] = outputEntry.second;
 
+            json["payload"] = outputJson;
             auto output = jsonWriter.write(json);
 
-            // response size is response string length + null terminating byte
-            zmq::message_t response(output.c_str(), output.size() + 1);
+            zmq::message_t response(output.c_str(), output.size());
             repSocket.send(response);
         }
     }

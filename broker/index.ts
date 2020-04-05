@@ -18,7 +18,6 @@ server.get('/', (_, res) => res.send(algorithms))
 
 server.post('/', bodyParser.json({ type: '*/*' }))
 server.post('/', async (req, res) => {
-	console.log(req)
 	try {
 		const response = await broker.send(req.body)
 		res.send(response)

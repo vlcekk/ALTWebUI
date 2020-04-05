@@ -23,14 +23,14 @@ export class Broker {
 		const taskId = this.getNextTaskId()
 		const payload: Message = {
 			taskId,
-			payload: obj
+			payload: obj,
 		}
 
 		await this.dealer.send([null, JSON.stringify(payload)])
 
 		return new Promise<object>((resolve, reject) => {
 			this.callbackMap.set(taskId, resolve)
-			setTimeout(() => { 
+			setTimeout(() => {
 				this.callbackMap.delete(taskId)
 				reject('Timeout')
 			}, timeout)
@@ -52,6 +52,7 @@ export class Broker {
 				(acc, part) => acc + part.toString(),
 				''
 			)
+
 			const response: Message = JSON.parse(message)
 
 			const callback = this.callbackMap.get(response.taskId)
