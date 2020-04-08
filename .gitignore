@@ -20,7 +20,7 @@ Makefile
 #cmake targets
 alib_web*
 catch_tests
-libalib_web_server.a
+libalib_web_worker_lib.a
 
 # misc
 .DS_Store

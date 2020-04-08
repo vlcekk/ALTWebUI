@@ -11,6 +11,9 @@ export interface AlgorithmToolbarState {
 	dotDialogOpen: boolean
 	/** Dot content of the Dot dialog */
 	dotDialogContent: string
+	/** Open/close evaluating dialog */
+	evaluatingDialogOpen: boolean
+	errors: string[]
 }
 
 export const initialAlgorithmToolbarState: AlgorithmToolbarState = {
@@ -18,7 +21,9 @@ export const initialAlgorithmToolbarState: AlgorithmToolbarState = {
 	showStateMakerButtons: false,
 	stringDialogOpen: false,
 	dotDialogOpen: false,
-	dotDialogContent: ''
+	dotDialogContent: '',
+	evaluatingDialogOpen: false,
+	errors: [],
 }
 
 export const algorithmToolbarActions = {
@@ -33,7 +38,14 @@ export const algorithmToolbarActions = {
 		createAction('setDotDialogOpen', value),
 	/** Sets the content of the Dot dialog */
 	setDotDialogContent: (value: string) =>
-		createAction('setDotDialogContent', value)
+		createAction('setDotDialogContent', value),
+	/** Opens/closes evaluating dialog */
+	setEvaluatingDialogOpen: (value: boolean) =>
+		createAction('setEvaluatingDialogOpen', value),
+	/** Set error message to display */
+	showError: (value: string) => createAction('showError', value),
+	/** Dismisses error at index */
+	dismissError: (index: number) => createAction('dismissError', index),
 }
 
 export type AlgorithmToolbarActions = ActionsUnion<
@@ -49,25 +61,45 @@ export const algorithmToolbarReducer = (
 			return {
 				...state,
 				statemakerOpen: action.payload.value,
-				showStateMakerButtons: action.payload.showButtons
+				showStateMakerButtons: action.payload.showButtons,
 			}
 		}
 		case 'setStringDialogOpen': {
 			return {
 				...state,
-				stringDialogOpen: action.payload
+				stringDialogOpen: action.payload,
 			}
 		}
 		case 'setDotDialogOpen': {
 			return {
 				...state,
-				dotDialogOpen: action.payload
+				dotDialogOpen: action.payload,
 			}
 		}
 		case 'setDotDialogContent': {
 			return {
 				...state,
-				dotDialogContent: action.payload
+				dotDialogContent: action.payload,
+			}
+		}
+		case 'setEvaluatingDialogOpen': {
+			return {
+				...state,
+				evaluatingDialogOpen: action.payload,
+			}
+		}
+		case 'showError': {
+			return {
+				...state,
+				errors: [action.payload, ...state.errors],
+			}
+		}
+		case 'dismissError': {
+			return {
+				...state,
+				errors: state.errors.filter(
+					(_, index) => index !== action.payload
+				),
 			}
 		}
 		default:

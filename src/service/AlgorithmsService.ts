@@ -21,7 +21,6 @@ class AlgorithmService implements IAlgorithmService {
 			.then(res => res.json())
 			.then(algorithms => (algorithms as Algorithm[]) ?? [])
 
-	// TODO write tests for this
 	evaluate = async (
 		data: AlgorithmGraphState
 	): Promise<Map<string, string>> => {
@@ -109,6 +108,8 @@ class AlgorithmService implements IAlgorithmService {
 				edges
 			})
 		}).then(res => res.json())
+
+		if (response.error) throw new Error(response.error)
 
 		return Map<string, string>(response)
 	}

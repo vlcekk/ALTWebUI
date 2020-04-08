@@ -1,6 +1,6 @@
 import React, { useCallback } from 'react'
 import { useDispatch, useSelector, batch } from 'react-redux'
-
+import { Map } from 'immutable'
 import AlgorithmList from './AlgorithmList'
 import { algorithmDataActions } from '../../reducers/algorithmData'
 import { algorithmCanvasActions } from '../../reducers/algorithmCanvas'
@@ -12,16 +12,20 @@ import { NodeType } from '../../interfaces/AlgorithmNode'
 import { AlibType, AlgorithmParam } from '../../interfaces/Algorithms'
 import { automatonTypes } from '../../interfaces/AutomatonTypes'
 import { DotDialog } from './DotDialog'
+import { EvaluatingDialog } from './EvaluatingDialog'
+import { algorithmToolbarActions } from '../../reducers/algorithmToolbar'
+import { AlgorithmErrors } from './AlgorithmErrors'
 
 const { updateGhostNode, setOutputValues } = algorithmDataActions
 const { setBuildNode } = algorithmCanvasActions
+const { setEvaluatingDialogOpen, showError: setError } = algorithmToolbarActions
 
 const AlgorithmToolbar = () => {
 	const dispatch = useDispatch()
 	const { algorithmService, algorithmData } = useSelector(
 		(state: ReduxState) => ({
 			algorithmService: state.service.algorithmsService,
-			algorithmData: state.algorithmData.present
+			algorithmData: state.algorithmData.present,
 		})
 	)
 
@@ -39,7 +43,7 @@ const AlgorithmToolbar = () => {
 						name,
 						params,
 						resultType,
-						height: 100
+						height: 100,
 					})
 				)
 				dispatch(setBuildNode(true))
@@ -72,7 +76,7 @@ const AlgorithmToolbar = () => {
 	const handleOutputButtonClick = useCallback(
 		() =>
 			handleButtonClick('output', 'Output', '', [
-				{ name: 'input', type: 'any' }
+				{ name: 'input', type: 'any' },
 			]),
 		[handleButtonClick]
 	)
@@ -88,8 +92,8 @@ const AlgorithmToolbar = () => {
 								? automanAlibTypeMap[type]
 								: `${automanAlibTypeMap[type]} | ${acc}`,
 						''
-					)
-				}
+					),
+				},
 			]),
 		[handleButtonClick]
 	)
@@ -100,16 +104,26 @@ const AlgorithmToolbar = () => {
 				{
 					name: 'input',
 					type:
-						'std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >'
-				}
+						'std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >',
+				},
 			]),
 		[handleButtonClick]
 	)
 
 	const handleEvaluate = useCallback(async () => {
-		dispatch(
-			setOutputValues(await algorithmService.evaluate(algorithmData))
-		)
+		dispatch(setEvaluatingDialogOpen(true))
+		let result: Map<string, string>
+
+		try {
+			result = await algorithmService.evaluate(algorithmData)
+		} catch (e) {
+			return dispatch(setError(e))
+		}
+		if (!result) return
+		batch(() => {
+			dispatch(setOutputValues(result))
+			dispatch(setEvaluatingDialogOpen(false))
+		})
 	}, [dispatch, algorithmService, algorithmData])
 
 	return (
@@ -126,6 +140,8 @@ const AlgorithmToolbar = () => {
 			<StringInputDialog />
 			<StatemakerDialog />
 			<DotDialog />
+			<EvaluatingDialog />
+			<AlgorithmErrors />
 		</div>
 	)
 }
