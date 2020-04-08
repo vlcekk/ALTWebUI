@@ -16,4 +16,4 @@ RUN	apt update && \
 RUN cmake . && \
 		cmake --build . --target alib_web_worker
 
-ENTRYPOINT [ "/app/alib_web_worker", "tcp://alib_web_broker:3002" ]
+ENTRYPOINT [ "/app/alib_web_worker", "tcp://alib_web_broker:3002", "120000" ]

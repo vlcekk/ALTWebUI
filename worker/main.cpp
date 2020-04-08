@@ -1,23 +1,20 @@
 #include <iostream>
-#include <thread>
 #include <csignal>
 #include <zmq.hpp>
 #include "Worker.hpp"
+#include "utility.hpp"
 
-
-#define NO_URL_SPECIFIED 2
-#define TOO_MANY_ARGS 3
 
 zmq::context_t context;
 Worker worker(context);
 
 int main(int argc, char * argv[]) {
-    if (argc == 1) {
-        std::cerr << "No broker url specified" << std::endl;
-        return NO_URL_SPECIFIED;
+    if (argc == 2) {
+        std::cerr << "Specify broker url and timeout in milliseconds" << std::endl;
+        return ARGUMENTS_NOT_SPECIFIED;
     }
 
-    if (argc > 2) {
+    if (argc > 3) {
         std::cerr << "Too many arguments" << std::endl;
         return TOO_MANY_ARGS;
     }
@@ -25,17 +22,13 @@ int main(int argc, char * argv[]) {
     worker.connect(argv[1]);
     std::cout << "Worker connected" << std::endl;
 
-    std::thread workerThread([&]() {
-        std::cout << "Starting receiving" << std::endl;
-        worker.run();
-    });
-
     signal(SIGINT, [](int signal) {
         std::cout << "Stopping worker" << std::endl;
         worker.stop();
     });
 
-    workerThread.join();
+    std::cout << "Starting receiving" << std::endl;
+    worker.run(std::stoul(argv[2]));
 
     return EXIT_SUCCESS;
 }

@@ -9,6 +9,10 @@
 #include <registry/Registry.h>
 
 
+#define ARGUMENTS_NOT_SPECIFIED 2
+#define TOO_MANY_ARGS 3
+#define EVALUATION_TIMEOUT 4
+
 std::string abstractValueToString(const std::shared_ptr<abstraction::Value> & val);
 
 #endif //ALIB_WEB_UTILITY_HPP
