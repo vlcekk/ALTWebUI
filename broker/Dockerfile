@@ -5,4 +5,6 @@ WORKDIR /app
 RUN apk add --no-cache nodejs npm && \
 		npm install
 
+EXPOSE 3001 3002
+
 CMD npm start
