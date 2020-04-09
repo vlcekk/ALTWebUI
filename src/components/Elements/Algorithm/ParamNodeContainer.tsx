@@ -28,7 +28,7 @@ const ParamNodeContainer = (props: ParamNodeContainerProps) => {
 		(state: ReduxState) => ({
 			edges: state.algorithmData.present.edges,
 			ghostEdge: state.algorithmData.present.ghostEdge,
-			buildEdge: state.algorithmCanvas.buildEdge
+			buildEdge: state.algorithmCanvas.buildEdge,
 		})
 	)
 	const [labelWidth, setLabelWidth] = useState<number>(50)
@@ -50,55 +50,82 @@ const ParamNodeContainer = (props: ParamNodeContainerProps) => {
 								startNodeId: nodeId,
 								endNodeId: '',
 								endParamIndex: -1,
-								type
+								type,
 						  }
 						: {
 								endNodeId: nodeId,
 								endParamIndex: paramIndex,
 								startNodeId: '',
-								type
+								type,
 						  }
 				)
 			)
 		})
 	}, [dispatch, nodeId, paramIndex, type, isOutput, buildEdge])
 
-	const handleMouseUpFactory = (key: 'endNodeId' | 'startNodeId') => (
-		e: React.MouseEvent
-	) => {
-		e.stopPropagation()
-		// return if mouseup occured on the same node type
-		if (ghostEdge[key]) return
-
-		const newEdge: AlgorithmEdge = {
-			...ghostEdge,
-			[key]: nodeId,
-			endParamIndex: isOutput ? ghostEdge.endParamIndex : paramIndex!
-		}
-
-		if (
-			// return if the node originates and ends in the same node
-			newEdge.startNodeId === newEdge.endNodeId ||
-			// return if the node already exists
-			edges.some(
-				edge =>
-					edge.startNodeId === newEdge.startNodeId &&
-					edge.endNodeId === newEdge.endNodeId &&
-					edge.endParamIndex === newEdge.endParamIndex
+	const handleInputMouseUp = useCallback(
+		(e: React.MouseEvent) => {
+			
+			e.stopPropagation()
+			if (
+				ghostEdge.endNodeId ||
+				edges.some(
+					(edge) =>
+						edge.endNodeId === nodeId &&
+						edge.endParamIndex === paramIndex
+				)
 			)
-		)
-			return
+				return
 
-		// stop building edge and create a new edge
-		batch(() => {
-			dispatch(setBuildEdge(false))
-			dispatch(addEdge(newEdge))
-		})
-	}
+			batch(() => {
+				dispatch(setBuildEdge(false))
+				dispatch(
+					addEdge({
+						...ghostEdge,
+						endNodeId: nodeId,
+						endParamIndex: paramIndex!,
+					})
+				)
+			})
+		},
+		[dispatch, ghostEdge, nodeId, edges]
+	)
+
+	const handleOutputMouseUp = useCallback(
+		(e: React.MouseEvent) => {
+			e.stopPropagation()
+			// return if mouseup occured on the same node type
+			if (
+				// return if the edge already has a startNode selected
+				ghostEdge.startNodeId ||
+				// return if the edge already exists
+				edges.some(
+					(edge) =>
+						edge.startNodeId === nodeId &&
+						edge.endNodeId === ghostEdge.endNodeId &&
+						edge.endParamIndex === ghostEdge.endParamIndex
+				)
+			)
+				return
+
+			// stop building edge and create a new edge
+			batch(() => {
+				dispatch(setBuildEdge(false))
+				dispatch(
+					addEdge({
+						...ghostEdge,
+						startNodeId: nodeId,
+						endParamIndex: ghostEdge.endParamIndex,
+					})
+				)
+			})
+		},
+		[dispatch, ghostEdge, nodeId, edges]
+	)
 
 	const handleMouseUp = useCallback(
-		handleMouseUpFactory(isOutput ? 'startNodeId' : 'endNodeId'),
-		[dispatch, ghostEdge, nodeId, isOutput, edges]
+		isOutput ? handleOutputMouseUp : handleInputMouseUp,
+		[isOutput, handleOutputMouseUp, handleInputMouseUp]
 	)
 
 	const textRef = useTextSize((name ?? '') + type, handleTextSizeChange)
