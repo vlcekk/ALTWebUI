@@ -8,7 +8,7 @@ import { makeStyles } from '@material-ui/styles'
 import Position, {
 	round,
 	subtract,
-	toPosition
+	toPosition,
 } from '../../../interfaces/Position'
 import { Actions, ReduxState } from '../../../reducers'
 import { stateCanvasActions } from '../../../reducers/stateCanvas'
@@ -28,10 +28,10 @@ const {
 	updateGhostTransition,
 	setBuildTransition,
 	addTransition,
-	incrementTransitionNameId
+	incrementTransitionNameId,
 } = Actions
 
-const { selectNode: selectState } = stateCanvasActions 
+const { selectNode: selectState } = stateCanvasActions
 
 const noneString: 'none' = 'none' // Used for correct linting
 const useStyles = makeStyles((theme: Theme) => ({
@@ -39,24 +39,24 @@ const useStyles = makeStyles((theme: Theme) => ({
 		display: 'none',
 		'& > #overlay_shadow': {
 			display: 'none',
-			pointerEvents: noneString
+			pointerEvents: noneString,
 		},
 		'&:hover > #overlay_shadow': {
 			display: 'block',
-			fill: theme.palette.text.disabled
-		}
+			fill: theme.palette.text.disabled,
+		},
 	},
 	transition: {
 		strokeWidth: 1,
 		stroke: theme.palette.grey[400],
 		fill: 'white',
 		'&:hover': {
-			stroke: theme.palette.primary.light
-		}
+			stroke: theme.palette.primary.light,
+		},
 	},
 	transitionIcon: {
-		pointerEvents: noneString
-	}
+		pointerEvents: noneString,
+	},
 }))
 
 /**
@@ -72,10 +72,11 @@ function StateOverlay(props: Props) {
 	const { transitionName } = useSelector(
 		({
 			stateData: {
-				present: { ghostTransition, transitionNameId }
-			}
+				present: { transitionNameId },
+			},
+			toolbar: { ghostTransition },
 		}: ReduxState) => ({
-			transitionName: ghostTransition.name + transitionNameId
+			transitionName: ghostTransition.name + transitionNameId,
 		})
 	)
 
@@ -111,7 +112,7 @@ function StateOverlay(props: Props) {
 					addTransition({
 						name: transitionName,
 						startState: id,
-						endState: id
+						endState: id,
 					})
 				)
 				dispatch(incrementTransitionNameId())

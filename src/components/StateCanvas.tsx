@@ -27,8 +27,8 @@ const StateCanvas = () => {
 	} = useSelector((state: ReduxState) => ({
 		states: state.stateData.present.states,
 		transitions: state.stateData.present.transitions,
-		ghostState: state.stateData.present.ghostState,
-		ghostTransition: state.stateData.present.ghostTransition,
+		ghostState: state.toolbar.ghostState,
+		ghostTransition: state.toolbar.ghostTransition,
 		stateNameId: state.stateData.present.stateNameId,
 		transitionNameId: state.stateData.present.transitionNameId,
 		showGrid: state.toolbar.grid,

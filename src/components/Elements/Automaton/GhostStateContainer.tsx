@@ -32,7 +32,7 @@ function GhostStateContainer(props: GhostStateProps) {
 		(state: ReduxState) => ({
 			stateNameId: state.stateData.present.stateNameId,
 			show: state.toolbar.buildState,
-			data: state.stateData.present.ghostState,
+			data: state.toolbar.ghostState,
 			type: state.toolbar.buildStateType || 'default'
 		})
 	)

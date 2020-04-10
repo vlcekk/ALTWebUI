@@ -98,8 +98,6 @@ const reducer = combineReducers<ReduxState>({
 	algorithmCanvas: algorithmCanvasReducer,
 	stateData: undoable(dataReducer, {
 		filter: excludeAction([
-			'updateGhostState',
-			'updateGhostTransition',
 			'incrementStateNameId',
 			'incrementTransitionNameId'
 		])

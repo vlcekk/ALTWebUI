@@ -1,5 +1,6 @@
-import { StateType } from '../interfaces/State'
+import IState, { StateType } from '../interfaces/State'
 import { ActionsUnion, createAction } from '../utils/redux'
+import ITransition from '../interfaces/Transition'
 
 type PositioningAlgorithm = 'force' | 'layer'
 export type MouseMode = 'vertical' | 'horizontal' | 'default'
@@ -40,6 +41,12 @@ export const Actions = {
 	toggleGrid: () => createAction('toggleGrid'),
 	/** Sets vertical or horizontal only mouse move mode */
 	setMouseMode: (value: MouseMode) => createAction('setMouseMode', value),
+	/** Updates values of ghost state */
+	updateGhostState: (state: Partial<IState>) =>
+		createAction('updateGhostState', state),
+	/** Updates values of ghost transition */
+	updateGhostTransition: (transition: Partial<ITransition>) =>
+		createAction('updateGhostTransition', transition),
 }
 
 export type Actions = ActionsUnion<typeof Actions>
@@ -67,6 +74,10 @@ export interface State {
 	grid: boolean
 	/** Default/horizontal.vertical mouse mode */
 	mouseMode: MouseMode
+	/** Ghost state used when building state */
+	ghostState: IState
+	/** Ghost transition used when building transition */
+	ghostTransition: ITransition
 }
 
 export const initialState: State = {
@@ -79,7 +90,22 @@ export const initialState: State = {
 	algorithm: 'layer',
 	confirmText: '',
 	grid: false,
-	mouseMode: 'default'
+	mouseMode: 'default',
+	ghostState: {
+		id: 'state',
+		name: 'State',
+		position: {
+			x: 0,
+			y: 0
+		},
+		size: 29
+	},
+	ghostTransition: {
+		id: 'transition',
+		name: 'Transition',
+		startState: '',
+		endState: ''
+	}
 }
 
 function reducer(state = initialState, action: Actions): State {
@@ -182,6 +208,24 @@ function reducer(state = initialState, action: Actions): State {
 			return {
 				...state,
 				grid: !state.grid
+			}
+		}
+		case 'updateGhostState': {
+			return {
+				...state,
+				ghostState: {
+					...state.ghostState,
+					...action.payload
+				}
+			}
+		}
+		case 'updateGhostTransition': {
+			return {
+				...state,
+				ghostTransition: {
+					...state.ghostTransition,
+					...action.payload
+				}
 			}
 		}
 		default:

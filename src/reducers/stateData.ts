@@ -28,12 +28,6 @@ export const Actions = {
 	/** Updates transition by id */
 	updateTransition: (id: string, transition: Partial<ITransition>) =>
 		createAction('updateTransition', { id, transition }),
-	/** Updates values of ghost state */
-	updateGhostState: (state: Partial<IState>) =>
-		createAction('updateGhostState', state),
-	/** Updates values of ghost transition */
-	updateGhostTransition: (transition: Partial<ITransition>) =>
-		createAction('updateGhostTransition', transition),
 	/** Removes state by id */
 	removeState: (id: string) => createAction('removeState', id),
 	/** Removes transition by id */
@@ -57,10 +51,6 @@ export const Actions = {
 export type Actions = ActionsUnion<typeof Actions>
 
 export interface State extends Data {
-	/** Ghost state used when building state */
-	ghostState: IState
-	/** Ghost transition used when building transition */
-	ghostTransition: ITransition
 	/** Number of next auto state name number */
 	stateNameId: number
 	/** Number of next auto transition name number */
@@ -70,21 +60,6 @@ export interface State extends Data {
 export const initialState: State = {
 	initialStates: [],
 	finalStates: [],
-	ghostState: {
-		id: 'state',
-		name: 'State',
-		position: {
-			x: 0,
-			y: 0
-		},
-		size: 29
-	},
-	ghostTransition: {
-		id: 'transition',
-		name: 'Transition',
-		startState: '',
-		endState: ''
-	},
 	states: {},
 	transitions: {},
 	stateNameId: 1,
@@ -156,24 +131,6 @@ function reducer(state = initialState, action: Actions): State {
 						...state.transitions[id],
 						...transition
 					}
-				}
-			}
-		}
-		case 'updateGhostState': {
-			return {
-				...state,
-				ghostState: {
-					...state.ghostState,
-					...action.payload
-				}
-			}
-		}
-		case 'updateGhostTransition': {
-			return {
-				...state,
-				ghostTransition: {
-					...state.ghostTransition,
-					...action.payload
 				}
 			}
 		}
