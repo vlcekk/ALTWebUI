@@ -97,9 +97,7 @@ const reducer = combineReducers<ReduxState>({
 	stateCanvas: stateCanvasReducer,
 	algorithmCanvas: algorithmCanvasReducer,
 	stateData: undoable(dataReducer),
-	algorithmData: undoable(algorithmReducer, {
-		filter: excludeAction(['updateGhostNode', 'updateGhostEdge'])
-	}),
+	algorithmData: undoable(algorithmReducer),
 	toolbar: toolbarReducer,
 	service: serviceReducer as any,
 	algorithmToolbar: algorithmToolbarReducer

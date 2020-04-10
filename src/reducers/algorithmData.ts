@@ -20,12 +20,6 @@ export const algorithmDataActions = {
 	updateEdge: (id: string, edge: Partial<AlgorithmEdge>) =>
 		createAction('updateEdge', { id, edge }),
 
-	updateGhostNode: (node: Partial<AlgorithmNode>) =>
-		createAction('updateGhostNode', node),
-
-	updateGhostEdge: (edge: Partial<AlgorithmEdge>) =>
-		createAction('updateGhostEdge', edge),
-
 	removeNode: (id: string) => createAction('removeNode', id),
 
 	removeEdge: (id: string) => createAction('removeEdge', id),
@@ -48,8 +42,6 @@ export type Actions = ActionsUnion<typeof algorithmDataActions>
 export interface AlgorithmGraphState {
 	nodes: Map<string, AlgorithmNode>
 	edges: Map<string, AlgorithmEdge>
-	ghostNode: AlgorithmNode
-	ghostEdge: AlgorithmEdge
 	/** Maps automaton input node id to StateData value */
 	automatons: Map<string, StateData>
 	/** Maps string input node id to its value */
@@ -61,24 +53,6 @@ export interface AlgorithmGraphState {
 export const initialAlgorithmState: AlgorithmGraphState = {
 	nodes: Map<string, AlgorithmNode>(),
 	edges: Map<string, AlgorithmEdge>(),
-	ghostNode: {
-		id: 'ghostNode',
-		height: 0,
-		width: 0,
-		name: '',
-		params: [],
-		templateParams: [],
-		position: { x: 0, y: 0 },
-		resultType: '',
-		nodeType: 'algorithm'
-	},
-	ghostEdge: {
-		id: 'ghostEdge',
-		type: '',
-		startNodeId: '',
-		endNodeId: '',
-		endParamIndex: -1
-	},
 	automatons: Map<string, StateData>(),
 	stringValues: Map<string, string>(),
 	outputValues: Map<string, string>()
@@ -123,24 +97,6 @@ export const algorithmReducer = (
 					...oldEdge,
 					...edge
 				}))
-			}
-		}
-		case 'updateGhostNode': {
-			return {
-				...state,
-				ghostNode: {
-					...state.ghostNode,
-					...action.payload
-				}
-			}
-		}
-		case 'updateGhostEdge': {
-			return {
-				...state,
-				ghostEdge: {
-					...state.ghostEdge,
-					...action.payload
-				}
 			}
 		}
 		case 'removeNode': {

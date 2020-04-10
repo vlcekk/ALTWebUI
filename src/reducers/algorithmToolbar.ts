@@ -1,4 +1,6 @@
 import { createAction, ActionsUnion } from '../utils/redux'
+import AlgorithmNode from '../interfaces/AlgorithmNode'
+import AlgorithmEdge from '../interfaces/AlgorithmEdge'
 
 export interface AlgorithmToolbarState {
 	/** Open/close Statemaker dialog */
@@ -14,6 +16,8 @@ export interface AlgorithmToolbarState {
 	/** Open/close evaluating dialog */
 	evaluatingDialogOpen: boolean
 	errors: string[]
+	ghostNode: AlgorithmNode
+	ghostEdge: AlgorithmEdge
 }
 
 export const initialAlgorithmToolbarState: AlgorithmToolbarState = {
@@ -24,6 +28,24 @@ export const initialAlgorithmToolbarState: AlgorithmToolbarState = {
 	dotDialogContent: '',
 	evaluatingDialogOpen: false,
 	errors: [],
+	ghostNode: {
+		id: 'ghostNode',
+		height: 0,
+		width: 0,
+		name: '',
+		params: [],
+		templateParams: [],
+		position: { x: 0, y: 0 },
+		resultType: '',
+		nodeType: 'algorithm'
+	},
+	ghostEdge: {
+		id: 'ghostEdge',
+		type: '',
+		startNodeId: '',
+		endNodeId: '',
+		endParamIndex: -1
+	}
 }
 
 export const algorithmToolbarActions = {
@@ -46,6 +68,11 @@ export const algorithmToolbarActions = {
 	showError: (value: string) => createAction('showError', value),
 	/** Dismisses error at index */
 	dismissError: (index: number) => createAction('dismissError', index),
+	updateGhostNode: (node: Partial<AlgorithmNode>) =>
+		createAction('updateGhostNode', node),
+
+	updateGhostEdge: (edge: Partial<AlgorithmEdge>) =>
+		createAction('updateGhostEdge', edge)
 }
 
 export type AlgorithmToolbarActions = ActionsUnion<
@@ -100,6 +127,24 @@ export const algorithmToolbarReducer = (
 				errors: state.errors.filter(
 					(_, index) => index !== action.payload
 				),
+			}
+		}
+		case 'updateGhostNode': {
+			return {
+				...state,
+				ghostNode: {
+					...state.ghostNode,
+					...action.payload
+				}
+			}
+		}
+		case 'updateGhostEdge': {
+			return {
+				...state,
+				ghostEdge: {
+					...state.ghostEdge,
+					...action.payload
+				}
 			}
 		}
 		default:

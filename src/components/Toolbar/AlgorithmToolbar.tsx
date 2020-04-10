@@ -16,9 +16,9 @@ import { EvaluatingDialog } from './EvaluatingDialog'
 import { algorithmToolbarActions } from '../../reducers/algorithmToolbar'
 import { AlgorithmErrors } from './AlgorithmErrors'
 
-const { updateGhostNode, setOutputValues } = algorithmDataActions
+const {  setOutputValues } = algorithmDataActions
 const { setBuildNode } = algorithmCanvasActions
-const { setEvaluatingDialogOpen, showError: setError } = algorithmToolbarActions
+const { setEvaluatingDialogOpen, showError: setError, updateGhostNode } = algorithmToolbarActions
 
 const AlgorithmToolbar = () => {
 	const dispatch = useDispatch()

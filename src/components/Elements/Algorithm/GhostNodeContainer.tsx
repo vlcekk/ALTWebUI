@@ -26,7 +26,7 @@ function GhostNodeContainer(props: GhostNodeProps) {
 
 	const { show, data } = useSelector((state: ReduxState) => ({
 		show: state.algorithmCanvas.buildNode,
-		data: state.algorithmData.present.ghostNode
+		data: state.algorithmToolbar.ghostNode
 	}))
 
 	const position = useAlgorithmPosition(canvasRef, show)
