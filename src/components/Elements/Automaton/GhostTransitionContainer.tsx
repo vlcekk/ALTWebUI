@@ -29,7 +29,7 @@ function GhostTransitionContainer(props: GhostTransitionProps) {
 			return {
 				data: {
 					...transition,
-					name: transition.name + state.stateData.present.transitionNameId
+					name: transition.name + state.toolbar.transitionNameId
 				},
 				startState,
 				buildTransition: state.toolbar.buildTransition

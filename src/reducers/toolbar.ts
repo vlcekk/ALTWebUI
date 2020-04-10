@@ -47,6 +47,10 @@ export const Actions = {
 	/** Updates values of ghost transition */
 	updateGhostTransition: (transition: Partial<ITransition>) =>
 		createAction('updateGhostTransition', transition),
+	/** Increases state name id by 1 */
+	incrementStateNameId: () => createAction('incrementStateNameId'),
+	/** Increases transition name id by 1 */
+	incrementTransitionNameId: () => createAction('incrementTransitionNameId'),
 }
 
 export type Actions = ActionsUnion<typeof Actions>
@@ -78,6 +82,10 @@ export interface State {
 	ghostState: IState
 	/** Ghost transition used when building transition */
 	ghostTransition: ITransition
+	/** Number of next auto state name number */
+	stateNameId: number
+	/** Number of next auto transition name number */
+	transitionNameId: number
 }
 
 export const initialState: State = {
@@ -105,7 +113,9 @@ export const initialState: State = {
 		name: 'Transition',
 		startState: '',
 		endState: ''
-	}
+	},
+	stateNameId: 1,
+	transitionNameId: 1
 }
 
 function reducer(state = initialState, action: Actions): State {
@@ -226,6 +236,18 @@ function reducer(state = initialState, action: Actions): State {
 					...state.ghostTransition,
 					...action.payload
 				}
+			}
+		}
+		case 'incrementStateNameId': {
+			return {
+				...state,
+				stateNameId: state.stateNameId + 1
+			}
+		}
+		case 'incrementTransitionNameId': {
+			return {
+				...state,
+				transitionNameId: state.transitionNameId + 1
 			}
 		}
 		default:

@@ -96,12 +96,7 @@ export const initialState: ReduxState = {
 const reducer = combineReducers<ReduxState>({
 	stateCanvas: stateCanvasReducer,
 	algorithmCanvas: algorithmCanvasReducer,
-	stateData: undoable(dataReducer, {
-		filter: excludeAction([
-			'incrementStateNameId',
-			'incrementTransitionNameId'
-		])
-	}),
+	stateData: undoable(dataReducer),
 	algorithmData: undoable(algorithmReducer, {
 		filter: excludeAction(['updateGhostNode', 'updateGhostEdge'])
 	}),

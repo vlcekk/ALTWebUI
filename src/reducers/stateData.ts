@@ -36,10 +36,6 @@ export const Actions = {
 	toggleInitialState: (id: string) => createAction('toggleInitialState', id),
 	/** Adds or removes state from final state array */
 	toggleFinalState: (id: string) => createAction('toggleFinalState', id),
-	/** Increases state name id by 1 */
-	incrementStateNameId: () => createAction('incrementStateNameId'),
-	/** Increases transition name id by 1 */
-	incrementTransitionNameId: () => createAction('incrementTransitionNameId'),
 	/** Sets state to data */
 	set: (data: Data) => createAction('set', data),
 	/** Sets positions of all states */
@@ -51,19 +47,13 @@ export const Actions = {
 export type Actions = ActionsUnion<typeof Actions>
 
 export interface State extends Data {
-	/** Number of next auto state name number */
-	stateNameId: number
-	/** Number of next auto transition name number */
-	transitionNameId: number
 }
 
 export const initialState: State = {
 	initialStates: [],
 	finalStates: [],
 	states: {},
-	transitions: {},
-	stateNameId: 1,
-	transitionNameId: 1
+	transitions: {}
 }
 
 function reducer(state = initialState, action: Actions): State {
@@ -177,18 +167,6 @@ function reducer(state = initialState, action: Actions): State {
 			return {
 				...state,
 				finalStates
-			}
-		}
-		case 'incrementStateNameId': {
-			return {
-				...state,
-				stateNameId: state.stateNameId + 1
-			}
-		}
-		case 'incrementTransitionNameId': {
-			return {
-				...state,
-				transitionNameId: state.transitionNameId + 1
 			}
 		}
 		case 'set': {
