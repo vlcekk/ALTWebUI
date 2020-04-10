@@ -2,8 +2,10 @@ import React, { useEffect, useCallback } from 'react'
 import { useDispatch, useSelector, batch } from 'react-redux'
 import { algorithmDataActions } from '../reducers/algorithmData'
 import { ReduxState } from '../reducers'
+import { Actions } from '../reducers'
 
 const { deleteNode, deleteEdge } = algorithmDataActions
+const {  undoAlgorithm, redoAlgorithm } = Actions
 
 export const useAlgorithmKeybinds = <T extends HTMLElement>(
 	elementRef: React.RefObject<T>
@@ -29,9 +31,15 @@ export const useAlgorithmKeybinds = <T extends HTMLElement>(
 				case 'Delete':
 					handleDelete()
 					break
+					case 'z':
+					if (e.ctrlKey) dispatch(undoAlgorithm())
+					break
+				case 'y':
+					if (e.ctrlKey) dispatch(redoAlgorithm())
+					break
 			}
 		},
-		[handleDelete]
+		[dispatch, handleDelete]
 	)
 
 	useEffect(() => {

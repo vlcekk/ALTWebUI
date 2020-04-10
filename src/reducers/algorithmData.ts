@@ -20,10 +20,6 @@ export const algorithmDataActions = {
 	updateEdge: (id: string, edge: Partial<AlgorithmEdge>) =>
 		createAction('updateEdge', { id, edge }),
 
-	removeNode: (id: string) => createAction('removeNode', id),
-
-	removeEdge: (id: string) => createAction('removeEdge', id),
-
 	setAutomaton: (id: string, automaton: StateData) =>
 		createAction('setAutomaton', { id, automaton }),
 
@@ -67,14 +63,16 @@ export const algorithmReducer = (
 			const id = uuid.v4()
 			return {
 				...state,
-				nodes: state.nodes.update(id, () => ({ ...action.payload, id }))
+				nodes: state.nodes.update(id, () => ({ ...action.payload, id })),
+				outputValues: Map()
 			}
 		}
 		case 'addEdge': {
 			const id = uuid.v4()
 			return {
 				...state,
-				edges: state.edges.update(id, () => ({ ...action.payload, id }))
+				edges: state.edges.update(id, () => ({ ...action.payload, id })),
+				outputValues: Map()
 			}
 		}
 		case 'updateNode': {
@@ -99,20 +97,6 @@ export const algorithmReducer = (
 				}))
 			}
 		}
-		case 'removeNode': {
-			const id = action.payload
-			return {
-				...state,
-				nodes: state.nodes.remove(id)
-			}
-		}
-		case 'removeEdge': {
-			const id = action.payload
-			return {
-				...state,
-				edges: state.edges.remove(id)
-			}
-		}
 		case 'setAutomaton': {
 			const { id, automaton } = action.payload
 			return {
@@ -121,14 +105,16 @@ export const algorithmReducer = (
 					...node,
 					resultType: automanAlibTypeMap[classifyAutomaton(automaton)]
 				})),
-				automatons: state.automatons.set(id, automaton)
+				automatons: state.automatons.set(id, automaton),
+				outputValues: Map()
 			}
 		}
 		case 'setInputString': {
 			const { id, value } = action.payload
 			return {
 				...state,
-				stringValues: state.stringValues.set(id, value)
+				stringValues: state.stringValues.set(id, value),
+				outputValues: Map()
 			}
 		}
 		case 'setOutputValues': {
@@ -144,13 +130,15 @@ export const algorithmReducer = (
 				edges: state.edges.filter(
 					({ startNodeId, endNodeId }) =>
 						![startNodeId, endNodeId].includes(action.payload)
-				)
+				),
+				outputValues: Map()
 			}
 		}
 		case 'deleteEdge': {
 			return {
 				...state,
-				edges: state.edges.delete(action.payload)
+				edges: state.edges.delete(action.payload),
+				outputValues: Map()
 			}
 		}
 		default: {

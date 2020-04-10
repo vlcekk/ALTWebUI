@@ -1,6 +1,5 @@
 import * as React from 'react'
 import { batch, useSelector, useDispatch } from 'react-redux'
-import { ActionCreators } from 'redux-undo'
 
 import { saveState, loadState } from '../utils/persist'
 import { Actions, ReduxState } from '../reducers'
@@ -22,7 +21,9 @@ const {
 	setCursorMode,
 	position,
 	toggleGrid,
-	setMouseMode
+	setMouseMode,
+	undoStatemaker,
+	redoStatemaker
 } = Actions
 
 /**
@@ -189,10 +190,10 @@ const useKeyBindings = <T extends HTMLElement>(
 					dispatch(setMouseMode('vertical'))
 					break
 				case 'z':
-					if (e.ctrlKey) dispatch(ActionCreators.undo())
+					if (e.ctrlKey) dispatch(undoStatemaker())
 					break
 				case 'y':
-					if (e.ctrlKey) dispatch(ActionCreators.redo())
+					if (e.ctrlKey) dispatch(redoStatemaker())
 					break
 				case 'o':
 					if (e.ctrlKey) {
