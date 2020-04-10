@@ -4,7 +4,6 @@ import { useDispatch, useSelector, batch } from 'react-redux'
 import ParamNode from './ParamNode'
 import { AlibType } from '../../../interfaces/Algorithms'
 import { Actions, ReduxState } from '../../../reducers'
-import AlgorithmEdge from '../../../interfaces/AlgorithmEdge'
 import useTextSize from '../../../hooks/useTextSize'
 
 const { updateGhostEdge, setBuildEdge, addEdge } = Actions
@@ -88,7 +87,7 @@ const ParamNodeContainer = (props: ParamNodeContainerProps) => {
 				)
 			})
 		},
-		[dispatch, ghostEdge, nodeId, edges]
+		[dispatch, ghostEdge, nodeId, edges, paramIndex]
 	)
 
 	const handleOutputMouseUp = useCallback(

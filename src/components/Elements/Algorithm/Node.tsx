@@ -7,7 +7,7 @@ import AlgorithmNode from '../../../interfaces/AlgorithmNode'
 import ParamNode from './ParamNodeContainer'
 import {
 	inputParamNodePosition,
-	outputParamNodePosition
+	outputParamNodePosition,
 } from '../../../utils/positioning'
 import { SVGButton } from '../../SVGButton'
 
@@ -17,10 +17,10 @@ interface Props {
 	isSelected?: boolean
 	isGhost?: boolean
 	hasError?: boolean
+	hasValue?: boolean
 	/** Some transition from or to this state is selected */
 	hasTransitionSelected?: boolean
 	showEditButton?: boolean
-	showViewButton?: boolean
 	hasOutput?: boolean
 	onClick?: (e: React.MouseEvent<SVGRectElement, MouseEvent>) => void
 	onMouseUp?: (e: React.MouseEvent<SVGRectElement, MouseEvent>) => void
@@ -34,18 +34,19 @@ const EDIT_BUTTON_WIDTH = 40
 const EDIT_BUTTON_HEIGHT = 20
 
 const noneString: 'none' = 'none'
+const highlightColor = '#0f0'
 const useStyles = makeStyles((theme: Theme) => ({
 	root: {
 		cursor: 'pointer',
 		'&[data-ghost="true"]': {
-			opacity: 0.4
+			opacity: 0.4,
 		},
-		'&:hover > rect': {
-			stroke: theme.palette.primary.light
+		'&:hover > rect[data-highlight="false"]': {
+			stroke: theme.palette.primary.light,
 		},
 		'&:hover > g': {
-			display: 'block'
-		}
+			display: 'block',
+		},
 	},
 	node: {
 		strokeWidth: 2,
@@ -54,32 +55,39 @@ const useStyles = makeStyles((theme: Theme) => ({
 		rx: 2,
 		ry: 2,
 		'&[data-error="true"]': {
-			stroke: theme.palette.error.main
+			stroke: theme.palette.error.main,
 		},
 		'&[data-selected="true"]': {
-			stroke: theme.palette.primary.main
+			stroke: theme.palette.primary.main,
 		},
 		'&[data-transition-selected="true"]': {
-			stroke: theme.palette.secondary.main
-		}
+			stroke: theme.palette.secondary.main,
+		},
+		'&[data-highlight="true"]': {
+			stroke: highlightColor,
+		},
 	},
 	text: {
 		fill: theme.palette.text.primary,
 		fontFamily: 'Roboto',
 		fontSize: 20,
-		pointerEvents: noneString
+		pointerEvents: noneString,
 	},
 	editButton: {
 		display: 'none',
 		'&:hover rect': {
-			stroke: theme.palette.primary.light
-		}
+			stroke: theme.palette.primary.light,
+		},
 	},
 	editButtonRect: {
 		fill: theme.palette.common.white,
 		stroke: theme.palette.grey[400],
-		strokeWidth: 1
-	}
+		strokeWidth: 1,
+	},
+	viewButton: {
+		'& > rect': { stroke: highlightColor },
+		'&:hover > rect': { stroke: highlightColor },
+	},
 }))
 
 /**
@@ -93,18 +101,18 @@ function Node(props: Props, textRef: React.Ref<SVGTextElement>) {
 	const {
 		data,
 		hasError,
+		hasValue,
 		hasTransitionSelected,
 		isGhost,
 		isSelected,
 		showEditButton,
-		showViewButton,
 		hasOutput,
 		onClick,
 		onMouseDown,
 		onMouseMove,
 		onMouseUp,
 		onEdit,
-		onView
+		onView,
 	} = props
 	const classes = useStyles()
 
@@ -131,6 +139,7 @@ function Node(props: Props, textRef: React.Ref<SVGTextElement>) {
 				data-error={hasError}
 				data-selected={isSelected}
 				data-transition-selected={hasTransitionSelected}
+				data-highlight={hasValue}
 			/>
 			<text
 				className={classes.text}
@@ -153,8 +162,9 @@ function Node(props: Props, textRef: React.Ref<SVGTextElement>) {
 					onClick={onEdit}
 				/>
 			)}
-			{showViewButton && (
+			{hasValue && (
 				<SVGButton
+					className={classes.viewButton}
 					x={data.position.x}
 					y={y}
 					height={EDIT_BUTTON_HEIGHT}
@@ -202,7 +212,7 @@ export default React.memo(React.forwardRef(Node), (prevProps, nextProps) => {
 	if (prevProps.onEdit !== nextProps.onEdit) return false
 	if (prevProps.onView !== nextProps.onView) return false
 	if (prevProps.showEditButton !== nextProps.showEditButton) return false
-	if (prevProps.showViewButton !== nextProps.showViewButton) return false
+	if (prevProps.hasValue !== nextProps.hasValue) return false
 	if (prevProps.hasOutput !== nextProps.hasOutput) return false
 	return true
 })

@@ -11,7 +11,7 @@ import { add, subtract, normalize } from '../../../interfaces/Position'
 import { cursorPositionOnCanvas } from '../../../utils/positioning'
 import AlgorithmNode, {
 	isOutputNode,
-	isInputNode
+	isInputNode,
 } from '../../../interfaces/AlgorithmNode'
 import StateData from '../../../interfaces/StateData'
 import importData from '../../../utils/import/txt-fit'
@@ -20,7 +20,7 @@ const emptyAutomaton: StateData = {
 	states: {},
 	transitions: {},
 	initialStates: [],
-	finalStates: []
+	finalStates: [],
 }
 
 const {
@@ -32,7 +32,7 @@ const {
 	setStatemakerOpen,
 	set,
 	setDotDialogOpen,
-	setDotDialogContent
+	setDotDialogContent,
 } = Actions
 
 interface Props {
@@ -69,7 +69,7 @@ const nodeSelector = (id: string) => (state: ReduxState) => {
 			templateParams: [],
 			position: { x: 0, y: 0 },
 			resultType: '',
-			nodeType: 'algorithm'
+			nodeType: 'algorithm',
 		} as AlgorithmNode),
 		isSelected: id === state.algorithmCanvas.selectedNode,
 		hasTransitionSelected,
@@ -84,7 +84,7 @@ const nodeSelector = (id: string) => (state: ReduxState) => {
 			id,
 			emptyAutomaton
 		),
-		outputValue: state.algorithmData.present.outputValues.get(id)
+		outputValue: state.algorithmData.present.outputValues.get(id),
 	}
 }
 
@@ -119,7 +119,7 @@ const NodeContainer = (props: Props) => {
 		scale,
 		mouseDownOffset,
 		automaton,
-		outputValue
+		outputValue,
 	} = useSelector(nodeSelector(id))
 
 	// When moving around in drag mode, use local position
@@ -192,7 +192,7 @@ const NodeContainer = (props: Props) => {
 			data.position,
 			scale,
 			offset,
-			isDraggingAndMoving
+			isDraggingAndMoving,
 		]
 	)
 
@@ -213,7 +213,7 @@ const NodeContainer = (props: Props) => {
 					dispatch(setPositioningNode(''))
 					dispatch(
 						updateNode(id, {
-							position: add(position, mouseDownOffset)
+							position: add(position, mouseDownOffset),
 						})
 					)
 				})
@@ -228,7 +228,7 @@ const NodeContainer = (props: Props) => {
 			isMoving,
 			setDragging,
 			position,
-			mouseDownOffset
+			mouseDownOffset,
 		]
 	)
 
@@ -276,14 +276,12 @@ const NodeContainer = (props: Props) => {
 				...data,
 				position: isDraggingAndMoving
 					? add(position, mouseDownOffset)
-					: data.position
+					: data.position,
 			}}
 			isSelected={isSelected}
 			hasTransitionSelected={hasTransitionSelected}
 			showEditButton={isInputNode(data.nodeType)}
-			showViewButton={
-				outputValue !== undefined && isOutputNode(data.nodeType)
-			}
+			hasValue={!!outputValue}
 			hasOutput={!isOutputNode(data.nodeType)}
 			onMouseDown={handleMouseDown}
 			onMouseUp={handleMouseUp}
