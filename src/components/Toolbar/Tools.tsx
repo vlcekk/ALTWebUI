@@ -30,17 +30,17 @@ import SaveButton from './SaveButton'
 import { stateCanvasActions } from '../../reducers/stateCanvas'
 
 
-const { deselect } = stateCanvasActions
+const { deselect, setCursorMode, zoom } = stateCanvasActions
 
 const {
-	setCursorMode,
 	set,
 	setConfirmText,
 	delete: deleteAction,
 	toggleGrid,
 	toggleShowHint,
 	setShowExplore,
-	zoom
+	undoStatemaker,
+	redoStatemaker
 } = Actions
 
 const useStyles = makeStyles((theme: Theme) => ({
@@ -146,11 +146,11 @@ function Tools() {
 	}, [dispatch])
 
 	const handleUndo = React.useCallback(() => {
-		dispatch(ActionCreators.undo())
+		dispatch(undoStatemaker())
 	}, [dispatch])
 
 	const handleRedo = React.useCallback(() => {
-		dispatch(ActionCreators.redo())
+		dispatch(redoStatemaker())
 	}, [dispatch])
 
 	return (
