@@ -4,7 +4,7 @@ import { makeStyles, List, ListItem, ListItemText } from '@material-ui/core'
 import { Actions, ReduxState } from '../../reducers'
 import { Overload, Algorithm } from '../../interfaces/Algorithms'
 
-const { setBuildNode, updateGhostNode } = Actions
+const { setBuildNode, updateGhostNode, setAlgorithmToolbarOpen } = Actions
 
 export interface AlgorithmListProps {}
 
@@ -54,6 +54,7 @@ const AlgorithmList = (props: AlgorithmListProps) => {
 												...overload
 											})
 										)
+										dispatch(setAlgorithmToolbarOpen(false))
 									})
 								}
 								key={

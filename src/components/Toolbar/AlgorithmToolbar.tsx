@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react'
+import React, { useCallback, useMemo } from 'react'
 import { useDispatch, useSelector, batch } from 'react-redux'
 import { Map } from 'immutable'
 import AlgorithmList from './AlgorithmList'
@@ -15,19 +15,50 @@ import { DotDialog } from './DotDialog'
 import { EvaluatingDialog } from './EvaluatingDialog'
 import { algorithmToolbarActions } from '../../reducers/algorithmToolbar'
 import { AlgorithmErrors } from './AlgorithmErrors'
+import { Drawer, makeStyles, Fab } from '@material-ui/core'
+import { WebUITheme } from '../../interfaces/Theme'
+import { evaluate } from '../../utils/algorithmUtils'
 
-const {  setOutputValues } = algorithmDataActions
+const { setOutputValues } = algorithmDataActions
 const { setBuildNode } = algorithmCanvasActions
-const { setEvaluatingDialogOpen, showError: setError, updateGhostNode } = algorithmToolbarActions
+const {
+	setEvaluatingDialogOpen,
+	setError,
+	updateGhostNode,
+	setAlgorithmToolbarOpen,
+} = algorithmToolbarActions
+
+const useStyles = makeStyles<WebUITheme>((theme) => ({
+	root: {
+		width: '0px',
+	},
+	drawer: {
+		width: theme.drawerWidth,
+	},
+	drawerPaper: {
+		width: theme.drawerWidth,
+	},
+	fab: {
+		position: 'absolute',
+		bottom: theme.spacing(2),
+		right: theme.spacing(2),
+	},
+}))
 
 const AlgorithmToolbar = () => {
 	const dispatch = useDispatch()
-	const { algorithmService, algorithmData } = useSelector(
+	const { algorithmService, algorithmData, toolbarOpen } = useSelector(
 		(state: ReduxState) => ({
 			algorithmService: state.service.algorithmsService,
 			algorithmData: state.algorithmData.present,
+			toolbarOpen: state.algorithmToolbar.toolbarOpen,
 		})
 	)
+
+	const classes = useStyles()
+	const drawerClassNames = useMemo(() => ({ paper: classes.drawerPaper }), [
+		classes.drawerPaper,
+	])
 
 	const handleButtonClick = useCallback(
 		(
@@ -47,6 +78,7 @@ const AlgorithmToolbar = () => {
 					})
 				)
 				dispatch(setBuildNode(true))
+				dispatch(setAlgorithmToolbarOpen(false))
 			}),
 		[dispatch]
 	)
@@ -110,33 +142,38 @@ const AlgorithmToolbar = () => {
 		[handleButtonClick]
 	)
 
-	const handleEvaluate = useCallback(async () => {
-		dispatch(setEvaluatingDialogOpen(true))
-		let result: Map<string, string>
-
-		try {
-			result = await algorithmService.evaluate(algorithmData)
-		} catch (e) {
-			return dispatch(setError(e))
-		}
-		if (!result) return
-		batch(() => {
-			dispatch(setOutputValues(result))
-			dispatch(setEvaluatingDialogOpen(false))
-		})
-	}, [dispatch, algorithmService, algorithmData])
+	const handleEvaluate = useCallback(
+		() => evaluate(dispatch, algorithmService, algorithmData),
+		[dispatch, algorithmService, algorithmData]
+	)
 
 	return (
-		<div>
-			<button onClick={handleStringInputClick}>String input</button>
-			<button onClick={handleAutomatonInputClick}>Automaton input</button>
-			<button onClick={handleOutputButtonClick}>Output</button>
-			<button onClick={handleAutomatonOutputClick}>
-				Automaton Output
-			</button>
-			<button onClick={handleDotOutputClick}>Dot Output</button>
-			<button onClick={handleEvaluate}>Evaluate</button>
-			<AlgorithmList />
+		<div className={classes.root}>
+			<Drawer
+				className={classes.drawer}
+				classes={drawerClassNames}
+				variant={'persistent'}
+				open={toolbarOpen}
+			>
+				<button onClick={handleStringInputClick}>String input</button>
+				<button onClick={handleAutomatonInputClick}>
+					Automaton input
+				</button>
+				<button onClick={handleOutputButtonClick}>Output</button>
+				<button onClick={handleAutomatonOutputClick}>
+					Automaton Output
+				</button>
+				<button onClick={handleDotOutputClick}>Dot Output</button>
+				<AlgorithmList />
+			</Drawer>
+			<Fab
+				className={classes.fab}
+				color="primary"
+				variant="extended"
+				onClick={handleEvaluate}
+			>
+				Evaluate
+			</Fab>
 			<StringInputDialog />
 			<StatemakerDialog />
 			<DotDialog />

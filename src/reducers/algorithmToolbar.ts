@@ -18,6 +18,7 @@ export interface AlgorithmToolbarState {
 	errors: string[]
 	ghostNode: AlgorithmNode
 	ghostEdge: AlgorithmEdge
+	toolbarOpen: boolean
 }
 
 export const initialAlgorithmToolbarState: AlgorithmToolbarState = {
@@ -37,15 +38,16 @@ export const initialAlgorithmToolbarState: AlgorithmToolbarState = {
 		templateParams: [],
 		position: { x: 0, y: 0 },
 		resultType: '',
-		nodeType: 'algorithm'
+		nodeType: 'algorithm',
 	},
 	ghostEdge: {
 		id: 'ghostEdge',
 		type: '',
 		startNodeId: '',
 		endNodeId: '',
-		endParamIndex: -1
-	}
+		endParamIndex: -1,
+	},
+	toolbarOpen: false,
 }
 
 export const algorithmToolbarActions = {
@@ -65,14 +67,17 @@ export const algorithmToolbarActions = {
 	setEvaluatingDialogOpen: (value: boolean) =>
 		createAction('setEvaluatingDialogOpen', value),
 	/** Set error message to display */
-	showError: (value: string) => createAction('showError', value),
+	setError: (value: string) => createAction('showError', value),
 	/** Dismisses error at index */
 	dismissError: (index: number) => createAction('dismissError', index),
 	updateGhostNode: (node: Partial<AlgorithmNode>) =>
 		createAction('updateGhostNode', node),
 
 	updateGhostEdge: (edge: Partial<AlgorithmEdge>) =>
-		createAction('updateGhostEdge', edge)
+		createAction('updateGhostEdge', edge),
+
+	setAlgorithmToolbarOpen: (value: boolean) =>
+		createAction('setAlgorithmToolbarOpen', value),
 }
 
 export type AlgorithmToolbarActions = ActionsUnion<
@@ -134,8 +139,8 @@ export const algorithmToolbarReducer = (
 				...state,
 				ghostNode: {
 					...state.ghostNode,
-					...action.payload
-				}
+					...action.payload,
+				},
 			}
 		}
 		case 'updateGhostEdge': {
@@ -143,8 +148,14 @@ export const algorithmToolbarReducer = (
 				...state,
 				ghostEdge: {
 					...state.ghostEdge,
-					...action.payload
-				}
+					...action.payload,
+				},
+			}
+		}
+		case 'setAlgorithmToolbarOpen': {
+			return {
+				...state,
+				toolbarOpen: action.payload,
 			}
 		}
 		default:

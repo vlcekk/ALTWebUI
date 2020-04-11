@@ -1,12 +1,9 @@
 import * as React from 'react'
-import { createMuiTheme, ThemeProvider, CssBaseline } from '@material-ui/core'
+import { ThemeProvider, CssBaseline } from '@material-ui/core'
 
 import './App.css'
-import { Webui } from './Webui'
-
-const theme = createMuiTheme({
-	typography: {}
-})
+import { WebUI } from './WebUI'
+import { theme } from '../interfaces/Theme'
 
 /**
  * App structure definition
@@ -16,7 +13,7 @@ const theme = createMuiTheme({
 const App = () => (
 	<ThemeProvider theme={theme}>
 		<CssBaseline />
-		<Webui />
+		<WebUI />
 	</ThemeProvider>
 )
 
