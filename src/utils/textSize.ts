@@ -8,7 +8,7 @@ import { getSizeFromRef } from './size'
  * @returns {number}
  */
 export function getTextSize(text: string): number {
-	const root = document.getElementById('canvas')
+	const root = document.getElementById('stateCanvas')
 	if (!root) return 0
 
 	const textEl = document.createElementNS(
