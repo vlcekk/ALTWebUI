@@ -106,7 +106,7 @@ function StateContainer(props: Props) {
 	// Disallow click on elements behind
 	const handleClick = React.useCallback(
 		(e: React.MouseEvent<SVGCircleElement>) => {
-			e.nativeEvent.stopImmediatePropagation()
+			e.stopPropagation()
 		},
 		[]
 	)
@@ -143,6 +143,7 @@ function StateContainer(props: Props) {
 	// Handle mouse release on state
 	const handleMouseUp = React.useCallback(
 		(e: React.MouseEvent<SVGCircleElement>) => {
+			e.stopPropagation()
 			// Do nothing if not in select mode
 			if (cursorMode !== 'select') return
 			// If transition is being built

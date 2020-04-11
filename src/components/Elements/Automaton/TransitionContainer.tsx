@@ -87,7 +87,7 @@ function TransitionContainer(props: Props) {
 	const cursorMode = state ? state.cursorMode : 'select'
 	const handleClick = React.useCallback(
 		(e: React.MouseEvent<SVGGElement>) => {
-			e.nativeEvent.stopImmediatePropagation()
+			e.stopPropagation()
 			// Disallow if mode not select
 			if (cursorMode !== 'select') return
 			// Select transition

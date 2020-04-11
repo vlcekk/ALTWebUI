@@ -71,12 +71,11 @@ const useKeyBindings = () => {
 	// Reset selection
 	const onClick = useCallback(
 		(e?: React.MouseEvent) => {
-			// hack to stop this event from firing, for some reason this listener is fired in capture mode and can't be changed to bubbling mode
-			if ((e?.target as any).tagName === 'svg')
-				batch(() => {
-					dispatch(deselect())
-					dispatch(reset())
-				})
+			e?.stopPropagation()
+			batch(() => {
+				dispatch(deselect())
+				dispatch(reset())
+			})
 		},
 		[dispatch]
 	)
