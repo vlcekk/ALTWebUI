@@ -1,11 +1,14 @@
 FROM alpine:3.9 AS builder-npm
 
+ARG WEBUI_SKIP_BUILD
 ADD . /app
 WORKDIR /app
-RUN echo '{ "apiUrl": "/api" }' > ./src/config.json
-RUN apk add --no-cache nodejs npm && \
-		npm install && \
-		npm run build
+RUN if [ ${WEBUI_SKIP_BUILD} != true ]; then \
+			echo '{ "apiUrl": "/api" }' > ./src/config.json && \
+			apk add --no-cache nodejs npm && \
+			npm install && \
+			npm run build; \
+		fi
 
 # -----------------------------------------------------------------------------
 
