@@ -29,4 +29,5 @@ deploy:
     - echo "$SERVICE"
     - docker-compose build --pull --force-rm --no-cache --build-arg WEBUI_SKIP_BUILD=true
     - docker-compose up -d --remove-orphans
-  dependencies: []
+  dependencies: 
+    - build
