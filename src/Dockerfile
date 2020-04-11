@@ -1,7 +1,6 @@
 FROM alpine:3.9 AS builder-npm
 
 ARG WEBUI_SKIP_BUILD
-RUN ls
 ADD . /app
 WORKDIR /app
 RUN if [ ${WEBUI_SKIP_BUILD} != true ]; then \
