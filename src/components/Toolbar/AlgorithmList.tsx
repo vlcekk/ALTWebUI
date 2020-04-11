@@ -49,8 +49,7 @@ const AlgorithmList = (props: AlgorithmListProps) => {
 											updateGhostNode({
 												name: algorithm.name,
 												templateParams: algorithm.templateParams,
-												width: 50,
-												height: 100,
+												height: 75,
 												nodeType: 'algorithm',
 												...overload
 											})

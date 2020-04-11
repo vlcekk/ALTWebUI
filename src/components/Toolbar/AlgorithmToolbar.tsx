@@ -43,7 +43,7 @@ const AlgorithmToolbar = () => {
 						name,
 						params,
 						resultType,
-						height: 100,
+						height: 75,
 					})
 				)
 				dispatch(setBuildNode(true))

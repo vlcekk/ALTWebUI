@@ -7,8 +7,17 @@ import useTextSize from '../../../hooks/useTextSize'
 import { Actions, ReduxState } from '../../../reducers'
 import Node from './Node'
 import { isOutputNode } from '../../../interfaces/AlgorithmNode'
+import uuid from 'uuid'
 
-const { addNode, setBuildNode, updateGhostNode } = Actions
+const {
+	addNode,
+	setBuildNode,
+	updateGhostNode,
+	set,
+	setStatemakerOpen,
+	setStringDialogOpen,
+	selectNode,
+} = Actions
 
 interface GhostNodeProps {
 	canvasRef: React.RefObject<SVGSVGElement>
@@ -26,7 +35,7 @@ function GhostNodeContainer(props: GhostNodeProps) {
 
 	const { show, data } = useSelector((state: ReduxState) => ({
 		show: state.algorithmCanvas.buildNode,
-		data: state.algorithmToolbar.ghostNode
+		data: state.algorithmToolbar.ghostNode,
 	}))
 
 	const position = useAlgorithmPosition(canvasRef, show)
@@ -41,8 +50,10 @@ function GhostNodeContainer(props: GhostNodeProps) {
 	// Create new node
 	const handleMouseUp = React.useCallback(() => {
 		batch(() => {
+			const id = uuid.v4()
 			dispatch(
 				addNode({
+					id,
 					position,
 					name: data.name,
 					width: data.width,
@@ -50,11 +61,27 @@ function GhostNodeContainer(props: GhostNodeProps) {
 					params: data.params,
 					templateParams: data.templateParams,
 					resultType: data.resultType,
-					nodeType: data.nodeType
+					nodeType: data.nodeType,
 				})
 			)
-
 			dispatch(setBuildNode(false))
+			dispatch(selectNode(id))
+			switch (data.nodeType) {
+				case 'inputAutomaton':
+					dispatch(
+						set({
+							states: {},
+							transitions: {},
+							initialStates: [],
+							finalStates: [],
+						})
+					)
+					dispatch(setStatemakerOpen(true, true))
+					break
+				case 'inputString':
+					dispatch(setStringDialogOpen(true))
+					break
+			}
 		})
 	}, [dispatch, position, data])
 

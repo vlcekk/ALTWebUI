@@ -8,9 +8,10 @@ import {
 	automanAlibTypeMap,
 	classifyAutomaton
 } from '../interfaces/AutomatonTypes'
+import { PartialProperties } from '../interfaces/types'
 
 export const algorithmDataActions = {
-	addNode: (data: Omit<AlgorithmNode, 'id'>) => createAction('addNode', data),
+	addNode: (data: PartialProperties<AlgorithmNode, 'id'>) => createAction('addNode', data),
 
 	addEdge: (data: Omit<AlgorithmEdge, 'id'>) => createAction('addEdge', data),
 
@@ -60,7 +61,7 @@ export const algorithmReducer = (
 ): AlgorithmGraphState => {
 	switch (action.type) {
 		case 'addNode': {
-			const id = uuid.v4()
+			const id = action.payload.id ?? uuid.v4()
 			return {
 				...state,
 				nodes: state.nodes.update(id, () => ({ ...action.payload, id })),
