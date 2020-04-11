@@ -1,4 +1,4 @@
-import React, { useCallback, useRef } from 'react'
+import React, { useCallback } from 'react'
 import { useDispatch, useSelector, batch } from 'react-redux'
 import { ReduxState } from '../../reducers'
 import {
@@ -11,7 +11,7 @@ import {
 import Statemaker from '../Statemaker'
 import { algorithmToolbarActions } from '../../reducers/algorithmToolbar'
 import { algorithmDataActions } from '../../reducers/algorithmData'
-import useKeyBindings from '../../hooks/useStatemakerKeyBindings'
+import useStatemakerKeyBindings from '../../hooks/useStatemakerKeyBindings'
 
 const { setAutomaton } = algorithmDataActions
 const { setStatemakerOpen } = algorithmToolbarActions
@@ -26,9 +26,8 @@ const useStyles = makeStyles({
 const StatemakerDialog = () => {
 	const dispatch = useDispatch()
 	const classes = useStyles()
-	const dialogRef = useRef<HTMLDivElement>(null)
 
-	useKeyBindings(dialogRef)
+	const statemakerKeyEventHandlers = useStatemakerKeyBindings()
 
 	const { statemakerOpen, editedNode, stateData } = useSelector(
 		(state: ReduxState) => ({
@@ -57,11 +56,11 @@ const StatemakerDialog = () => {
 
 	return (
 		<Dialog
-			ref={dialogRef}
 			classes={{ paper: classes.dialog }}
 			open={statemakerOpen}
 			maxWidth={'lg'}
 			onClose={handleDialogClose}
+			{...statemakerKeyEventHandlers}
 		>
 			<DialogContent>
 				<Statemaker />

@@ -1,4 +1,4 @@
-import React, { useEffect, useCallback } from 'react'
+import React, { useCallback } from 'react'
 import { useDispatch, useSelector, batch } from 'react-redux'
 import { algorithmDataActions } from '../reducers/algorithmData'
 import { ReduxState } from '../reducers'
@@ -8,9 +8,7 @@ import { evaluate } from '../utils/algorithmUtils'
 const { deleteNode, deleteEdge } = algorithmDataActions
 const { undoAlgorithm, redoAlgorithm, setAlgorithmToolbarOpen } = Actions
 
-export const useAlgorithmKeybinds = <T extends HTMLElement>(
-	elementRef: React.RefObject<T>
-) => {
+export const useAlgorithmKeybinds = () => {
 	const dispatch = useDispatch()
 	const {
 		selectedEdge,
@@ -40,8 +38,9 @@ export const useAlgorithmKeybinds = <T extends HTMLElement>(
 		[dispatch, algorithmService, algorithmData]
 	)
 
-	const handleKeyDown = useCallback(
-		(e: KeyboardEvent) => {
+	const onKeyDown = useCallback(
+		(e: React.KeyboardEvent) => {
+			e.stopPropagation()
 			switch (e.key) {
 				case 'Delete':
 					handleDelete()
@@ -63,14 +62,7 @@ export const useAlgorithmKeybinds = <T extends HTMLElement>(
 		[dispatch, handleDelete, algorithmToolbarOpen, handleEvaluate]
 	)
 
-	useEffect(() => {
-		if (!elementRef.current) return
-
-		const element = elementRef.current
-
-		element.addEventListener('keydown', handleKeyDown)
-		return () => {
-			element.removeEventListener('keydown', handleKeyDown)
-		}
-	}, [elementRef, handleKeyDown])
+	return {
+		onKeyDown
+	}
 }

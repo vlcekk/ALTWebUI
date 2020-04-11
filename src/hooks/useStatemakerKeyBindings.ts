@@ -1,4 +1,4 @@
-import * as React from 'react'
+import React, { useCallback } from 'react'
 import { batch, useSelector, useDispatch } from 'react-redux'
 
 import { saveState, loadState } from '../utils/persist'
@@ -23,16 +23,14 @@ const {
 	toggleGrid,
 	setMouseMode,
 	undoStatemaker,
-	redoStatemaker
+	redoStatemaker,
 } = Actions
 
 /**
  * Manages all global keyboard events and mouse events
  *
  */
-const useKeyBindings = <T extends HTMLElement>(
-	elementRef: React.RefObject<T>
-) => {
+const useKeyBindings = () => {
 	const dispatch = useDispatch()
 
 	const state = useSelector((state: ReduxState) => ({
@@ -42,7 +40,7 @@ const useKeyBindings = <T extends HTMLElement>(
 		selectedTransition: state.stateCanvas.selectedEdge,
 		buildState: state.toolbar.buildState,
 		buildTransition: state.toolbar.buildTransition,
-		data: state.stateData.present
+		data: state.stateData.present,
 	}))
 
 	const {
@@ -52,11 +50,11 @@ const useKeyBindings = <T extends HTMLElement>(
 		selectedTransition,
 		buildState,
 		buildTransition,
-		data
+		data,
 	} = state
 
 	// Delete selected elements
-	const handleDelete = React.useCallback(() => {
+	const handleDelete = useCallback(() => {
 		if (selectedState) {
 			batch(() => {
 				dispatch(deselect())
@@ -71,8 +69,8 @@ const useKeyBindings = <T extends HTMLElement>(
 	}, [dispatch, selectedState, selectedTransition])
 
 	// Reset selection
-	const handleDeselect = React.useCallback(
-		(e?: MouseEvent) => {
+	const onClick = useCallback(
+		(e?: React.MouseEvent) => {
 			// hack to stop this event from firing, for some reason this listener is fired in capture mode and can't be changed to bubbling mode
 			if ((e?.target as any).tagName === 'svg')
 				batch(() => {
@@ -87,10 +85,10 @@ const useKeyBindings = <T extends HTMLElement>(
 	const ongoingAction =
 		selectedState || selectedTransition || buildState || buildTransition
 	// Toogle build modes when there's no ongoing action
-	const handleBuild = React.useCallback(
+	const handleBuild = useCallback(
 		(
 			variant: 'default' | 'initial' | 'final' | 'transition',
-			e: KeyboardEvent
+			e: React.KeyboardEvent
 		) => {
 			if (ongoingAction) return
 			e.preventDefault()
@@ -105,7 +103,7 @@ const useKeyBindings = <T extends HTMLElement>(
 	)
 
 	// Loads data from local storage
-	const handleLoad = React.useCallback(() => {
+	const handleLoad = useCallback(() => {
 		const data = loadState()
 		if (data) {
 			batch(() => {
@@ -116,21 +114,22 @@ const useKeyBindings = <T extends HTMLElement>(
 	}, [dispatch])
 
 	// Saves data to local storage
-	const handleSave = React.useCallback(() => {
+	const handleSave = useCallback(() => {
 		saveState(data)
 		dispatch(setConfirmText('Automata saved'))
 	}, [dispatch, data])
 
 	// Handle key events
-	const handleKey = React.useCallback(
-		(e: KeyboardEvent) => {
+	const onKeyDown = useCallback(
+		(e: React.KeyboardEvent) => {
+			e.stopPropagation()
 			switch (e.key) {
 				case 'Delete':
 					if (e.ctrlKey) handleDelete()
 					break
 				case 'Escape':
 				case 'Enter':
-					handleDeselect()
+					onClick()
 					break
 				case 's':
 					if (e.ctrlKey) {
@@ -208,17 +207,17 @@ const useKeyBindings = <T extends HTMLElement>(
 			dispatch,
 			algorithm,
 			handleDelete,
-			handleDeselect,
+			onClick,
 			handleBuild,
 			handleLoad,
 			handleSave,
-			selectedState
+			selectedState,
 		]
 	)
 
 	// Disable vertical and horizontal mouse modes
-	const handleKeyUp = React.useCallback(
-		(e: KeyboardEvent) => {
+	const onKeyUp = useCallback(
+		(e: React.KeyboardEvent) => {
 			if (mouseMode !== 'default') {
 				dispatch(setMouseMode('default'))
 			}
@@ -227,47 +226,23 @@ const useKeyBindings = <T extends HTMLElement>(
 	)
 
 	// Disallow right click
-	const handleContextMenu = React.useCallback(
-		(e: MouseEvent) => {
+	const onContextMenu = useCallback(
+		(e: React.MouseEvent) => {
 			e.preventDefault()
 			e.stopPropagation()
-			handleDeselect()
+			onClick()
 		},
-		[handleDeselect]
+		[onClick]
 	)
 
 	// Disallow browser zoom
-	const handleWheel = React.useCallback((e: MouseEvent) => {
+	const onWheel = useCallback((e: React.MouseEvent) => {
 		if (e.ctrlKey) {
 			e.preventDefault()
 		}
 	}, [])
 
-	React.useEffect(() => {
-		if (!elementRef.current) return
-
-		const element = elementRef.current
-
-		element.addEventListener('keydown', handleKey)
-		element.addEventListener('keyup', handleKeyUp)
-		element.addEventListener('contextmenu', handleContextMenu)
-		element.addEventListener('wheel', handleWheel, { passive: false })
-		element.addEventListener('click', handleDeselect)
-		return () => {
-			element.removeEventListener('keydown', handleKey)
-			element.removeEventListener('keyup', handleKeyUp)
-			element.removeEventListener('contextmenu', handleContextMenu)
-			element.removeEventListener('wheel', handleWheel)
-			element.removeEventListener('click', handleDeselect)
-		}
-	}, [
-		elementRef,
-		handleKey,
-		handleKeyUp,
-		handleContextMenu,
-		handleDeselect,
-		handleWheel
-	])
+	return { onKeyDown, onKeyUp, onContextMenu, onWheel, onClick }
 }
 
 export default useKeyBindings

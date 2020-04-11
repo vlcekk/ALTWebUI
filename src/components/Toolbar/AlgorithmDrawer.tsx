@@ -133,7 +133,7 @@ export const AlgorithmDrawer = () => {
 			className={classes.drawer}
 			classes={drawerClassNames}
 			variant={'persistent'}
-			open={toolbarOpen}
+      open={toolbarOpen}
 		>
 			<List>
 				<ListItem button onClick={handleStringInputClick}>

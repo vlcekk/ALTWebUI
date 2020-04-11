@@ -5,7 +5,7 @@ import {
 	DialogContent,
 	TextField,
 	DialogActions,
-	Button
+	Button,
 } from '@material-ui/core'
 import { ReduxState } from '../../reducers'
 import { algorithmToolbarActions } from '../../reducers/algorithmToolbar'
@@ -28,7 +28,7 @@ const StringInputDialog = () => {
 			nodeValue: state.algorithmData.present.stringValues.get(
 				state.algorithmCanvas.selectedNode,
 				''
-			)
+			),
 		})
 	)
 
@@ -55,6 +55,11 @@ const StringInputDialog = () => {
 		[setText]
 	)
 
+	const handleKeyDown = useCallback(
+		(e: React.KeyboardEvent) => e.stopPropagation(),
+		[]
+	)
+
 	useLayoutEffect(() => {
 		if (open) setText(nodeValue)
 	}, [open, setText, nodeValue])
@@ -62,7 +67,7 @@ const StringInputDialog = () => {
 	if (!editedNode) return null
 
 	return (
-		<Dialog open={open} onClose={handleClose}>
+		<Dialog open={open} onClose={handleClose} onKeyDown={handleKeyDown}>
 			<DialogContent>
 				<TextField multiline value={text} onChange={handleTextChange} />
 			</DialogContent>

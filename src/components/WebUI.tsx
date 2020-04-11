@@ -1,5 +1,4 @@
-import React, { useRef, useCallback } from 'react'
-import { useAlgorithmKeybinds } from '../hooks/useAlgorithmKeybinds'
+import React, { useCallback } from 'react'
 import {
 	makeStyles,
 	AppBar,
@@ -17,6 +16,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { ReduxState } from '../reducers'
 import { algorithmToolbarActions } from '../reducers/algorithmToolbar'
 import { WebUITheme } from '../interfaces/Theme'
+import { useAlgorithmKeybinds } from '../hooks/useAlgorithmKeybinds'
 
 const { setAlgorithmToolbarOpen } = algorithmToolbarActions
 
@@ -51,17 +51,16 @@ export const WebUI = () => {
 	const { toolbarOpen } = useSelector((state: ReduxState) => ({
 		toolbarOpen: state.algorithmToolbar.toolbarOpen,
 	}))
-	const ref = useRef<HTMLElement>(document.body)
 	const classes = useStyles()
+
+	const algorithmKeyEventsHandler = useAlgorithmKeybinds()
 
 	const handleToolbarButtonClick = useCallback(() => {
 		dispatch(setAlgorithmToolbarOpen(!toolbarOpen))
 	}, [dispatch, toolbarOpen])
 
-	useAlgorithmKeybinds(ref)
-
 	return (
-		<div className={classes.root}>
+		<div className={classes.root} tabIndex={0} {...algorithmKeyEventsHandler}>
 			<AppBar className={classes.appBar} data-shift={toolbarOpen}>
 				<Toolbar className={classes.toolbar} variant="dense">
 					<IconButton
