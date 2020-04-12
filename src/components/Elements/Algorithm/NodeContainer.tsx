@@ -28,7 +28,6 @@ const {
 	setPositioningNode,
 	selectNode,
 	setMouseDownOffset,
-	setStringDialogOpen,
 	setStatemakerOpen,
 	set,
 	setDotDialogOpen,
@@ -271,8 +270,9 @@ const NodeContainer = (props: Props) => {
 					dispatch(setDotDialogContent(outputValue))
 					dispatch(setDotDialogOpen(true))
 				})
+				break
 			case 'output':
-				if (outputValue != undefined) dispatch(openStringDialog(outputValue, false))
+				if (outputValue !== undefined) dispatch(openStringDialog(outputValue, false))
 				break
 		}
 	}, [dispatch, data.nodeType, outputValue])

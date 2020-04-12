@@ -15,7 +15,6 @@ const {
 	updateGhostNode,
 	set,
 	setStatemakerOpen,
-	setStringDialogOpen,
 	selectNode,
 	openStringDialog
 } = Actions
