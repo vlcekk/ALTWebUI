@@ -33,7 +33,8 @@ const {
 	set,
 	setDotDialogOpen,
 	setDotDialogContent,
-	position: positionAutomaton
+	position: positionAutomaton,
+	openStringDialog
 } = Actions
 
 interface Props {
@@ -86,6 +87,7 @@ const nodeSelector = (id: string) => (state: ReduxState) => {
 			emptyAutomaton
 		),
 		outputValue: state.algorithmData.present.outputValues.get(id),
+		inputStringValue: state.algorithmData.present.stringValues.get(id, ''),
 	}
 }
 
@@ -121,6 +123,7 @@ const NodeContainer = (props: Props) => {
 		mouseDownOffset,
 		automaton,
 		outputValue,
+		inputStringValue,
 	} = useSelector(nodeSelector(id))
 
 	// When moving around in drag mode, use local position
@@ -244,11 +247,11 @@ const NodeContainer = (props: Props) => {
 						dispatch(setStatemakerOpen(true, true))
 						break
 					case 'inputString':
-						dispatch(setStringDialogOpen(true))
+						dispatch(openStringDialog(inputStringValue, true))
 						break
 				}
 			}),
-		[dispatch, id, data.nodeType, automaton]
+		[dispatch, id, data.nodeType, automaton, inputStringValue]
 	)
 
 	const handleView = React.useCallback(() => {
@@ -268,6 +271,9 @@ const NodeContainer = (props: Props) => {
 					dispatch(setDotDialogContent(outputValue))
 					dispatch(setDotDialogOpen(true))
 				})
+			case 'output':
+				if (outputValue != undefined) dispatch(openStringDialog(outputValue, false))
+				break
 		}
 	}, [dispatch, data.nodeType, outputValue])
 

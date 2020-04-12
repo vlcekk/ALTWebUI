@@ -9,6 +9,8 @@ export interface AlgorithmToolbarState {
 	showStateMakerButtons: boolean
 	/** Open/close string edit dialog */
 	stringDialogOpen: boolean
+	stringDialogContent: string
+	stringDialogEditable: boolean
 	/** Open/close Dot dialog */
 	dotDialogOpen: boolean
 	/** Dot content of the Dot dialog */
@@ -24,7 +26,9 @@ export interface AlgorithmToolbarState {
 export const initialAlgorithmToolbarState: AlgorithmToolbarState = {
 	statemakerOpen: false,
 	showStateMakerButtons: false,
+	stringDialogContent: '',
 	stringDialogOpen: false,
+	stringDialogEditable: false,
 	dotDialogOpen: false,
 	dotDialogContent: '',
 	evaluatingDialogOpen: false,
@@ -57,6 +61,10 @@ export const algorithmToolbarActions = {
 	/** Opens/closes string edit dialog */
 	setStringDialogOpen: (value: boolean) =>
 		createAction('setStringDialogOpen', value),
+
+	setStringDialogContent: (value: string) =>
+		createAction('setStringDialogContent', value),
+
 	/** Opens/closes Dot dialog */
 	setDotDialogOpen: (value: boolean) =>
 		createAction('setDotDialogOpen', value),
@@ -78,6 +86,11 @@ export const algorithmToolbarActions = {
 
 	setAlgorithmToolbarOpen: (value: boolean) =>
 		createAction('setAlgorithmToolbarOpen', value),
+	openStringDialog: (content: string, editable: boolean) =>
+		createAction('openStringDialog', {
+			content,
+			editable,
+		}),
 }
 
 export type AlgorithmToolbarActions = ActionsUnion<
@@ -156,6 +169,14 @@ export const algorithmToolbarReducer = (
 			return {
 				...state,
 				toolbarOpen: action.payload,
+			}
+		}
+		case 'openStringDialog': {
+			return {
+				...state,
+				stringDialogOpen: true,
+				stringDialogContent: action.payload.content,
+				stringDialogEditable: action.payload.editable,
 			}
 		}
 		default:

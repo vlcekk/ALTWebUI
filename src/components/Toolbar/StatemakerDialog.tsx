@@ -29,7 +29,6 @@ const useStyles = makeStyles<WebUITheme>((theme) => ({
 	},
 	dialogPaper: {
 		height: '100%',
-		width: '100%',
 		overflow: 'visible',
 	},
 	applyButton: {
@@ -96,6 +95,7 @@ const StatemakerDialog = () => {
 			classes={dialogClasses}
 			open={statemakerOpen}
 			maxWidth={'lg'}
+			fullWidth
 			onClose={handleDialogClose}
 			{...statemakerKeyEventHandlers}
 		>

@@ -17,6 +17,7 @@ const {
 	setStatemakerOpen,
 	setStringDialogOpen,
 	selectNode,
+	openStringDialog
 } = Actions
 
 interface GhostNodeProps {
@@ -79,7 +80,7 @@ function GhostNodeContainer(props: GhostNodeProps) {
 					dispatch(setStatemakerOpen(true, true))
 					break
 				case 'inputString':
-					dispatch(setStringDialogOpen(true))
+					dispatch(openStringDialog('', true))
 					break
 			}
 		})
