@@ -47,7 +47,7 @@ export const initialAlgorithmToolbarState: AlgorithmToolbarState = {
 		endNodeId: '',
 		endParamIndex: -1,
 	},
-	toolbarOpen: false,
+	toolbarOpen: true,
 }
 
 export const algorithmToolbarActions = {

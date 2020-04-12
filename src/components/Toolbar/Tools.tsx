@@ -1,6 +1,5 @@
 import * as React from 'react'
 import { batch, useSelector, useDispatch } from 'react-redux'
-import { ActionCreators } from 'redux-undo'
 
 import Paper from '@material-ui/core/Paper'
 import { Theme } from '@material-ui/core/styles'

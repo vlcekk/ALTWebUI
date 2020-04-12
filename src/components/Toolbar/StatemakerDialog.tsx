@@ -1,31 +1,68 @@
-import React, { useCallback } from 'react'
+import React, { useCallback, useMemo } from 'react'
 import { useDispatch, useSelector, batch } from 'react-redux'
 import { ReduxState } from '../../reducers'
 import {
 	Dialog,
 	makeStyles,
 	DialogContent,
-	DialogActions,
-	Button
+	Fab,
+	IconButton,
 } from '@material-ui/core'
+import DoneIcon from '@material-ui/icons/Done'
+import CloseIcon from '@material-ui/icons/Close'
 import Statemaker from '../Statemaker'
 import { algorithmToolbarActions } from '../../reducers/algorithmToolbar'
 import { algorithmDataActions } from '../../reducers/algorithmData'
 import useStatemakerKeyBindings from '../../hooks/useStatemakerKeyBindings'
+import { WebUITheme } from '../../interfaces/Theme'
 
 const { setAutomaton } = algorithmDataActions
 const { setStatemakerOpen } = algorithmToolbarActions
 
-const useStyles = makeStyles({
-	dialog: {
+const useStyles = makeStyles<WebUITheme>((theme) => ({
+	dialogContentRoot: {
+		overflow: 'visible',
+		padding: 'unset',
+		'&:first-child': {
+			padding: 'unset',
+		},
+	},
+	dialogPaper: {
 		height: '100%',
-		width: '100%'
-	}
-})
+		width: '100%',
+		overflow: 'visible',
+	},
+	applyButton: {
+		position: 'absolute',
+		right: theme.spacing(1),
+		bottom: theme.spacing(1),
+		width: '50px',
+		height: '50px',
+	},
+	cancelButton: {
+		position: 'absolute',
+		right: theme.spacing(1),
+		top: theme.spacing(1),
+		width: '50px',
+		height: '50px',
+	},
+}))
 
 const StatemakerDialog = () => {
 	const dispatch = useDispatch()
 	const classes = useStyles()
+
+	const dialogClasses = useMemo(
+		() => ({ paper: classes.dialogPaper }),
+		[classes.dialogPaper]
+	)
+
+	const dialogContentClasses = useMemo(
+		() => ({
+			root: classes.dialogContentRoot,
+		}),
+		[classes.dialogContentRoot]
+	)
 
 	const statemakerKeyEventHandlers = useStatemakerKeyBindings()
 
@@ -35,7 +72,7 @@ const StatemakerDialog = () => {
 			editedNode: state.algorithmData.present.nodes.get(
 				state.algorithmCanvas.selectedNode
 			),
-			stateData: state.stateData.present
+			stateData: state.stateData.present,
 		})
 	)
 
@@ -48,7 +85,7 @@ const StatemakerDialog = () => {
 		() =>
 			batch(() => {
 				handleDialogClose()
-				
+
 				if (editedNode) dispatch(setAutomaton(editedNode.id, stateData))
 			}),
 		[dispatch, handleDialogClose, editedNode, stateData]
@@ -56,23 +93,28 @@ const StatemakerDialog = () => {
 
 	return (
 		<Dialog
-			classes={{ paper: classes.dialog }}
+			classes={dialogClasses}
 			open={statemakerOpen}
 			maxWidth={'lg'}
 			onClose={handleDialogClose}
 			{...statemakerKeyEventHandlers}
 		>
-			<DialogContent>
+			<DialogContent classes={dialogContentClasses}>
 				<Statemaker />
+				<IconButton
+					className={classes.cancelButton}
+					onClick={handleDialogClose}
+				>
+					<CloseIcon />
+				</IconButton>
+				<Fab
+					className={classes.applyButton}
+					onClick={handleApply}
+					color="primary"
+				>
+					<DoneIcon />
+				</Fab>
 			</DialogContent>
-			<DialogActions>
-				<Button onClick={handleDialogClose} color="primary">
-					Cancel
-				</Button>
-				<Button onClick={handleApply} color="primary">
-					Apply
-				</Button>
-			</DialogActions>
 		</Dialog>
 	)
 }

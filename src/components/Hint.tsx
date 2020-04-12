@@ -49,7 +49,7 @@ const transitionBuildText: string[][] = [['Drag or click onto state to place']]
 const useStyles = makeStyles({
 	root: {
 		position: 'absolute',
-		bottom: 0,
+		bottom: '60px',
 		right: 0,
 		zIndex: 8,
 		pointerEvents: 'none',
