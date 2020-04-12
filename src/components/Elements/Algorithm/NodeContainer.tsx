@@ -33,6 +33,7 @@ const {
 	set,
 	setDotDialogOpen,
 	setDotDialogContent,
+	position: positionAutomaton
 } = Actions
 
 interface Props {
@@ -257,6 +258,7 @@ const NodeContainer = (props: Props) => {
 			case 'outputAutomaton': {
 				batch(() => {
 					dispatch(set(importData(outputValue)))
+					dispatch(positionAutomaton())
 					dispatch(setStatemakerOpen(true, false))
 				})
 				break

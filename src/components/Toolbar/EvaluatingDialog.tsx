@@ -21,9 +21,7 @@ export const EvaluatingDialog = () => {
   return (
     <Dialog open={open}>
       <DialogTitle>
-        <Typography variant='h5'>
           Evaluating
-        </Typography>
       </DialogTitle>
       <DialogContent className={classes.dialogContent}>
         <CircularProgress />

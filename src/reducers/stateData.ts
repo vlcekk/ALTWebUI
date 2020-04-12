@@ -39,7 +39,7 @@ export const Actions = {
 	/** Sets state to data */
 	set: (data: Data) => createAction('set', data),
 	/** Sets positions of all states */
-	position: (type: PositionAlg) => createAction('position', type),
+	position: (type: PositionAlg = 'layer') => createAction('position', type),
 	/** Resets state to initial */
 	delete: () => createAction('delete')
 }

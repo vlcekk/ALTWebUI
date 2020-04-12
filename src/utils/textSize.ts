@@ -8,8 +8,7 @@ import { getSizeFromRef } from './size'
  * @returns {number}
  */
 export function getTextSize(text: string): number {
-	const root = document.getElementById('stateCanvas')
-	if (!root) return 0
+	const root = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
 
 	const textEl = document.createElementNS(
 		'http://www.w3.org/2000/svg',
@@ -45,8 +44,11 @@ export function getTextSize(text: string): number {
 	textEl.setAttributeNS(null, 'font-size', '20')
 	textEl.setAttributeNS(null, 'visibility', 'none')
 
+	document.body.appendChild(root)
+
 	const size = getSizeFromRef(textEl) / 2
-	root.removeChild(textEl)
+	
+	document.body.removeChild(root)
 
 	return size
 }
