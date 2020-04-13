@@ -51,10 +51,9 @@ const StatemakerDialog = () => {
 	const dispatch = useDispatch()
 	const classes = useStyles()
 
-	const dialogClasses = useMemo(
-		() => ({ paper: classes.dialogPaper }),
-		[classes.dialogPaper]
-	)
+	const dialogClasses = useMemo(() => ({ paper: classes.dialogPaper }), [
+		classes.dialogPaper,
+	])
 
 	const dialogContentClasses = useMemo(
 		() => ({
@@ -65,15 +64,19 @@ const StatemakerDialog = () => {
 
 	const statemakerKeyEventHandlers = useStatemakerKeyBindings()
 
-	const { statemakerOpen, editedNode, stateData } = useSelector(
-		(state: ReduxState) => ({
-			statemakerOpen: state.algorithmToolbar.statemakerOpen,
-			editedNode: state.algorithmData.present.nodes.get(
-				state.algorithmCanvas.selectedNode
-			),
-			stateData: state.stateData.present,
-		})
-	)
+	const {
+		statemakerOpen,
+		editedNode,
+		stateData,
+		showApplyButton,
+	} = useSelector((state: ReduxState) => ({
+		statemakerOpen: state.algorithmToolbar.statemakerOpen,
+		editedNode: state.algorithmData.present.nodes.get(
+			state.algorithmCanvas.selectedNode
+		),
+		stateData: state.stateData.present,
+		showApplyButton: state.algorithmToolbar.showStatemakerApplyButton,
+	}))
 
 	const handleDialogClose = useCallback(
 		() => dispatch(setStatemakerOpen(false)),
@@ -107,13 +110,15 @@ const StatemakerDialog = () => {
 				>
 					<CloseIcon />
 				</IconButton>
-				<Fab
-					className={classes.applyButton}
-					onClick={handleApply}
-					color="primary"
-				>
-					<DoneIcon />
-				</Fab>
+				{showApplyButton && (
+					<Fab
+						className={classes.applyButton}
+						onClick={handleApply}
+						color="primary"
+					>
+						<DoneIcon />
+					</Fab>
+				)}
 			</DialogContent>
 		</Dialog>
 	)

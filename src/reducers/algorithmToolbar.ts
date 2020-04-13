@@ -6,7 +6,7 @@ export interface AlgorithmToolbarState {
 	/** Open/close Statemaker dialog */
 	statemakerOpen: boolean
 	/** Show/hide Statemaker apply and cancel buttons */
-	showStateMakerButtons: boolean
+	showStatemakerApplyButton: boolean
 	/** Open/close string edit dialog */
 	stringDialogOpen: boolean
 	stringDialogContent: string
@@ -25,7 +25,7 @@ export interface AlgorithmToolbarState {
 
 export const initialAlgorithmToolbarState: AlgorithmToolbarState = {
 	statemakerOpen: false,
-	showStateMakerButtons: false,
+	showStatemakerApplyButton: false,
 	stringDialogContent: '',
 	stringDialogOpen: false,
 	stringDialogEditable: false,
@@ -106,7 +106,7 @@ export const algorithmToolbarReducer = (
 			return {
 				...state,
 				statemakerOpen: action.payload.value,
-				showStateMakerButtons: action.payload.showButtons,
+				showStatemakerApplyButton: action.payload.showButtons,
 			}
 		}
 		case 'setStringDialogOpen': {
