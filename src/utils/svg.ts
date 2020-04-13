@@ -74,3 +74,8 @@ export const identityCurve = (
 	// SVG curve
 	return `M ${end} C ${p4} ${p3} ${middle} C ${p2} ${p1} ${start}`
 }
+
+export const bezierPath = (from: Position, to: Position) => {
+	const controlX = from.x + (to.x - from.x) / 2
+	return `M${from.x} ${from.y} C${controlX} ${from.y} ${controlX} ${to.y} ${to.x} ${to.y}`
+}

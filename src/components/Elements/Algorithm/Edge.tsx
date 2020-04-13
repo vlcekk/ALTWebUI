@@ -4,8 +4,8 @@ import { Theme } from '@material-ui/core/styles'
 import { makeStyles } from '@material-ui/styles'
 
 import Position from '../../../interfaces/Position'
-import { line } from '../../../utils/svg'
 import AlgorithmEdge from '../../../interfaces/AlgorithmEdge'
+import { bezierPath } from '../../../utils/svg'
 
 interface Props {
 	/** Transition element data */
@@ -25,46 +25,46 @@ const useStyles = makeStyles((theme: Theme) => ({
 	root: {
 		cursor: 'pointer',
 		'&[data-ghost="true"]': {
-			pointerEvents: noneString
+			pointerEvents: noneString,
 		},
 		'&:hover > path': {
-			stroke: theme.palette.primary.light
+			stroke: theme.palette.primary.light,
 		},
 		'&:hover > marker': {
-			fill: theme.palette.primary.light
-		}
+			fill: theme.palette.primary.light,
+		},
 	},
 	line: {
 		strokeWidth: 2,
 		stroke: theme.palette.grey[400],
 		fill: 'none',
 		'&[data-error="true"]': {
-			stroke: theme.palette.error.main
+			stroke: theme.palette.error.main,
 		},
 		'&[data-selected="true"]': {
-			stroke: theme.palette.primary.main
-		}
+			stroke: theme.palette.primary.main,
+		},
 	},
 	arrowHead: {
 		fill: theme.palette.grey[400],
 		'&[data-error="true"]': {
-			fill: theme.palette.error.main
+			fill: theme.palette.error.main,
 		},
 		'&[data-selected="true"]': {
-			fill: theme.palette.primary.main
-		}
+			fill: theme.palette.primary.main,
+		},
 	},
 	textBckg: {
 		stroke: theme.palette.grey[50],
 		strokeWidth: 4,
 		fontFamily: 'Roboto',
-		fontSize: 16
+		fontSize: 16,
 	},
 	text: {
 		fill: theme.palette.text.primary,
 		fontFamily: 'Roboto',
-		fontSize: 16
-	}
+		fontSize: 16,
+	},
 }))
 
 const Edge = (props: Props) => {
@@ -75,13 +75,13 @@ const Edge = (props: Props) => {
 		hasError,
 		isGhost,
 		isSelected,
-		onClick
+		onClick,
 	} = props
 	const classes = useStyles()
 
 	const id = 'transition_' + data.id
 
-	const path = line(fromPoint, toPoint)
+	const path = bezierPath(fromPoint, toPoint)
 
 	return (
 		<g
