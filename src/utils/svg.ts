@@ -1,4 +1,4 @@
-import Position, { distance } from '../interfaces/Position'
+import Position from '../interfaces/Position'
 import { middlePoint, linePoint, curvePoint } from './positioning'
 
 /**
