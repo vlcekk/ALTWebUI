@@ -1,50 +1,21 @@
 import Position, { zoom } from '../interfaces/Position'
-import {
-	ActionsUnion,
-	createAction,
-	ActionWithPayload,
-	Action
-} from '../utils/redux'
+import { ActionsUnion, createAction } from '../utils/redux'
 import { round as roundNum } from '../utils/number'
 import { CursorMode } from '../interfaces/Canvas'
 
 const WIDTH = document.documentElement.clientWidth
 const HEIGHT = document.documentElement.clientHeight
 
-interface CanvasAction<I extends string, T extends string> extends Action<T> {
-	canvasId: I
-}
+export const canvasActionType = (canvasId: string, type: string) =>
+	`${canvasId}_${type}`
 
-interface CanvasActionWithPayload<I extends string, T extends string, P>
-	extends ActionWithPayload<T, P> {
-	canvasId: I
-}
-
-export function createCanvasAction<I extends string, T extends string>(
-	canvasId: I,
-	type: T
-): CanvasAction<I, T>
-
-export function createCanvasAction<I extends string, T extends string, P>(
-	canvasId: I,
-	type: T,
-	payload?: P
-): CanvasActionWithPayload<I, T, P>
-
-export function createCanvasAction<IdType extends string, ActionType extends string, PayloadType>(
-	canvasId: IdType,
-	type: ActionType,
+export const createCanvasAction = <PayloadType extends any>(
+	canvasId: string,
+	type: string,
 	payload?: PayloadType
-) {
-	return {
-		canvasId,
-		...(payload === undefined
-			? createAction<ActionType>(type)
-			: createAction<ActionType, PayloadType>(type, payload))
-	}
-}
+) => createAction(canvasActionType(canvasId, type), payload)
 
-export const canvasActionsFactory = <IdType extends string>(canvasId: IdType) => ({
+export const canvasActionsFactory = (canvasId: string) => ({
 	/** Sets cursor to position */
 	setCursor: (value: Position) =>
 		createCanvasAction(canvasId, 'setCursor', value),
@@ -117,96 +88,97 @@ export const initialState: CanvasState = {
 	mouseDownOffset: { x: 0, y: 0 }
 }
 
-export const canvasReducerFactory = (canvasId: string) => (
-	state = initialState,
-	action: CanvasActions
-): CanvasState => {
-	if (action.canvasId !== canvasId) return state
+export const canvasReducerFactory = (canvasId: string) => {
+	const actionType = (type: string) => canvasActionType(canvasId, type)
 
-	switch (action.type) {
-		case 'setCursor': {
-			return {
-				...state,
-				cursor: action.payload
+	return (state = initialState, action: CanvasActions): CanvasState => {
+		switch (action.type) {
+			case actionType('setCursor'): {
+				return {
+					...state,
+					cursor: action.payload
+				}
 			}
-		}
-		case 'setOffset': {
-			return {
-				...state,
-				offset: { ...action.payload }
+			case actionType('setOffset'): {
+				return {
+					...state,
+					offset: { ...action.payload }
+				}
 			}
-		}
-		case 'setCursorMode': {
-			return {
-				...state,
-				cursorMode: action.payload
+			case actionType('setCursorMode'): {
+				return {
+					...state,
+					cursorMode: action.payload
+				}
 			}
-		}
-		case 'setPositioningNode': {
-			return {
-				...state,
-				positioningNode: action.payload
+			case actionType('setPositioningNode'): {
+				return {
+					...state,
+					positioningNode: action.payload
+				}
 			}
-		}
-		case 'zoom': {
-			const newScale = state.scale + action.payload.factor
-			if (newScale > 3 || newScale < 0.15) return state
-			const to = action.payload.to || { x: WIDTH / 2, y: HEIGHT / 2 }
+			case actionType('zoom'): {
+				const newScale = state.scale + action.payload.factor
+				if (newScale > 3 || newScale < 0.15) return state
+				const to = action.payload.to || { x: WIDTH / 2, y: HEIGHT / 2 }
 
-			const newOffset = zoom(
-				to,
-				state.offset,
-				state.scale,
-				action.payload.factor
-			)
+				const newOffset = zoom(
+					to,
+					state.offset,
+					state.scale,
+					action.payload.factor
+				)
 
-			return {
-				...state,
-				scale: roundNum(newScale),
-				offset: { ...newOffset }
+				return {
+					...state,
+					scale: roundNum(newScale),
+					offset: { ...newOffset }
+				}
 			}
-		}
-		case 'deselect': {
-			return {
-				...state,
-				selectedNode: '',
-				selectedEdge: ''
+			case actionType('deselect'): {
+				return {
+					...state,
+					selectedNode: '',
+					selectedEdge: ''
+				}
 			}
-		}
-		case 'selectNode': {
-			return {
-				...state,
-				selectedNode: action.payload,
-				selectedEdge: ''
+			case actionType('selectNode'): {
+				return {
+					...state,
+					selectedNode: action.payload,
+					selectedEdge: ''
+				}
 			}
-		}
-		case 'selectEdge': {
-			return {
-				...state,
-				selectedNode: '',
-				selectedEdge:
-					state.selectedEdge === action.payload ? '' : action.payload
+			case actionType('selectEdge'): {
+				return {
+					...state,
+					selectedNode: '',
+					selectedEdge:
+						state.selectedEdge === action.payload
+							? ''
+							: action.payload
+				}
 			}
-		}
-		case 'setBuildNode': {
-			return {
-				...state,
-				buildNode: action.payload
+			case actionType('setBuildNode'): {
+				return {
+					...state,
+					buildNode: action.payload
+				}
 			}
-		}
-		case 'setBuildEdge': {
-			return {
-				...state,
-				buildEdge: action.payload
+			case actionType('setBuildEdge'): {
+				return {
+					...state,
+					buildEdge: action.payload
+				}
 			}
-		}
-		case 'setMouseDownOffset': {
-			return {
-				...state,
-				mouseDownOffset: action.payload
+			case actionType('setMouseDownOffset'): {
+				return {
+					...state,
+					mouseDownOffset: action.payload
+				}
 			}
+			default:
+				return state
 		}
-		default:
-			return state
 	}
 }

@@ -1,4 +1,5 @@
 import { createAction, ActionsUnion } from '../utils/redux'
+import { Set } from 'immutable'
 import AlgorithmNode from '../interfaces/AlgorithmNode'
 import AlgorithmEdge from '../interfaces/AlgorithmEdge'
 
@@ -21,6 +22,7 @@ export interface AlgorithmToolbarState {
 	ghostNode: AlgorithmNode
 	ghostEdge: AlgorithmEdge
 	toolbarOpen: boolean
+	edgeErrors: Set<string>
 }
 
 export const initialAlgorithmToolbarState: AlgorithmToolbarState = {
@@ -42,16 +44,17 @@ export const initialAlgorithmToolbarState: AlgorithmToolbarState = {
 		templateParams: [],
 		position: { x: 0, y: 0 },
 		resultType: '',
-		nodeType: 'algorithm',
+		nodeType: 'algorithm'
 	},
 	ghostEdge: {
 		id: 'ghostEdge',
 		type: '',
 		startNodeId: '',
 		endNodeId: '',
-		endParamIndex: -1,
+		endParamIndex: -1
 	},
 	toolbarOpen: true,
+	edgeErrors: Set()
 }
 
 export const algorithmToolbarActions = {
@@ -86,11 +89,15 @@ export const algorithmToolbarActions = {
 
 	setAlgorithmToolbarOpen: (value: boolean) =>
 		createAction('setAlgorithmToolbarOpen', value),
+
 	openStringDialog: (content: string, editable: boolean) =>
 		createAction('openStringDialog', {
 			content,
-			editable,
+			editable
 		}),
+
+	setEdgeErrors: (edgeErrors: Set<string>) =>
+		createAction('setEdgeErrors', edgeErrors)
 }
 
 export type AlgorithmToolbarActions = ActionsUnion<
@@ -106,37 +113,37 @@ export const algorithmToolbarReducer = (
 			return {
 				...state,
 				statemakerOpen: action.payload.value,
-				showStatemakerApplyButton: action.payload.showButtons,
+				showStatemakerApplyButton: action.payload.showButtons
 			}
 		}
 		case 'setStringDialogOpen': {
 			return {
 				...state,
-				stringDialogOpen: action.payload,
+				stringDialogOpen: action.payload
 			}
 		}
 		case 'setDotDialogOpen': {
 			return {
 				...state,
-				dotDialogOpen: action.payload,
+				dotDialogOpen: action.payload
 			}
 		}
 		case 'setDotDialogContent': {
 			return {
 				...state,
-				dotDialogContent: action.payload,
+				dotDialogContent: action.payload
 			}
 		}
 		case 'setEvaluatingDialogOpen': {
 			return {
 				...state,
-				evaluatingDialogOpen: action.payload,
+				evaluatingDialogOpen: action.payload
 			}
 		}
 		case 'showError': {
 			return {
 				...state,
-				errors: [action.payload, ...state.errors],
+				errors: [action.payload, ...state.errors]
 			}
 		}
 		case 'dismissError': {
@@ -144,7 +151,7 @@ export const algorithmToolbarReducer = (
 				...state,
 				errors: state.errors.filter(
 					(_, index) => index !== action.payload
-				),
+				)
 			}
 		}
 		case 'updateGhostNode': {
@@ -152,8 +159,8 @@ export const algorithmToolbarReducer = (
 				...state,
 				ghostNode: {
 					...state.ghostNode,
-					...action.payload,
-				},
+					...action.payload
+				}
 			}
 		}
 		case 'updateGhostEdge': {
@@ -161,14 +168,14 @@ export const algorithmToolbarReducer = (
 				...state,
 				ghostEdge: {
 					...state.ghostEdge,
-					...action.payload,
-				},
+					...action.payload
+				}
 			}
 		}
 		case 'setAlgorithmToolbarOpen': {
 			return {
 				...state,
-				toolbarOpen: action.payload,
+				toolbarOpen: action.payload
 			}
 		}
 		case 'openStringDialog': {
@@ -176,7 +183,12 @@ export const algorithmToolbarReducer = (
 				...state,
 				stringDialogOpen: true,
 				stringDialogContent: action.payload.content,
-				stringDialogEditable: action.payload.editable,
+				stringDialogEditable: action.payload.editable
+			}
+		}
+		case 'setEdgeErrors': {
+			return {
+				...state
 			}
 		}
 		default:
