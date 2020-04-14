@@ -3,8 +3,10 @@ import { batch } from 'react-redux'
 import { Map } from 'immutable'
 import { algorithmToolbarActions } from '../reducers/algorithmToolbar'
 import { IAlgorithmService } from '../service/AlgorithmsService'
-import { algorithmDataActions } from '../reducers/algorithmData'
-import { AlgorithmGraph } from '../interfaces/AlgorithmGraph'
+import {
+	algorithmDataActions,
+	AlgorithmGraphState
+} from '../reducers/algorithmData'
 
 const { setOutputValues } = algorithmDataActions
 const { setEvaluatingDialogOpen, setError } = algorithmToolbarActions
@@ -12,8 +14,11 @@ const { setEvaluatingDialogOpen, setError } = algorithmToolbarActions
 export const evaluate = async (
 	dispatch: Dispatch,
 	algorithmService: IAlgorithmService,
-	algorithmData: AlgorithmGraph
+	algorithmData: AlgorithmGraphState
 ) => {
+	if (!algorithmData.errorEdges.isEmpty())
+		return dispatch(setError('Cycle detected'))
+		
 	dispatch(setEvaluatingDialogOpen(true))
 	let result: Map<string, string>
 
