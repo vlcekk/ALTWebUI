@@ -21,7 +21,7 @@ const AlgorithmCanvas = () => {
 			showGrid: state.toolbar.grid,
 			scale: state.algorithmCanvas.scale,
 			offset: state.algorithmCanvas.offset,
-			buildEdge: state.algorithmCanvas.buildEdge
+			buildEdge: state.algorithmCanvas.buildEdge,
 		})
 	)
 
@@ -43,13 +43,6 @@ const AlgorithmCanvas = () => {
 			offset={offset}
 			onMouseUp={onMouseUp}
 		>
-			{edges
-				.valueSeq()
-				.toArray()
-				.map(({ id }) => (
-					<Edge key={id} id={id} canvasRef={canvasRef} />
-				))}
-			<GhostEdge canvasRef={canvasRef} />
 			{nodes
 				.valueSeq()
 				.toArray()
@@ -57,6 +50,13 @@ const AlgorithmCanvas = () => {
 					<Node key={id} id={id} canvasRef={canvasRef} />
 				))}
 			<GhostNode canvasRef={canvasRef} />
+			{edges
+				.valueSeq()
+				.toArray()
+				.map(({ id }) => (
+					<Edge key={id} id={id} canvasRef={canvasRef} />
+				))}
+			<GhostEdge canvasRef={canvasRef} />
 		</Canvas>
 	)
 }

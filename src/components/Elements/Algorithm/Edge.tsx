@@ -5,7 +5,7 @@ import { makeStyles } from '@material-ui/styles'
 
 import Position from '../../../interfaces/Position'
 import AlgorithmEdge from '../../../interfaces/AlgorithmEdge'
-import { bezierPath } from '../../../utils/svg'
+import { bezierSCurve, bezierZCurve } from '../../../utils/svg'
 
 interface Props {
 	/** Transition element data */
@@ -53,18 +53,7 @@ const useStyles = makeStyles((theme: Theme) => ({
 		'&[data-selected="true"]': {
 			fill: theme.palette.primary.main,
 		},
-	},
-	textBckg: {
-		stroke: theme.palette.grey[50],
-		strokeWidth: 4,
-		fontFamily: 'Roboto',
-		fontSize: 16,
-	},
-	text: {
-		fill: theme.palette.text.primary,
-		fontFamily: 'Roboto',
-		fontSize: 16,
-	},
+	}
 }))
 
 const Edge = (props: Props) => {
@@ -79,9 +68,12 @@ const Edge = (props: Props) => {
 	} = props
 	const classes = useStyles()
 
-	const id = 'transition_' + data.id
+	const id = 'edge_' + data.id
 
-	const path = bezierPath(fromPoint, toPoint)
+	const path =
+		fromPoint.x <= toPoint.x
+			? bezierSCurve(fromPoint, toPoint)
+			: bezierZCurve(fromPoint, toPoint)
 
 	return (
 		<g
@@ -109,6 +101,7 @@ const Edge = (props: Props) => {
 				d={path}
 				data-error={hasError}
 				data-selected={isSelected}
+				markerEnd={`url(#arrowhead_${data.id})`}
 			/>
 		</g>
 	)

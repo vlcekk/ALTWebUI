@@ -1,4 +1,4 @@
-import Position from '../interfaces/Position'
+import Position, { distance } from '../interfaces/Position'
 import { middlePoint, linePoint, curvePoint } from './positioning'
 
 /**
@@ -75,7 +75,21 @@ export const identityCurve = (
 	return `M ${end} C ${p4} ${p3} ${middle} C ${p2} ${p1} ${start}`
 }
 
-export const bezierPath = (from: Position, to: Position) => {
-	const controlX = from.x + (to.x - from.x) / 2
-	return `M${from.x} ${from.y} C${controlX} ${from.y} ${controlX} ${to.y} ${to.x} ${to.y}`
+const mid = (a: number, b: number) => a + (b - a) / 2
+
+export const bezierSCurve = (from: Position, to: Position) => {
+	const middleX = mid(from.x, to.x)
+	return `M${from.x} ${from.y} C${middleX} ${from.y} ${middleX} ${to.y} ${to.x} ${to.y}`
+}
+
+const bezierZCurveSpacing = 50
+// M 100,100 C 175,100 175,150 100, 150 C 25,150 25,200 100,200
+export const bezierZCurve = (from: Position, to: Position): string => {
+	const midPoint = middlePoint(from, to)
+
+	return `M${from.x} ${from.y} C${from.x + bezierZCurveSpacing} ${from.y} ${
+		from.x + bezierZCurveSpacing
+	} ${midPoint.y} ${midPoint.x} ${midPoint.y} C${
+		to.x - bezierZCurveSpacing
+	} ${midPoint.y} ${to.x - bezierZCurveSpacing} ${to.y} ${to.x} ${to.y}`
 }
