@@ -11,7 +11,7 @@ import { add, subtract, normalize } from '../../../interfaces/Position'
 import { cursorPositionOnCanvas } from '../../../utils/positioning'
 import AlgorithmNode, {
 	isOutputNode,
-	isInputNode,
+	isInputNode
 } from '../../../interfaces/AlgorithmNode'
 import StateData from '../../../interfaces/StateData'
 import importData from '../../../utils/import/txt-fit'
@@ -20,7 +20,7 @@ const emptyAutomaton: StateData = {
 	states: {},
 	transitions: {},
 	initialStates: [],
-	finalStates: [],
+	finalStates: []
 }
 
 const {
@@ -70,12 +70,11 @@ const nodeSelector = (id: string) => (state: ReduxState) => {
 			templateParams: [],
 			position: { x: 0, y: 0 },
 			resultType: '',
-			nodeType: 'algorithm',
+			nodeType: 'algorithm'
 		} as AlgorithmNode),
 		isSelected: id === state.algorithmCanvas.selectedNode,
 		hasTransitionSelected,
 		buildEdge: state.algorithmCanvas.buildEdge,
-		selectedEdge: state.algorithmCanvas.selectedEdge,
 		cursorMode: state.algorithmCanvas.cursorMode,
 		positioningNode: state.algorithmCanvas.positioningNode,
 		offset: state.algorithmCanvas.offset,
@@ -86,7 +85,7 @@ const nodeSelector = (id: string) => (state: ReduxState) => {
 			emptyAutomaton
 		),
 		outputValue: state.algorithmData.present.outputValues.get(id),
-		inputStringValue: state.algorithmData.present.stringValues.get(id, ''),
+		inputStringValue: state.algorithmData.present.stringValues.get(id, '')
 	}
 }
 
@@ -114,7 +113,6 @@ const NodeContainer = (props: Props) => {
 		isSelected,
 		hasTransitionSelected,
 		buildEdge,
-		selectedEdge,
 		cursorMode,
 		positioningNode,
 		offset,
@@ -122,7 +120,7 @@ const NodeContainer = (props: Props) => {
 		mouseDownOffset,
 		automaton,
 		outputValue,
-		inputStringValue,
+		inputStringValue
 	} = useSelector(nodeSelector(id))
 
 	// When moving around in drag mode, use local position
@@ -153,7 +151,10 @@ const NodeContainer = (props: Props) => {
 				return
 
 			setMoving(true)
-			dispatch(setPositioningNode(id))
+			batch(() => {
+				dispatch(setPositioningNode(id))
+				dispatch(selectNode(id))
+			})
 		},
 		[dispatch, id, cursorMode, isDragging, positioningNode]
 	)
@@ -166,7 +167,7 @@ const NodeContainer = (props: Props) => {
 			if (cursorMode !== 'select' || isDraggingAndMoving) return
 			e.nativeEvent.stopImmediatePropagation()
 			// Signal drag if transition isn't being manipulated
-			if (selectedEdge || buildEdge) return
+			if (buildEdge) return
 			setDragging(true)
 
 			// callback is called after the DOM has been rendered, thus canvasRef.current is not undefined
@@ -189,13 +190,12 @@ const NodeContainer = (props: Props) => {
 			dispatch,
 			setDragging,
 			cursorMode,
-			selectedEdge,
 			buildEdge,
 			canvasRef,
 			data.position,
 			scale,
 			offset,
-			isDraggingAndMoving,
+			isDraggingAndMoving
 		]
 	)
 
@@ -216,7 +216,7 @@ const NodeContainer = (props: Props) => {
 					dispatch(setPositioningNode(''))
 					dispatch(
 						updateNode(id, {
-							position: add(position, mouseDownOffset),
+							position: add(position, mouseDownOffset)
 						})
 					)
 				})
@@ -231,7 +231,7 @@ const NodeContainer = (props: Props) => {
 			isMoving,
 			setDragging,
 			position,
-			mouseDownOffset,
+			mouseDownOffset
 		]
 	)
 
@@ -272,7 +272,8 @@ const NodeContainer = (props: Props) => {
 				})
 				break
 			case 'output':
-				if (outputValue !== undefined) dispatch(openStringDialog(outputValue, false))
+				if (outputValue !== undefined)
+					dispatch(openStringDialog(outputValue, false))
 				break
 		}
 	}, [dispatch, data.nodeType, outputValue])
@@ -284,7 +285,7 @@ const NodeContainer = (props: Props) => {
 				...data,
 				position: isDraggingAndMoving
 					? add(position, mouseDownOffset)
-					: data.position,
+					: data.position
 			}}
 			isSelected={isSelected}
 			hasTransitionSelected={hasTransitionSelected}
