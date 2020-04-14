@@ -9,6 +9,7 @@ import { AlgorithmListItem } from './AlgorithmsListItem'
 
 interface AlgorithmCategoryListProps {
 	algorithmCategory: AlgorithmCategory
+	filter: string
 }
 
 const useStyles = makeStyles<WebUITheme>((theme) => ({
@@ -17,12 +18,31 @@ const useStyles = makeStyles<WebUITheme>((theme) => ({
 	},
 }))
 
+const filterCategory = (category: string, filter: string) =>
+	category.toLocaleUpperCase().startsWith(filter.toLocaleUpperCase())
+
+const filterSubcategories = (
+	algorithmCategory: AlgorithmCategory,
+	filter: string
+): boolean =>
+	algorithmCategory.subcategories.some((algorithmCategory) =>
+		filterCategory(algorithmCategory.categoryName, filter)
+	)
+
 export const AlgorithmCategoryList = (props: AlgorithmCategoryListProps) => {
-	const { algorithmCategory } = props
+	const { algorithmCategory, filter } = props
 	const classes = useStyles()
 	const [open, setOpen] = useState<boolean>(false)
 
 	const handleExpand = useCallback(() => setOpen(!open), [open])
+
+	const include = filterCategory(algorithmCategory.categoryName, filter)
+	const includeSubcategories =
+		filterSubcategories(algorithmCategory, filter)
+
+	if (!(include || includeSubcategories)) return null
+
+	const subcategoryFilter = !include && includeSubcategories ? filter : ''
 
 	return (
 		<>
@@ -38,6 +58,7 @@ export const AlgorithmCategoryList = (props: AlgorithmCategoryListProps) => {
 							<AlgorithmCategoryList
 								key={index}
 								algorithmCategory={subcategory}
+								filter={subcategoryFilter}
 							/>
 						))
 						.toArray()}
