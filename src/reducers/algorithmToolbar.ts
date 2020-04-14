@@ -1,5 +1,4 @@
 import { createAction, ActionsUnion } from '../utils/redux'
-import { Set } from 'immutable'
 import AlgorithmNode from '../interfaces/AlgorithmNode'
 import AlgorithmEdge from '../interfaces/AlgorithmEdge'
 
@@ -22,7 +21,6 @@ export interface AlgorithmToolbarState {
 	ghostNode: AlgorithmNode
 	ghostEdge: AlgorithmEdge
 	toolbarOpen: boolean
-	edgeErrors: Set<string>
 }
 
 export const initialAlgorithmToolbarState: AlgorithmToolbarState = {
@@ -53,8 +51,7 @@ export const initialAlgorithmToolbarState: AlgorithmToolbarState = {
 		endNodeId: '',
 		endParamIndex: -1
 	},
-	toolbarOpen: true,
-	edgeErrors: Set()
+	toolbarOpen: true
 }
 
 export const algorithmToolbarActions = {
@@ -94,10 +91,7 @@ export const algorithmToolbarActions = {
 		createAction('openStringDialog', {
 			content,
 			editable
-		}),
-
-	setEdgeErrors: (edgeErrors: Set<string>) =>
-		createAction('setEdgeErrors', edgeErrors)
+		})
 }
 
 export type AlgorithmToolbarActions = ActionsUnion<
@@ -184,11 +178,6 @@ export const algorithmToolbarReducer = (
 				stringDialogOpen: true,
 				stringDialogContent: action.payload.content,
 				stringDialogEditable: action.payload.editable
-			}
-		}
-		case 'setEdgeErrors': {
-			return {
-				...state
 			}
 		}
 		default:

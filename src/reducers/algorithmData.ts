@@ -1,5 +1,5 @@
 import * as uuid from 'uuid'
-import { Map } from 'immutable'
+import { Map, Set } from 'immutable'
 import { ActionsUnion, createAction } from '../utils/redux'
 import AlgorithmNode from '../interfaces/AlgorithmNode'
 import AlgorithmEdge from '../interfaces/AlgorithmEdge'
@@ -9,6 +9,8 @@ import {
 	classifyAutomaton
 } from '../interfaces/AutomatonTypes'
 import { PartialProperties } from '../interfaces/types'
+import { AlgorithmGraph } from '../interfaces/AlgorithmGraph'
+import { detectCycles } from '../utils/detectCycle'
 
 export const algorithmDataActions = {
 	addNode: (data: PartialProperties<AlgorithmNode, 'id'>) => createAction('addNode', data),
@@ -36,15 +38,8 @@ export const algorithmDataActions = {
 
 export type Actions = ActionsUnion<typeof algorithmDataActions>
 
-export interface AlgorithmGraphState {
-	nodes: Map<string, AlgorithmNode>
-	edges: Map<string, AlgorithmEdge>
-	/** Maps automaton input node id to StateData value */
-	automatons: Map<string, StateData>
-	/** Maps string input node id to its value */
-	stringValues: Map<string, string>
-	/** Maps string output node id to its value */
-	outputValues: Map<string, string>
+export interface AlgorithmGraphState extends AlgorithmGraph {
+	errorEdges: Set<string>
 }
 
 export const initialAlgorithmState: AlgorithmGraphState = {
@@ -52,7 +47,8 @@ export const initialAlgorithmState: AlgorithmGraphState = {
 	edges: Map<string, AlgorithmEdge>(),
 	automatons: Map<string, StateData>(),
 	stringValues: Map<string, string>(),
-	outputValues: Map<string, string>()
+	outputValues: Map<string, string>(),
+	errorEdges: Set()
 }
 
 export const algorithmReducer = (
@@ -70,9 +66,11 @@ export const algorithmReducer = (
 		}
 		case 'addEdge': {
 			const id = uuid.v4()
+			const newEdges = state.edges.update(id, () => ({ ...action.payload, id }))
 			return {
 				...state,
-				edges: state.edges.update(id, () => ({ ...action.payload, id })),
+				edges: newEdges,
+				errorEdges: detectCycles(newEdges.toSet()),
 				outputValues: Map()
 			}
 		}
@@ -125,20 +123,25 @@ export const algorithmReducer = (
 			}
 		}
 		case 'deleteNode': {
+			const newEdges = state.edges.filter(
+				({ startNodeId, endNodeId }) =>
+					![startNodeId, endNodeId].includes(action.payload)
+			)
+
 			return {
 				...state,
 				nodes: state.nodes.delete(action.payload),
-				edges: state.edges.filter(
-					({ startNodeId, endNodeId }) =>
-						![startNodeId, endNodeId].includes(action.payload)
-				),
-				outputValues: Map()
+				edges: newEdges,
+				errorEdges: detectCycles(newEdges.toSet()),
+				outputValues: Map(),
 			}
 		}
 		case 'deleteEdge': {
+			const newEdges = state.edges.delete(action.payload)
 			return {
 				...state,
-				edges: state.edges.delete(action.payload),
+				edges: newEdges,
+				errorEdges: detectCycles(newEdges.toSet()),
 				outputValues: Map()
 			}
 		}

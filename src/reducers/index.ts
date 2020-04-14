@@ -32,10 +32,10 @@ import {
 	serviceActions,
 } from './service'
 import {
-	AlgorithmGraphState,
 	initialAlgorithmState,
 	algorithmDataActions,
 	algorithmReducer,
+	AlgorithmGraphState,
 } from './algorithmData'
 import {
 	AlgorithmToolbarState,

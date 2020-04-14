@@ -40,10 +40,7 @@ const edgeSelector = (id: string) => (state: ReduxState) => {
 		isSelected: state.algorithmCanvas.selectedEdge === id,
 		startNode: nodes.get(startNodeId),
 		endNode: nodes.get(endNodeId),
-		// hasError: hasTransitionError(
-		// 	state.stateData.present.transitions,
-		// 	edge
-		// ),
+		hasError: state.algorithmData.present.errorEdges.contains(id),
 		cursorMode: state.algorithmCanvas.cursorMode,
 		positioningNode: state.algorithmCanvas.positioningNode,
 		mouseDownOffset: state.algorithmCanvas.mouseDownOffset,
@@ -81,7 +78,7 @@ const EdgeContainer = (props: Props) => {
 		startNode,
 		endNode,
 		isSelected,
-		// hasError,
+		hasError,
 		positioningNode,
 		useLocalMove,
 		mouseDownOffset
@@ -105,7 +102,7 @@ const EdgeContainer = (props: Props) => {
 			fromPoint={outputParamNodePosition(startNode)}
 			toPoint={inputParamNodePosition(endNode, data.endParamIndex)}
 			isSelected={isSelected}
-			// hasError={hasError}
+			hasError={hasError}
 			onClick={handleClick}
 		/>
 	)

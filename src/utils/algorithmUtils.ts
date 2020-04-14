@@ -3,8 +3,8 @@ import { batch } from 'react-redux'
 import { Map } from 'immutable'
 import { algorithmToolbarActions } from '../reducers/algorithmToolbar'
 import { IAlgorithmService } from '../service/AlgorithmsService'
-import { AlgorithmGraphState, algorithmDataActions } from '../reducers/algorithmData'
-
+import { algorithmDataActions } from '../reducers/algorithmData'
+import { AlgorithmGraph } from '../interfaces/AlgorithmGraph'
 
 const { setOutputValues } = algorithmDataActions
 const { setEvaluatingDialogOpen, setError } = algorithmToolbarActions
@@ -12,7 +12,7 @@ const { setEvaluatingDialogOpen, setError } = algorithmToolbarActions
 export const evaluate = async (
 	dispatch: Dispatch,
 	algorithmService: IAlgorithmService,
-	algorithmData: AlgorithmGraphState
+	algorithmData: AlgorithmGraph
 ) => {
 	dispatch(setEvaluatingDialogOpen(true))
 	let result: Map<string, string>

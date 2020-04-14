@@ -1,12 +1,12 @@
 import { Map } from 'immutable'
 import { Algorithm } from '../interfaces/Algorithms'
-import { AlgorithmGraphState } from '../reducers/algorithmData'
+import { AlgorithmGraph } from "../interfaces/AlgorithmGraph"
 import exportData from '../utils/export/txt-fit'
 
 export interface IAlgorithmService {
 	readonly url: string
 	fetchAlgorithms(): Promise<Algorithm[]>
-	evaluate(data: AlgorithmGraphState): Promise<Map<string, string>>
+	evaluate(data: AlgorithmGraph): Promise<Map<string, string>>
 }
 
 class AlgorithmService implements IAlgorithmService {
@@ -22,7 +22,7 @@ class AlgorithmService implements IAlgorithmService {
 			.then(algorithms => (algorithms as Algorithm[]) ?? [])
 
 	evaluate = async (
-		data: AlgorithmGraphState
+		data: AlgorithmGraph
 	): Promise<Map<string, string>> => {
 		const edges = data.edges
 			.valueSeq()
