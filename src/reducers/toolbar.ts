@@ -37,8 +37,6 @@ export const Actions = {
 	reset: () => createAction('reset'),
 	/** Set info snackbar text */
 	setConfirmText: (value: string) => createAction('setConfirmText', value),
-	/** Show/hide grid */
-	toggleGrid: () => createAction('toggleGrid'),
 	/** Sets vertical or horizontal only mouse move mode */
 	setMouseMode: (value: MouseMode) => createAction('setMouseMode', value),
 	/** Updates values of ghost state */
@@ -74,8 +72,6 @@ export interface State {
 	algorithm: PositioningAlgorithm
 	/** Info snackbar text */
 	confirmText: string
-	/** Show/hide grid */
-	grid: boolean
 	/** Default/horizontal.vertical mouse mode */
 	mouseMode: MouseMode
 	/** Ghost state used when building state */
@@ -97,7 +93,6 @@ export const initialState: State = {
 	showExplore: false,
 	algorithm: 'layer',
 	confirmText: '',
-	grid: false,
 	mouseMode: 'default',
 	ghostState: {
 		id: 'state',
@@ -212,12 +207,6 @@ function reducer(state = initialState, action: Actions): State {
 			return {
 				...state,
 				mouseMode: action.payload
-			}
-		}
-		case 'toggleGrid': {
-			return {
-				...state,
-				grid: !state.grid
 			}
 		}
 		case 'updateGhostState': {

@@ -27,7 +27,7 @@ const useStyles = makeStyles({
  *
  * @returns
  */
-function Toolbar() {
+function StatemakerOverlay() {
 	const classes = useStyles()
 
 	return (
@@ -38,4 +38,4 @@ function Toolbar() {
 	)
 }
 
-export default Toolbar
+export default StatemakerOverlay

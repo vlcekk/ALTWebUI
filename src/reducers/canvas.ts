@@ -43,9 +43,13 @@ export const canvasActionsFactory = (canvasId: string) => ({
 	/** Sets the build edge mode value */
 	setBuildEdge: (value: boolean) =>
 		createCanvasAction(canvasId, 'setBuildEdge', value),
-
+	/** Sets the offset from the center of dragged element */
 	setMouseDownOffset: (value: Position) =>
-		createCanvasAction(canvasId, 'setMouseDownOffset', value)
+		createCanvasAction(canvasId, 'setMouseDownOffset', value),
+	/** Sets grid on/off */
+	setGrid: (value: boolean) => createCanvasAction(canvasId, 'setGrid', value),
+	/** Toggles grid on/off */
+	toggleGrid: () => createCanvasAction(canvasId, 'toggleGrid')
 })
 
 export type CanvasActions = ActionsUnion<
@@ -73,6 +77,8 @@ export interface CanvasState {
 	buildEdge: boolean
 	/** Distance of the mousedown event from the center of the selected node */
 	mouseDownOffset: Position
+	/** Toggles grid on/off */
+	gridOn: boolean
 }
 
 export const initialState: CanvasState = {
@@ -85,7 +91,8 @@ export const initialState: CanvasState = {
 	positioningNode: '',
 	buildNode: false,
 	buildEdge: false,
-	mouseDownOffset: { x: 0, y: 0 }
+	mouseDownOffset: { x: 0, y: 0 },
+	gridOn: false
 }
 
 export const canvasReducerFactory = (canvasId: string) => {
@@ -175,6 +182,12 @@ export const canvasReducerFactory = (canvasId: string) => {
 				return {
 					...state,
 					mouseDownOffset: action.payload
+				}
+			}
+			case actionType('toggleGrid'): {
+				return {
+					...state,
+					gridOn: !state.gridOn
 				}
 			}
 			default:

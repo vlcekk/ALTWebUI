@@ -4,7 +4,7 @@ import Hint from './Hint'
 import Confirm from './Confirm'
 import Errors from './StatemakerErrors'
 import ExploreDialog from './Dialog/ExploreDialog'
-import Toolbar from './Toolbar'
+import StatemakerOverlay from './StatemakerOverlay'
 import StateCanvas from './StateCanvas'
 
 
@@ -14,7 +14,7 @@ const Statemaker = () => (
 		<Confirm />
 		<Errors />
 		<ExploreDialog />
-		<Toolbar />
+		<StatemakerOverlay />
 		<StateCanvas />
 	</>
 )

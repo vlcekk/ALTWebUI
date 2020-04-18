@@ -5,7 +5,7 @@ import { saveState, loadState } from '../utils/persist'
 import { Actions, ReduxState } from '../reducers'
 import { stateCanvasActions } from '../reducers/stateCanvas'
 
-const { deselect } = stateCanvasActions
+const { deselect, toggleGrid, setCursorMode } = stateCanvasActions
 
 const {
 	removeState,
@@ -18,9 +18,7 @@ const {
 	toggleInitialState,
 	toggleFinalState,
 	toggleShowHint,
-	setCursorMode,
 	position,
-	toggleGrid,
 	setMouseMode,
 	undoStatemaker,
 	redoStatemaker,

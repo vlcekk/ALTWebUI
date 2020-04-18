@@ -12,7 +12,7 @@ const useStatePosition = (
 	const { mouseMode, grid, scale, offset } = useSelector(
 		(state: ReduxState) => ({
 			mouseMode: state.toolbar.mouseMode,
-			grid: state.toolbar.grid,
+			grid: state.algorithmCanvas.gridOn,
 			scale: state.algorithmCanvas.scale,
 			offset: state.algorithmCanvas.offset
 		})

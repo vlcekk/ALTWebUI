@@ -24,13 +24,12 @@ import SaveButton from './SaveButton'
 import { stateCanvasActions } from '../../reducers/stateCanvas'
 import { CanvasToolbar } from './CanvasToolbar'
 
-const { deselect, setCursorMode, zoom } = stateCanvasActions
+const { deselect, setCursorMode, zoom, setGrid } = stateCanvasActions
 
 const {
 	set,
 	setConfirmText,
 	delete: deleteAction,
-	toggleGrid,
 	toggleShowHint,
 	setShowExplore,
 	undoStatemaker,
@@ -40,13 +39,13 @@ const {
 const useStyles = makeStyles((theme: Theme) => ({
 	root: {
 		maxHeight: '100%',
-		overflowY: 'auto' as 'auto',
+		overflowY: 'auto',
 		paddingRight: 8,
 		'& > *': {
 			marginLeft: 8,
 			marginTop: 8,
 			display: 'flex',
-			flexDirection: 'column' as 'column',
+			flexDirection: 'column',
 			overflow: 'hidden',
 			'& > button': {
 				borderRadius: 0,
@@ -90,7 +89,7 @@ function StatemakerToolbar() {
 	const classes = useStyles()
 	const { cursorMode, grid } = useSelector((state: ReduxState) => ({
 		cursorMode: state.stateCanvas.cursorMode,
-		grid: state.toolbar.grid
+		grid: state.stateCanvas.gridOn
 	}))
 
 	const handleSetCursorModeFactory = React.useCallback(
@@ -134,8 +133,8 @@ function StatemakerToolbar() {
 	}, [dispatch])
 
 	const handleToggleGrid = React.useCallback(() => {
-		dispatch(toggleGrid())
-	}, [dispatch])
+		dispatch(setGrid(!grid))
+	}, [dispatch, grid])
 
 	const handleToggleHint = React.useCallback(() => {
 		dispatch(toggleShowHint())
@@ -163,7 +162,7 @@ function StatemakerToolbar() {
 			</Paper>
 			<CanvasToolbar
 				cursorMode={cursorMode}
-				gridSelected={grid}
+				gridOn={grid}
 				onSelectCursorMode={handleSelectCursorMode}
 				onMoveCursorMode={handleMoveCursorMode}
 				onZoomIn={handleZoomIn}

@@ -31,7 +31,7 @@ const StateCanvas = () => {
 		ghostTransition: state.toolbar.ghostTransition,
 		stateNameId: state.toolbar.stateNameId,
 		transitionNameId: state.toolbar.transitionNameId,
-		showGrid: state.toolbar.grid,
+		showGrid: state.stateCanvas.gridOn,
 		scale: state.stateCanvas.scale,
 		offset: state.stateCanvas.offset
 	}))

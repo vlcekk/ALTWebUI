@@ -4,7 +4,9 @@ import { algorithmDataActions } from '../reducers/algorithmData'
 import { ReduxState } from '../reducers'
 import { Actions } from '../reducers'
 import { evaluate } from '../utils/algorithmUtils'
+import { algorithmCanvasActions } from '../reducers/algorithmCanvas'
 
+const { toggleGrid, setCursorMode } = algorithmCanvasActions
 const { deleteNode, deleteEdge } = algorithmDataActions
 const { undoAlgorithm, redoAlgorithm, setAlgorithmToolbarOpen } = Actions
 
@@ -15,13 +17,13 @@ export const useAlgorithmKeybinds = () => {
 		selectedNode,
 		algorithmToolbarOpen,
 		algorithmData,
-		algorithmService,
+		algorithmService
 	} = useSelector((state: ReduxState) => ({
 		selectedNode: state.algorithmCanvas.selectedNode,
 		selectedEdge: state.algorithmCanvas.selectedEdge,
 		algorithmToolbarOpen: state.algorithmToolbar.toolbarOpen,
 		algorithmData: state.algorithmData.present,
-		algorithmService: state.service.algorithmsService,
+		algorithmService: state.service.algorithmsService
 	}))
 
 	const handleDelete = useCallback(
@@ -56,6 +58,15 @@ export const useAlgorithmKeybinds = () => {
 					break
 				case 'e':
 					handleEvaluate()
+					break
+				case 'g':
+					dispatch(toggleGrid())
+					break
+				case 'm':
+					dispatch(setCursorMode('move'))
+					break
+				case 'l':
+					dispatch(setCursorMode('select'))
 					break
 			}
 		},

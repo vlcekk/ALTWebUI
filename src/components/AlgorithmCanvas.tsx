@@ -18,7 +18,7 @@ const AlgorithmCanvas = () => {
 		(state: ReduxState) => ({
 			nodes: state.algorithmData.present.nodes,
 			edges: state.algorithmData.present.edges,
-			showGrid: state.toolbar.grid,
+			showGrid: state.algorithmCanvas.gridOn,
 			scale: state.algorithmCanvas.scale,
 			offset: state.algorithmCanvas.offset,
 			buildEdge: state.algorithmCanvas.buildEdge,

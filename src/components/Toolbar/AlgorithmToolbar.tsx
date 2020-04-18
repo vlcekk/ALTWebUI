@@ -10,6 +10,7 @@ import { Fab, makeStyles } from '@material-ui/core'
 import { evaluate } from '../../utils/algorithmUtils'
 import { AlgorithmDrawer } from './AlgorithmDrawer'
 import { WebUITheme } from '../../interfaces/Theme'
+import { AlgorithmCanvasToolbar } from './AlgorithmCanvasToolbar'
 
 const useStyles = makeStyles<WebUITheme>((theme) => ({
 	root: {
@@ -54,6 +55,7 @@ const AlgorithmToolbar = () => {
 			<DotDialog />
 			<EvaluatingDialog />
 			<AlgorithmErrors />
+			<AlgorithmCanvasToolbar />
 		</div>
 	)
 }

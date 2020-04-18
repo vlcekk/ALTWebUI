@@ -9,8 +9,8 @@ import ElementButton from './ElementButton'
 import { CursorMode } from '../../interfaces/Canvas'
 
 interface CanvasToolbarProps {
-  cursorMode: CursorMode
-  gridSelected: boolean
+	cursorMode: CursorMode
+	gridOn: boolean
 	onSelectCursorMode: () => void
 	onMoveCursorMode: () => void
 	onZoomIn: () => void
@@ -20,8 +20,8 @@ interface CanvasToolbarProps {
 
 export const CanvasToolbar = (props: CanvasToolbarProps) => {
 	const {
-    cursorMode,
-    gridSelected,
+		cursorMode,
+		gridOn: gridSelected,
 		onSelectCursorMode,
 		onMoveCursorMode,
 		onZoomIn,

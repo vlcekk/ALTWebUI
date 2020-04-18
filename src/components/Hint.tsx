@@ -59,7 +59,7 @@ const useStyles = makeStyles({
 	},
 	action: {
 		position: 'absolute',
-		top: 0,
+		top: '60px',
 		right: 0,
 		zIndex: 8,
 		pointerEvents: 'none',
@@ -142,7 +142,7 @@ function Hint() {
 
 	if (!showHint) return null
 
-	let actionText: string[][] | undefined = undefined
+	let actionText: string[][] = []
 	if (selectedState) {
 		actionText = stateText
 	} else if (selectedTransition) {
@@ -155,7 +155,7 @@ function Hint() {
 
 	return (
 		<React.Fragment>
-			{actionText && (
+			{actionText.length > 0 && (
 				<div className={classes.action}>
 					<div className={classes.shortcuts}>
 						{actionText.map(mapHint)}
