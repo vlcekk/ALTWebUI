@@ -21,11 +21,11 @@ import Load from '@material-ui/icons/FolderOpen'
 import Import from '@material-ui/icons/CloudUpload'
 import Export from '@material-ui/icons/CloudDownload'
 
-import { ReactComponent as StateIcon } from '../icons/state.svg'
-import { ReactComponent as InitialStateIcon } from '../icons/state_initial.svg'
-import { ReactComponent as FinalStateIcon } from '../icons/state_final.svg'
-import { Actions, ReduxState } from '../reducers'
-import { getExploreValue, toggleExplore } from '../utils/persist'
+import { ReactComponent as StateIcon } from '../../icons/state.svg'
+import { ReactComponent as InitialStateIcon } from '../../icons/state_initial.svg'
+import { ReactComponent as FinalStateIcon } from '../../icons/state_final.svg'
+import { Actions, ReduxState } from '../../reducers'
+import { getExploreValue, toggleExplore } from '../../utils/persist'
 
 const { setShowExplore } = Actions
 

@@ -2,7 +2,7 @@ import * as React from 'react'
 
 import { makeStyles } from '@material-ui/styles'
 
-import Tools from './Toolbar/Tools'
+import StatemakerToolbar from './Toolbar/StatemakerToolbar'
 import Input from './Toolbar/Input'
 
 
@@ -32,7 +32,7 @@ function Toolbar() {
 
 	return (
 		<div className={classes.root}>
-			<Tools />
+			<StatemakerToolbar />
 			<Input />
 		</div>
 	)

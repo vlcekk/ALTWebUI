@@ -1,7 +1,7 @@
 import React, { useState, useCallback } from 'react'
 import { Map } from 'immutable'
 import { List, ListItem, TextField, makeStyles } from '@material-ui/core'
-import { AlgorithmCategory } from '../../interfaces/AlgorithmCategory'
+import { AlgorithmCategory } from '../../../interfaces/AlgorithmCategory'
 import { AlgorithmCategoryList } from './AlgorithmCategoryList'
 
 export interface AlgorithmListProps {

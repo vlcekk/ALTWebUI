@@ -3,7 +3,7 @@ import React from 'react'
 import Hint from './Hint'
 import Confirm from './Confirm'
 import Errors from './StatemakerErrors'
-import ExploreDialog from './ExploreDialog'
+import ExploreDialog from './Dialog/ExploreDialog'
 import Toolbar from './Toolbar'
 import StateCanvas from './StateCanvas'
 

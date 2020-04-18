@@ -6,14 +6,9 @@ import { Theme } from '@material-ui/core/styles'
 import HelpIcon from '@material-ui/icons/HelpOutline'
 import LoadIcon from '@material-ui/icons/FolderOpen'
 import ResetIcon from '@material-ui/icons/Clear'
-import ZoomInIcon from '@material-ui/icons/ZoomIn'
-import ZoomOutIcon from '@material-ui/icons/ZoomOut'
-import MoveIcon from '@material-ui/icons/OpenWith'
-import SelectIcon from '@material-ui/icons/TouchApp'
 import UndoIcon from '@material-ui/icons/Undo'
 import RedoIcon from '@material-ui/icons/Redo'
 import SplashIcon from '@material-ui/icons/Explore'
-import GridIcon from '@material-ui/icons/GridOn'
 import { makeStyles } from '@material-ui/styles'
 
 import { Actions, ReduxState } from '../../reducers'
@@ -27,7 +22,7 @@ import ImportButton from './ImportButton'
 import ExportButton from './ExportButton'
 import SaveButton from './SaveButton'
 import { stateCanvasActions } from '../../reducers/stateCanvas'
-
+import { CanvasToolbar } from './CanvasToolbar'
 
 const { deselect, setCursorMode, zoom } = stateCanvasActions
 
@@ -90,21 +85,27 @@ const useStyles = makeStyles((theme: Theme) => ({
  *
  * @returns
  */
-function Tools() {
+function StatemakerToolbar() {
 	const dispatch = useDispatch()
 	const classes = useStyles()
-	const { cursorMode, grid } = useSelector(
-		(state: ReduxState) => ({
-			cursorMode: state.stateCanvas.cursorMode,
-			grid: state.toolbar.grid
-		})
+	const { cursorMode, grid } = useSelector((state: ReduxState) => ({
+		cursorMode: state.stateCanvas.cursorMode,
+		grid: state.toolbar.grid
+	}))
+
+	const handleSetCursorModeFactory = React.useCallback(
+		(mode: 'select' | 'move') => () => dispatch(setCursorMode(mode)),
+		[dispatch]
 	)
 
-	const handleSetCursorMode = React.useCallback(
-		(mode: 'select' | 'move') => () => {
-			dispatch(setCursorMode(mode))
-		},
-		[dispatch]
+	const handleSelectCursorMode = React.useCallback(
+		handleSetCursorModeFactory('select'),
+		[handleSetCursorModeFactory]
+	)
+
+	const handleMoveCursorMode = React.useCallback(
+		handleSetCursorModeFactory('move'),
+		[handleSetCursorModeFactory]
 	)
 
 	const handleZoomIn = React.useCallback(() => {
@@ -160,38 +161,15 @@ function Tools() {
 				<StateButton variant="final" />
 				<TransitionButton />
 			</Paper>
-			<Paper>
-				<ElementButton
-					Icon={SelectIcon}
-					label="Select mode"
-					selected={cursorMode === 'select'}
-					onAction={handleSetCursorMode('select')}
-				/>
-				<ElementButton
-					Icon={MoveIcon}
-					label="Move mode"
-					selected={cursorMode === 'move'}
-					onAction={handleSetCursorMode('move')}
-				/>
-				<ElementButton
-					Icon={ZoomInIcon}
-					label="Zoom in"
-					selected={false}
-					onAction={handleZoomIn}
-				/>
-				<ElementButton
-					Icon={ZoomOutIcon}
-					label="Zoom out"
-					selected={false}
-					onAction={handleZoomOut}
-				/>
-				<ElementButton
-					Icon={GridIcon}
-					label="Toggle grid"
-					selected={grid}
-					onAction={handleToggleGrid}
-				/>
-			</Paper>
+			<CanvasToolbar
+				cursorMode={cursorMode}
+				gridSelected={grid}
+				onSelectCursorMode={handleSelectCursorMode}
+				onMoveCursorMode={handleMoveCursorMode}
+				onZoomIn={handleZoomIn}
+				onZoomOut={handleZoomOut}
+				onGrid={handleToggleGrid}
+			/>
 			<Paper>
 				<PositionButton />
 				<SetAlgorithmButton />
@@ -242,4 +220,4 @@ function Tools() {
 	)
 }
 
-export default Tools
+export default StatemakerToolbar

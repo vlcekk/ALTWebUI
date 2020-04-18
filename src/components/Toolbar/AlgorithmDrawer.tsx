@@ -14,7 +14,7 @@ import {
 	automanAlibTypeMap,
 } from '../../interfaces/AutomatonTypes'
 import { batch, useDispatch, useSelector } from 'react-redux'
-import AlgorithmList from './AlgorithmList'
+import AlgorithmList from './AlgorithmList/AlgorithmList'
 import { algorithmCanvasActions } from '../../reducers/algorithmCanvas'
 import { algorithmToolbarActions } from '../../reducers/algorithmToolbar'
 import { ReduxState } from '../../reducers'

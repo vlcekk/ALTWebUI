@@ -1,5 +1,5 @@
 import React, { useCallback } from 'react'
-import { Overload } from '../../interfaces/Algorithms'
+import { Overload } from '../../../interfaces/Algorithms'
 import { Divider, ListItem, ListItemText } from '@material-ui/core'
 
 interface OverloadListItemProps {

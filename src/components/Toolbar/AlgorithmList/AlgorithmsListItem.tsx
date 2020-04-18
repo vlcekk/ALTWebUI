@@ -1,7 +1,7 @@
 import React, { useCallback } from 'react'
-import { Algorithm, Overload } from '../../interfaces/Algorithms'
+import { Algorithm, Overload } from '../../../interfaces/Algorithms'
 import { OverloadListItem } from './OverloadListItem'
-import { Actions } from '../../reducers'
+import { Actions } from '../../../reducers'
 import { useDispatch, batch } from 'react-redux'
 
 interface AlgorithmListItemProps {
