@@ -1,56 +1,55 @@
 import React from 'react'
 import { makeStyles } from '@material-ui/styles'
-import { Theme } from '@material-ui/core'
+import { SvgIconComponent } from '@material-ui/icons'
+import { WebUITheme } from '../interfaces/Theme'
 
 interface SVGButtonProps {
 	className?: string
 	x: number
 	y: number
-	height: number
-	width: number
-	text: string
 	onClick?: (e: React.MouseEvent<SVGGElement, MouseEvent>) => void
+	icon: SvgIconComponent
 }
 
-const useStyles = makeStyles((theme: Theme) => ({
+const useStyles = makeStyles<WebUITheme>((theme) => ({
 	root: {
 		display: 'none',
-		'&:hover > rect': {
-			stroke: theme.palette.primary.light
+		'&:hover > circle': {
+			stroke: theme.palette.primary.light,
+			fill: theme.palette.grey[300]
 		}
 	},
-	rect: {
+	circle: {
 		fill: theme.palette.common.white,
 		stroke: theme.palette.grey[400],
-		strokeWidth: 1
-	},
-	text: {
-		stroke: 'none'
+		strokeWidth: 2
 	}
 }))
 
 export const SVGButton = (props: SVGButtonProps) => {
-	const { className, x, y, height, width, text, onClick } = props
+	const { className, x, y, onClick, icon: Icon } = props
 	const classes = useStyles()
 
 	return (
-		<g className={`${classes.root} ${className ?? ''}`} onClick={onClick}>
-			<rect
-				className={classes.rect}
+		<g
+			className={`${classes.root} ${className ?? ''}`}
+			onClick={onClick}
+			transform={`translate(${x},${y})`}
+		>
+			<circle
+				className={classes.circle}
 				pointerEvents={'all'}
-				x={x - width / 2}
-				y={y - height / 2}
-				height={height}
-				width={width}
+				r={16}
 			/>
-			<text
-				className={classes.text}
+			<Icon
+				width={24}
+				height={24}
+				x={-12}
+				y={-12}
+				color="action"
 				alignmentBaseline="middle"
 				textAnchor="middle"
-				transform={`translate(${x},${y + 5})`}
-			>
-				{text}
-			</text>
+			/>
 		</g>
 	)
 }

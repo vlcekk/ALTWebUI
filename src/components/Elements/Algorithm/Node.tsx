@@ -2,12 +2,12 @@ import * as React from 'react'
 
 import { Theme } from '@material-ui/core/styles'
 import { makeStyles } from '@material-ui/styles'
-
+import { Visibility as VisibilityIcon, Edit as EditIcon } from '@material-ui/icons'
 import AlgorithmNode from '../../../interfaces/AlgorithmNode'
 import ParamNode from './ParamNodeContainer'
 import {
 	inputParamNodePosition,
-	outputParamNodePosition,
+	outputParamNodePosition
 } from '../../../utils/positioning'
 import { SVGButton } from '../../SVGButton'
 
@@ -30,23 +30,20 @@ interface Props {
 	onView?: (e: React.MouseEvent<SVGGElement, MouseEvent>) => void
 }
 
-const EDIT_BUTTON_WIDTH = 40
-const EDIT_BUTTON_HEIGHT = 20
-
 const noneString: 'none' = 'none'
 const highlightColor = '#0f0'
 const useStyles = makeStyles((theme: Theme) => ({
 	root: {
 		cursor: 'pointer',
 		'&[data-ghost="true"]': {
-			opacity: 0.4,
+			opacity: 0.4
 		},
 		'&:hover > rect[data-highlight="false"]': {
-			stroke: theme.palette.primary.light,
+			stroke: theme.palette.primary.light
 		},
 		'&:hover > g': {
-			display: 'block',
-		},
+			display: 'block'
+		}
 	},
 	node: {
 		strokeWidth: 2,
@@ -55,39 +52,39 @@ const useStyles = makeStyles((theme: Theme) => ({
 		rx: 2,
 		ry: 2,
 		'&[data-error="true"]': {
-			stroke: theme.palette.error.main,
+			stroke: theme.palette.error.main
 		},
 		'&[data-selected="true"]': {
-			stroke: theme.palette.primary.main,
+			stroke: theme.palette.primary.main
 		},
 		'&[data-transition-selected="true"]': {
-			stroke: theme.palette.secondary.main,
+			stroke: theme.palette.secondary.main
 		},
 		'&[data-highlight="true"]': {
-			stroke: highlightColor,
-		},
+			stroke: highlightColor
+		}
 	},
 	text: {
 		fill: theme.palette.text.primary,
 		fontFamily: 'Roboto',
 		fontSize: 20,
-		pointerEvents: noneString,
+		pointerEvents: noneString
 	},
 	editButton: {
 		display: 'none',
 		'&:hover rect': {
-			stroke: theme.palette.primary.light,
-		},
+			stroke: theme.palette.primary.light
+		}
 	},
 	editButtonRect: {
 		fill: theme.palette.common.white,
 		stroke: theme.palette.grey[400],
-		strokeWidth: 1,
+		strokeWidth: 1
 	},
 	viewButton: {
 		'& > rect': { stroke: highlightColor },
-		'&:hover > rect': { stroke: highlightColor },
-	},
+		'&:hover > rect': { stroke: highlightColor }
+	}
 }))
 
 /**
@@ -112,7 +109,7 @@ function Node(props: Props, textRef: React.Ref<SVGTextElement>) {
 		onMouseMove,
 		onMouseUp,
 		onEdit,
-		onView,
+		onView
 	} = props
 	const classes = useStyles()
 
@@ -156,10 +153,8 @@ function Node(props: Props, textRef: React.Ref<SVGTextElement>) {
 				<SVGButton
 					x={data.position.x}
 					y={y}
-					height={EDIT_BUTTON_HEIGHT}
-					width={EDIT_BUTTON_WIDTH}
-					text={'Edit'}
 					onClick={onEdit}
+					icon={EditIcon}
 				/>
 			)}
 			{hasValue && (
@@ -167,10 +162,8 @@ function Node(props: Props, textRef: React.Ref<SVGTextElement>) {
 					className={classes.viewButton}
 					x={data.position.x}
 					y={y}
-					height={EDIT_BUTTON_HEIGHT}
-					width={EDIT_BUTTON_WIDTH}
-					text={'View'}
 					onClick={onView}
+					icon={VisibilityIcon}
 				/>
 			)}
 			{hasOutput && (
