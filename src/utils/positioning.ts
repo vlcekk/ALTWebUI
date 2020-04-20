@@ -183,8 +183,8 @@ export const inputParamNodePointsCursor = (
 	node: AlgorithmNode,
 	cursor: Position
 ): EdgePoints => ({
-	fromPoint: inputParamNodePosition(node, paramIndex),
-	toPoint: round(cursor)
+	fromPoint: round(cursor),
+	toPoint: inputParamNodePosition(node, paramIndex)
 })
 
 export const outputParamNodePointsCursor = (

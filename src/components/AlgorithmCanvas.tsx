@@ -43,13 +43,6 @@ const AlgorithmCanvas = () => {
 			offset={offset}
 			onMouseUp={onMouseUp}
 		>
-			{nodes
-				.valueSeq()
-				.toArray()
-				.map(({ id }) => (
-					<Node key={id} id={id} canvasRef={canvasRef} />
-				))}
-			<GhostNode canvasRef={canvasRef} />
 			{edges
 				.valueSeq()
 				.toArray()
@@ -57,6 +50,13 @@ const AlgorithmCanvas = () => {
 					<Edge key={id} id={id} canvasRef={canvasRef} />
 				))}
 			<GhostEdge canvasRef={canvasRef} />
+			{nodes
+				.valueSeq()
+				.toArray()
+				.map(({ id }) => (
+					<Node key={id} id={id} canvasRef={canvasRef} />
+				))}
+			<GhostNode canvasRef={canvasRef} />
 		</Canvas>
 	)
 }
