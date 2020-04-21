@@ -17,3 +17,10 @@ export default interface Data {
 	/** State machine transition map */
 	transitions: TransitionMap
 }
+
+export const emptyAutomaton: Data = {
+	states: {},
+	transitions: {},
+	initialStates: [], 
+	finalStates: []
+}

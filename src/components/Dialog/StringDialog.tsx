@@ -1,29 +1,25 @@
-import React, { useCallback, useLayoutEffect, useState, useMemo } from 'react'
-import { useDispatch, useSelector, batch } from 'react-redux'
+import React, { useCallback, useMemo } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
 import {
 	Dialog,
 	DialogContent,
 	TextField,
-	DialogActions,
-	Button,
 	DialogTitle,
 	IconButton,
 	makeStyles,
 	Typography,
-	Divider,
+	Divider
 } from '@material-ui/core'
 import CloseIcon from '@material-ui/icons/Close'
 import { ReduxState } from '../../reducers'
 import { algorithmToolbarActions } from '../../reducers/algorithmToolbar'
-import { algorithmDataActions } from '../../reducers/algorithmData'
 
 const { setStringDialogOpen } = algorithmToolbarActions
-const { setInputString } = algorithmDataActions
 
 const useStyles = makeStyles({
 	dialogPaper: {
 		width: '100%',
-		overflow: 'visible',
+		overflow: 'visible'
 	},
 	dialogTitle: {
 		display: 'flex',
@@ -42,58 +38,25 @@ const StringDialog = () => {
 	const classes = useStyles()
 	const dialogClasses = useMemo(
 		() => ({
-			paper: classes.dialogPaper,
+			paper: classes.dialogPaper
 		}),
 		[classes.dialogPaper]
 	)
 
-	const [text, setText] = useState<string>('')
-
-	const { open, editedNode, content, editable } = useSelector(
-		(state: ReduxState) => ({
-			open: state.algorithmToolbar.stringDialogOpen,
-			editedNode: state.algorithmData.present.nodes.get(
-				state.algorithmCanvas.selectedNode
-			),
-			content: state.algorithmToolbar.stringDialogContent,
-			editable: state.algorithmToolbar.stringDialogEditable,
-		})
-	)
+	const { open, content } = useSelector((state: ReduxState) => ({
+		open: state.algorithmToolbar.stringDialogOpen,
+		content: state.algorithmToolbar.stringDialogContent
+	}))
 
 	const handleClose = useCallback(
 		() => dispatch(setStringDialogOpen(false)),
 		[dispatch]
 	)
 
-	const handleApply = useCallback(
-		() =>
-			batch(() => {
-				handleClose()
-
-				if (!editedNode) return
-
-				dispatch(setInputString(editedNode.id, text))
-			}),
-		[dispatch, handleClose, editedNode, text]
-	)
-
-	const handleTextChange = useCallback(
-		(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-			if (editable) setText(e.target.value)
-		},
-		[setText, editable]
-	)
-
 	const handleKeyDown = useCallback(
 		(e: React.KeyboardEvent) => e.stopPropagation(),
 		[]
 	)
-
-	useLayoutEffect(() => {
-		if (open) setText(content)
-	}, [open, setText, content])
-
-	if (!editedNode) return null
 
 	return (
 		<Dialog
@@ -117,17 +80,9 @@ const StringDialog = () => {
 					className={classes.textField}
 					variant="filled"
 					multiline
-					value={text}
-					onChange={handleTextChange}
+					value={content}
 				/>
 			</DialogContent>
-			{editable && (
-				<DialogActions>
-					<Button onClick={handleApply} color="primary">
-						Done
-					</Button>
-				</DialogActions>
-			)}
 		</Dialog>
 	)
 }

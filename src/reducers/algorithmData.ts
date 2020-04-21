@@ -11,23 +11,34 @@ import {
 import { PartialProperties } from '../interfaces/types'
 import { AlgorithmGraph } from '../interfaces/AlgorithmGraph'
 import { detectCycles } from '../utils/detectCycle'
+import Position from '../interfaces/Position'
 
 export const algorithmDataActions = {
-	addNode: (data: PartialProperties<AlgorithmNode, 'id'>) => createAction('addNode', data),
+	addNode: (data: PartialProperties<AlgorithmNode, 'id'>) =>
+		createAction('addNode', data),
 
 	addEdge: (data: Omit<AlgorithmEdge, 'id'>) => createAction('addEdge', data),
 
-	updateNode: (id: string, node: Partial<AlgorithmNode>) =>
-		createAction('updateNode', { id, node }),
+	positionNode: (id: string, position: Position) =>
+		createAction('positionNode', { id, position }),
+
+	resizeNodeWidth: (id: string, width: number) =>
+		createAction('resizeNodeWidth', { id, width }),
 
 	updateEdge: (id: string, edge: Partial<AlgorithmEdge>) =>
 		createAction('updateEdge', { id, edge }),
 
-	setAutomaton: (id: string, automaton: StateData) =>
-		createAction('setAutomaton', { id, automaton }),
+	setInputAutomaton: (id: string, automaton: StateData) =>
+		createAction('setInputAutomaton', { id, automaton }),
 
 	setInputString: (id: string, value: string) =>
 		createAction('setInputString', { id, value }),
+
+	setInputInt: (id: string, value: number) =>
+		createAction('setInputInt', { id, value }),
+
+	setInputBoolean: (id: string, value: boolean) =>
+		createAction('setInputBoolean', { id, value }),
 
 	setOutputValues: (values: Map<string, string>) =>
 		createAction('setOutputValues', values),
@@ -43,10 +54,8 @@ export interface AlgorithmGraphState extends AlgorithmGraph {
 }
 
 export const initialAlgorithmState: AlgorithmGraphState = {
-	nodes: Map<string, AlgorithmNode>(),
-	edges: Map<string, AlgorithmEdge>(),
-	automatons: Map<string, StateData>(),
-	stringValues: Map<string, string>(),
+	nodes: Map(),
+	edges: Map(),
 	outputValues: Map<string, string>(),
 	errorEdges: Set()
 }
@@ -60,13 +69,19 @@ export const algorithmReducer = (
 			const id = action.payload.id ?? uuid.v4()
 			return {
 				...state,
-				nodes: state.nodes.update(id, () => ({ ...action.payload, id })),
+				nodes: state.nodes.update(id, () => ({
+					...action.payload,
+					id
+				})),
 				outputValues: Map()
 			}
 		}
 		case 'addEdge': {
 			const id = uuid.v4()
-			const newEdges = state.edges.update(id, () => ({ ...action.payload, id }))
+			const newEdges = state.edges.update(id, () => ({
+				...action.payload,
+				id
+			}))
 			return {
 				...state,
 				edges: newEdges,
@@ -74,14 +89,25 @@ export const algorithmReducer = (
 				outputValues: Map()
 			}
 		}
-		case 'updateNode': {
-			const { id, node } = action.payload
+		case 'positionNode': {
+			const { id, position } = action.payload
 
 			return {
 				...state,
 				nodes: state.nodes.update(id, (oldNode: AlgorithmNode) => ({
 					...oldNode,
-					...node
+					position
+				}))
+			}
+		}
+		case 'resizeNodeWidth': {
+			const { id, width } = action.payload
+
+			return {
+				...state,
+				nodes: state.nodes.update(id, (oldNode: AlgorithmNode) => ({
+					...oldNode,
+					width
 				}))
 			}
 		}
@@ -96,15 +122,16 @@ export const algorithmReducer = (
 				}))
 			}
 		}
-		case 'setAutomaton': {
+		case 'setInputAutomaton': {
 			const { id, automaton } = action.payload
 			return {
 				...state,
-				nodes: state.nodes.update(id, node => ({
+				nodes: state.nodes.update(id, (node) => ({
 					...node,
-					resultType: automanAlibTypeMap[classifyAutomaton(automaton)]
+					resultType:
+						automanAlibTypeMap[classifyAutomaton(automaton)],
+					value: automaton
 				})),
-				automatons: state.automatons.set(id, automaton),
 				outputValues: Map()
 			}
 		}
@@ -112,7 +139,35 @@ export const algorithmReducer = (
 			const { id, value } = action.payload
 			return {
 				...state,
-				stringValues: state.stringValues.set(id, value),
+				nodes: state.nodes.update(id, (node) => ({
+					...node,
+					resultType: 'std::string',
+					value
+				})),
+				outputValues: Map()
+			}
+		}
+		case 'setInputInt': {
+			const { id, value } = action.payload
+			return {
+				...state,
+				nodes: state.nodes.update(id, (node) => ({
+					...node,
+					resultType: 'int',
+					value
+				})),
+				outputValues: Map()
+			}
+		}
+		case 'setInputBoolean': {
+			const { id, value } = action.payload
+			return {
+				...state,
+				nodes: state.nodes.update(id, (node) => ({
+					...node,
+					resultType: 'bool',
+					value
+				})),
 				outputValues: Map()
 			}
 		}
@@ -133,7 +188,7 @@ export const algorithmReducer = (
 				nodes: state.nodes.delete(action.payload),
 				edges: newEdges,
 				errorEdges: detectCycles(newEdges.toSet()),
-				outputValues: Map(),
+				outputValues: Map()
 			}
 		}
 		case 'deleteEdge': {

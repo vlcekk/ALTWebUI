@@ -1,6 +1,6 @@
 import React, { useCallback } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import StringDialog from '../Dialog/StringDialog'
+import InputDialog from '../Dialog/InputDialog'
 import StatemakerDialog from '../Dialog/StatemakerDialog'
 import { ReduxState } from '../../reducers'
 import { DotDialog } from '../Dialog/DotDialog'
@@ -50,7 +50,7 @@ const AlgorithmToolbar = () => {
 			>
 				Evaluate
 			</Fab>
-			<StringDialog />
+			<InputDialog />
 			<StatemakerDialog />
 			<DotDialog />
 			<EvaluatingDialog />

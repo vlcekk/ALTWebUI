@@ -10,7 +10,6 @@ export interface AlgorithmToolbarState {
 	/** Open/close string edit dialog */
 	stringDialogOpen: boolean
 	stringDialogContent: string
-	stringDialogEditable: boolean
 	/** Open/close Dot dialog */
 	dotDialogOpen: boolean
 	/** Dot content of the Dot dialog */
@@ -21,6 +20,8 @@ export interface AlgorithmToolbarState {
 	ghostNode: AlgorithmNode
 	ghostEdge: AlgorithmEdge
 	toolbarOpen: boolean
+	inputDialogOpen: boolean
+	editedNodeId: string
 }
 
 export const initialAlgorithmToolbarState: AlgorithmToolbarState = {
@@ -28,7 +29,6 @@ export const initialAlgorithmToolbarState: AlgorithmToolbarState = {
 	showStatemakerApplyButton: false,
 	stringDialogContent: '',
 	stringDialogOpen: false,
-	stringDialogEditable: false,
 	dotDialogOpen: false,
 	dotDialogContent: '',
 	evaluatingDialogOpen: false,
@@ -51,7 +51,9 @@ export const initialAlgorithmToolbarState: AlgorithmToolbarState = {
 		endNodeId: '',
 		endParamIndex: -1
 	},
-	toolbarOpen: true
+	toolbarOpen: true,
+	inputDialogOpen: false,
+	editedNodeId: ''
 }
 
 export const algorithmToolbarActions = {
@@ -87,11 +89,13 @@ export const algorithmToolbarActions = {
 	setAlgorithmToolbarOpen: (value: boolean) =>
 		createAction('setAlgorithmToolbarOpen', value),
 
-	openStringDialog: (content: string, editable: boolean) =>
-		createAction('openStringDialog', {
-			content,
-			editable
-		})
+	openStringDialog: (content: string) =>
+		createAction('openStringDialog', content),
+
+	openInputDialog: (editedNodeId: string) =>
+		createAction('openInputDialog', editedNodeId),
+
+	closeInputDialog: () => createAction('closeInputDialog')
 }
 
 export type AlgorithmToolbarActions = ActionsUnion<
@@ -176,9 +180,19 @@ export const algorithmToolbarReducer = (
 			return {
 				...state,
 				stringDialogOpen: true,
-				stringDialogContent: action.payload.content,
-				stringDialogEditable: action.payload.editable
+				stringDialogContent: action.payload
 			}
+		}
+		case 'openInputDialog': {
+			return {
+				...state,
+				inputDialogOpen: true,
+				editedNodeId: action.payload
+			}
+		}
+
+		case 'closeInputDialog': {
+			return { ...state, inputDialogOpen: false }
 		}
 		default:
 			return state

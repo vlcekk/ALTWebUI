@@ -1,7 +1,8 @@
 import { Map } from 'immutable'
 import { Algorithm } from '../interfaces/Algorithms'
-import { AlgorithmGraph } from "../interfaces/AlgorithmGraph"
+import { AlgorithmGraph } from '../interfaces/AlgorithmGraph'
 import exportData from '../utils/export/txt-fit'
+import StateData, { emptyAutomaton } from '../interfaces/StateData'
 
 export interface IAlgorithmService {
 	readonly url: string
@@ -18,80 +19,72 @@ class AlgorithmService implements IAlgorithmService {
 
 	fetchAlgorithms = () =>
 		fetch(`${this.url}`)
-			.then(res => res.json())
-			.then(algorithms => (algorithms as Algorithm[]) ?? [])
+			.then((res) => res.json())
+			.then((algorithms) => (algorithms as Algorithm[]) ?? [])
 
-	evaluate = async (
-		data: AlgorithmGraph
-	): Promise<Map<string, string>> => {
+	evaluate = async (data: AlgorithmGraph): Promise<Map<string, string>> => {
 		const edges = data.edges
 			.valueSeq()
-			.map(edge => ({
+			.map((edge) => ({
 				from: edge.startNodeId,
 				to: edge.endNodeId,
 				paramIndex: edge.endParamIndex
 			}))
 			.toArray()
 
-		const nodes = data.nodes.toSeq().map(node => ({
-			name: node.name,
-			templateParams: node.templateParams,
-			nodeType: node.nodeType,
-			degree: node.params.length
-		}))
+		const nodes = data.nodes.toSeq()
 
-		const automatonInputs = nodes
-			.filter(node => node.nodeType === 'inputAutomaton')
-			.map((node, id) => {
-				const automatonData = data.automatons.get(id)
-				const automatonString = automatonData
-					? exportData(automatonData)
-					: ''
+		const inputs = {
+			automatons: nodes
+				.filter((node) => node.nodeType === 'inputAutomaton')
+				.map((node) => ({
+					value: exportData(
+						(node?.value as StateData) ?? emptyAutomaton
+					)
+				}))
+				.toJS(),
 
-				return {
-					value: automatonString,
-					degree: node.degree
-				}
-			})
-			.toJS()
+			strings: nodes
+				.filter((node) => node.nodeType === 'inputString')
+				.map((node) => ({
+					value: typeof node.value === 'string' ? node.value : ''
+				}))
+				.toJS(),
 
-		const stringInputs = nodes
-			.filter(node => node.nodeType === 'inputString')
-			.map((node, id) => ({
-				degree: node.degree,
-				value: data.stringValues.get(id, '')
+			ints: nodes
+				.filter((node) => node.nodeType === 'inputInt')
+				.map((node) => ({
+					value:
+						typeof node.value === 'number' ? node.value : undefined
+				}))
+				.toJS(),
+
+			bools: nodes
+				.filter((node) => node.nodeType === 'inputBoolean')
+				.map((node) => ({
+					value:
+						typeof node.value === 'boolean' ? node.value : undefined
+				}))
+				.toJS()
+		}
+
+		const algorithms = nodes
+			.filter((node) => node.nodeType === 'algorithm')
+			.map((node) => ({
+				name: node.name,
+				templateParams: node.templateParams
 			}))
 			.toJS()
 
 		const outputs = nodes
-			.filter(node => node.nodeType === 'output')
-			.map(node => ({
-				degree: node.degree
-			}))
-			.toJS()
-
-		const algorithmNodes = nodes
-			.filter(node => node.nodeType === 'algorithm')
-			.map(node => ({
-				name: node.name,
-				templateParams: node.templateParams,
-				degree: node.degree
-			}))
-			.toJS()
-
-		const automatonOutputs = nodes
-			.filter(node => node.nodeType === 'outputAutomaton')
-			.map(node => ({
-				degree: node.degree
-			}))
-			.toJS()
-
-		const dotOutputs = nodes
-			.filter(node => node.nodeType === 'outputDot')
-			.map(node => ({
-				degree: node.degree
-			}))
-			.toJS()
+			.valueSeq()
+			.filter((node) =>
+				['output', 'outputAutomaton', 'outputDot'].includes(
+					node.nodeType
+				)
+			)
+			.map((node) => node.id)
+			.toArray()
 
 		const response = await fetch(this.url, {
 			method: 'POST',
@@ -99,19 +92,16 @@ class AlgorithmService implements IAlgorithmService {
 				'Content-Type': 'text/plain'
 			},
 			body: JSON.stringify({
-				algorithmNodes,
-				automatonInputs,
-				stringInputs,
+				algorithms,
+				inputs,
 				outputs,
-				automatonOutputs,
-				dotOutputs,
 				edges
 			})
-		}).then(res => res.json())
+		}).then((res) => res.json())
 
 		if (response.error) throw new Error(response.error)
 
-		return Map<string, string>(response)
+		return Map<string, string>(/* response */)
 	}
 }
 

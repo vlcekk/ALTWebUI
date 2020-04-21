@@ -16,15 +16,8 @@ import AlgorithmNode, {
 import StateData from '../../../interfaces/StateData'
 import importData from '../../../utils/import/txt-fit'
 
-const emptyAutomaton: StateData = {
-	states: {},
-	transitions: {},
-	initialStates: [],
-	finalStates: []
-}
-
 const {
-	updateNode,
+	positionNode,
 	setPositioningNode,
 	selectNode,
 	setMouseDownOffset,
@@ -33,7 +26,9 @@ const {
 	setDotDialogOpen,
 	setDotDialogContent,
 	position: positionAutomaton,
-	openStringDialog
+	openStringDialog,
+	openInputDialog,
+	resizeNodeWidth
 } = Actions
 
 interface Props {
@@ -80,12 +75,7 @@ const nodeSelector = (id: string) => (state: ReduxState) => {
 		offset: state.algorithmCanvas.offset,
 		scale: state.algorithmCanvas.scale,
 		mouseDownOffset: state.algorithmCanvas.mouseDownOffset,
-		automaton: state.algorithmData.present.automatons.get(
-			id,
-			emptyAutomaton
-		),
-		outputValue: state.algorithmData.present.outputValues.get(id),
-		inputStringValue: state.algorithmData.present.stringValues.get(id, '')
+		outputValue: state.algorithmData.present.outputValues.get(id)
 	}
 }
 
@@ -105,7 +95,7 @@ const NodeContainer = (props: Props) => {
 
 	// Binds thi state to update action
 	const handleUpdate = React.useCallback(
-		(size: number) => dispatch(updateNode(id, { width: size })),
+		(size: number) => dispatch(resizeNodeWidth(id, size)),
 		[dispatch, id]
 	)
 	const {
@@ -118,9 +108,7 @@ const NodeContainer = (props: Props) => {
 		offset,
 		scale,
 		mouseDownOffset,
-		automaton,
-		outputValue,
-		inputStringValue
+		outputValue
 	} = useSelector(nodeSelector(id))
 
 	// When moving around in drag mode, use local position
@@ -214,11 +202,7 @@ const NodeContainer = (props: Props) => {
 				setMoving(false)
 				batch(() => {
 					dispatch(setPositioningNode(''))
-					dispatch(
-						updateNode(id, {
-							position: add(position, mouseDownOffset)
-						})
-					)
+					dispatch(positionNode(id, add(position, mouseDownOffset)))
 				})
 			}
 			// Select node
@@ -242,15 +226,17 @@ const NodeContainer = (props: Props) => {
 
 				switch (data.nodeType) {
 					case 'inputAutomaton':
-						dispatch(set(automaton))
+						dispatch(set(data.value as StateData))
 						dispatch(setStatemakerOpen(true, true))
 						break
 					case 'inputString':
-						dispatch(openStringDialog(inputStringValue, true))
+					case 'inputInt':
+					case 'inputBoolean':
+						dispatch(openInputDialog(id))
 						break
 				}
 			}),
-		[dispatch, id, data.nodeType, automaton, inputStringValue]
+		[dispatch, id, data.nodeType, data.value]
 	)
 
 	const handleView = React.useCallback(() => {
@@ -273,7 +259,7 @@ const NodeContainer = (props: Props) => {
 				break
 			case 'output':
 				if (outputValue !== undefined)
-					dispatch(openStringDialog(outputValue, false))
+					dispatch(openStringDialog(outputValue))
 				break
 		}
 	}, [dispatch, data.nodeType, outputValue])

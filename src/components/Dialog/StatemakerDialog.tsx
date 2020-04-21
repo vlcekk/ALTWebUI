@@ -16,7 +16,7 @@ import { algorithmDataActions } from '../../reducers/algorithmData'
 import useStatemakerKeyBindings from '../../hooks/useStatemakerKeyBindings'
 import { WebUITheme } from '../../interfaces/Theme'
 
-const { setAutomaton } = algorithmDataActions
+const { setInputAutomaton } = algorithmDataActions
 const { setStatemakerOpen } = algorithmToolbarActions
 
 const useStyles = makeStyles<WebUITheme>((theme) => ({
@@ -88,7 +88,7 @@ const StatemakerDialog = () => {
 			batch(() => {
 				handleDialogClose()
 
-				if (editedNode) dispatch(setAutomaton(editedNode.id, stateData))
+				if (editedNode) dispatch(setInputAutomaton(editedNode.id, stateData))
 			}),
 		[dispatch, handleDialogClose, editedNode, stateData]
 	)

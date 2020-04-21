@@ -1,7 +1,13 @@
 import { AlgorithmParam, AlibType, AlibTemplateType } from './Algorithms'
 import Position from './Position'
+import StateData from './StateData'
 
-export const inputNodeTypes = ['inputString', 'inputAutomaton'] as const
+export const inputNodeTypes = [
+	'inputString',
+	'inputAutomaton',
+	'inputInt',
+	'inputBoolean'
+] as const
 
 export type InputNodeType = typeof inputNodeTypes[number]
 
@@ -22,6 +28,8 @@ export const isInputNode = (nodeType: NodeType): nodeType is InputNodeType =>
 export const isOutputNode = (nodeType: NodeType): nodeType is OutputNodeType =>
 	outputNodeTypes.includes(nodeType as OutputNodeType)
 
+export type AlgorithmNodeValue = string | number | boolean | StateData
+
 export default interface AlgorithmNode {
 	id: string
 	nodeType: NodeType
@@ -32,4 +40,5 @@ export default interface AlgorithmNode {
 	params: AlgorithmParam[]
 	templateParams: AlibTemplateType[]
 	resultType: AlibType
+	value?: AlgorithmNodeValue
 }
