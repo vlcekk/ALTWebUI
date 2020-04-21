@@ -14,8 +14,8 @@
 
 class AlgorithmNode : public AbstractNode {
 public:
-    AlgorithmNode(const std::string & id, std::string algorithmName, int degree, const ext::vector<std::string> & templateParams = {})
-        : AbstractNode(id, degree, templateParams), algorithmName(std::move(algorithmName)) {}
+    AlgorithmNode(const std::string & id, std::string algorithmName, const ext::vector<std::string> & templateParams)
+        : AbstractNode(id, templateParams), algorithmName(std::move(algorithmName)) {}
 
     AlgorithmNode(const std::string & id, const Json::Value & jsonObject)
         : AbstractNode(id, jsonObject), algorithmName(jsonObject["name"].asString()) {}

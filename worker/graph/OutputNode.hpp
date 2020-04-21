@@ -16,7 +16,7 @@
 
 class OutputNode : public AbstractNode {
 public:
-    explicit OutputNode(const std::string & id) : AbstractNode(id, 1) {}
+    explicit OutputNode(const std::string & id, const ext::vector<std::string> & templateParams = {}) : AbstractNode(id, templateParams) {}
 
     explicit OutputNode(const std::string & id, const Json::Value & jsonObject) : AbstractNode(id, jsonObject) {}
 

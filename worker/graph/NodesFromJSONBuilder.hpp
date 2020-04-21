@@ -31,6 +31,10 @@ public:
 
     virtual INodesFromJSONBuilder & withStrings(const Json::Value & stringNodesJson) = 0;
 
+    virtual INodesFromJSONBuilder & withInts(const Json::Value & intNodesJson) = 0;
+
+    virtual INodesFromJSONBuilder & withBools(const Json::Value & boolNodesJson) = 0;
+
     virtual INodesFromJSONBuilder & withAlgorithmNodes(const Json::Value & algorithmNodesJson) = 0;
 
     virtual INodesFromJSONBuilder & withOutputs(const Json::Value & outputsJson) = 0;

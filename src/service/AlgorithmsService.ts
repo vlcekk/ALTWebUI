@@ -1,13 +1,22 @@
-import { Map } from 'immutable'
+import { Map, Seq } from 'immutable'
 import { Algorithm } from '../interfaces/Algorithms'
 import { AlgorithmGraph } from '../interfaces/AlgorithmGraph'
 import exportData from '../utils/export/txt-fit'
 import StateData, { emptyAutomaton } from '../interfaces/StateData'
+import AlgorithmNode, { AlgorithmNodeType } from '../interfaces/AlgorithmNode'
 
 export interface IAlgorithmService {
 	readonly url: string
 	fetchAlgorithms(): Promise<Algorithm[]>
 	evaluate(data: AlgorithmGraph): Promise<Map<string, string>>
+}
+
+const nodesToArray = (nodes: Seq.Keyed<string, AlgorithmNode>, filterType: AlgorithmNodeType) => {
+	return nodes
+		.valueSeq()
+		.filter((node) => node.nodeType === filterType)
+		.map((node) => node.id)
+		.toArray()
 }
 
 class AlgorithmService implements IAlgorithmService {
@@ -76,15 +85,11 @@ class AlgorithmService implements IAlgorithmService {
 			}))
 			.toJS()
 
-		const outputs = nodes
-			.valueSeq()
-			.filter((node) =>
-				['output', 'outputAutomaton', 'outputDot'].includes(
-					node.nodeType
-				)
-			)
-			.map((node) => node.id)
-			.toArray()
+		const outputs = {
+			outputs: nodesToArray(nodes, 'output'),
+			dotOutputs: nodesToArray(nodes, 'outputDot'),
+			automatonOutputs: nodesToArray(nodes, 'outputAutomaton')
+		}
 
 		const response = await fetch(this.url, {
 			method: 'POST',
@@ -101,7 +106,7 @@ class AlgorithmService implements IAlgorithmService {
 
 		if (response.error) throw new Error(response.error)
 
-		return Map<string, string>(/* response */)
+		return Map<string, string>(response)
 	}
 }
 

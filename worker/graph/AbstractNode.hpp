@@ -16,10 +16,10 @@ class Edge;
 
 class AbstractNode {
 public:
-    AbstractNode(const std::string & id, int degree, const ext::vector<std::string> & templateParams = {})
-        : id(id), degree(degree), templateParams(templateParams) {}
+    AbstractNode(const std::string & id, const ext::vector<std::string> & templateParams)
+        : id(id), degree(0), templateParams(templateParams) {}
 
-    AbstractNode(const std::string & id, const Json::Value & json) : AbstractNode(id, json["degree"].asInt()) {
+    AbstractNode(const std::string & id, const Json::Value & json) : AbstractNode(id, ext::vector<std::string>()) {
         const Json::Value & templateParamsJSON = json["templateParams"];
 
         if (!templateParamsJSON.isArray() && !templateParamsJSON.isNull())

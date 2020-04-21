@@ -18,7 +18,7 @@ import AlgorithmList from './AlgorithmList/AlgorithmList'
 import { algorithmCanvasActions } from '../../reducers/algorithmCanvas'
 import { algorithmToolbarActions } from '../../reducers/algorithmToolbar'
 import { ReduxState } from '../../reducers'
-import { NodeType } from '../../interfaces/AlgorithmNode'
+import { AlgorithmNodeType } from '../../interfaces/AlgorithmNode'
 import { AlibType, AlgorithmParam } from '../../interfaces/Algorithms'
 import { categorizeAlgorithms, AlgorithmCategory } from '../../interfaces/AlgorithmCategory'
 
@@ -57,7 +57,7 @@ export const AlgorithmDrawer = () => {
 
 	const handleButtonClick = useCallback(
 		(
-			nodeType: NodeType,
+			nodeType: AlgorithmNodeType,
 			name: string,
 			resultType: AlibType,
 			params: AlgorithmParam[]
@@ -82,7 +82,7 @@ export const AlgorithmDrawer = () => {
 		() =>
 			handleButtonClick(
 				'inputString',
-				'String',
+				'string',
 				'std::__cxx11::basic_string',
 				[]
 			),
