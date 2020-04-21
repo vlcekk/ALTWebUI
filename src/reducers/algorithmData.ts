@@ -141,6 +141,7 @@ export const algorithmReducer = (
 				...state,
 				nodes: state.nodes.update(id, (node) => ({
 					...node,
+					name: 'string',
 					resultType: 'std::string',
 					value
 				})),
@@ -153,6 +154,7 @@ export const algorithmReducer = (
 				...state,
 				nodes: state.nodes.update(id, (node) => ({
 					...node,
+					name: 'int',
 					resultType: 'int',
 					value
 				})),
@@ -165,6 +167,7 @@ export const algorithmReducer = (
 				...state,
 				nodes: state.nodes.update(id, (node) => ({
 					...node,
+					name: 'bool',
 					resultType: 'bool',
 					value
 				})),

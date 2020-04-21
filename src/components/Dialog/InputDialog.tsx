@@ -13,7 +13,6 @@ import {
 	DialogContent,
 	Select,
 	MenuItem,
-	DialogContentText,
 	InputLabel,
 	FormControl
 } from '@material-ui/core'
@@ -41,8 +40,18 @@ const useStyles = makeStyles({
 		height: '100%'
 	},
 	typeSelectFormControl: {
-		minWidth: '15%',
+		width: '15%',
 		marginBottom: '20px'
+	},
+	dialogContent: {
+		display: 'flex',
+		flexDirection: 'column'
+	},
+	numberTextField: {
+		width: '25%'
+	},
+	boolSelectFormControl: {
+		width: '15%'
 	}
 })
 
@@ -57,7 +66,7 @@ const InputDialog = () => {
 	)
 
 	const [stringValue, setStringValue] = useState<string>('')
-	const [intValue, setIntValue] = useState<number>(0)
+	const [intValue, setIntValue] = useState<string>('')
 	const [boolValue, setBoolValue] = useState<boolean>(false)
 	const [type, setType] = useState<'string' | 'number' | 'boolean'>('string')
 
@@ -84,19 +93,41 @@ const InputDialog = () => {
 						dispatch(setInputString(editedNode.id, stringValue))
 						break
 					case 'number':
-						dispatch(setInputInt(editedNode.id, intValue))
+						dispatch(setInputInt(editedNode.id, parseInt(intValue)))
 						break
 					case 'boolean':
 						dispatch(setInputBoolean(editedNode.id, boolValue))
 						break
 				}
 			}),
-		[dispatch, handleClose, editedNode, stringValue, intValue, boolValue type]
+		[
+			dispatch,
+			handleClose,
+			editedNode,
+			stringValue,
+			intValue,
+			boolValue,
+			type
+		]
 	)
 
-	const handleTextfieldChange = useCallback(
+	const handleTextFieldChange = useCallback(
 		(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
 			setStringValue(e.currentTarget.value),
+		[]
+	)
+
+	const handleIntTextFieldChange = useCallback(
+		(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+			if (e.currentTarget.value.match(/^-?[0-9]*$/))
+				setIntValue(e.currentTarget.value)
+		},
+		[]
+	)
+
+	const handleBoolSelectChange = useCallback(
+		(e: React.ChangeEvent<{ value: unknown }>) =>
+			setBoolValue(e.target.value === 'true'),
 		[]
 	)
 
@@ -108,7 +139,7 @@ const InputDialog = () => {
 	const handleTypeChange = useCallback(
 		(e: React.ChangeEvent<{ value: unknown }>) =>
 			setType(e.target.value as typeof type),
-		[]
+		[type]
 	)
 
 	if (!editedNode) return null
@@ -130,7 +161,7 @@ const InputDialog = () => {
 				</IconButton>
 			</DialogTitle>
 			<Divider />
-			<DialogContent>
+			<DialogContent className={classes.dialogContent}>
 				<FormControl className={classes.typeSelectFormControl}>
 					<InputLabel id="typeSelectLabel">Type</InputLabel>
 					<Select
@@ -143,14 +174,35 @@ const InputDialog = () => {
 						<MenuItem value="boolean">Bool</MenuItem>
 					</Select>
 				</FormControl>
-				{typeof stringValue === 'string' && (
+				{type === 'string' && (
 					<TextField
 						className={classes.textField}
 						variant="filled"
 						multiline
 						value={stringValue}
-						onChange={handleTextfieldChange}
+						onChange={handleTextFieldChange}
 					/>
+				)}
+				{type === 'number' && (
+					<TextField
+						className={classes.numberTextField}
+						label="Value"
+						value={intValue}
+						onChange={handleIntTextFieldChange}
+					/>
+				)}
+				{type === 'boolean' && (
+					<FormControl className={classes.boolSelectFormControl}>
+						<InputLabel id="boolValueSelect">Value</InputLabel>
+						<Select
+							labelId="boolValueSelect"
+							value={boolValue.toString()}
+							onChange={handleBoolSelectChange}
+						>
+							<MenuItem value="false">False</MenuItem>
+							<MenuItem value="true">True</MenuItem>
+						</Select>
+					</FormControl>
 				)}
 			</DialogContent>
 			<DialogActions>

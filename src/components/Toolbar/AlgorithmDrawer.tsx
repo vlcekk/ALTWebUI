@@ -83,7 +83,7 @@ export const AlgorithmDrawer = () => {
 			handleButtonClick(
 				'inputString',
 				'String',
-				'std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >',
+				'std::__cxx11::basic_string',
 				[]
 			),
 		[handleButtonClick]
@@ -131,7 +131,7 @@ export const AlgorithmDrawer = () => {
 				{
 					name: 'input',
 					type:
-						'std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >',
+						'std::__cxx11::basic_string',
 				},
 			]),
 		[handleButtonClick]
@@ -146,7 +146,7 @@ export const AlgorithmDrawer = () => {
 		>
 			<List>
 				<ListItem button onClick={handleStringInputClick}>
-					<ListItemText>String input</ListItemText>
+					<ListItemText>Input</ListItemText>
 				</ListItem>
 				<ListItem button onClick={handleAutomatonInputClick}>
 					<ListItemText>Automaton input</ListItemText>
