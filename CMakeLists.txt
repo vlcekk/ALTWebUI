@@ -4,7 +4,7 @@ project(alib_web)
 set(CMAKE_CXX_STANDARD 17)
 SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++17 -pthread")
 
-add_executable(worker/main.cpp)
+add_executable(alib_web_worker worker/main.cpp)
 
 include_directories(worker)
 add_subdirectory(worker)
