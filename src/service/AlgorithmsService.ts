@@ -91,6 +91,13 @@ class AlgorithmService implements IAlgorithmService {
 			automatonOutputs: nodesToArray(nodes, 'outputAutomaton')
 		}
 
+		console.log({
+			algorithms,
+			inputs,
+			outputs,
+			edges
+		})
+
 		const response = await fetch(this.url, {
 			method: 'POST',
 			headers: {

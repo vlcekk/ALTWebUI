@@ -11,7 +11,7 @@ class InputNode : public AbstractNode {
 public:
     InputNode(const std::string & id, const T & value, const ext::vector<std::string> & templateParams) : AbstractNode(id, templateParams) {
         setParam(std::make_shared<abstraction::ValueHolder<T>>(
-                value, true), 0);
+                T(value), true), 0);
     }
 
     [[nodiscard]] bool isOutput() const final {

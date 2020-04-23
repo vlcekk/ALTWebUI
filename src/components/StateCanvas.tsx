@@ -8,7 +8,6 @@ import GhostTransition from './Elements/Automaton/GhostTransitionContainer'
 import useStateCanvas from '../hooks/useStateCanvas'
 import { ReduxState, Actions } from '../reducers'
 
-
 const { incrementStateNameId, incrementTransitionNameId } = Actions
 
 const StateCanvas = () => {
@@ -22,7 +21,7 @@ const StateCanvas = () => {
 		stateNameId,
 		transitionNameId,
 		showGrid,
-		scale,
+		scale, 
 		offset
 	} = useSelector((state: ReduxState) => ({
 		states: state.stateData.present.states,
@@ -48,7 +47,7 @@ const StateCanvas = () => {
 	// Used mainly when importing data
 	if (
 		Object.values(states)
-			.map(s => s.name)
+			.map((s) => s.name)
 			.includes(ghostStateName)
 	) {
 		dispatch(incrementStateNameId())
@@ -56,20 +55,26 @@ const StateCanvas = () => {
 
 	if (
 		Object.values(transitions)
-			.map(s => s.name)
+			.map((s) => s.name)
 			.includes(ghostTransitionName)
 	) {
 		dispatch(incrementTransitionNameId())
 	}
 
 	return (
-		<Canvas id="stateCanvas" ref={canvasRef} showGrid={showGrid} scale={scale} offset={offset}>
+		<Canvas
+			id="stateCanvas"
+			ref={canvasRef}
+			showGrid={showGrid}
+			scale={scale}
+			offset={offset}
+		>
 			<GhostTransition canvasRef={canvasRef} />
-			{Object.keys(transitions).map(id => (
+			{Object.keys(transitions).map((id) => (
 				<Transition key={id} id={id} canvasRef={canvasRef} />
 			))}
 			<GhostState canvasRef={canvasRef} />
-			{Object.keys(states).map(id => (
+			{Object.keys(states).map((id) => (
 				<State key={id} id={id} canvasRef={canvasRef} />
 			))}
 		</Canvas>

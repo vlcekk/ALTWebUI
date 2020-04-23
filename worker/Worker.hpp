@@ -12,6 +12,10 @@
 #include "graph/topSort.hpp"
 #include "utility.hpp"
 
+class WorkerTimeoutException : public std::runtime_error {
+public:
+    explicit WorkerTimeoutException(const char * msg) : std::runtime_error(msg) {}
+};
 
 class Worker {
 public:
@@ -31,12 +35,10 @@ public:
     void run(unsigned int timeout) {
         std::chrono::milliseconds timeoutDuration(timeout);
         Json::Reader jsonReader;
-        Json::FastWriter jsonWriter;
 
         while (repSocket.connected()) {
             zmq::message_t message;
             repSocket.recv(&message);
-
 
             Json::Value json;
             std::string jsonString = static_cast<char *>(message.data());
@@ -44,33 +46,32 @@ public:
 
             auto nodes = topSort(*NodesFromJSONBuilder::NodesFromBody(json["payload"]));
 
-            auto future = std::async(std::launch::async, [nodes]{
+            auto future = std::async(std::launch::async, [nodes] {
                 return AlgorithmGraphEvaluator(nodes).evaluate();
             });
 
-            if (future.wait_for(timeoutDuration) == std::future_status::timeout) {
-                Json::Value errorPayload;
-                errorPayload["error"] = "Evaluation timed out";
-                json["payload"] = errorPayload;
-                auto output = jsonWriter.write(json);
+            std::shared_ptr<std::map<std::string, std::string>> outputMap;
+            try {
+                if (future.wait_for(timeoutDuration) == std::future_status::timeout)
+                    throw WorkerTimeoutException("Evaluation timed out");
 
-                repSocket.send(output.c_str(), output.length());
-
+                outputMap = future.get();
+            }
+            catch (WorkerTimeoutException & e) {
+                replyError(json, e.what());
                 closeSocket();
                 exit(EVALUATION_TIMEOUT);
             }
-
-            auto outputMap = future.get();
+            catch (std::exception & e) {
+                replyError(json, e.what());
+            }
 
             Json::Value outputJson;
-            for (const auto & outputEntry : *outputMap)
+            for (const auto &outputEntry : *outputMap)
                 outputJson[outputEntry.first] = outputEntry.second;
 
             json["payload"] = outputJson;
-            auto output = jsonWriter.write(json);
-
-            zmq::message_t response(output.c_str(), output.size());
-            repSocket.send(response);
+            reply(json);
         }
     }
 
@@ -85,6 +86,20 @@ private:
     void closeSocket() {
         if (repSocket.connected()) repSocket.disconnect(url);
         repSocket.close();
+    }
+
+    void replyError(Json::Value & json, const char * message) {
+        Json::Value errorPayload;
+        errorPayload["error"] = message;
+        json["payload"] = errorPayload;
+        reply(json);
+    }
+
+    void reply(const Json::Value & json) {
+        auto output = Json::FastWriter().write(json);
+
+        zmq::message_t response(output.c_str(), output.size());
+        repSocket.send(response);
     }
 };
 

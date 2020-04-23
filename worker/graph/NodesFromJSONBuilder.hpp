@@ -18,6 +18,8 @@
 #include "OutputNode.hpp"
 #include "AutomatonOutputNode.hpp"
 #include "DotOutputNode.hpp"
+#include "IntNode.hpp"
+#include "BoolNode.hpp"
 
 
 class NodesFromJSONBuilderException : public std::logic_error {
@@ -53,6 +55,19 @@ public:
     NodesFromJSONBuilder() : nodes(std::make_shared<std::map<std::string, std::shared_ptr<AbstractNode>>>()) {}
 
     static std::shared_ptr<std::map<std::string, std::shared_ptr<AbstractNode>>> NodesFromBody(const Json::Value & body) {
+        NodesFromJSONBuilder builder;
+
+        const auto & inputs = body["inputs"];
+        const auto & outputs = body["outputs"];
+        const auto & automatons = inputs["automatons"];
+        const auto & strings = inputs["strings"];
+        const auto & ints = inputs["ints"];
+        const auto & bools = inputs["bools"];
+
+
+        if (!automatons.isNull()) builder.withAutomatons(inputs["automatons"]);
+
+
         return NodesFromJSONBuilder()
                 .withAutomatons(body["automatonInputs"])
                 .withStrings(body["stringInputs"])
@@ -64,37 +79,47 @@ public:
                 .get();
     }
 
-    INodesFromJSONBuilder & withAutomatons(const Json::Value & automatonsJson) override {
+    NodesFromJSONBuilder & withInts(const Json::Value & intNodesJson) override {
+        createNodes<IntNode>(intNodesJson);
+        return *this;
+    }
+
+    NodesFromJSONBuilder & withBools(const Json::Value & boolNodesJson) override {
+        createNodes<BoolNode>(boolNodesJson);
+        return *this;
+    }
+
+    NodesFromJSONBuilder & withAutomatons(const Json::Value & automatonsJson) override {
         createNodes<AutomatonNode>(automatonsJson);
         return *this;
     }
 
-    INodesFromJSONBuilder & withStrings(const Json::Value & stringNodesJson) override {
+    NodesFromJSONBuilder & withStrings(const Json::Value & stringNodesJson) override {
         createNodes<StringNode>(stringNodesJson);
         return *this;
     }
 
-    INodesFromJSONBuilder & withAlgorithmNodes(const Json::Value & algorithmNodesJson) override {
+    NodesFromJSONBuilder & withAlgorithmNodes(const Json::Value & algorithmNodesJson) override {
         createNodes<AlgorithmNode>(algorithmNodesJson);
         return *this;
     }
 
-    INodesFromJSONBuilder & withOutputs(const Json::Value & outputsJson) override {
-        createNodes<OutputNode>(outputsJson);
+    NodesFromJSONBuilder & withOutputs(const Json::Value & outputsJson) override {
+        createOutputNodes<OutputNode>(outputsJson);
         return *this;
     }
 
-    INodesFromJSONBuilder & withAutomatonOutputs(const Json::Value & automatonOutputsJson) override {
-        createNodes<AutomatonOutputNode>(automatonOutputsJson);
+    NodesFromJSONBuilder & withAutomatonOutputs(const Json::Value & automatonOutputsJson) override {
+        createOutputNodes<AutomatonOutputNode>(automatonOutputsJson);
         return *this;
     }
 
-    INodesFromJSONBuilder & withDotOutputs(const Json::Value & dotOutputsJson) override {
-        createNodes<DotOutputNode>(dotOutputsJson);
+    NodesFromJSONBuilder & withDotOutputs(const Json::Value & dotOutputsJson) override {
+        createOutputNodes<DotOutputNode>(dotOutputsJson);
         return *this;
     }
 
-    INodesFromJSONBuilder & withEdges(const Json::Value & edgesJson) override {
+    NodesFromJSONBuilder & withEdges(const Json::Value & edgesJson) override {
         linkNodes(edgesJson);
         return *this;
     }
@@ -121,6 +146,24 @@ private:
         catch (Json::Exception::exception & e) {
             std::cerr << e.what() << std::endl;
             throw NodesFromJSONBuilderException("Invalid nodes JSON");
+        }
+    }
+
+    template <typename OutputNodeType>
+    void createOutputNodes(const Json::Value & nodesJson) {
+        if (!nodesJson.isArray()) throw NodesFromJSONBuilderException("Invalid output nodes JSON");
+
+        try {
+            for (const auto & jsonValue : nodesJson) {
+                if (!jsonValue.isString()) throw NodesFromJSONBuilderException("Output node ID must be a string");
+                const auto & nodeId = jsonValue.asString();
+
+                (*nodes)[nodeId] = std::make_shared<OutputNodeType>(nodeId);
+            }
+        }
+        catch (Json::Exception::exception & e) {
+            std::cerr << e.what() << std::endl;
+            throw NodesFromJSONBuilderException("Invalid output nodes JSON");
         }
     }
 
