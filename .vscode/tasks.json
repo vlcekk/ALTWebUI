@@ -1,0 +1,15 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Create debug directory",
+      "command": "[[ ! -e debug ]] && mkdir debug && cd debug && cmake -DCMAKE_BUILD_TYPE=DEBUG ..",
+      "type": "shell"
+    },
+    {
+    "label": "Build worker",
+    "command": "cd debug && cmake --build . --target alib_web_worker",
+    "type": "shell",
+    "dependsOn": ["Create debug directory"]
+  }]
+}

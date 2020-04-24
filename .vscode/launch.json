@@ -5,6 +5,26 @@
 	"version": "0.2.0",
 	"configurations": [
 		{
+			"name": "(gdb) Debug worker",
+			"type": "cppdbg",
+			"request": "launch",
+			"program": "${workspaceFolder}/debug/alib_web_worker",
+			"args": ["tcp://localhost:3002", "120000"],
+			"stopAtEntry": false,
+			"preLaunchTask": "Build worker",
+			"cwd": "${workspaceFolder}",
+			"environment": [],
+			"externalConsole": false,
+			"MIMode": "gdb",
+			"setupCommands": [
+				{
+					"description": "Enable pretty-printing for gdb",
+					"text": "-enable-pretty-printing",
+					"ignoreFailures": true
+				}
+			]
+		},
+		{
 			"type": "node",
 			"request": "launch",
 			"protocol": "inspector",

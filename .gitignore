@@ -6,6 +6,9 @@
 # testing
 /coverage
 
+#debug files
+/debug
+
 # production
 /build
 /broker/build

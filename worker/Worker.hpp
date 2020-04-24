@@ -5,7 +5,6 @@
 #include <future>
 #include <chrono>
 #include <utility>
-#include <iostream>
 #include <zmq.hpp>
 #include <json/json.h>
 #include "graph/NodesFromJSONBuilder.hpp"
@@ -13,6 +12,10 @@
 #include "graph/topSort.hpp"
 #include "utility.hpp"
 
+class WorkerTimeoutException : public std::runtime_error {
+public:
+    explicit WorkerTimeoutException(const char * msg) : std::runtime_error(msg) {}
+};
 
 class Worker {
 public:
@@ -31,38 +34,41 @@ public:
 
     void run(unsigned int timeout) {
         std::chrono::milliseconds timeoutDuration(timeout);
+        Json::Reader jsonReader;
 
         while (repSocket.connected()) {
             zmq::message_t message;
-            repSocket.recv(message, zmq::recv_flags::none);
+            repSocket.recv(&message);
 
             Json::Value json;
-            std::stringstream stringStream(static_cast<char *>(message.data()));
-            stringStream >> json;
-
-            auto future = std::async(std::launch::async, [& json] {
-                auto nodes = NodesFromJSONBuilder::NodesFromBody(json["payload"]);
-                auto sortedNodes = topSort(*NodesFromJSONBuilder::NodesFromBody(json["payload"]));
-                return AlgorithmGraphEvaluator(sortedNodes).evaluate();
-            });
-
-            if (future.wait_for(timeoutDuration) == std::future_status::timeout) {
-                replyError(json, "Evaluation timed out");
-                closeSocket();
-                exit(EVALUATION_TIMEOUT);
-            }
+            std::string jsonString = static_cast<char *>(message.data());
+            jsonReader.parse(jsonString, json);
 
             std::shared_ptr<std::map<std::string, std::string>> outputMap;
 
             try {
+                auto future = std::async(std::launch::async, [& json] {
+                    auto nodes = NodesFromJSONBuilder::NodesFromBody(json["payload"]);
+                    auto sortedNodes = topSort(*NodesFromJSONBuilder::NodesFromBody(json["payload"]));
+                    return AlgorithmGraphEvaluator(sortedNodes).evaluate();
+                });
+
+                if (future.wait_for(timeoutDuration) == std::future_status::timeout)
+                    throw WorkerTimeoutException("Evaluation timed out");
+
                 outputMap = future.get();
             }
+            catch (WorkerTimeoutException & e) {
+                replyError(json, e.what());
+                closeSocket();
+                exit(EVALUATION_TIMEOUT);
+            }
             catch (std::exception & e) {
+                std::cerr << e.what() << std::endl;
                 replyError(json, e.what());
             }
 
             Json::Value outputJson;
-
             for (const auto &outputEntry : *outputMap)
                 outputJson[outputEntry.first] = outputEntry.second;
 
@@ -92,13 +98,10 @@ private:
     }
 
     void reply(const Json::Value & json) {
-        std::unique_ptr<Json::StreamWriter> writer(Json::StreamWriterBuilder().newStreamWriter());
-        std::stringstream stringStream;
-        writer->write(json, static_cast<Json::OStream *>(&stringStream));
+        auto output = Json::FastWriter().write(json);
 
-        auto output = stringStream.str();
         zmq::message_t response(output.c_str(), output.size());
-        repSocket.send(response, zmq::send_flags::none);
+        repSocket.send(response);
     }
 };
 
