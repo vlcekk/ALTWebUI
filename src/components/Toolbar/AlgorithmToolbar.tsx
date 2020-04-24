@@ -11,6 +11,7 @@ import { evaluate } from '../../utils/algorithmUtils'
 import { AlgorithmDrawer } from './AlgorithmDrawer'
 import { WebUITheme } from '../../interfaces/Theme'
 import { AlgorithmCanvasToolbar } from './AlgorithmCanvasToolbar'
+import { StringDialog } from '../Dialog/StringDialog'
 
 const useStyles = makeStyles<WebUITheme>((theme) => ({
 	root: {
@@ -51,6 +52,7 @@ const AlgorithmToolbar = () => {
 				Evaluate
 			</Fab>
 			<InputDialog />
+			<StringDialog />
 			<StatemakerDialog />
 			<DotDialog />
 			<EvaluatingDialog />

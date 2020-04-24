@@ -49,7 +49,6 @@ public:
             try {
                 auto future = std::async(std::launch::async, [& json] {
                     auto nodes = NodesFromJSONBuilder::NodesFromBody(json["payload"]);
-                    int a = nodes->size();
                     auto sortedNodes = topSort(*NodesFromJSONBuilder::NodesFromBody(json["payload"]));
                     return AlgorithmGraphEvaluator(sortedNodes).evaluate();
                 });

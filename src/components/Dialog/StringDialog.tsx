@@ -33,7 +33,7 @@ const useStyles = makeStyles({
 	},
 })
 
-const StringDialog = () => {
+export const StringDialog = () => {
 	const dispatch = useDispatch()
 	const classes = useStyles()
 	const dialogClasses = useMemo(
@@ -86,5 +86,3 @@ const StringDialog = () => {
 		</Dialog>
 	)
 }
-
-export default StringDialog
