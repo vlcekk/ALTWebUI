@@ -54,29 +54,35 @@ class NodesFromJSONBuilder : public INodesFromJSONBuilder {
 public:
     NodesFromJSONBuilder() : nodes(std::make_shared<std::map<std::string, std::shared_ptr<AbstractNode>>>()) {}
 
-    static std::shared_ptr<std::map<std::string, std::shared_ptr<AbstractNode>>> NodesFromBody(const Json::Value & body) {
+    static std::shared_ptr<std::map<std::string, std::shared_ptr<AbstractNode>>> NodesFromBody(const Json::Value & root) {
         NodesFromJSONBuilder builder;
 
-        const auto & inputs = body["inputs"];
-        const auto & outputs = body["outputs"];
+        const auto & inputs = root["inputs"];
+        const auto & algorithms = root["algorithms"];
+        const auto & outputs = root["outputs"];
         const auto & automatons = inputs["automatons"];
         const auto & strings = inputs["strings"];
         const auto & ints = inputs["ints"];
         const auto & bools = inputs["bools"];
+        const auto & automatonOutputs = outputs["automatonOutputs"];
+        const auto & outputNodes = outputs["outputs"];
+        const auto & dotOutputs= outputs["dotOutputs"];
+        const auto & edges = root["edges"];
 
+        if (inputs.isNull()) throw NodesFromJSONBuilderException("Missing inputs");
+        if (outputs.isNull()) throw NodesFromJSONBuilderException("Missing outputs");
 
-        if (!automatons.isNull()) builder.withAutomatons(inputs["automatons"]);
+        if (!algorithms.isNull()) builder.withAlgorithmNodes(algorithms);
+        if (!automatons.isNull()) builder.withAutomatons(automatons);
+        if (!strings.isNull()) builder.withStrings(strings);
+        if (!ints.isNull()) builder.withInts(ints);
+        if (!bools.isNull()) builder.withBools(bools);
+        if (!automatons.isNull()) builder.withAutomatonOutputs(automatonOutputs);
+        if (!dotOutputs.isNull()) builder.withDotOutputs(dotOutputs);
+        if (!outputNodes.isNull()) builder.withOutputs(outputNodes);
+        if (!edges.isNull()) builder.withEdges(edges);
 
-
-        return NodesFromJSONBuilder()
-                .withAutomatons(body["automatonInputs"])
-                .withStrings(body["stringInputs"])
-                .withAlgorithmNodes(body["algorithmNodes"])
-                .withOutputs(body["outputs"])
-                .withAutomatonOutputs(body["automatonOutputs"])
-                .withDotOutputs(body["dotOutputs"])
-                .withEdges(body["edges"])
-                .get();
+        return builder.get();
     }
 
     NodesFromJSONBuilder & withInts(const Json::Value & intNodesJson) override {

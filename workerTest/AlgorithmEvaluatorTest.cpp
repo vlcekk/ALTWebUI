@@ -24,7 +24,7 @@ std::string toString(int val) {
 
 class DummyEvalNode : public AbstractNode {
 public:
-    DummyEvalNode(const std::string & id, bool isOutput) : AbstractNode(id, 0), output(isOutput) {}
+    DummyEvalNode(const std::string & id, bool isOutput) : AbstractNode(id, ext::vector<std::string>()), output(isOutput) {}
 
     void evaluate(abstraction::TemporariesHolder & environment) override {
         int res = 1;
@@ -139,8 +139,8 @@ TEST_CASE("Evaluate graph with multiple inputs and outputs") {
 }
 
 TEST_CASE("Evaluate automaton") {
-    auto automatonNode = std::make_shared<AutomatonNode>("1", "NFA 0 1\n>0 0|1 1\n<1 - -\n", 0);
-    auto algorithmNode = std::make_shared<AlgorithmNode>("2", "automaton::determinize::Determinize", 1);
+    auto automatonNode = std::make_shared<AutomatonNode>("1", "NFA 0 1\n>0 0|1 1\n<1 - -\n", ext::vector<std::string>());
+    auto algorithmNode = std::make_shared<AlgorithmNode>("2", "automaton::determinize::Determinize", ext::vector<std::string>());
     auto outputNode = std::make_shared<OutputNode>("3");
 
     automatonNode->createEdge(algorithmNode, 0);

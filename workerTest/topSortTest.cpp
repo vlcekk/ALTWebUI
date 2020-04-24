@@ -17,7 +17,7 @@ std::string generateId() {
 
 class DummyNode : public AbstractNode {
 public:
-    explicit DummyNode(int degree, bool isOutput = false) : AbstractNode(generateId(), degree), output(isOutput) {}
+    explicit DummyNode(bool isOutput = false) : AbstractNode(generateId(), ext::vector<std::string>()), output(isOutput) {}
 
     void evaluate(abstraction::TemporariesHolder & environment) override {}
 
@@ -62,9 +62,9 @@ TEST_CASE("Topsort path") {
     nextId = 0;
 
     std::vector<std::shared_ptr<AbstractNode>> nodes {
-        std::make_shared<DummyNode>(0),
-        std::make_shared<DummyNode>(1),
-        std::make_shared<DummyNode>(1, true)
+        std::make_shared<DummyNode>(),
+        std::make_shared<DummyNode>(),
+        std::make_shared<DummyNode>(true)
     };
 
     nodes[0]->createEdge(nodes[1], 0);
@@ -80,9 +80,9 @@ TEST_CASE("Topsort join") {
     nextId = 0;
 
     std::vector<std::shared_ptr<AbstractNode>> nodes {
-            std::make_shared<DummyNode>(0),
-            std::make_shared<DummyNode>(2, true),
-            std::make_shared<DummyNode>(0),
+            std::make_shared<DummyNode>(),
+            std::make_shared<DummyNode>(true),
+            std::make_shared<DummyNode>(),
     };
 
     nodes[0]->createEdge(nodes[1], 0);
@@ -102,9 +102,9 @@ TEST_CASE("Topsort fork") {
     nextId = 0;
 
     std::vector<std::shared_ptr<AbstractNode>> nodes {
-            std::make_shared<DummyNode>(0),
-            std::make_shared<DummyNode>(1, true),
-            std::make_shared<DummyNode>(1, true)
+            std::make_shared<DummyNode>(),
+            std::make_shared<DummyNode>(true),
+            std::make_shared<DummyNode>(true)
     };
 
     nodes[0]->createEdge(nodes[2], 0);
@@ -118,13 +118,13 @@ TEST_CASE("Topsort fork") {
 
 TEST_CASE("Topsort multiple components") {
     std::vector<std::shared_ptr<AbstractNode>> nodes {
-            std::make_shared<DummyNode>(0),
-            std::make_shared<DummyNode>(1),
-            std::make_shared<DummyNode>(1, true),
+            std::make_shared<DummyNode>(),
+            std::make_shared<DummyNode>(),
+            std::make_shared<DummyNode>(true),
 
-            std::make_shared<DummyNode>(0),
-            std::make_shared<DummyNode>(1),
-            std::make_shared<DummyNode>(1, true)
+            std::make_shared<DummyNode>(),
+            std::make_shared<DummyNode>(),
+            std::make_shared<DummyNode>(true)
     };
 
     nodes[0]->createEdge(nodes[1], 0);

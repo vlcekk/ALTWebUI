@@ -7,7 +7,7 @@
 
 TEST_CASE("OutputNode evaluate") {
     std::string string = "test";
-    StringNode input("", string, 0);
+    StringNode input("", string, ext::vector<std::string>());
     auto node = std::make_shared<OutputNode>("");
 
     input.createEdge(node, 0);

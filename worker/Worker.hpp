@@ -44,14 +44,16 @@ public:
             std::string jsonString = static_cast<char *>(message.data());
             jsonReader.parse(jsonString, json);
 
-            auto nodes = topSort(*NodesFromJSONBuilder::NodesFromBody(json["payload"]));
-
-            auto future = std::async(std::launch::async, [nodes] {
-                return AlgorithmGraphEvaluator(nodes).evaluate();
-            });
-
             std::shared_ptr<std::map<std::string, std::string>> outputMap;
+
             try {
+                auto future = std::async(std::launch::async, [& json] {
+                    auto nodes = NodesFromJSONBuilder::NodesFromBody(json["payload"]);
+                    int a = nodes->size();
+                    auto sortedNodes = topSort(*NodesFromJSONBuilder::NodesFromBody(json["payload"]));
+                    return AlgorithmGraphEvaluator(sortedNodes).evaluate();
+                });
+
                 if (future.wait_for(timeoutDuration) == std::future_status::timeout)
                     throw WorkerTimeoutException("Evaluation timed out");
 
@@ -63,6 +65,7 @@ public:
                 exit(EVALUATION_TIMEOUT);
             }
             catch (std::exception & e) {
+                std::cerr << e.what() << std::endl;
                 replyError(json, e.what());
             }
 
