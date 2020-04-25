@@ -4,15 +4,17 @@
 #include "graph/NodesFromJSONBuilder.hpp"
 
 
-void checkParams(const ext::vector<std::shared_ptr<abstraction::Value>> & a,
-                 const ext::vector<std::shared_ptr<abstraction::Value>> & b) {
+void checkParams(const std::map<int, std::shared_ptr<abstraction::Value>> & a,
+                 const std::map<int, std::shared_ptr<abstraction::Value>> & b) {
     REQUIRE(a.size() == b.size());
 
     auto aIt = a.begin();
     auto bIt = b.begin();
 
-    for (; aIt != a.end() && bIt != b.end(); ++aIt, ++bIt)
-        REQUIRE(abstractValueToString(*aIt) == abstractValueToString(*bIt));
+    for (; aIt != a.end() && bIt != b.end(); ++aIt, ++bIt) {
+        REQUIRE(aIt->first == bIt->first);
+        REQUIRE(abstractValueToString(aIt->second) == abstractValueToString(bIt->second));
+    }
 }
 
 void checkNodes(AbstractNode & a, AbstractNode & b);

@@ -14,6 +14,11 @@ class Edge;
 #include "../exception.hpp"
 
 
+class NodeException : public std::logic_error {
+public:
+    explicit NodeException(const std::string & msg) : std::logic_error(msg) {}
+};
+
 class AbstractNode {
 public:
     AbstractNode(const std::string & id, const ext::vector<std::string> & templateParams)
@@ -53,7 +58,7 @@ public:
         return edges;
     }
 
-    const ext::vector<std::shared_ptr<abstraction::Value>> & getParams() const {
+    const std::map<int, std::shared_ptr<abstraction::Value>> & getParams() const {
         return params;
     }
 
@@ -69,11 +74,27 @@ protected:
     const std::string id;
     int degree;
     std::set<Edge> edges;
-    ext::vector<std::shared_ptr<abstraction::Value>> params;
+    std::map<int, std::shared_ptr<abstraction::Value>> params;
     ext::vector<std::string> templateParams;
 
-    void setParam(const std::shared_ptr<abstraction::Value> & value, int index) {
-        params.insert(params.begin() + index, value);
+    void setParam(const std::shared_ptr<abstraction::Value> & value, unsigned int index) {
+        params[index] = value;
+    }
+
+    ext::vector<std::shared_ptr<abstraction::Value>> getParamsVec() {
+        ext::vector<std::shared_ptr<abstraction::Value>> paramsVec;
+        paramsVec.reserve(params.size());
+
+        int prevParamIndex = -1;
+        for (const auto & param : params) {
+            if (prevParamIndex != param.first - 1)
+                throw NodeException(std::string("Algorithm node ") + id + " is missing parameter");
+
+            prevParamIndex = param.first;
+            paramsVec.push_back(param.second);
+        }
+
+        return paramsVec;
     }
 
     void passResultToChilds(const std::shared_ptr<abstraction::Value> & result);

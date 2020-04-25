@@ -30,7 +30,7 @@ public:
         int res = 1;
 
         for (const auto & param : params)
-            res += abstractValueToInt(param);
+            res += abstractValueToInt(param.second);
 
         std::string strResult = toString(res);
         passResultToChilds(std::make_shared<abstraction::ValueHolder<std::string>>(std::string(strResult), true));

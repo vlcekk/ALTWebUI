@@ -13,7 +13,7 @@ public:
 
     void evaluate(abstraction::TemporariesHolder & environment) override {
         auto res = abstraction::EvalHelper::evalAlgorithm(environment, "convert::DotConverter", {},
-                                                          params,abstraction::AlgorithmCategories::AlgorithmCategory::NONE);
+                                                          getParamsVec(),abstraction::AlgorithmCategories::AlgorithmCategory::NONE);
 
         result = abstractValueToString(res);
     }

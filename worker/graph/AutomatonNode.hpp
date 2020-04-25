@@ -17,8 +17,8 @@ public:
 
     void evaluate(abstraction::TemporariesHolder & environment) override {
         auto result =
-                abstraction::EvalHelper::evalAlgorithm(environment, "string::Parse", {"automaton::Automaton"},
-                                                       params,abstraction::AlgorithmCategories::AlgorithmCategory::NONE);
+                abstraction::EvalHelper::evalAlgorithm(environment, "string::Parse", { "automaton::Automaton" },
+                                                       getParamsVec(), abstraction::AlgorithmCategories::AlgorithmCategory::NONE);
 
         passResultToChilds(result);
     }

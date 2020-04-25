@@ -5,7 +5,7 @@
 #include <json/json.h>
 #include "graph/InputNode.hpp"
 
-class BoolNode : public InputNode<int> {
+class BoolNode : public InputNode<bool> {
 public:
     BoolNode(const std::string & id, bool value, const ext::vector<std::string> & templateParams)
             : InputNode(id, value, templateParams) {}

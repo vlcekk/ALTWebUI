@@ -143,6 +143,7 @@ export const algorithmReducer = (
 					...node,
 					name: 'string',
 					resultType: 'std::string',
+					nodeType: 'inputString',
 					value
 				})),
 				outputValues: Map()
@@ -156,6 +157,7 @@ export const algorithmReducer = (
 					...node,
 					name: 'int',
 					resultType: 'int',
+					nodeType: 'inputInt',
 					value
 				})),
 				outputValues: Map()
@@ -169,6 +171,7 @@ export const algorithmReducer = (
 					...node,
 					name: 'bool',
 					resultType: 'bool',
+					nodeType: 'inputBoolean',
 					value
 				})),
 				outputValues: Map()

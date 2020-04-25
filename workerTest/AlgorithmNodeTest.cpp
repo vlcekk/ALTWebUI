@@ -1,11 +1,12 @@
 #include <string>
-#include <stdexcept>
 #include <environment/Environment.h>
+#include <list>
 #include "catch.hpp"
 #include "utility.hpp"
 #include "graph/AlgorithmNode.hpp"
 #include "graph/AbstractNode.hpp"
-
+#include "graph/IntNode.hpp"
+#include "graph/BoolNode.hpp"
 
 class AlgorithmTestNodeMock : public AbstractNode {
 public:
@@ -39,5 +40,25 @@ TEST_CASE("AlgorithmNode evaluate") {
     node->evaluate(environment);
 
 
-    REQUIRE(abstractValueToString(mockOutputNode->getParams()[0]) =="(NFA states = {0, 1}inputAlphabet = {0, 1}initialState = 0finalStates = {1}transitions = {((0, 0), 0), ((0, 0), 1), ((0, 1), 1)})\n");
+    REQUIRE(abstractValueToString(mockOutputNode->getParams().find(0)->second) =="(NFA states = {0, 1}inputAlphabet = {0, 1}initialState = 0finalStates = {1}transitions = {((0, 0), 0), ((0, 0), 1), ((0, 1), 1)})\n");
+}
+
+TEST_CASE("AlgorithmNode multiple params evaluate") {
+    auto inputInt = std::make_shared<IntNode>("", 4, ext::vector<std::string>());
+    auto inputBool = std::make_shared<BoolNode>("", false, ext::vector<std::string>());
+    auto node = std::make_shared<AlgorithmNode>("", "string::generate::RandomStringFactory", ext::vector<std::string>());
+    auto mockOutputNode = std::make_shared<AlgorithmTestNodeMock>();
+
+    inputInt->createEdge(node, 0);
+    inputInt->createEdge(node, 1);
+    inputBool->createEdge(node, 2);
+    inputBool->createEdge(node, 3);
+
+    cli::Environment environment;
+    inputInt->evaluate(environment);
+    inputBool->evaluate(environment);
+    node->evaluate(environment);
+    mockOutputNode->evaluate(environment);
+
+    REQUIRE(mockOutputNode->getParams().size() == 1);
 }

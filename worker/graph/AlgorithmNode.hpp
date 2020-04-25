@@ -1,12 +1,9 @@
-//
-// Created by michael on 3/7/20.
-//
-
 #ifndef ALIB_WEB_ALGORITHMNODE_HPP
 #define ALIB_WEB_ALGORITHMNODE_HPP
 
 #include <string>
 #include <utility>
+#include <stdexcept>
 #include <common/EvalHelper.h>
 #include <json/json.h>
 #include "AbstractNode.hpp"
@@ -26,7 +23,7 @@ public:
     }
 
     void evaluate(abstraction::TemporariesHolder & environment) override {
-        auto result = abstraction::EvalHelper::evalAlgorithm(environment, algorithmName, templateParams, params, abstraction::AlgorithmCategories::AlgorithmCategory::NONE);
+        auto result = abstraction::EvalHelper::evalAlgorithm(environment, algorithmName, templateParams, getParamsVec(), abstraction::AlgorithmCategories::AlgorithmCategory::NONE);
         passResultToChilds(result);
     }
 
