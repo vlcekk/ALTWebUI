@@ -24,6 +24,7 @@ Makefile
 alib_web*
 catch_tests
 libalib_web_worker_lib.a
+algorithms_JSON_generator
 
 # misc
 .DS_Store

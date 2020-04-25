@@ -80,7 +80,7 @@ endforeach()
 if(ALT_INCLUDE_DIR)
     # Read and parse version header file for version number
 	file(STRINGS "${ALT_INCLUDE_DIR}/version.hpp" _alt_version_hpp REGEX "#define ALIB_VERSION[ ]*\"([.0-9]+)\"")
-	string(REGEX MATCH "([\.0-9]+)" ALT_VERSION "${_alt_version_hpp}")
+	string(REGEX MATCH "([\\.0-9]+)" ALT_VERSION "${_alt_version_hpp}")
 
 	# report
 	# message("Found ALT package. Version " ${ALT_VERSION})
