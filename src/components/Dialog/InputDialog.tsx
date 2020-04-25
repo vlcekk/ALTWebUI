@@ -22,7 +22,7 @@ import { algorithmToolbarActions } from '../../reducers/algorithmToolbar'
 import { algorithmDataActions } from '../../reducers/algorithmData'
 
 const { closeInputDialog } = algorithmToolbarActions
-const { setInputString, setInputInt, setInputBoolean } = algorithmDataActions
+const { setInputString, setInputNumber: setInputInt, setInputBoolean } = algorithmDataActions
 
 const useStyles = makeStyles({
 	dialogPaper: {
@@ -66,7 +66,7 @@ const InputDialog = () => {
 	)
 
 	const [stringValue, setStringValue] = useState<string>('')
-	const [intValue, setIntValue] = useState<string>('')
+	const [numberValue, setNumberValue] = useState<string>('')
 	const [boolValue, setBoolValue] = useState<boolean>(false)
 	const [type, setType] = useState<'string' | 'number' | 'boolean'>('string')
 
@@ -77,7 +77,12 @@ const InputDialog = () => {
 		)
 	}))
 
-	const handleClose = useCallback(() => dispatch(closeInputDialog()), [
+	const handleClose = useCallback(() => {
+		dispatch(closeInputDialog())
+		setStringValue('')
+		setNumberValue('')
+		setBoolValue(false)
+	}, [
 		dispatch
 	])
 
@@ -93,7 +98,7 @@ const InputDialog = () => {
 						dispatch(setInputString(editedNode.id, stringValue))
 						break
 					case 'number':
-						dispatch(setInputInt(editedNode.id, parseInt(intValue)))
+						dispatch(setInputInt(editedNode.id, parseFloat(numberValue)))
 						break
 					case 'boolean':
 						dispatch(setInputBoolean(editedNode.id, boolValue))
@@ -105,7 +110,7 @@ const InputDialog = () => {
 			handleClose,
 			editedNode,
 			stringValue,
-			intValue,
+			numberValue,
 			boolValue,
 			type
 		]
@@ -119,8 +124,8 @@ const InputDialog = () => {
 
 	const handleIntTextFieldChange = useCallback(
 		(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-			if (e.currentTarget.value.match(/^-?[0-9]*$/))
-				setIntValue(e.currentTarget.value)
+			if (e.currentTarget.value.match(/^-?([0-9]*|[0-9]+\.?[0-9]*)$/))
+				setNumberValue(e.currentTarget.value)
 		},
 		[]
 	)
@@ -170,7 +175,7 @@ const InputDialog = () => {
 						onChange={handleTypeChange}
 					>
 						<MenuItem value="string">String</MenuItem>
-						<MenuItem value="number">Int</MenuItem>
+						<MenuItem value="number">Number</MenuItem>
 						<MenuItem value="boolean">Bool</MenuItem>
 					</Select>
 				</FormControl>
@@ -187,7 +192,7 @@ const InputDialog = () => {
 					<TextField
 						className={classes.numberTextField}
 						label="Value"
-						value={intValue}
+						value={numberValue}
 						onChange={handleIntTextFieldChange}
 					/>
 				)}

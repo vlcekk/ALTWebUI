@@ -34,8 +34,8 @@ export const algorithmDataActions = {
 	setInputString: (id: string, value: string) =>
 		createAction('setInputString', { id, value }),
 
-	setInputInt: (id: string, value: number) =>
-		createAction('setInputInt', { id, value }),
+	setInputNumber: (id: string, value: number) =>
+		createAction('setInputNumber', { id, value }),
 
 	setInputBoolean: (id: string, value: boolean) =>
 		createAction('setInputBoolean', { id, value }),
@@ -149,15 +149,20 @@ export const algorithmReducer = (
 				outputValues: Map()
 			}
 		}
-		case 'setInputInt': {
+		case 'setInputNumber': {
 			const { id, value } = action.payload
+
+			const isInt = Number.isInteger(value)
+			const nodeType = isInt ? 'inputInt' : 'inputDouble'
+			const type = isInt ? 'int' : 'double'
+
 			return {
 				...state,
 				nodes: state.nodes.update(id, (node) => ({
 					...node,
-					name: 'int',
-					resultType: 'int',
-					nodeType: 'inputInt',
+					name: type,
+					resultType: type,
+					nodeType,
 					value
 				})),
 				outputValues: Map()

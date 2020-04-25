@@ -11,7 +11,10 @@ export interface IAlgorithmService {
 	evaluate(data: AlgorithmGraph): Promise<Map<string, string>>
 }
 
-const nodesToArray = (nodes: Seq.Keyed<string, AlgorithmNode>, filterType: AlgorithmNodeType) => {
+const nodesToArray = (
+	nodes: Seq.Keyed<string, AlgorithmNode>,
+	filterType: AlgorithmNodeType
+) => {
 	return nodes
 		.valueSeq()
 		.filter((node) => node.nodeType === filterType)
@@ -62,6 +65,14 @@ class AlgorithmService implements IAlgorithmService {
 
 			ints: nodes
 				.filter((node) => node.nodeType === 'inputInt')
+				.map((node) => ({
+					value:
+						typeof node.value === 'number' ? node.value : undefined
+				}))
+				.toJS(),
+
+			doubles: nodes
+				.filter((node) => node.nodeType === 'inputDouble')
 				.map((node) => ({
 					value:
 						typeof node.value === 'number' ? node.value : undefined

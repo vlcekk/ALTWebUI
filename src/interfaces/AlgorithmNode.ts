@@ -6,14 +6,14 @@ export const inputNodeTypes = [
 	'inputString',
 	'inputAutomaton',
 	'inputInt',
-	'inputBoolean'
+	'inputBoolean',
+	'inputDouble'
 ] as const
 
 export type InputNodeType = typeof inputNodeTypes[number]
 
 export const outputNodeTypes = [
 	'output',
-	'outputString',
 	'outputDot',
 	'outputAutomaton'
 ] as const

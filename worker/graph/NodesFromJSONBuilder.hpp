@@ -20,6 +20,7 @@
 #include "DotOutputNode.hpp"
 #include "IntNode.hpp"
 #include "BoolNode.hpp"
+#include "DoubleNode.hpp"
 
 
 class NodesFromJSONBuilderException : public std::logic_error {
@@ -34,6 +35,8 @@ public:
     virtual INodesFromJSONBuilder & withStrings(const Json::Value & stringNodesJson) = 0;
 
     virtual INodesFromJSONBuilder & withInts(const Json::Value & intNodesJson) = 0;
+
+    virtual INodesFromJSONBuilder & withDoubles(const Json::Value & doubleNodesJson) = 0;
 
     virtual INodesFromJSONBuilder & withBools(const Json::Value & boolNodesJson) = 0;
 
@@ -63,6 +66,7 @@ public:
         const auto & automatons = inputs["automatons"];
         const auto & strings = inputs["strings"];
         const auto & ints = inputs["ints"];
+        const auto & doubles = inputs["doubles"];
         const auto & bools = inputs["bools"];
         const auto & automatonOutputs = outputs["automatonOutputs"];
         const auto & outputNodes = outputs["outputs"];
@@ -76,6 +80,7 @@ public:
         if (!automatons.isNull()) builder.withAutomatons(automatons);
         if (!strings.isNull()) builder.withStrings(strings);
         if (!ints.isNull()) builder.withInts(ints);
+        if (!doubles.isNull()) builder.withDoubles(doubles);
         if (!bools.isNull()) builder.withBools(bools);
         if (!automatons.isNull()) builder.withAutomatonOutputs(automatonOutputs);
         if (!dotOutputs.isNull()) builder.withDotOutputs(dotOutputs);
@@ -87,6 +92,11 @@ public:
 
     NodesFromJSONBuilder & withInts(const Json::Value & intNodesJson) override {
         createNodes<IntNode>(intNodesJson);
+        return *this;
+    }
+
+    NodesFromJSONBuilder & withDoubles(const Json::Value & doubleNodesJson) override {
+        createNodes<DoubleNode>(doubleNodesJson);
         return *this;
     }
 
