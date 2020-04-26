@@ -5,7 +5,7 @@ import ZoomOutIcon from '@material-ui/icons/ZoomOut'
 import MoveIcon from '@material-ui/icons/OpenWith'
 import SelectIcon from '@material-ui/icons/TouchApp'
 import GridIcon from '@material-ui/icons/GridOn'
-import ElementButton from './ElementButton'
+import ElementButton from '../Statemaker/Toolbar/ElementButton'
 import { CursorMode } from '../../interfaces/Canvas'
 
 interface CanvasToolbarProps {

@@ -2,7 +2,7 @@ import * as React from 'react'
 import { ThemeProvider, CssBaseline } from '@material-ui/core'
 
 import './App.css'
-import { WebUI } from './WebUI'
+import { WebUI } from './WebUI/WebUI'
 import { theme } from '../interfaces/Theme'
 
 /**
