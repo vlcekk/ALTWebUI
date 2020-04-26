@@ -41,7 +41,6 @@ FROM alpine:3.9 as alib_web_broker
 
 ADD ./broker /app
 WORKDIR /app
-COPY --from=alib_web_builder /app/algorithms.json algorithms.json
 
 RUN apk add --no-cache nodejs npm
 RUN npm install
@@ -58,6 +57,7 @@ ARG WEBUI_SKIP_BUILD
 
 ADD . /app
 WORKDIR /app
+COPY --from=alib_web_builder /app/algorithms.json algorithms.json
 RUN if [ "${WEBUI_SKIP_BUILD}" != true ]; then \
 			echo '{ "apiUrl": "/api" }' > ./src/config.json && \
 			apk add --no-cache nodejs npm && \
