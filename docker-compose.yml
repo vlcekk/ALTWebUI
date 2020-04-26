@@ -1,22 +1,22 @@
-version: '3'
+version: '3.4'
 services:
   webui:
     build: 
-      dockerfile: ./src/Dockerfile
       context: .
+      target: webui
     ports:
       - "8090:80"                                   # host:container
     restart: always
   alib_web_broker: 
     build:
-      dockerfile: ./broker/Dockerfile
       context: .
+      target: alib_web_broker
     ports:
       - "3001:3001"
       - "3002:3002"
     restart: always
   alib_web_worker:
     build:
-      dockerfile: ./worker/Dockerfile
       context: .
+      target: alib_web_worker
     restart: always

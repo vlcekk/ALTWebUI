@@ -1,4 +1,4 @@
-import React, { useMemo, useCallback, useEffect, useState } from 'react'
+import React, { useMemo, useCallback } from 'react'
 import {
 	Drawer,
 	makeStyles,
@@ -7,7 +7,6 @@ import {
 	ListItemText,
 	Divider,
 } from '@material-ui/core'
-import { Map } from 'immutable'
 import { WebUITheme } from '../../interfaces/Theme'
 import {
 	automatonTypes,
@@ -20,7 +19,6 @@ import { algorithmToolbarActions } from '../../reducers/algorithmToolbar'
 import { ReduxState } from '../../reducers'
 import { AlgorithmNodeType } from '../../interfaces/AlgorithmNode'
 import { AlibType, AlgorithmParam } from '../../interfaces/Algorithms'
-import { categorizeAlgorithms, AlgorithmCategory } from '../../interfaces/AlgorithmCategory'
 
 const { setBuildNode } = algorithmCanvasActions
 const { updateGhostNode, setAlgorithmToolbarOpen } = algorithmToolbarActions
@@ -42,14 +40,6 @@ export const AlgorithmDrawer = () => {
 		algorithmService: state.service.algorithmsService,
 		toolbarOpen: state.algorithmToolbar.toolbarOpen,
 	}))
-
-	const [algorithms, setAlgorithms] = useState<Map<string, AlgorithmCategory>>(Map());
-
-	useEffect(() => {
-		algorithmService.fetchAlgorithms().then((newAlgorithms) => {
-			setAlgorithms(categorizeAlgorithms(newAlgorithms))
-		})
-	}, [algorithmService])
 
 	const drawerClassNames = useMemo(() => ({ paper: classes.drawerPaper }), [
 		classes.drawerPaper,
@@ -165,7 +155,7 @@ export const AlgorithmDrawer = () => {
 				</ListItem>
 			</List>
       <Divider />
-			<AlgorithmList algorithms={algorithms} />
+			<AlgorithmList />
 		</Drawer>
 	)
 }

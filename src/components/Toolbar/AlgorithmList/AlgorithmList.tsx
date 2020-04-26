@@ -1,12 +1,10 @@
 import React, { useState, useCallback } from 'react'
-import { Map } from 'immutable'
 import { List, ListItem, TextField, makeStyles } from '@material-ui/core'
-import { AlgorithmCategory } from '../../../interfaces/AlgorithmCategory'
+import { categorizeAlgorithms } from '../../../interfaces/AlgorithmCategory'
 import { AlgorithmCategoryList } from './AlgorithmCategoryList'
+import { algorithms as algorithmsJSON } from '../../../algorithms.json'
 
-export interface AlgorithmListProps {
-	algorithms: Map<string, AlgorithmCategory>
-}
+const algorithms = categorizeAlgorithms(algorithmsJSON)
 
 const useStyles = makeStyles({
 	textField: {
@@ -14,8 +12,7 @@ const useStyles = makeStyles({
 	},
 })
 
-const AlgorithmList = (props: AlgorithmListProps) => {
-	const { algorithms } = props
+const AlgorithmList = () => {
 	const classes = useStyles()
 	const [filter, setFilter] = useState<string>('')
 

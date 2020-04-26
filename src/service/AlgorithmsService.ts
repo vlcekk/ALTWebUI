@@ -1,5 +1,4 @@
 import { Map, Seq } from 'immutable'
-import { Algorithm } from '../interfaces/Algorithms'
 import { AlgorithmGraph } from '../interfaces/AlgorithmGraph'
 import exportData from '../utils/export/txt-fit'
 import StateData, { emptyAutomaton } from '../interfaces/StateData'
@@ -7,7 +6,6 @@ import AlgorithmNode, { AlgorithmNodeType } from '../interfaces/AlgorithmNode'
 
 export interface IAlgorithmService {
 	readonly url: string
-	fetchAlgorithms(): Promise<Algorithm[]>
 	evaluate(data: AlgorithmGraph): Promise<Map<string, string>>
 }
 
@@ -28,11 +26,6 @@ class AlgorithmService implements IAlgorithmService {
 	constructor(url: string) {
 		this.url = url
 	}
-
-	fetchAlgorithms = () =>
-		fetch(`${this.url}`)
-			.then((res) => res.json())
-			.then((algorithms) => (algorithms as Algorithm[]) ?? [])
 
 	evaluate = async (data: AlgorithmGraph): Promise<Map<string, string>> => {
 		const edges = data.edges

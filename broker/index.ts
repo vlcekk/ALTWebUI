@@ -1,7 +1,6 @@
 import express from 'express'
 import bodyParser from 'body-parser'
 import { Broker } from './Broker'
-import algorithms from './algorithms.json'
 
 const PORT = process.env.PORT || 3001
 const DEALER_PORT = process.env.REQ_SOCK_PORT || 3002
@@ -13,8 +12,6 @@ server.use((_, res, next) => {
 	res.setHeader('Access-Control-Allow-Origin', 'http://localhost:3000')
 	next()
 })
-
-server.get('/', (_, res) => res.send(algorithms))
 
 server.post('/', bodyParser.json({ type: '*/*' }))
 server.post('/', async (req, res) => {
