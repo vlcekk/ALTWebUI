@@ -14,16 +14,26 @@ RUN curl https://alt.pecka.me/assets/alt.key | apt-key add -
 RUN	apt update
 RUN apt install -y build-essential cmake libzmq3-dev libjsoncpp-dev algorithms-library-dev-snapshot
 RUN cmake .
-RUN cmake --build . --target alib_web_worker
+
+#-----------------------------------------------------------------------------------------
+
+FROM alib_web_builder as algorithms_JSON_generator
+
 RUN cmake --build . --target algorithms_JSON_generator
 RUN ./algorithmsJSONGenerator/algorithms_JSON_generator > algorithms.json
+
+#-----------------------------------------------------------------------------------------
+
+FROM alib_web_builder as alib_web_worker_builder
+
+RUN cmake --build . --target alib_web_worker
 
 #-----------------------------------------------------------------------------------------
 
 FROM debian:buster-slim as alib_web_worker
 
 WORKDIR /app
-COPY --from=alib_web_builder /app/alib_web_worker alib_web_worker
+COPY --from=alib_web_worker_builder /app/alib_web_worker alib_web_worker
 
 RUN apt update
 RUN apt install -y curl gnupg
@@ -57,7 +67,7 @@ ARG WEBUI_SKIP_BUILD
 
 ADD . /app
 WORKDIR /app
-COPY --from=alib_web_builder /app/algorithms.json algorithms.json
+COPY --from=algorithms_JSON_generator /app/algorithms.json src/algorithms.json
 RUN if [ "${WEBUI_SKIP_BUILD}" != true ]; then \
 			echo '{ "apiUrl": "/api" }' > ./src/config.json && \
 			apk add --no-cache nodejs npm && \
