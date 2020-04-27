@@ -5,17 +5,17 @@ import { ReduxState } from '../../reducers'
 
 export const AlgorithmErrorNotifier = () => {
 	const { enqueueSnackbar } = useSnackbar()
-	const { error } = useSelector((state: ReduxState) => ({
-		error: state.algorithmData.present.error
+	const { errors } = useSelector((state: ReduxState) => ({
+		errors: state.algorithmData.present.errors
 	}))
 
 	useEffect(() => {
-		if (error === undefined) return
-
-		enqueueSnackbar(error, {
-			variant: 'error'
-		})
-	}, [error, enqueueSnackbar])
+		errors.forEach((error) =>
+			enqueueSnackbar(error, {
+				variant: 'error'
+			})
+		)
+	}, [errors, enqueueSnackbar])
 
 	return null
 }

@@ -12,6 +12,7 @@ import { PartialProperties } from '../interfaces/types'
 import { AlgorithmGraph } from '../interfaces/AlgorithmGraph'
 import { detectCycles } from '../utils/detectCycle'
 import Position from '../interfaces/Position'
+import { isCastable } from '../utils/isCastatble'
 
 export const algorithmDataActions = {
 	addNode: (data: PartialProperties<AlgorithmNode, 'id'>) =>
@@ -41,24 +42,22 @@ export const algorithmDataActions = {
 		createAction('setOutputValues', values),
 
 	deleteNode: (id: string) => createAction('deleteNode', id),
-	deleteEdge: (id: string) => createAction('deleteEdge', id),
-
-	displayError: (errorMessage: string) =>
-		createAction('displayError', errorMessage)
+	deleteEdge: (id: string) => createAction('deleteEdge', id)
 }
 
 export type Actions = ActionsUnion<typeof algorithmDataActions>
 
 export interface AlgorithmGraphState extends AlgorithmGraph {
 	cycleEdges: Set<string>
-	error?: string
+	errors: string[]
 }
 
 export const initialAlgorithmState: AlgorithmGraphState = {
 	nodes: Map(),
 	edges: Map(),
 	outputValues: Map<string, string>(),
-	cycleEdges: Set()
+	cycleEdges: Set(),
+	errors: []
 }
 
 export const algorithmReducer = (
@@ -84,14 +83,32 @@ export const algorithmReducer = (
 				id
 			}))
 
+			const errors = []
 			const cycleEdges = detectCycles(newEdges.toSet())
+
+			if (!cycleEdges.isEmpty) errors.push('Cycle detected')
+			const fromType = state.nodes.get(action.payload.startNodeId)
+				?.resultType
+			const toType = state.nodes.get(action.payload.endNodeId)?.params[
+				action.payload.endParamIndex
+			].type
+
+			if (
+				fromType !== undefined &&
+				toType !== undefined &&
+				![fromType, toType].includes('abstraction::UnspecifiedType') &&
+				!isCastable(fromType, toType)
+			)
+				errors.push(
+					`Type ${fromType} is not castable to type ${toType}`
+				)
 
 			return {
 				...state,
 				edges: newEdges,
 				cycleEdges,
 				outputValues: Map(),
-				error: cycleEdges.isEmpty() ? undefined : 'Cycle detected'
+				errors
 			}
 		}
 		case 'positionNode': {
@@ -188,33 +205,21 @@ export const algorithmReducer = (
 					![startNodeId, endNodeId].includes(action.payload)
 			)
 
-			const cycleEdges = detectCycles(newEdges.toSet())
-
 			return {
 				...state,
 				nodes: state.nodes.delete(action.payload),
 				edges: newEdges,
-				cycleEdges,
-				outputValues: Map(),
-				error: cycleEdges.isEmpty() ? undefined : state.error
+				cycleEdges: detectCycles(newEdges.toSet()),
+				outputValues: Map()
 			}
 		}
 		case 'deleteEdge': {
 			const newEdges = state.edges.delete(action.payload)
-			const cycleEdges = detectCycles(newEdges.toSet())
-
 			return {
 				...state,
 				edges: newEdges,
-				cycleEdges,
-				outputValues: Map(),
-				error: cycleEdges.isEmpty() ? undefined : state.error
-			}
-		}
-		case 'displayError': {
-			return {
-				...state,
-				error: action.payload
+				cycleEdges: detectCycles(newEdges.toSet()),
+				outputValues: Map()
 			}
 		}
 		default: {

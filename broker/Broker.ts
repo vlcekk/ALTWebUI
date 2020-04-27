@@ -6,7 +6,7 @@ type onReceiveCallback = (data: EvaluateResponse) => void
 const timeout = 120000
 
 export class Broker {
-	private nextId: number = 1
+	private nextId: number = 0
 	private readonly dealer = new Dealer()
 	private readonly callbackMap = new Map<string, onReceiveCallback>()
 

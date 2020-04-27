@@ -105,8 +105,8 @@ private:
         auto output = Json::FastWriter().write(json);
 
         zmq::message_t response(output.c_str(), output.size());
-        repSocket.send(taskId, zmq::send_flags::sndmore);
-        repSocket.send(response, zmq::send_flags::none);
+        repSocket.send(taskId, ZMQ_SNDMORE);
+        repSocket.send(response);
     }
 };
 
