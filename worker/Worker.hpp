@@ -37,7 +37,10 @@ public:
         Json::Reader jsonReader;
 
         while (repSocket.connected()) {
+            zmq::message_t taskId;
             zmq::message_t message;
+
+            repSocket.recv(&taskId);
             repSocket.recv(&message);
 
             Json::Value json;
@@ -48,8 +51,8 @@ public:
 
             try {
                 auto future = std::async(std::launch::async, [& json] {
-                    auto nodes = NodesFromJSONBuilder::NodesFromBody(json["payload"]);
-                    auto sortedNodes = topSort(*NodesFromJSONBuilder::NodesFromBody(json["payload"]));
+                    auto nodes = NodesFromJSONBuilder::NodesFromBody(json);
+                    auto sortedNodes = topSort(*NodesFromJSONBuilder::NodesFromBody(json));
                     return AlgorithmGraphEvaluator(sortedNodes).evaluate();
                 });
 
@@ -59,21 +62,23 @@ public:
                 outputMap = future.get();
             }
             catch (WorkerTimeoutException & e) {
-                replyError(json, e.what());
+                replyError(taskId, e.what());
                 closeSocket();
                 exit(EVALUATION_TIMEOUT);
             }
             catch (std::exception & e) {
-                std::cerr << e.what() << std::endl;
-                replyError(json, e.what());
+                replyError(taskId, e.what());
+                continue;
             }
 
-            Json::Value outputJson;
+            Json::Value outputsJson(Json::objectValue);
             for (const auto &outputEntry : *outputMap)
-                outputJson[outputEntry.first] = outputEntry.second;
+                outputsJson[outputEntry.first] = outputEntry.second;
 
-            json["payload"] = outputJson;
-            reply(json);
+            Json::Value response(Json::objectValue);
+            response["outputs"] = outputsJson;
+
+            reply(taskId, response);
         }
     }
 
@@ -90,18 +95,18 @@ private:
         repSocket.close();
     }
 
-    void replyError(Json::Value & json, const char * message) {
-        Json::Value errorPayload;
-        errorPayload["error"] = message;
-        json["payload"] = errorPayload;
-        reply(json);
+    void replyError(zmq::message_t & id, const char * message) {
+        Json::Value json(Json::objectValue);
+        json["error"] = message;
+        reply(id, json);
     }
 
-    void reply(const Json::Value & json) {
+    void reply(zmq::message_t & taskId, const Json::Value & json) {
         auto output = Json::FastWriter().write(json);
 
         zmq::message_t response(output.c_str(), output.size());
-        repSocket.send(response);
+        repSocket.send(taskId, zmq::send_flags::sndmore);
+        repSocket.send(response, zmq::send_flags::none);
     }
 };
 

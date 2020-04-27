@@ -1,6 +1,6 @@
 import React, { useRef, useCallback, useMemo } from 'react'
-import { ThemeProvider, CssBaseline, Button } from '@material-ui/core'
-
+import { ThemeProvider, CssBaseline, IconButton } from '@material-ui/core'
+import { Close as CloseIcon } from '@material-ui/icons'
 import './App.css'
 import { WebUI } from './WebUI/WebUI'
 import { theme } from '../interfaces/Theme'
@@ -17,12 +17,12 @@ const App = () => {
 
 	const snackbarAction = useCallback(
 		(key: SnackbarKey) => (
-			<Button
+			<IconButton
 				color="inherit"
 				onClick={() => snackbarProviderRef.current?.closeSnackbar(key)}
 			>
-				Dismiss
-			</Button>
+				<CloseIcon />
+			</IconButton>
 		),
 		[snackbarProviderRef]
 	)

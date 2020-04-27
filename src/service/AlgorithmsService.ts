@@ -3,6 +3,7 @@ import { AlgorithmGraph } from '../interfaces/AlgorithmGraph'
 import exportData from '../utils/export/txt-fit'
 import StateData, { emptyAutomaton } from '../interfaces/StateData'
 import AlgorithmNode, { AlgorithmNodeType } from '../interfaces/AlgorithmNode'
+import { EvaluateResponse } from '../interfaces/EvaluateResponse'
 
 export interface IAlgorithmService {
 	readonly url: string
@@ -95,22 +96,29 @@ class AlgorithmService implements IAlgorithmService {
 			automatonOutputs: nodesToArray(nodes, 'outputAutomaton')
 		}
 
-		const response = await fetch(this.url, {
-			method: 'POST',
-			headers: {
-				'Content-Type': 'text/plain'
-			},
-			body: JSON.stringify({
-				algorithms,
-				inputs,
-				outputs,
-				edges
-			})
-		}).then((res) => res.json())
+		let response: EvaluateResponse
+
+		try {
+			response = await fetch(this.url, {
+				method: 'POST',
+				headers: {
+					'Content-Type': 'text/plain'
+				},
+				body: JSON.stringify({
+					algorithms,
+					inputs,
+					outputs,
+					edges
+				})
+			}).then((res) => res.json())
+		} catch (e) {
+			console.error(e)
+			throw new Error('Error while communicating with the server')
+		}
 
 		if (response.error) throw new Error(response.error)
 
-		return Map<string, string>(response)
+		return Map<string, string>((response.outputs as any) ?? {})
 	}
 }
 

@@ -20,7 +20,7 @@ server.post('/', async (req, res) => {
 		res.send(response)
 	} catch (e) {
 		res.status(500).send({
-			error: e
+			error: e.message ?? e
 		})
 	}
 })

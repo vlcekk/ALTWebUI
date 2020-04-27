@@ -32,7 +32,11 @@ export const useEvaluate = () => {
 		try {
 			result = await algorithmService.evaluate(algorithmData)
 		} catch (e) {
-			enqueueSnackbar(e, { variant: 'error' })
+			enqueueSnackbar(
+				e.message ?? (typeof e === 'string' ? e : 'Evaluation failed'),
+				{ variant: 'error' }
+			)
+			dispatch(setEvaluatingDialogOpen(false))
 			return
 		}
 
