@@ -93,7 +93,7 @@ export const AlgorithmDrawer = () => {
 	const handleOutputButtonClick = useCallback(
 		() =>
 			handleButtonClick('output', 'Output', '', [
-				{ name: 'input', type: 'any' },
+				{ name: 'input', type: 'abstraction::UnspecifiedType' },
 			]),
 		[handleButtonClick]
 	)
@@ -121,7 +121,7 @@ export const AlgorithmDrawer = () => {
 				{
 					name: 'input',
 					type:
-						'std::__cxx11::basic_string',
+						'DotConvertible',
 				},
 			]),
 		[handleButtonClick]
