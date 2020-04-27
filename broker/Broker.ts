@@ -1,7 +1,6 @@
 import { Dealer } from 'zeromq'
-import { EvaluateResponse } from '../src/interfaces/EvaluateResponse'
 
-type onReceiveCallback = (data: EvaluateResponse) => void
+type onReceiveCallback = (data: object) => void
 
 const timeout = 120000
 
@@ -15,12 +14,12 @@ export class Broker {
 		this.listenForResponses()
 	}
 
-	send = async (obj: object): Promise<EvaluateResponse> => {
+	send = async (obj: object): Promise<object> => {
 		const taskId = this.getNextTaskId()
 
 		await this.dealer.send([null, taskId, JSON.stringify(obj)])
 
-		return new Promise<EvaluateResponse>((resolve, reject) => {
+		return new Promise<object>((resolve, reject) => {
 			this.callbackMap.set(taskId, resolve)
 			setTimeout(() => {
 				this.callbackMap.delete(taskId)
@@ -41,7 +40,7 @@ export class Broker {
 	private listenForResponses = async () => {
 		for await (const [_, taskIdBuff, responseBuff] of this.dealer) {
 			const taskId = taskIdBuff.toString()
-			const response: EvaluateResponse = JSON.parse(responseBuff.toString())
+			const response = JSON.parse(responseBuff.toString())
 
 			const callback = this.callbackMap.get(taskId)
 			this.callbackMap.delete(taskId)
