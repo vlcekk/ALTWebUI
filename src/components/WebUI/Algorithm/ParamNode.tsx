@@ -2,27 +2,30 @@ import React from 'react'
 import { makeStyles } from '@material-ui/core'
 
 import { ParamNodeContainerProps } from './ParamNodeContainer'
+import { WebUITheme } from '../../../interfaces/Theme'
 
-const RADIUS = 5
+export const paramNodeRadius = 6
 const labelOffset = {
 	x: 15,
 	y: -10
 } as const
 const LABEL_TEXT_X_OFFSET = 4
 
-const useStyles = makeStyles({
+const useStyles = makeStyles<WebUITheme>((theme) => ({
 	root: {
 		'&:hover > g': {
 			visibility: 'visible'
 		}
 	},
 	param: {
-		stroke: '#f00',
-		fill: 'none',
+		stroke: theme.palette.grey[800],
+		strokeWidth: 2,
+		fill: '#fff',
 		pointerEvents: 'all',
 
 		'&:hover': {
-			fill: '#f00'
+			stroke: theme.palette.primary.main,
+			fill: theme.palette.grey[400]
 		}
 	},
 	label: {
@@ -31,7 +34,7 @@ const useStyles = makeStyles({
 	labelText: {
 		fontFamily: 'Roboto'
 	}
-})
+}))
 
 interface ParamNodeProps extends ParamNodeContainerProps {
 	onMouseDown: (e: React.MouseEvent<SVGCircleElement>) => any
@@ -67,7 +70,7 @@ const ParamNode = (props: ParamNodeProps) => {
 				className={classes.param}
 				cx={x}
 				cy={y}
-				r={RADIUS}
+				r={paramNodeRadius}
 				onMouseDown={onMouseDown}
 				onMouseUp={onMouseUp}
 			/>

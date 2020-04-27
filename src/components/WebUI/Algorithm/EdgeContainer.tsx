@@ -10,7 +10,8 @@ import {
 // import { hasTransitionError } from '../../../utils/errors'
 import Edge from './Edge'
 import { algorithmCanvasActions } from '../../../reducers/algorithmCanvas'
-import {  add } from '../../../interfaces/Position'
+import { add } from '../../../interfaces/Position'
+import { paramNodeRadius } from './ParamNode'
 
 interface Props {
 	/**Id of transition from data */
@@ -96,11 +97,17 @@ const EdgeContainer = (props: Props) => {
 		}
 	}
 
+	const fromPoint = outputParamNodePosition(startNode)
+	fromPoint.x -= paramNodeRadius
+
+	const toPoint = inputParamNodePosition(endNode, data.endParamIndex)
+	toPoint.x -= paramNodeRadius
+
 	return (
 		<Edge
 			data={data}
-			fromPoint={outputParamNodePosition(startNode)}
-			toPoint={inputParamNodePosition(endNode, data.endParamIndex)}
+			fromPoint={fromPoint}
+			toPoint={toPoint}
 			isSelected={isSelected}
 			hasError={hasError}
 			onClick={handleClick}
