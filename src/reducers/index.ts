@@ -7,41 +7,41 @@ import {
 	initialStateCanvasState,
 	StateCanvasState,
 	stateCanvasReducer,
-	stateCanvasActions,
+	stateCanvasActions
 } from './stateCanvas'
 import {
 	AlgorithmCanvasState,
 	algorithmCanvasActions,
 	algorithmCanvasReducer,
-	initialAlgorithmCanvasState,
+	initialAlgorithmCanvasState
 } from './algorithmCanvas'
 import dataReducer, {
 	Actions as stateDataActions,
 	State as DataState,
-	initialState as initialDataState,
+	initialState as initialDataState
 } from './stateData'
 import toolbarReducer, {
 	Actions as ToolbarActions,
 	State as ToolbarState,
-	initialState as initialToolbarState,
+	initialState as initialToolbarState
 } from './toolbar'
 import {
 	ServiceState,
 	initialServiceState,
 	serviceReducer,
-	serviceActions,
+	serviceActions
 } from './service'
 import {
 	initialAlgorithmState,
 	algorithmDataActions,
 	algorithmReducer,
-	AlgorithmGraphState,
+	AlgorithmGraphState
 } from './algorithmData'
 import {
 	AlgorithmToolbarState,
 	algorithmToolbarActions,
 	algorithmToolbarReducer,
-	initialAlgorithmToolbarState,
+	initialAlgorithmToolbarState
 } from './algorithmToolbar'
 
 const undoStatemakerActionType = 'undoStatemaker'
@@ -60,7 +60,7 @@ export const Actions = {
 	undoStatemaker: () => createAction(undoStatemakerActionType),
 	redoStatemaker: () => createAction(redoStatemakerActionType),
 	undoAlgorithm: () => createAction(undoAlgorithmActionType),
-	redoAlgorithm: () => createAction(redoAlgorithmActionType),
+	redoAlgorithm: () => createAction(redoAlgorithmActionType)
 }
 
 export type Actions = ActionsUnion<typeof Actions>
@@ -85,7 +85,7 @@ export const initialState: ReduxState = {
 		_latestUnfiltered: initialDataState,
 		group: {},
 		index: 1,
-		limit: 10,
+		limit: 10
 	},
 	algorithmData: {
 		past: [],
@@ -94,11 +94,11 @@ export const initialState: ReduxState = {
 		_latestUnfiltered: initialAlgorithmState,
 		group: {},
 		index: 1,
-		limit: 10,
+		limit: 10
 	},
 	toolbar: initialToolbarState,
 	service: initialServiceState,
-	algorithmToolbar: initialAlgorithmToolbarState,
+	algorithmToolbar: initialAlgorithmToolbarState
 }
 
 /** Main app reducer */
@@ -107,16 +107,22 @@ const reducer = combineReducers<ReduxState>({
 	algorithmCanvas: algorithmCanvasReducer,
 	stateData: undoable(dataReducer, {
 		undoType: undoStatemakerActionType,
-		redoType: redoStatemakerActionType,
+		redoType: redoStatemakerActionType
 	}),
 	algorithmData: undoable(algorithmReducer, {
 		undoType: undoAlgorithmActionType,
 		redoType: redoAlgorithmActionType,
-		filter: (action) => action.type !== 'setOutputValues',
+		filter: (action) => [
+			'addNode',
+			'addEdge',
+			'positionNode',
+			'deleteNode',
+			'deleteEdge'
+		].includes(action.type)
 	}),
 	toolbar: toolbarReducer,
 	service: serviceReducer as any,
-	algorithmToolbar: algorithmToolbarReducer,
+	algorithmToolbar: algorithmToolbarReducer
 })
 
 export default reducer

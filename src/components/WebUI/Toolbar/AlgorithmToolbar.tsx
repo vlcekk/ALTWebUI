@@ -1,13 +1,10 @@
-import React, { useCallback } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
+import React from 'react'
 import InputDialog from '../Dialog/InputDialog'
 import StatemakerDialog from '../../Statemaker/StatemakerDialog'
-import { ReduxState } from '../../../reducers'
 import { DotDialog } from '../Dialog/DotDialog'
 import { EvaluatingDialog } from '../Dialog/EvaluatingDialog'
-import { AlgorithmErrors } from './AlgorithmErrors'
 import { Fab, makeStyles } from '@material-ui/core'
-import { evaluate } from '../../../utils/algorithmUtils'
+import { useEvaluate } from '../../../hooks/useEvaluate'
 import { AlgorithmDrawer } from './AlgorithmDrawer'
 import { WebUITheme } from '../../../interfaces/Theme'
 import { AlgorithmCanvasToolbar } from './AlgorithmCanvasToolbar'
@@ -25,20 +22,8 @@ const useStyles = makeStyles<WebUITheme>((theme) => ({
 }))
 
 const AlgorithmToolbar = () => {
-	const dispatch = useDispatch()
-	const { algorithmService, algorithmData } = useSelector(
-		(state: ReduxState) => ({
-			algorithmService: state.service.algorithmsService,
-			algorithmData: state.algorithmData.present
-		})
-	)
-
 	const classes = useStyles()
-
-	const handleEvaluate = useCallback(
-		() => evaluate(dispatch, algorithmService, algorithmData),
-		[dispatch, algorithmService, algorithmData]
-	)
+	const evaluate = useEvaluate()
 
 	return (
 		<div className={classes.root}>
@@ -47,7 +32,7 @@ const AlgorithmToolbar = () => {
 				className={classes.fab}
 				color="primary"
 				variant="extended"
-				onClick={handleEvaluate}
+				onClick={evaluate}
 			>
 				Evaluate
 			</Fab>
@@ -56,7 +41,6 @@ const AlgorithmToolbar = () => {
 			<StatemakerDialog />
 			<DotDialog />
 			<EvaluatingDialog />
-			<AlgorithmErrors />
 			<AlgorithmCanvasToolbar />
 		</div>
 	)

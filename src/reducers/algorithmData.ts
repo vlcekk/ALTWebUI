@@ -25,9 +25,6 @@ export const algorithmDataActions = {
 	resizeNodeWidth: (id: string, width: number) =>
 		createAction('resizeNodeWidth', { id, width }),
 
-	updateEdge: (id: string, edge: Partial<AlgorithmEdge>) =>
-		createAction('updateEdge', { id, edge }),
-
 	setInputAutomaton: (id: string, automaton: StateData) =>
 		createAction('setInputAutomaton', { id, automaton }),
 
@@ -44,20 +41,24 @@ export const algorithmDataActions = {
 		createAction('setOutputValues', values),
 
 	deleteNode: (id: string) => createAction('deleteNode', id),
-	deleteEdge: (id: string) => createAction('deleteEdge', id)
+	deleteEdge: (id: string) => createAction('deleteEdge', id),
+
+	displayError: (errorMessage: string) =>
+		createAction('displayError', errorMessage)
 }
 
 export type Actions = ActionsUnion<typeof algorithmDataActions>
 
 export interface AlgorithmGraphState extends AlgorithmGraph {
-	errorEdges: Set<string>
+	cycleEdges: Set<string>
+	error?: string
 }
 
 export const initialAlgorithmState: AlgorithmGraphState = {
 	nodes: Map(),
 	edges: Map(),
 	outputValues: Map<string, string>(),
-	errorEdges: Set()
+	cycleEdges: Set()
 }
 
 export const algorithmReducer = (
@@ -82,11 +83,15 @@ export const algorithmReducer = (
 				...action.payload,
 				id
 			}))
+
+			const cycleEdges = detectCycles(newEdges.toSet())
+
 			return {
 				...state,
 				edges: newEdges,
-				errorEdges: detectCycles(newEdges.toSet()),
-				outputValues: Map()
+				cycleEdges,
+				outputValues: Map(),
+				error: cycleEdges.isEmpty() ? undefined : 'Cycle detected'
 			}
 		}
 		case 'positionNode': {
@@ -108,17 +113,6 @@ export const algorithmReducer = (
 				nodes: state.nodes.update(id, (oldNode: AlgorithmNode) => ({
 					...oldNode,
 					width
-				}))
-			}
-		}
-		case 'updateEdge': {
-			const { id, edge } = action.payload
-
-			return {
-				...state,
-				edges: state.edges.update(id, (oldEdge: AlgorithmEdge) => ({
-					...oldEdge,
-					...edge
 				}))
 			}
 		}
@@ -194,21 +188,33 @@ export const algorithmReducer = (
 					![startNodeId, endNodeId].includes(action.payload)
 			)
 
+			const cycleEdges = detectCycles(newEdges.toSet())
+
 			return {
 				...state,
 				nodes: state.nodes.delete(action.payload),
 				edges: newEdges,
-				errorEdges: detectCycles(newEdges.toSet()),
-				outputValues: Map()
+				cycleEdges,
+				outputValues: Map(),
+				error: cycleEdges.isEmpty() ? undefined : state.error
 			}
 		}
 		case 'deleteEdge': {
 			const newEdges = state.edges.delete(action.payload)
+			const cycleEdges = detectCycles(newEdges.toSet())
+
 			return {
 				...state,
 				edges: newEdges,
-				errorEdges: detectCycles(newEdges.toSet()),
-				outputValues: Map()
+				cycleEdges,
+				outputValues: Map(),
+				error: cycleEdges.isEmpty() ? undefined : state.error
+			}
+		}
+		case 'displayError': {
+			return {
+				...state,
+				error: action.payload
 			}
 		}
 		default: {

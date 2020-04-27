@@ -40,7 +40,7 @@ const edgeSelector = (id: string) => (state: ReduxState) => {
 		isSelected: state.algorithmCanvas.selectedEdge === id,
 		startNode: nodes.get(startNodeId),
 		endNode: nodes.get(endNodeId),
-		hasError: state.algorithmData.present.errorEdges.contains(id),
+		hasError: state.algorithmData.present.cycleEdges.contains(id),
 		cursorMode: state.algorithmCanvas.cursorMode,
 		positioningNode: state.algorithmCanvas.positioningNode,
 		mouseDownOffset: state.algorithmCanvas.mouseDownOffset,

@@ -3,7 +3,7 @@ import { useDispatch, useSelector, batch } from 'react-redux'
 import { algorithmDataActions } from '../reducers/algorithmData'
 import { ReduxState } from '../reducers'
 import { Actions } from '../reducers'
-import { evaluate } from '../utils/algorithmUtils'
+import { useEvaluate } from './useEvaluate'
 import { algorithmCanvasActions } from '../reducers/algorithmCanvas'
 
 const { toggleGrid, setCursorMode } = algorithmCanvasActions
@@ -15,9 +15,7 @@ export const useAlgorithmKeybinds = () => {
 	const {
 		selectedEdge,
 		selectedNode,
-		algorithmToolbarOpen,
-		algorithmData,
-		algorithmService
+		algorithmToolbarOpen
 	} = useSelector((state: ReduxState) => ({
 		selectedNode: state.algorithmCanvas.selectedNode,
 		selectedEdge: state.algorithmCanvas.selectedEdge,
@@ -35,10 +33,7 @@ export const useAlgorithmKeybinds = () => {
 		[dispatch, selectedNode, selectedEdge]
 	)
 
-	const handleEvaluate = useCallback(
-		() => evaluate(dispatch, algorithmService, algorithmData),
-		[dispatch, algorithmService, algorithmData]
-	)
+	const evaluate = useEvaluate()
 
 	const onKeyDown = useCallback(
 		(e: React.KeyboardEvent) => {
@@ -57,7 +52,7 @@ export const useAlgorithmKeybinds = () => {
 					dispatch(setAlgorithmToolbarOpen(!algorithmToolbarOpen))
 					break
 				case 'e':
-					handleEvaluate()
+					evaluate()
 					break
 				case 'g':
 					dispatch(toggleGrid())
@@ -70,7 +65,7 @@ export const useAlgorithmKeybinds = () => {
 					break
 			}
 		},
-		[dispatch, handleDelete, algorithmToolbarOpen, handleEvaluate]
+		[dispatch, handleDelete, algorithmToolbarOpen, evaluate]
 	)
 
 	return {

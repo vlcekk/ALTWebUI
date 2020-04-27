@@ -16,7 +16,6 @@ export interface AlgorithmToolbarState {
 	dotDialogContent: string
 	/** Open/close evaluating dialog */
 	evaluatingDialogOpen: boolean
-	errors: string[]
 	ghostNode: AlgorithmNode
 	ghostEdge: AlgorithmEdge
 	toolbarOpen: boolean
@@ -32,7 +31,6 @@ export const initialAlgorithmToolbarState: AlgorithmToolbarState = {
 	dotDialogOpen: false,
 	dotDialogContent: '',
 	evaluatingDialogOpen: false,
-	errors: [],
 	ghostNode: {
 		id: 'ghostNode',
 		height: 0,
@@ -76,10 +74,7 @@ export const algorithmToolbarActions = {
 	/** Opens/closes evaluating dialog */
 	setEvaluatingDialogOpen: (value: boolean) =>
 		createAction('setEvaluatingDialogOpen', value),
-	/** Set error message to display */
-	setError: (value: string) => createAction('showError', value),
-	/** Dismisses error at index */
-	dismissError: (index: number) => createAction('dismissError', index),
+
 	updateGhostNode: (node: Partial<AlgorithmNode>) =>
 		createAction('updateGhostNode', node),
 
@@ -136,20 +131,6 @@ export const algorithmToolbarReducer = (
 			return {
 				...state,
 				evaluatingDialogOpen: action.payload
-			}
-		}
-		case 'showError': {
-			return {
-				...state,
-				errors: [action.payload, ...state.errors]
-			}
-		}
-		case 'dismissError': {
-			return {
-				...state,
-				errors: state.errors.filter(
-					(_, index) => index !== action.payload
-				)
 			}
 		}
 		case 'updateGhostNode': {

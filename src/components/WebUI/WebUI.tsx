@@ -4,11 +4,11 @@ import {
 	AppBar,
 	Toolbar,
 	Typography,
-	IconButton,
+	IconButton
 } from '@material-ui/core'
 import {
 	ArrowForwardIos as ArrowRightIcon,
-	ArrowBackIos as ArrowLeftIcon,
+	ArrowBackIos as ArrowLeftIcon
 } from '@material-ui/icons'
 import AlgorithmCanvas from '../AlgorithmCanvas'
 import AlgorithmToolbar from './Toolbar/AlgorithmToolbar'
@@ -25,31 +25,31 @@ const useStyles = makeStyles<WebUITheme>((theme) => ({
 	root: {
 		display: 'flex',
 		height: '100%',
-		width: '100%',
+		width: '100%'
 	},
 	appBar: {
 		transition: theme.transitions.create(['margin', 'width'], {
 			easing: theme.transitions.easing.sharp,
-			duration: theme.transitions.duration.leavingScreen,
+			duration: theme.transitions.duration.leavingScreen
 		}),
 		'&[data-shift="true"]': {
 			width: `calc(100% - ${theme.drawerWidth})`,
 			marginLeft: theme.drawerWidth,
 			transition: theme.transitions.create(['margin', 'width'], {
 				easing: theme.transitions.easing.easeOut,
-				duration: theme.transitions.duration.enteringScreen,
-			}),
-		},
+				duration: theme.transitions.duration.enteringScreen
+			})
+		}
 	},
 	toolbar: {
-		paddingLeft: '0px',
-	},
+		paddingLeft: '0px'
+	}
 }))
 
 export const WebUI = () => {
 	const dispatch = useDispatch()
 	const { toolbarOpen } = useSelector((state: ReduxState) => ({
-		toolbarOpen: state.algorithmToolbar.toolbarOpen,
+		toolbarOpen: state.algorithmToolbar.toolbarOpen
 	}))
 	const classes = useStyles()
 
@@ -60,7 +60,11 @@ export const WebUI = () => {
 	}, [dispatch, toolbarOpen])
 
 	return (
-		<div className={classes.root} tabIndex={0} {...algorithmKeyEventsHandler}>
+		<div
+			className={classes.root}
+			tabIndex={0}
+			{...algorithmKeyEventsHandler}
+		>
 			<AppBar className={classes.appBar} data-shift={toolbarOpen}>
 				<Toolbar className={classes.toolbar} variant="dense">
 					<IconButton
