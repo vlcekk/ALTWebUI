@@ -16,11 +16,11 @@ type AutomatonAlibTypeMap = {
 }
 
 export const automanAlibTypeMap: AutomatonAlibTypeMap = {
-	DFA: 'automaton::DFA',
-	NFA: 'automaton::NFA',
-	ENFA: 'automaton::EpsilonNFA',
-	MISNFA: 'automaton::MultiInitialStateNFA',
-	MISENFA: 'automaton::MultiInitialStateEpsilonNFA'
+	DFA: 'automaton::DFA<object::Object, object::Object>',
+	NFA: 'automaton::NFA<object::Object, object::Object>',
+	ENFA: 'automaton::EpsilonNFA<object::Object, object::Object>',
+	MISNFA: 'automaton::MultiInitialStateNFA<object::Object, object::Object>',
+	MISENFA: 'automaton::MultiInitialStateEpsilonNFA<object::Object, object::Object>'
 } as const
 
 export const classifyAutomaton = (data: StateData): AutomatonType => {
