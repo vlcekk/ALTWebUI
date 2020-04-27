@@ -8,6 +8,7 @@ import Position, {
 } from '../interfaces/Position'
 import State from '../interfaces/State'
 import AlgorithmNode from '../interfaces/AlgorithmNode'
+import { paramNodeRadius } from '../components/WebUI/Algorithm/ParamNode'
 
 const MIN_STATE_SIZE = 20
 const BORDER_OFFSET = 4
@@ -182,15 +183,24 @@ export const inputParamNodePointsCursor = (
 	paramIndex: number,
 	node: AlgorithmNode,
 	cursor: Position
-): EdgePoints => ({
+): EdgePoints => {
+	const toPoint = inputParamNodePosition(node, paramIndex)
+	toPoint.x -= paramNodeRadius
+
+	return ({
 	fromPoint: round(cursor),
-	toPoint: inputParamNodePosition(node, paramIndex)
-})
+	toPoint
+})}
 
 export const outputParamNodePointsCursor = (
 	node: AlgorithmNode,
 	cursor: Position
-): EdgePoints => ({
-	fromPoint: outputParamNodePosition(node),
-	toPoint: round(cursor)
-})
+): EdgePoints => {
+	const fromPoint = outputParamNodePosition(node)
+	fromPoint.x += paramNodeRadius
+
+	return {
+		fromPoint,
+		toPoint: round(cursor)
+	}
+}
