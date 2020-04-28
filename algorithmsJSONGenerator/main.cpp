@@ -3,12 +3,14 @@
 #include <json/json.h>
 
 
-Json::Value getAlgorithmOverloadJSON(const abstraction::AlgorithmFullInfo & info) {
+Json::Value getAlgorithmOverloadJSON(const ext::tuple < abstraction::AlgorithmFullInfo, std::string > & overload) {
     Json::Value overloadJSON(Json::objectValue);
     Json::Value paramsJSON(Json::arrayValue);
 
+    const auto & info = std::get<0>(overload);
     const auto & params = info.getParams();
     const auto & paramsNames = info.getParamNames();
+
     auto paramsIterator = params.cbegin();
     auto paramsNamesIterator = paramsNames.cbegin();
 
@@ -26,6 +28,7 @@ Json::Value getAlgorithmOverloadJSON(const abstraction::AlgorithmFullInfo & info
 
     overloadJSON["resultType"] = info.getResult().first;
     overloadJSON["params"] = paramsJSON;
+    overloadJSON["docs"] = std::get<1>(overload);
 
     return overloadJSON;
 }
@@ -34,7 +37,7 @@ Json::Value getAlgorithmOverloadsJSON(const ext::pair<std::string, ext::vector<s
     Json::Value overloadsJSON(Json::arrayValue);
 
     for (const auto & overload : abstraction::Registry::listOverloads(algorithm.first, algorithm.second))
-        overloadsJSON.append(getAlgorithmOverloadJSON(std::get<0>(overload)));
+        overloadsJSON.append(getAlgorithmOverloadJSON(overload));
 
     return overloadsJSON;
 }

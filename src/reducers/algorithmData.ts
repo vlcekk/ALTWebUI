@@ -86,7 +86,8 @@ export const algorithmReducer = (
 			const errors = []
 			const cycleEdges = detectCycles(newEdges.toSet())
 
-			if (!cycleEdges.isEmpty) errors.push('Cycle detected')
+			if (!cycleEdges.isEmpty()) errors.push('Cycle detected')
+			
 			const fromType = state.nodes.get(action.payload.startNodeId)
 				?.resultType
 			const toType = state.nodes.get(action.payload.endNodeId)?.params[

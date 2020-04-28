@@ -46,10 +46,12 @@ const addAlgorithm = (
 		return algorithmCategories.set(
 			category,
 			createCategory(categories, [algorithm])
-		)
+		).sort((a, b) => a.categoryName.localeCompare(b.categoryName))
 
 	if (subcategories.length === 0) {
+		// no more categories to delve into, add algorithm here
 		algorithmCategory.algorithms.push(algorithm)
+		algorithmCategory.algorithms.sort((a, b) => a.name.localeCompare(b.name))
 		return algorithmCategories
 	}
 
