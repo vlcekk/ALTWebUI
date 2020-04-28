@@ -8,8 +8,13 @@ const algorithms = categorizeAlgorithms(algorithmsJSON)
 
 const useStyles = makeStyles({
 	textField: {
-		width: '100%',
+		width: '100%'
 	},
+	root: {
+		'& > div': {
+			border: 'unset'
+		}
+	}
 })
 
 const AlgorithmList = () => {
@@ -23,13 +28,12 @@ const AlgorithmList = () => {
 	)
 
 	const handleKeyDown = useCallback(
-		(e: React.KeyboardEvent) =>
-			e.stopPropagation(),
+		(e: React.KeyboardEvent) => e.stopPropagation(),
 		[]
 	)
 
 	return (
-		<List>
+		<List className={classes.root}>
 			<ListItem>
 				<TextField
 					className={classes.textField}

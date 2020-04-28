@@ -14,8 +14,8 @@ interface AlgorithmCategoryListProps {
 
 const useStyles = makeStyles<WebUITheme>((theme) => ({
 	indent: {
-		borderLeft: '1px',
-		borderLeftColor: theme.palette.grey[200],
+		borderLeft: '2px',
+		borderLeftColor: theme.palette.primary.light,
 		borderLeftStyle: 'solid'
 	},
 	nestedList: {

@@ -14,10 +14,7 @@ const { setBuildNode, updateGhostNode, setAlgorithmToolbarOpen } = Actions
 const useStyles = makeStyles<WebUITheme>((theme) => ({
 	root: {
 		padding: 'unset',
-		marginLeft: theme.spacing(1),
-		borderLeft: '1px',
-		borderLeftColor: theme.palette.grey[200],
-		borderLeftStyle: 'solid'
+		borderTop: `2px solid ${theme.palette.primary.light}`
 	}
 }))
 
@@ -53,7 +50,6 @@ export const AlgorithmListItem = (props: AlgorithmListItemProps) => {
 					onClick={handleClick}
 				/>
 			))}
-			<Divider />
 		</List>
 	)
 }

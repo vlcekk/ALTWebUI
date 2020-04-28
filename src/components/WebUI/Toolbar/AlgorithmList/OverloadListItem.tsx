@@ -1,11 +1,11 @@
 import React, { useCallback } from 'react'
 import { Overload } from '../../../../interfaces/Algorithms'
 import {
-	Divider,
 	ListItem,
 	ListItemText,
 	Typography,
-	makeStyles
+	makeStyles,
+	Divider
 } from '@material-ui/core'
 import { theme } from '../../../../interfaces/Theme'
 
@@ -15,6 +15,10 @@ interface OverloadListItemProps {
 }
 
 const useStyles = makeStyles({
+	root: {
+		border: `2px solid ${theme.palette.primary.light}`,
+		borderTop: 'none',
+	},
 	listItemText: {
 		display: 'flex',
 		flexDirection: 'column',
@@ -34,39 +38,37 @@ export const OverloadListItem = (props: OverloadListItemProps) => {
 	])
 
 	return (
-		<>
-			<Divider />
-			<ListItem button onClick={handleClick}>
-				<ListItemText
-					className={classes.listItemText}
-					disableTypography
-				>
-					{overload.params.length > 0 && (
-						<Typography variant="subtitle1">Parameters:</Typography>
-					)}
-					{overload.params.map((param, paramIndex) => (
+		<ListItem className={classes.root} button onClick={handleClick}>
+			<ListItemText className={classes.listItemText} disableTypography>
+				{overload.params.length > 0 && (
+					<Typography variant="subtitle1">Parameters:</Typography>
+				)}
+				{overload.params.map((param, paramIndex) => (
+					<>
 						<div key={paramIndex}>
 							<Typography variant="subtitle2">
 								{param.name}
 							</Typography>
-							<Typography variant="body2">
+							<Typography color="secondary" variant="body2">
 								{param.type}
 							</Typography>
 						</div>
-					))}
-					<div>
-						<Typography variant="subtitle1">Result:</Typography>
-						<Typography variant="body2">
-							{overload.resultType}
-						</Typography>
-					</div>
-					{overload.docs !== 'Documentation not avaiable.' && (
+						<Divider />
+					</>
+				))}
+				<div>
+					<Typography variant="subtitle1">Result:</Typography>
+					<Typography color="secondary" variant="body2">
+						{overload.resultType}
+					</Typography>
+				</div>
+				{overload.docs !== 'Documentation not avaiable.' && (
+					<>
+						<Divider />
 						<div>
-							<Typography variant="subtitle1">
-								Documentation:
-							</Typography>
 							{overload.docs.split('\n').map((line, index) => (
 								<Typography
+									color="textSecondary"
 									key={'line' + index}
 									variant="body2"
 								>
@@ -74,9 +76,9 @@ export const OverloadListItem = (props: OverloadListItemProps) => {
 								</Typography>
 							))}
 						</div>
-					)}
-				</ListItemText>
-			</ListItem>
-		</>
+					</>
+				)}
+			</ListItemText>
+		</ListItem>
 	)
 }
