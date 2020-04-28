@@ -23,7 +23,11 @@ const useStyles = makeStyles<WebUITheme>((theme) => ({
 		paddingLeft: theme.spacing(1)
 	},
 	expandIcon: {
-		transform: 'rotate(-90deg)'
+		transition: 'transform 300ms cubic-bezier(0.4, 0, 0.2, 1)',
+		transform: 'rotate(-90deg)',
+		'&[data-open=true]': {
+			transform: 'rotate(-180deg)'
+		}
 	}
 }))
 
@@ -57,7 +61,10 @@ export const AlgorithmCategoryList = (props: AlgorithmCategoryListProps) => {
 	return (
 		<div className={classes.indent}>
 			<ListItem button onClick={handleExpand}>
-				{open ? <ExpandLessIcon /> : <ExpandMoreIcon className={classes.expandIcon} />}
+				<ExpandMoreIcon
+					className={classes.expandIcon}
+					data-open={open}
+				/>
 				<ListItemText>{algorithmCategory.categoryName}</ListItemText>
 			</ListItem>
 			<Collapse in={open} unmountOnExit>
