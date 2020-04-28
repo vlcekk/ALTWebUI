@@ -15,8 +15,7 @@ export const OverloadListItem = (props: OverloadListItemProps) => {
 		overload,
 	])
 
-	return (
-		<>
+	return (<>
 			<Divider />
 			<ListItem button onClick={handleClick}>
 				<ListItemText>
@@ -33,6 +32,9 @@ export const OverloadListItem = (props: OverloadListItemProps) => {
 						</React.Fragment>
 					))}
 					Result type: {overload.resultType}
+					<br />
+					<br />
+					Description: {overload.docs}
 				</ListItemText>
 			</ListItem>
 		</>

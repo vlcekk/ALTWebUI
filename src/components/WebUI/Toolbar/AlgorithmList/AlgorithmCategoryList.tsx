@@ -5,7 +5,7 @@ import ExpandMoreIcon from '@material-ui/icons/ExpandMore'
 import { AlgorithmCategory } from '../../../../interfaces/AlgorithmCategory'
 import { makeStyles } from '@material-ui/styles'
 import { WebUITheme } from '../../../../interfaces/Theme'
-import { AlgorithmListItem } from './AlgorithmsListItem'
+import { AlgorithmListItem } from './OverloadsList'
 
 interface AlgorithmCategoryListProps {
 	algorithmCategory: AlgorithmCategory
@@ -13,20 +13,31 @@ interface AlgorithmCategoryListProps {
 }
 
 const useStyles = makeStyles<WebUITheme>((theme) => ({
-	nestedList: {
-		paddingLeft: theme.spacing(1),
+	indent: {
+		borderLeft: '1px',
+		borderLeftColor: theme.palette.grey[200],
+		borderLeftStyle: 'solid'
 	},
+	nestedList: {
+		padding: 'unset',
+		paddingLeft: theme.spacing(1)
+	},
+	expandIcon: {
+		transform: 'rotate(-90deg)'
+	}
 }))
 
 const filterCategory = (category: string, filter: string) =>
-	category.toLocaleUpperCase().startsWith(filter.toLocaleUpperCase())
+	category.toLocaleUpperCase().includes(filter.toLocaleUpperCase())
 
 const filterSubcategories = (
 	algorithmCategory: AlgorithmCategory,
 	filter: string
 ): boolean =>
-	algorithmCategory.subcategories.some((algorithmCategory) =>
-		filterCategory(algorithmCategory.categoryName, filter)
+	algorithmCategory.subcategories.some(
+		(algorithmSubcategory) =>
+			filterCategory(algorithmSubcategory.categoryName, filter) ||
+			filterSubcategories(algorithmSubcategory, filter)
 	)
 
 export const AlgorithmCategoryList = (props: AlgorithmCategoryListProps) => {
@@ -37,18 +48,17 @@ export const AlgorithmCategoryList = (props: AlgorithmCategoryListProps) => {
 	const handleExpand = useCallback(() => setOpen(!open), [open])
 
 	const include = filterCategory(algorithmCategory.categoryName, filter)
-	const includeSubcategories =
-		filterSubcategories(algorithmCategory, filter)
+	const includeSubcategories = filterSubcategories(algorithmCategory, filter)
 
 	if (!(include || includeSubcategories)) return null
 
 	const subcategoryFilter = !include && includeSubcategories ? filter : ''
 
 	return (
-		<>
+		<div className={classes.indent}>
 			<ListItem button onClick={handleExpand}>
+				{open ? <ExpandLessIcon /> : <ExpandMoreIcon className={classes.expandIcon} />}
 				<ListItemText>{algorithmCategory.categoryName}</ListItemText>
-				{open ? <ExpandLessIcon /> : <ExpandMoreIcon />}
 			</ListItem>
 			<Collapse in={open} unmountOnExit>
 				<List className={classes.nestedList}>
@@ -70,6 +80,6 @@ export const AlgorithmCategoryList = (props: AlgorithmCategoryListProps) => {
 					))}
 				</List>
 			</Collapse>
-		</>
+		</div>
 	)
 }

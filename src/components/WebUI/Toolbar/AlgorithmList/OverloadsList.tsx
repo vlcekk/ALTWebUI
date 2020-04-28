@@ -3,15 +3,28 @@ import { Algorithm, Overload } from '../../../../interfaces/Algorithms'
 import { OverloadListItem } from './OverloadListItem'
 import { Actions } from '../../../../reducers'
 import { useDispatch, batch } from 'react-redux'
+import { Divider, makeStyles, List } from '@material-ui/core'
+import { WebUITheme } from '../../../../interfaces/Theme'
 
 interface AlgorithmListItemProps {
 	algorithm: Algorithm
 }
 const { setBuildNode, updateGhostNode, setAlgorithmToolbarOpen } = Actions
 
+const useStyles = makeStyles<WebUITheme>((theme) => ({
+	root: {
+		padding: 'unset',
+		marginLeft: theme.spacing(1),
+		borderLeft: '1px',
+		borderLeftColor: theme.palette.grey[200],
+		borderLeftStyle: 'solid'
+	}
+}))
+
 export const AlgorithmListItem = (props: AlgorithmListItemProps) => {
 	const { algorithm } = props
 	const dispatch = useDispatch()
+	const classes = useStyles()
 
 	const handleClick = useCallback(
 		(overload: Overload) =>
@@ -32,7 +45,7 @@ export const AlgorithmListItem = (props: AlgorithmListItemProps) => {
 	)
 
 	return (
-		<>
+		<List className={classes.root} dense>
 			{algorithm.overloads.map((overload, index) => (
 				<OverloadListItem
 					key={index}
@@ -40,6 +53,7 @@ export const AlgorithmListItem = (props: AlgorithmListItemProps) => {
 					onClick={handleClick}
 				/>
 			))}
-		</>
+			<Divider />
+		</List>
 	)
 }

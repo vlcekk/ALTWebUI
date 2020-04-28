@@ -8,7 +8,8 @@ export interface AlgorithmParam {
 
 export interface Overload {
   params: AlgorithmParam[]
-  resultType: AlibType
+  resultType: AlibType,
+  docs: string
 }
 
 export interface Algorithm {
