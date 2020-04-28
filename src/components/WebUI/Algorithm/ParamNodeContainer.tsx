@@ -27,7 +27,7 @@ const ParamNodeContainer = (props: ParamNodeContainerProps) => {
 		(state: ReduxState) => ({
 			edges: state.algorithmData.present.edges,
 			ghostEdge: state.algorithmToolbar.ghostEdge,
-			buildEdge: state.algorithmCanvas.buildEdge,
+			buildEdge: state.algorithmCanvas.buildEdge
 		})
 	)
 	const [labelWidth, setLabelWidth] = useState<number>(50)
@@ -48,23 +48,20 @@ const ParamNodeContainer = (props: ParamNodeContainerProps) => {
 						? {
 								startNodeId: nodeId,
 								endNodeId: '',
-								endParamIndex: -1,
-								type,
+								endParamIndex: -1
 						  }
 						: {
 								endNodeId: nodeId,
 								endParamIndex: paramIndex,
-								startNodeId: '',
-								type,
+								startNodeId: ''
 						  }
 				)
 			)
 		})
-	}, [dispatch, nodeId, paramIndex, type, isOutput, buildEdge])
+	}, [dispatch, nodeId, paramIndex, isOutput, buildEdge])
 
 	const handleInputMouseUp = useCallback(
 		(e: React.MouseEvent) => {
-			
 			e.stopPropagation()
 			if (
 				ghostEdge.endNodeId ||
@@ -82,7 +79,7 @@ const ParamNodeContainer = (props: ParamNodeContainerProps) => {
 					addEdge({
 						...ghostEdge,
 						endNodeId: nodeId,
-						endParamIndex: paramIndex!,
+						endParamIndex: paramIndex!
 					})
 				)
 			})
@@ -114,7 +111,7 @@ const ParamNodeContainer = (props: ParamNodeContainerProps) => {
 					addEdge({
 						...ghostEdge,
 						startNodeId: nodeId,
-						endParamIndex: ghostEdge.endParamIndex,
+						endParamIndex: ghostEdge.endParamIndex
 					})
 				)
 			})

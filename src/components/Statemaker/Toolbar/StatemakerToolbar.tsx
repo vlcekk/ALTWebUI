@@ -13,7 +13,7 @@ import { makeStyles } from '@material-ui/styles'
 
 import { Actions, ReduxState } from '../../../reducers'
 import { loadState } from '../../../utils/persist'
-import ElementButton from './ElementButton'
+import ElementButton from '../../Toolbar/ElementButton'
 import StateButton from './StateButton'
 import TransitionButton from './TransitionButton'
 import PositionButton from './PositionButton'

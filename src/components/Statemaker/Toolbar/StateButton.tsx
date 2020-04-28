@@ -8,7 +8,7 @@ import { ReactComponent as InitialStateIcon } from '../../../icons/state_initial
 import { ReactComponent as FinalStateIcon } from '../../../icons/state_final.svg'
 import { StateType } from '../../../interfaces/State'
 import { Actions, ReduxState } from '../../../reducers'
-import ElementButton from './ElementButton'
+import ElementButton from '../../Toolbar/ElementButton'
 
 const { setCursorMode, toggleBuildState } = Actions
 

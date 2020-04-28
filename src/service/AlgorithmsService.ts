@@ -58,26 +58,35 @@ class AlgorithmService implements IAlgorithmService {
 				.toJS(),
 
 			ints: nodes
-				.filter((node) => node.nodeType === 'inputInt')
+				.filter(
+					(node) =>
+						node.nodeType === 'inputInt' &&
+						typeof node.value === 'number'
+				)
 				.map((node) => ({
-					value:
-						typeof node.value === 'number' ? node.value : undefined
+					value: node.value
 				}))
 				.toJS(),
 
 			doubles: nodes
-				.filter((node) => node.nodeType === 'inputDouble')
+				.filter(
+					(node) =>
+						node.nodeType === 'inputDouble' &&
+						typeof node.value === 'number'
+				)
 				.map((node) => ({
-					value:
-						typeof node.value === 'number' ? node.value : undefined
+					value: node.value
 				}))
 				.toJS(),
 
 			bools: nodes
-				.filter((node) => node.nodeType === 'inputBoolean')
+				.filter(
+					(node) =>
+						node.nodeType === 'inputBoolean' &&
+						typeof node.value === 'boolean'
+				)
 				.map((node) => ({
-					value:
-						typeof node.value === 'boolean' ? node.value : undefined
+					value: node.value
 				}))
 				.toJS()
 		}

@@ -1,6 +1,5 @@
 import React, { useState, useCallback } from 'react'
 import { Collapse, List, ListItem, ListItemText } from '@material-ui/core'
-import ExpandLessIcon from '@material-ui/icons/ExpandLess'
 import ExpandMoreIcon from '@material-ui/icons/ExpandMore'
 import { AlgorithmCategory } from '../../../../interfaces/AlgorithmCategory'
 import { makeStyles } from '@material-ui/styles'

@@ -10,7 +10,7 @@ import RemoveIcon from '@material-ui/icons/Delete'
 import { ReactComponent as InitialIcon } from '../../../icons/state_initial.svg'
 import { ReactComponent as FinalIcon } from '../../../icons/state_final.svg'
 import { Actions, ReduxState } from '../../../reducers'
-import ElementButton from './ElementButton'
+import ElementButton from '../../Toolbar/ElementButton'
 import { stateCanvasActions } from '../../../reducers/stateCanvas'
 
 

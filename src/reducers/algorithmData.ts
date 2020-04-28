@@ -12,7 +12,7 @@ import { PartialProperties } from '../interfaces/types'
 import { AlgorithmGraph } from '../interfaces/AlgorithmGraph'
 import { detectCycles } from '../utils/detectCycle'
 import Position from '../interfaces/Position'
-import { isCastable } from '../utils/isCastatble'
+import { isCastable } from '../utils/isCastable'
 
 export const algorithmDataActions = {
 	addNode: (data: PartialProperties<AlgorithmNode, 'id'>) =>

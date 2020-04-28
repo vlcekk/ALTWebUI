@@ -7,7 +7,7 @@ import { Actions, ReduxState } from '../../../reducers'
 import { loadData } from '../../../utils/import'
 import positionForce from '../../../utils/positioning/force'
 import positionLayer from '../../../utils/positioning/layered'
-import ElementButton from './ElementButton'
+import ElementButton from '../../Toolbar/ElementButton'
 
 const { setErrors, set, setConfirmText } = Actions
 

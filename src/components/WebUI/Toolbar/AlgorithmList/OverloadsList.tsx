@@ -3,7 +3,7 @@ import { Algorithm, Overload } from '../../../../interfaces/Algorithms'
 import { OverloadListItem } from './OverloadListItem'
 import { Actions } from '../../../../reducers'
 import { useDispatch, batch } from 'react-redux'
-import { Divider, makeStyles, List } from '@material-ui/core'
+import { makeStyles, List } from '@material-ui/core'
 import { WebUITheme } from '../../../../interfaces/Theme'
 
 interface AlgorithmListItemProps {

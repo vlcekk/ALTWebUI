@@ -4,7 +4,7 @@ import { batch, useDispatch, useSelector } from 'react-redux'
 import TransitionIcon from '@material-ui/icons/ArrowRightAlt'
 
 import { Actions, ReduxState } from '../../../reducers'
-import ElementButton from './ElementButton'
+import ElementButton from '../../Toolbar/ElementButton'
 
 const { setCursorMode, toggleBuildTransition } = Actions
 

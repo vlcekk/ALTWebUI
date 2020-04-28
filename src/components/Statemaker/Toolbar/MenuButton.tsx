@@ -4,7 +4,7 @@ import Menu from '@material-ui/core/Menu'
 import MenuItem from '@material-ui/core/MenuItem'
 import { makeStyles } from '@material-ui/styles'
 
-import ElementButton, { Props as ElementButtonProps } from './ElementButton'
+import ElementButton, { Props as ElementButtonProps } from '../../Toolbar/ElementButton'
 
 const useStyles = makeStyles({
 	root: {

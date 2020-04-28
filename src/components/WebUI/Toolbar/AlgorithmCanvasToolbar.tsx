@@ -1,18 +1,21 @@
 import React, { useCallback } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { makeStyles } from '@material-ui/core'
+import { saveAs } from 'file-saver'
 import { CanvasToolbar } from '../../Toolbar/CanvasToolbar'
 import { ReduxState } from '../../../reducers'
 import { algorithmCanvasActions } from '../../../reducers/algorithmCanvas'
 import { CursorMode } from '../../../interfaces/Canvas'
+import { AlgorithmImportExportToolbar } from './AlgorithmImportExportToolbar'
+import { AlgorithmGraph } from '../../../interfaces/AlgorithmGraph'
 
 const { toggleGrid, setCursorMode, zoom } = algorithmCanvasActions
 
 const useStyles = makeStyles((theme) => ({
 	root: {
-    position: 'absolute',
-    top: '55px',
-    right: '8px',
+		position: 'absolute',
+		top: '55px',
+		right: '8px',
 		'& > *': {
 			marginLeft: 8,
 			marginTop: 8,
@@ -37,10 +40,14 @@ const useStyles = makeStyles((theme) => ({
 export const AlgorithmCanvasToolbar = () => {
 	const dispatch = useDispatch()
 	const classes = useStyles()
-	const { cursorMode, gridOn } = useSelector((state: ReduxState) => ({
-		cursorMode: state.algorithmCanvas.cursorMode,
-		gridOn: state.algorithmCanvas.gridOn
-	}))
+	const { cursorMode, gridOn, nodes, edges } = useSelector(
+		(state: ReduxState) => ({
+			cursorMode: state.algorithmCanvas.cursorMode,
+			gridOn: state.algorithmCanvas.gridOn,
+			nodes: state.algorithmData.present.nodes,
+			edges: state.algorithmData.present.edges
+		})
+	)
 
 	const handleSelectCursorModeFactory = useCallback(
 		(cursorMode: CursorMode) => () => dispatch(setCursorMode(cursorMode)),
@@ -65,6 +72,19 @@ export const AlgorithmCanvasToolbar = () => {
 		dispatch
 	])
 
+	const handleExport = useCallback(() => {
+		const exportData: Omit<AlgorithmGraph, 'outputValues'> = {
+			nodes,
+			edges
+		}
+		
+		const blob = new Blob([JSON.stringify(exportData)], {
+			type: 'application/json;charset=utf-8'
+		})
+
+		saveAs(blob, 'webui_export.json')
+	}, [nodes, edges])
+
 	return (
 		<div className={classes.root}>
 			<CanvasToolbar
@@ -76,6 +96,7 @@ export const AlgorithmCanvasToolbar = () => {
 				onZoomOut={handleZoomOut}
 				onGrid={handleGridToggle}
 			/>
+			<AlgorithmImportExportToolbar onExport={handleExport} />
 		</div>
 	)
 }

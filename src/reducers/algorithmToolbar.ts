@@ -44,7 +44,6 @@ export const initialAlgorithmToolbarState: AlgorithmToolbarState = {
 	},
 	ghostEdge: {
 		id: 'ghostEdge',
-		type: '',
 		startNodeId: '',
 		endNodeId: '',
 		endParamIndex: -1
