@@ -23,8 +23,12 @@ import ExportButton from './ExportButton'
 import SaveButton from './SaveButton'
 import { stateCanvasActions } from '../../../reducers/stateCanvas'
 import { CanvasToolbar } from '../../Toolbar/CanvasToolbar'
+import { loadData } from '../../../utils/import'
+import positionForce from '../../../utils/positioning/force'
+import positionLayer from '../../../utils/positioning/layered'
 
 const { deselect, setCursorMode, zoom, setGrid } = stateCanvasActions
+const { setErrors } = Actions
 
 const {
 	set,
@@ -87,9 +91,10 @@ const useStyles = makeStyles((theme: Theme) => ({
 function StatemakerToolbar() {
 	const dispatch = useDispatch()
 	const classes = useStyles()
-	const { cursorMode, grid } = useSelector((state: ReduxState) => ({
+	const { cursorMode, grid, algorithm } = useSelector((state: ReduxState) => ({
 		cursorMode: state.stateCanvas.cursorMode,
-		grid: state.stateCanvas.gridOn
+		grid: state.stateCanvas.gridOn,
+		algorithm: state.toolbar.algorithm
 	}))
 
 	const handleSetCursorModeFactory = React.useCallback(
@@ -152,6 +157,23 @@ function StatemakerToolbar() {
 		dispatch(redoStatemaker())
 	}, [dispatch])
 
+	const handleImport = React.useCallback((filename: string, data: string) => {
+		const filenameArr = filename.split('.')
+		// Loads and converts data to JSON
+		const result = loadData(data, filenameArr[filenameArr.length - 1])
+		let chosenPosition = positionLayer
+		if (algorithm === 'force') chosenPosition = positionForce
+
+		// If there was error during load, notify user
+		if (result.errors && result.errors.length > 0) {
+			dispatch(setErrors(result.errors))
+		} else if (result.data) {
+			// Otherwise position data and show them
+			dispatch(set(chosenPosition(result.data)))
+			dispatch(setConfirmText('Automata imported'))
+		}
+	}, [dispatch, algorithm])
+
 	return (
 		<div className={classes.root}>
 			<Paper className={classes.main}>
@@ -200,7 +222,7 @@ function StatemakerToolbar() {
 			</Paper>
 			<Paper>
 				<ExportButton />
-				<ImportButton />
+				<ImportButton onImport={handleImport} />
 			</Paper>
 			<Paper>
 				<ElementButton

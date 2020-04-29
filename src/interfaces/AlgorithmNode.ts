@@ -1,6 +1,7 @@
 import { AlgorithmParam, AlibType, AlibTemplateType } from './Algorithms'
 import Position from './Position'
 import StateData from './StateData'
+import { isString, isNumber } from '../utils/typeGuards'
 
 export const inputNodeTypes = [
 	'inputString',
@@ -18,14 +19,24 @@ export const outputNodeTypes = [
 	'outputAutomaton'
 ] as const
 
+export const algorithmNodeTypes = [
+	'algorithm',
+	...inputNodeTypes,
+	...outputNodeTypes
+] as const
+
 export type OutputNodeType = typeof outputNodeTypes[number]
 
-export type AlgorithmNodeType = 'algorithm' | InputNodeType | OutputNodeType
+export type AlgorithmNodeType = typeof algorithmNodeTypes[number]
 
-export const isInputNode = (nodeType: AlgorithmNodeType): nodeType is InputNodeType =>
+export const isInputNode = (
+	nodeType: AlgorithmNodeType
+): nodeType is InputNodeType =>
 	inputNodeTypes.includes(nodeType as InputNodeType)
 
-export const isOutputNode = (nodeType: AlgorithmNodeType): nodeType is OutputNodeType =>
+export const isOutputNode = (
+	nodeType: AlgorithmNodeType
+): nodeType is OutputNodeType =>
 	outputNodeTypes.includes(nodeType as OutputNodeType)
 
 export type AlgorithmNodeValue = string | number | boolean | StateData
@@ -41,4 +52,23 @@ export default interface AlgorithmNode {
 	templateParams: AlibTemplateType[]
 	resultType: AlibType
 	value?: AlgorithmNodeValue
+}
+
+export const isAlgorithmNode = (node: any): node is AlgorithmNode => {
+	if (!isString(node.id)) return false
+	if (!algorithmNodeTypes.includes(node.nodeType)) return false
+	if (!isString(node.name)) return false
+	if (!isNumber(node?.position?.x)) return false
+	if (!isNumber(node?.position?.y)) return false
+	if (!isNumber(node?.height)) return false
+	if (!isNumber(node?.width)) return false
+	if (
+		!Array.isArray(node.templateParams) ||
+		!node.templateParams.every((template: any) => isString(template))
+	)
+		return false
+	if (!isString(node.resultType)) return false
+	if (Array.isArray(node.value)) return false
+
+	return true
 }

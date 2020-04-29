@@ -7,9 +7,15 @@ import { ReduxState } from '../../../reducers'
 import { algorithmCanvasActions } from '../../../reducers/algorithmCanvas'
 import { CursorMode } from '../../../interfaces/Canvas'
 import { AlgorithmImportExportToolbar } from './AlgorithmImportExportToolbar'
-import { AlgorithmGraph } from '../../../interfaces/AlgorithmGraph'
+import {
+	AlgorithmGraph,
+	algorithmGraphFromJSON
+} from '../../../interfaces/AlgorithmGraph'
+import { algorithmDataActions } from '../../../reducers/algorithmData'
+import { useSnackbar } from 'notistack'
 
 const { toggleGrid, setCursorMode, zoom } = algorithmCanvasActions
+const { importGraph } = algorithmDataActions
 
 const useStyles = makeStyles((theme) => ({
 	root: {
@@ -49,6 +55,8 @@ export const AlgorithmCanvasToolbar = () => {
 		})
 	)
 
+	const { enqueueSnackbar } = useSnackbar()
+
 	const handleSelectCursorModeFactory = useCallback(
 		(cursorMode: CursorMode) => () => dispatch(setCursorMode(cursorMode)),
 		[dispatch]
@@ -77,13 +85,34 @@ export const AlgorithmCanvasToolbar = () => {
 			nodes,
 			edges
 		}
-		
+
 		const blob = new Blob([JSON.stringify(exportData)], {
 			type: 'application/json;charset=utf-8'
 		})
 
 		saveAs(blob, 'webui_export.json')
 	}, [nodes, edges])
+
+	const handleImport = useCallback(
+		(_, data: string) => {
+			let algorithmData: AlgorithmGraph
+			try {
+				algorithmData = algorithmGraphFromJSON(data)
+			} catch (e) {
+				enqueueSnackbar(e.message ?? "Couldn't parse JSON", {
+					variant: 'error'
+				})
+				return
+			}
+
+			enqueueSnackbar('Graph loaded', {
+				variant: 'info'
+			})
+
+			dispatch(importGraph(algorithmData))
+		},
+		[dispatch, enqueueSnackbar]
+	)
 
 	return (
 		<div className={classes.root}>
@@ -96,7 +125,10 @@ export const AlgorithmCanvasToolbar = () => {
 				onZoomOut={handleZoomOut}
 				onGrid={handleGridToggle}
 			/>
-			<AlgorithmImportExportToolbar onExport={handleExport} />
+			<AlgorithmImportExportToolbar
+				onExport={handleExport}
+				onImport={handleImport}
+			/>
 		</div>
 	)
 }

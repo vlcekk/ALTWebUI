@@ -13,6 +13,7 @@ import { AlgorithmGraph } from '../interfaces/AlgorithmGraph'
 import { detectCycles } from '../utils/detectCycle'
 import Position from '../interfaces/Position'
 import { isCastable } from '../utils/isCastable'
+import { AlibType } from '../interfaces/Algorithms'
 
 export const algorithmDataActions = {
 	addNode: (data: PartialProperties<AlgorithmNode, 'id'>) =>
@@ -42,7 +43,10 @@ export const algorithmDataActions = {
 		createAction('setOutputValues', values),
 
 	deleteNode: (id: string) => createAction('deleteNode', id),
-	deleteEdge: (id: string) => createAction('deleteEdge', id)
+	deleteEdge: (id: string) => createAction('deleteEdge', id),
+
+	importGraph: (data: Omit<AlgorithmGraph, 'outputValues'>) =>
+		createAction('importGraph', data)
 }
 
 export type Actions = ActionsUnion<typeof algorithmDataActions>
@@ -59,6 +63,9 @@ export const initialAlgorithmState: AlgorithmGraphState = {
 	cycleEdges: Set(),
 	errors: []
 }
+
+const incompatibleTypeError = (from: AlibType, to: AlibType) =>
+	`Type ${from} is not castable to type ${to}`
 
 export const algorithmReducer = (
 	state = initialAlgorithmState,
@@ -87,7 +94,7 @@ export const algorithmReducer = (
 			const cycleEdges = detectCycles(newEdges.toSet())
 
 			if (!cycleEdges.isEmpty()) errors.push('Cycle detected')
-			
+
 			const fromType = state.nodes.get(action.payload.startNodeId)
 				?.resultType
 			const toType = state.nodes.get(action.payload.endNodeId)?.params[
@@ -100,9 +107,7 @@ export const algorithmReducer = (
 				![fromType, toType].includes('abstraction::UnspecifiedType') &&
 				!isCastable(fromType, toType)
 			)
-				errors.push(
-					`Type ${fromType} is not castable to type ${toType}`
-				)
+				errors.push(incompatibleTypeError(fromType, toType))
 
 			return {
 				...state,
@@ -154,7 +159,8 @@ export const algorithmReducer = (
 				nodes: state.nodes.update(id, (node) => ({
 					...node,
 					name: 'string',
-					resultType: 'std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >',
+					resultType:
+						'std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >',
 					nodeType: 'inputString',
 					value
 				})),
@@ -221,6 +227,43 @@ export const algorithmReducer = (
 				edges: newEdges,
 				cycleEdges: detectCycles(newEdges.toSet()),
 				outputValues: Map()
+			}
+		}
+		case 'importGraph': {
+			const { nodes, edges } = action.payload
+			const errors: string[] = []
+
+			const cycleEdges = detectCycles(edges.toSet())
+			if (!cycleEdges.isEmpty) errors.push('Cycle detected')
+
+			const validatedEdges = edges.filter((edge) => {
+				const startNode = nodes.get(edge.startNodeId)
+				const endNode = nodes.get(edge.endNodeId)
+
+				if (
+					!startNode ||
+					!endNode ||
+					!endNode.params[edge.endParamIndex]
+				) {
+					errors.push(`Import error: edge ${edge.id} is invalid`)
+					return false
+				}
+
+				const endType = endNode.params[edge.endParamIndex].type
+
+				if (!isCastable(startNode.resultType, endType))
+					errors.push(
+						incompatibleTypeError(startNode.resultType, endType)
+					)
+
+				return true
+			})
+
+			return {
+				...initialAlgorithmState,
+				nodes, 
+				edges: validatedEdges,
+				cycleEdges
 			}
 		}
 		default: {
