@@ -13,8 +13,14 @@ const { setBuildNode, updateGhostNode, setAlgorithmToolbarOpen } = Actions
 
 const useStyles = makeStyles<WebUITheme>((theme) => ({
 	root: {
-		padding: 'unset',
-		borderTop: `2px solid ${theme.palette.primary.light}`
+		paddingBottom: 'unset',
+		paddingLeft: theme.spacing(1),
+		paddingRight: theme.spacing(1),
+		paddingTop: theme.spacing(1),
+		borderLeft: `2px solid ${theme.palette.primary.light}`,
+		'& > *': {
+			marginBottom: theme.spacing(1)
+		}
 	}
 }))
 

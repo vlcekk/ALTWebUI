@@ -263,7 +263,8 @@ export const algorithmReducer = (
 				...initialAlgorithmState,
 				nodes, 
 				edges: validatedEdges,
-				cycleEdges
+				cycleEdges,
+				errors
 			}
 		}
 		default: {
