@@ -1,10 +1,9 @@
-import React, { useCallback, useState } from 'react'
+import React, { useCallback } from 'react'
 import { useDispatch, useSelector, batch } from 'react-redux'
 
 import ParamNode from './ParamNode'
 import { AlibType } from '../../../interfaces/Algorithms'
 import { Actions, ReduxState } from '../../../reducers'
-import useTextSize from '../../../hooks/useTextSize'
 
 const { updateGhostEdge, setBuildEdge, addEdge } = Actions
 
@@ -18,7 +17,7 @@ export interface ParamNodeContainerProps {
 }
 
 const ParamNodeContainer = (props: ParamNodeContainerProps) => {
-	const { nodeId, type, paramIndex, name } = props
+	const { nodeId, paramIndex } = props
 
 	const isOutput = paramIndex === undefined
 
@@ -30,14 +29,8 @@ const ParamNodeContainer = (props: ParamNodeContainerProps) => {
 			buildEdge: state.algorithmCanvas.buildEdge
 		})
 	)
-	const [labelWidth, setLabelWidth] = useState<number>(50)
 
-	const handleTextSizeChange = useCallback(
-		(size: number) => setLabelWidth(size),
-		[setLabelWidth]
-	)
-
-	const handleMouseDown = useCallback(() => {
+	const handleMouseDown = useCallback((e: React.MouseEvent) => {
 		if (buildEdge) return
 
 		batch(() => {
@@ -64,6 +57,7 @@ const ParamNodeContainer = (props: ParamNodeContainerProps) => {
 		(e: React.MouseEvent) => {
 			e.stopPropagation()
 			if (
+				ghostEdge.startNodeId === nodeId ||
 				ghostEdge.endNodeId ||
 				edges.some(
 					(edge) =>
@@ -92,6 +86,7 @@ const ParamNodeContainer = (props: ParamNodeContainerProps) => {
 			e.stopPropagation()
 			// return if mouseup occured on the same node type
 			if (
+				ghostEdge.endNodeId === nodeId ||
 				// return if the edge already has a startNode selected
 				ghostEdge.startNodeId ||
 				// return if the edge already exists
@@ -124,15 +119,11 @@ const ParamNodeContainer = (props: ParamNodeContainerProps) => {
 		[isOutput, handleOutputMouseUp, handleInputMouseUp]
 	)
 
-	const textRef = useTextSize((name ?? '') + type, handleTextSizeChange)
-
 	return (
 		<ParamNode
 			{...props}
 			onMouseDown={handleMouseDown}
 			onMouseUp={handleMouseUp}
-			textRef={textRef}
-			labelWidth={labelWidth}
 		/>
 	)
 }
