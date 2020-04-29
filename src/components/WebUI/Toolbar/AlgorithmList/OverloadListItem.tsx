@@ -29,6 +29,9 @@ const useStyles = makeStyles({
 		padding: 'unset',
 		'& > *': {
 			marginBottom: theme.spacing(1.5)
+		},
+		'& > :last-child': {
+			marginBottom: theme.spacing(0.5)
 		}
 	}
 })
