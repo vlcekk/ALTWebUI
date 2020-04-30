@@ -14,5 +14,6 @@ ReactDOM.render(
 	</Provider>,
 	document.getElementById('root') as HTMLElement
 )
-serviceWorker.register()
+// serviceWorker.register()
+serviceWorker.unregister()
 globalCursor()
