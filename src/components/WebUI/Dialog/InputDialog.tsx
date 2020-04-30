@@ -1,4 +1,4 @@
-import React, { useCallback, useState, useMemo } from 'react'
+import React, { useCallback, useState, useMemo, useLayoutEffect } from 'react'
 import { useDispatch, useSelector, batch } from 'react-redux'
 import {
 	Dialog,
@@ -22,7 +22,11 @@ import { algorithmToolbarActions } from '../../../reducers/algorithmToolbar'
 import { algorithmDataActions } from '../../../reducers/algorithmData'
 
 const { closeInputDialog } = algorithmToolbarActions
-const { setInputString, setInputNumber: setInputInt, setInputBoolean } = algorithmDataActions
+const {
+	setInputString,
+	setInputNumber: setInputInt,
+	setInputBoolean
+} = algorithmDataActions
 
 const useStyles = makeStyles({
 	dialogPaper: {
@@ -70,21 +74,46 @@ const InputDialog = () => {
 	const [boolValue, setBoolValue] = useState<boolean>(false)
 	const [type, setType] = useState<'string' | 'number' | 'boolean'>('string')
 
-	const { open, editedNode } = useSelector((state: ReduxState) => ({
-		open: state.algorithmToolbar.inputDialogOpen,
-		editedNode: state.algorithmData.present.nodes.get(
-			state.algorithmCanvas.selectedNode
-		)
-	}))
+	const { open, initialValue, editedNode } = useSelector(
+		(state: ReduxState) => ({
+			open: state.algorithmToolbar.inputDialog.open,
+			initialValue: state.algorithmToolbar.inputDialog.initialValue,
+			editedNode: state.algorithmData.present.nodes.get(
+				state.algorithmToolbar.inputDialog.editedNodeId
+			)
+		})
+	)
+
+	useLayoutEffect(() => {
+		if (!open) return
+
+		const valueType = typeof initialValue
+
+		switch (valueType) {
+			case 'string':
+				setStringValue(initialValue)
+				break
+			case 'number':
+				setNumberValue(initialValue.toString())
+				break
+			case 'boolean':
+				setBoolValue(initialValue)
+				break
+			default:
+				return
+		}
+
+		setType(valueType as any)
+	}, [open, initialValue])
+
 
 	const handleClose = useCallback(() => {
 		dispatch(closeInputDialog())
 		setStringValue('')
 		setNumberValue('')
 		setBoolValue(false)
-	}, [
-		dispatch
-	])
+		setType('string')
+	}, [dispatch])
 
 	const handleApply = useCallback(
 		() =>
@@ -98,7 +127,9 @@ const InputDialog = () => {
 						dispatch(setInputString(editedNode.id, stringValue))
 						break
 					case 'number':
-						dispatch(setInputInt(editedNode.id, parseFloat(numberValue)))
+						dispatch(
+							setInputInt(editedNode.id, parseFloat(numberValue))
+						)
 						break
 					case 'boolean':
 						dispatch(setInputBoolean(editedNode.id, boolValue))

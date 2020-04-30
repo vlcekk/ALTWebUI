@@ -19,8 +19,11 @@ export interface AlgorithmToolbarState {
 	ghostNode: AlgorithmNode
 	ghostEdge: AlgorithmEdge
 	toolbarOpen: boolean
-	inputDialogOpen: boolean
-	editedNodeId: string
+	inputDialog: {
+		open: boolean
+		initialValue: any
+		editedNodeId: string
+	}
 }
 
 export const initialAlgorithmToolbarState: AlgorithmToolbarState = {
@@ -49,8 +52,11 @@ export const initialAlgorithmToolbarState: AlgorithmToolbarState = {
 		endParamIndex: -1
 	},
 	toolbarOpen: true,
-	inputDialogOpen: false,
-	editedNodeId: ''
+	inputDialog: {
+		open: false,
+		initialValue: '',
+		editedNodeId: ''
+	}
 }
 
 export const algorithmToolbarActions = {
@@ -86,8 +92,8 @@ export const algorithmToolbarActions = {
 	openStringDialog: (content: string) =>
 		createAction('openStringDialog', content),
 
-	openInputDialog: (editedNodeId: string) =>
-		createAction('openInputDialog', editedNodeId),
+	openInputDialog: (editedNodeId: string, initialValue: any = '') =>
+		createAction('openInputDialog', { editedNodeId, initialValue }),
 
 	closeInputDialog: () => createAction('closeInputDialog')
 }
@@ -164,15 +170,24 @@ export const algorithmToolbarReducer = (
 			}
 		}
 		case 'openInputDialog': {
+			const { editedNodeId, initialValue } = action.payload
 			return {
 				...state,
-				inputDialogOpen: true,
-				editedNodeId: action.payload
+				inputDialog: {
+					open: true,
+					editedNodeId,
+					initialValue
+				}
 			}
 		}
-
 		case 'closeInputDialog': {
-			return { ...state, inputDialogOpen: false }
+			return {
+				...state,
+				inputDialog: {
+					...state.inputDialog,
+					open: false
+				}
+			}
 		}
 		default:
 			return state
