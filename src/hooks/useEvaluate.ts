@@ -46,5 +46,9 @@ export const useEvaluate = () => {
 			dispatch(setOutputValues(result))
 			dispatch(setEvaluatingDialogOpen(false))
 		})
+
+		enqueueSnackbar('Evaluation succesful', {
+			variant: 'success'
+		})
 	}, [dispatch, algorithmData, algorithmService, enqueueSnackbar])
 }

@@ -31,7 +31,7 @@ interface Props {
 }
 
 const noneString: 'none' = 'none'
-const highlightColor = '#0f0'
+const highlightColor = '#0e0'
 const useStyles = makeStyles((theme: Theme) => ({
 	root: {
 		cursor: 'pointer',
