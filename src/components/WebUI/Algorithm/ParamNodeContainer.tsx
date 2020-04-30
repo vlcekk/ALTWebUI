@@ -22,36 +22,44 @@ const ParamNodeContainer = (props: ParamNodeContainerProps) => {
 	const isOutput = paramIndex === undefined
 
 	const dispatch = useDispatch()
-	const { edges, ghostEdge, buildEdge } = useSelector(
+	const { edges, ghostEdge, buildEdge, hasError } = useSelector(
 		(state: ReduxState) => ({
 			edges: state.algorithmData.present.edges,
 			ghostEdge: state.algorithmToolbar.ghostEdge,
-			buildEdge: state.algorithmCanvas.buildEdge
+			buildEdge: state.algorithmCanvas.buildEdge,
+			hasError: state.algorithmData.present.incompatibleEdges.some(
+				(edge) =>
+					edge.startNodeId === nodeId ||
+					(edge.endNodeId === nodeId &&
+						edge.endParamIndex === paramIndex)
+			)
 		})
 	)
 
-	const handleMouseDown = useCallback((e: React.MouseEvent) => {
-		if (buildEdge) return
+	const handleMouseDown = useCallback(
+		(e: React.MouseEvent) => {
+			if (buildEdge) return
 
-		batch(() => {
-			dispatch(setBuildEdge(true))
-			dispatch(
-				updateGhostEdge(
-					isOutput
-						? {
-								startNodeId: nodeId,
-								endNodeId: '',
-								endParamIndex: -1
-						  }
-						: {
-								endNodeId: nodeId,
-								endParamIndex: paramIndex,
-								startNodeId: ''
-						  }
+			batch(() => {
+				dispatch(setBuildEdge(true))
+				dispatch(
+					updateGhostEdge(
+						isOutput
+							? {
+									startNodeId: nodeId,
+									endNodeId: ''
+							  }
+							: {
+									endNodeId: nodeId,
+									endParamIndex: paramIndex,
+									startNodeId: ''
+							  }
+					)
 				)
-			)
-		})
-	}, [dispatch, nodeId, paramIndex, isOutput, buildEdge])
+			})
+		},
+		[dispatch, nodeId, paramIndex, isOutput, buildEdge]
+	)
 
 	const handleInputMouseUp = useCallback(
 		(e: React.MouseEvent) => {
@@ -124,6 +132,7 @@ const ParamNodeContainer = (props: ParamNodeContainerProps) => {
 			{...props}
 			onMouseDown={handleMouseDown}
 			onMouseUp={handleMouseUp}
+			error={hasError}
 		/>
 	)
 }

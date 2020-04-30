@@ -16,6 +16,10 @@ const useStyles = makeStyles<WebUITheme>((theme) => ({
 		'&:hover': {
 			stroke: theme.palette.primary.main,
 			fill: theme.palette.grey[400]
+		},
+
+		'&[data-error="true"]': {
+			stroke: '#f00'
 		}
 	}
 }))
@@ -23,6 +27,7 @@ const useStyles = makeStyles<WebUITheme>((theme) => ({
 interface ParamNodeProps extends ParamNodeContainerProps {
 	onMouseDown: (e: React.MouseEvent<SVGCircleElement>) => any
 	onMouseUp: (e: React.MouseEvent<SVGCircleElement>) => any
+	error: boolean
 }
 
 const ParamNode = (props: ParamNodeProps) => {
@@ -33,6 +38,7 @@ const ParamNode = (props: ParamNodeProps) => {
 		onMouseUp,
 		name,
 		type,
+		error
 	} = props
 	const classes = useStyles()
 
@@ -44,6 +50,7 @@ const ParamNode = (props: ParamNodeProps) => {
 			r={paramNodeRadius}
 			onMouseDown={onMouseDown}
 			onMouseUp={onMouseUp}
+			data-error={error}
 		>
 			<title>
 				{name || 'result'}: {type}

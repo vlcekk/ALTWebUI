@@ -53,6 +53,7 @@ export type Actions = ActionsUnion<typeof algorithmDataActions>
 
 export interface AlgorithmGraphState extends AlgorithmGraph {
 	cycleEdges: Set<string>
+	incompatibleEdges: Set<AlgorithmEdge>
 	errors: string[]
 }
 
@@ -61,6 +62,7 @@ export const initialAlgorithmState: AlgorithmGraphState = {
 	edges: Map(),
 	outputValues: Map<string, string>(),
 	cycleEdges: Set(),
+	incompatibleEdges: Set(),
 	errors: []
 }
 
@@ -85,10 +87,11 @@ export const algorithmReducer = (
 		}
 		case 'addEdge': {
 			const id = uuid.v4()
-			const newEdges = state.edges.update(id, () => ({
+			const newEdge: AlgorithmEdge = {
 				...action.payload,
 				id
-			}))
+			}
+			const newEdges = state.edges.set(id, newEdge)
 
 			const errors = []
 			const cycleEdges = detectCycles(newEdges.toSet())
@@ -101,20 +104,25 @@ export const algorithmReducer = (
 				action.payload.endParamIndex
 			].type
 
+			let incompatibleEdges = state.incompatibleEdges
+
 			if (
 				fromType !== undefined &&
 				toType !== undefined &&
 				![fromType, toType].includes('abstraction::UnspecifiedType') &&
 				!isCastable(fromType, toType)
-			)
+			) {
+				incompatibleEdges = incompatibleEdges.add(newEdge)
 				errors.push(incompatibleTypeError(fromType, toType))
+			}
 
 			return {
 				...state,
 				edges: newEdges,
 				cycleEdges,
 				outputValues: Map(),
-				errors
+				errors,
+				incompatibleEdges
 			}
 		}
 		case 'positionNode': {
@@ -217,7 +225,11 @@ export const algorithmReducer = (
 				nodes: state.nodes.delete(action.payload),
 				edges: newEdges,
 				cycleEdges: detectCycles(newEdges.toSet()),
-				outputValues: Map()
+				outputValues: Map(),
+				incompatibleEdges: state.incompatibleEdges.filter(
+					({ startNodeId, endNodeId }) =>
+						![startNodeId, endNodeId].includes(action.payload)
+				)
 			}
 		}
 		case 'deleteEdge': {
@@ -226,7 +238,10 @@ export const algorithmReducer = (
 				...state,
 				edges: newEdges,
 				cycleEdges: detectCycles(newEdges.toSet()),
-				outputValues: Map()
+				outputValues: Map(),
+				incompatibleEdges: state.incompatibleEdges.filter(
+					({ id }) => id !== action.payload
+				)
 			}
 		}
 		case 'importGraph': {
@@ -236,6 +251,7 @@ export const algorithmReducer = (
 			const cycleEdges = detectCycles(edges.toSet())
 			if (!cycleEdges.isEmpty) errors.push('Cycle detected')
 
+			let incompatibleEdges = Set<AlgorithmEdge>()
 			const validatedEdges = edges.filter((edge) => {
 				const startNode = nodes.get(edge.startNodeId)
 				const endNode = nodes.get(edge.endNodeId)
@@ -251,20 +267,23 @@ export const algorithmReducer = (
 
 				const endType = endNode.params[edge.endParamIndex].type
 
-				if (!isCastable(startNode.resultType, endType))
+				if (!isCastable(startNode.resultType, endType)) {
+					incompatibleEdges = incompatibleEdges.add(edge)
 					errors.push(
 						incompatibleTypeError(startNode.resultType, endType)
 					)
+				}
 
 				return true
 			})
 
 			return {
 				...initialAlgorithmState,
-				nodes, 
+				nodes,
 				edges: validatedEdges,
 				cycleEdges,
-				errors
+				errors,
+				incompatibleEdges
 			}
 		}
 		default: {
