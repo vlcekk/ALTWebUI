@@ -22,7 +22,7 @@ const ParamNodeContainer = (props: ParamNodeContainerProps) => {
 	const isOutput = paramIndex === undefined
 
 	const dispatch = useDispatch()
-	const { edges, ghostEdge, buildEdge, hasError } = useSelector(
+	const { edges, ghostEdge, buildEdge, hasError, cursorMode } = useSelector(
 		(state: ReduxState) => ({
 			edges: state.algorithmData.present.edges,
 			ghostEdge: state.algorithmToolbar.ghostEdge,
@@ -32,13 +32,14 @@ const ParamNodeContainer = (props: ParamNodeContainerProps) => {
 					edge.startNodeId === nodeId ||
 					(edge.endNodeId === nodeId &&
 						edge.endParamIndex === paramIndex)
-			)
+			),
+			cursorMode: state.algorithmCanvas.cursorMode
 		})
 	)
 
 	const handleMouseDown = useCallback(
-		(e: React.MouseEvent) => {
-			if (buildEdge) return
+		() => {
+			if (buildEdge || cursorMode === 'move') return
 
 			batch(() => {
 				dispatch(setBuildEdge(true))
@@ -58,7 +59,7 @@ const ParamNodeContainer = (props: ParamNodeContainerProps) => {
 				)
 			})
 		},
-		[dispatch, nodeId, paramIndex, isOutput, buildEdge]
+		[dispatch, nodeId, paramIndex, isOutput, buildEdge, cursorMode]
 	)
 
 	const handleInputMouseUp = useCallback(

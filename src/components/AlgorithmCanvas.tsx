@@ -27,8 +27,6 @@ const AlgorithmCanvas = () => {
 
 	const canvasRef = useRef<SVGSVGElement>(null)
 
-	// useKeyBindings()
-
 	useAlgorithmCanvas(canvasRef)
 
 	const onMouseUp = useCallback(() => {
