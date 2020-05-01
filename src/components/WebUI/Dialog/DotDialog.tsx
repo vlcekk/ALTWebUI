@@ -1,4 +1,4 @@
-import React, { useCallback, useRef, ErrorInfo, useEffect } from 'react'
+import React, { useCallback, useRef, ErrorInfo, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import {
 	Dialog,
@@ -8,7 +8,9 @@ import {
 	IconButton,
 	Divider,
 	DialogActions,
-	Button
+	Button,
+	Menu,
+	MenuItem
 } from '@material-ui/core'
 import { Graphviz } from 'graphviz-react'
 import { makeStyles } from '@material-ui/styles'
@@ -65,17 +67,28 @@ export const DotDialog = () => {
 
 	const { enqueueSnackbar } = useSnackbar()
 	const contentRef = useRef<HTMLDivElement>(null)
+	const [menuAnchor, setMenuAnchor] = useState<Element>()
 
-	const handleClose = useCallback(() => dispatch(setDotDialogOpen(false)), [
-		dispatch
-	])
+	const handleDialogClose = useCallback(() => {
+		setMenuAnchor(undefined)
+		dispatch(setDotDialogOpen(false))
+	}, [dispatch])
 
-	const handleCopyToClipboard = useCallback(async () => {
-		await navigator.clipboard.writeText(dotContent)
-		enqueueSnackbar('DOT source copied to clipboard', {
-			variant: 'info'
+	const handleSaveClick = useCallback(
+		(e: React.MouseEvent) => setMenuAnchor(e.currentTarget),
+		[]
+	)
+
+	const handleMenuClose = useCallback(() => setMenuAnchor(undefined), [])
+
+	const handleDOTDownload = useCallback(() => {
+		const blob = new Blob([dotContent], {
+			type: 'text/plain'
 		})
-	}, [dotContent, enqueueSnackbar])
+
+		saveAs(blob, 'output.gv')
+		handleMenuClose()
+	}, [dotContent, handleMenuClose])
 
 	const handleSVGDownload = useCallback(() => {
 		const svgElement = (contentRef.current?.firstChild as
@@ -92,13 +105,19 @@ export const DotDialog = () => {
 		})
 
 		saveAs(blob, 'output.svg')
-	}, [contentRef, enqueueSnackbar])
+		handleMenuClose()
+	}, [contentRef, enqueueSnackbar, handleMenuClose])
 
 	return (
-		<Dialog maxWidth="lg" scroll="body" open={open} onClose={handleClose}>
+		<Dialog
+			maxWidth="lg"
+			scroll="body"
+			open={open}
+			onClose={handleDialogClose}
+		>
 			<DialogTitle disableTypography className={classes.dialogTitle}>
 				<Typography variant="h6">DOT Output</Typography>
-				<IconButton onClick={handleClose}>
+				<IconButton onClick={handleDialogClose}>
 					<CloseIcon />
 				</IconButton>
 			</DialogTitle>
@@ -110,12 +129,23 @@ export const DotDialog = () => {
 			</DialogContent>
 			<Divider />
 			<DialogActions>
-				<Button color="primary" onClick={handleCopyToClipboard}>
-					Copy DOT source to clipboard
+				<Button
+					color="primary"
+					aria-controls="saveMenu"
+					aria-haspopup="true"
+					onClick={handleSaveClick}
+				>
+					Save as
 				</Button>
-				<Button color="primary" onClick={handleSVGDownload}>
-					Download as SVG
-				</Button>
+				<Menu
+					id="saveMenu"
+					anchorEl={menuAnchor}
+					open={Boolean(menuAnchor)}
+					onClose={handleDialogClose}
+				>
+					<MenuItem onClick={handleDOTDownload}>DOT</MenuItem>
+					<MenuItem onClick={handleSVGDownload}>SVG</MenuItem>
+				</Menu>
 			</DialogActions>
 		</Dialog>
 	)
