@@ -94,7 +94,7 @@ export const AlgorithmCanvasToolbar = () => {
 	}, [nodes, edges])
 
 	const handleImport = useCallback(
-		(_, data: string) => {
+		(filename: string, data: string) => {
 			let algorithmData: AlgorithmGraph
 			try {
 				algorithmData = algorithmGraphFromJSON(data)
@@ -105,7 +105,7 @@ export const AlgorithmCanvasToolbar = () => {
 				return
 			}
 
-			enqueueSnackbar('Graph loaded', {
+			enqueueSnackbar(`${filename} imported`, {
 				variant: 'info'
 			})
 

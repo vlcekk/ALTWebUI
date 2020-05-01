@@ -106,7 +106,6 @@ const InputDialog = () => {
 		setType(valueType as any)
 	}, [open, initialValue])
 
-
 	const handleClose = useCallback(() => {
 		dispatch(closeInputDialog())
 		setStringValue('')
@@ -153,12 +152,17 @@ const InputDialog = () => {
 		[]
 	)
 
-	const handleIntTextFieldChange = useCallback(
+	const handleNumberTextFieldChange = useCallback(
 		(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-			if (e.currentTarget.value.match(/^-?([0-9]*|[0-9]+\.?[0-9]*)$/))
-				setNumberValue(e.currentTarget.value)
+			const { value } = e.currentTarget
+			if (
+				value.match(/^-?([0-9]*|[0-9]+\.?[0-9]*)$/) ||
+				(value.length < numberValue.length &&
+					numberValue.startsWith(value))
+			)
+				setNumberValue(value)
 		},
-		[]
+		[numberValue]
 	)
 
 	const handleBoolSelectChange = useCallback(
@@ -224,7 +228,7 @@ const InputDialog = () => {
 						className={classes.numberTextField}
 						label="Value"
 						value={numberValue}
-						onChange={handleIntTextFieldChange}
+						onChange={handleNumberTextFieldChange}
 					/>
 				)}
 				{type === 'boolean' && (
