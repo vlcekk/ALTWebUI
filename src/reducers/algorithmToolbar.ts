@@ -1,6 +1,7 @@
 import { createAction, ActionsUnion } from '../utils/redux'
 import AlgorithmNode from '../interfaces/AlgorithmNode'
 import AlgorithmEdge from '../interfaces/AlgorithmEdge'
+import { AlgorithmDataActions } from './algorithmData'
 
 export interface AlgorithmToolbarState {
 	/** Open/close Statemaker dialog */
@@ -104,7 +105,7 @@ export type AlgorithmToolbarActions = ActionsUnion<
 
 export const algorithmToolbarReducer = (
 	state: AlgorithmToolbarState = initialAlgorithmToolbarState,
-	action: AlgorithmToolbarActions
+	action: AlgorithmToolbarActions | AlgorithmDataActions
 ) => {
 	switch (action.type) {
 		case 'setStatemakerOpen': {
@@ -187,6 +188,12 @@ export const algorithmToolbarReducer = (
 					...state.inputDialog,
 					open: false
 				}
+			}
+		}
+		case 'addNode': {
+			return {
+				...state,
+				toolbarOpen: true
 			}
 		}
 		default:

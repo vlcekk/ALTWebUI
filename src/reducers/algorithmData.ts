@@ -49,7 +49,7 @@ export const algorithmDataActions = {
 		createAction('importGraph', data)
 }
 
-export type Actions = ActionsUnion<typeof algorithmDataActions>
+export type AlgorithmDataActions = ActionsUnion<typeof algorithmDataActions>
 
 export interface AlgorithmGraphState extends AlgorithmGraph {
 	cycleEdges: Set<string>
@@ -71,7 +71,7 @@ const incompatibleTypeError = (from: AlibType, to: AlibType) =>
 
 export const algorithmReducer = (
 	state = initialAlgorithmState,
-	action: Actions
+	action: AlgorithmDataActions
 ): AlgorithmGraphState => {
 	switch (action.type) {
 		case 'addNode': {
