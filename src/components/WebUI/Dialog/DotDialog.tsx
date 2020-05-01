@@ -1,4 +1,4 @@
-import React, { useCallback, useRef } from 'react'
+import React, { useCallback, useRef, ErrorInfo, useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import {
 	Dialog,
@@ -29,6 +29,32 @@ const useStyles = makeStyles({
 	}
 })
 
+class GraphvizErrorBoundary extends React.Component<{}, { hasError: boolean }> {
+	state = {
+		hasError: false
+	}
+
+	componentDidCatch(error: Error, errorInfo: ErrorInfo) {
+		console.error(error, errorInfo)
+		this.setState({
+			hasError: true
+		})
+	}
+
+	render() {
+		const { children } = this.props
+		const { hasError } = this.state
+
+		return hasError ? (
+			<Typography variant="subtitle1">
+				Couldn't render DOT output
+			</Typography>
+		) : (
+			children
+		)
+	}
+}
+
 export const DotDialog = () => {
 	const classes = useStyles()
 	const dispatch = useDispatch()
@@ -52,19 +78,16 @@ export const DotDialog = () => {
 	}, [dotContent, enqueueSnackbar])
 
 	const handleSVGDownload = useCallback(() => {
-		const svg = (contentRef.current?.firstChild as
+		const svgElement = (contentRef.current?.firstChild as
 			| HTMLDivElement
-			| undefined)?.innerHTML
+			| undefined)?.firstChild as SVGSVGElement | undefined
 
-		if (!svg)
-			return enqueueSnackbar(
-				'Download DOT error: DOT output has not been rendered',
-				{
-					variant: 'error'
-				}
-			)
+		if (!svgElement || svgElement.nodeName !== 'svg')
+			return enqueueSnackbar('DOT SVG output has not been rendered', {
+				variant: 'error'
+			})
 
-		const blob = new Blob([svg], {
+		const blob = new Blob([svgElement.outerHTML], {
 			type: 'image/svg+xml'
 		})
 
@@ -81,8 +104,11 @@ export const DotDialog = () => {
 			</DialogTitle>
 			<Divider />
 			<DialogContent ref={contentRef}>
-				<Graphviz dot={dotContent} />
+				<GraphvizErrorBoundary>
+					<Graphviz dot={dotContent} />
+				</GraphvizErrorBoundary>
 			</DialogContent>
+			<Divider />
 			<DialogActions>
 				<Button color="primary" onClick={handleCopyToClipboard}>
 					Copy DOT source to clipboard
