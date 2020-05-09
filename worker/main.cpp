@@ -1,12 +1,10 @@
 #include <iostream>
 #include <csignal>
-#include <zmq.hpp>
+#include <activemq/library/ActiveMQCPP.h>
 #include "Worker.hpp"
 #include "utility.hpp"
 
-
-zmq::context_t context;
-Worker worker(context);
+Worker worker;
 
 int main(int argc, char * argv[]) {
     if (argc == 2) {
@@ -19,16 +17,24 @@ int main(int argc, char * argv[]) {
         return TOO_MANY_ARGS;
     }
 
-    worker.connect(argv[1]);
-    std::cout << "Worker connected" << std::endl;
-
     signal(SIGINT, [](int signal) {
         std::cout << "Stopping worker" << std::endl;
         worker.stop();
     });
 
-    std::cout << "Starting receiving" << std::endl;
-    worker.run(std::stoul(argv[2]));
+    activemq::library::ActiveMQCPP::initializeLibrary();
 
-    return EXIT_SUCCESS;
+    int returnCode = EXIT_SUCCESS;
+    std::cout << "Connecting to broker at " << argv[1] << std::endl;
+
+    try {
+        worker.listen(argv[1], std::stoul(argv[2]));
+    }
+    catch (std::exception & e) {
+        std::cerr << e.what() << std::endl;
+        returnCode = EXIT_FAILURE;
+    }
+
+    activemq::library::ActiveMQCPP::shutdownLibrary();
+    return returnCode;
 }

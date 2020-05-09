@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CodeBlocks_project_file>
+	<FileVersion major="1" minor="6"/>
+	<Project>
+		<Option title="algorithms_JSON_generator"/>
+		<Option makefile_is_custom="1"/>
+		<Option compiler="gcc"/>
+		<Option virtualFolders="CMake Files\;CMake Files\algorithmsJSONGenerator\;CMake Files\cmake\;CMake Files\worker\;CMake Files\workerTest\;"/>
+		<Build>
+			<Target title="all">
+				<Option working_dir="/home/michael/projects/webui-client/algorithmsJSONGenerator"/>
+				<Option type="4"/>
+				<MakeCommands>
+					<Build command="/usr/bin/make -f &quot;/home/michael/projects/webui-client/algorithmsJSONGenerator/Makefile&quot;  VERBOSE=1 all"/>
+					<CompileFile command="/usr/bin/make -f &quot;/home/michael/projects/webui-client/algorithmsJSONGenerator/Makefile&quot;  VERBOSE=1 &quot;$file&quot;"/>
+					<Clean command="/usr/bin/make -f &quot;/home/michael/projects/webui-client/algorithmsJSONGenerator/Makefile&quot;  VERBOSE=1 clean"/>
+					<DistClean command="/usr/bin/make -f &quot;/home/michael/projects/webui-client/algorithmsJSONGenerator/Makefile&quot;  VERBOSE=1 clean"/>
+				</MakeCommands>
+			</Target>
+			<Target title="algorithms_JSON_generator">
+				<Option output="/home/michael/projects/webui-client/algorithmsJSONGenerator/algorithms_JSON_generator" prefix_auto="0" extension_auto="0"/>
+				<Option working_dir="/home/michael/projects/webui-client/algorithmsJSONGenerator"/>
+				<Option object_output="./"/>
+				<Option type="1"/>
+				<Option compiler="gcc"/>
+				<Compiler>
+					<Add directory="/home/michael/projects/webui-client/worker"/>
+					<Add directory="/usr/include/algorithms-library"/>
+				</Compiler>
+				<MakeCommands>
+					<Build command="/usr/bin/make -f &quot;/home/michael/projects/webui-client/algorithmsJSONGenerator/Makefile&quot;  VERBOSE=1 algorithms_JSON_generator"/>
+					<CompileFile command="/usr/bin/make -f &quot;/home/michael/projects/webui-client/algorithmsJSONGenerator/Makefile&quot;  VERBOSE=1 &quot;$file&quot;"/>
+					<Clean command="/usr/bin/make -f &quot;/home/michael/projects/webui-client/algorithmsJSONGenerator/Makefile&quot;  VERBOSE=1 clean"/>
+					<DistClean command="/usr/bin/make -f &quot;/home/michael/projects/webui-client/algorithmsJSONGenerator/Makefile&quot;  VERBOSE=1 clean"/>
+				</MakeCommands>
+			</Target>
+			<Target title="algorithms_JSON_generator/fast">
+				<Option output="/home/michael/projects/webui-client/algorithmsJSONGenerator/algorithms_JSON_generator" prefix_auto="0" extension_auto="0"/>
+				<Option working_dir="/home/michael/projects/webui-client/algorithmsJSONGenerator"/>
+				<Option object_output="./"/>
+				<Option type="1"/>
+				<Option compiler="gcc"/>
+				<Compiler>
+					<Add directory="/home/michael/projects/webui-client/worker"/>
+					<Add directory="/usr/include/algorithms-library"/>
+				</Compiler>
+				<MakeCommands>
+					<Build command="/usr/bin/make -f &quot;/home/michael/projects/webui-client/algorithmsJSONGenerator/Makefile&quot;  VERBOSE=1 algorithms_JSON_generator/fast"/>
+					<CompileFile command="/usr/bin/make -f &quot;/home/michael/projects/webui-client/algorithmsJSONGenerator/Makefile&quot;  VERBOSE=1 &quot;$file&quot;"/>
+					<Clean command="/usr/bin/make -f &quot;/home/michael/projects/webui-client/algorithmsJSONGenerator/Makefile&quot;  VERBOSE=1 clean"/>
+					<DistClean command="/usr/bin/make -f &quot;/home/michael/projects/webui-client/algorithmsJSONGenerator/Makefile&quot;  VERBOSE=1 clean"/>
+				</MakeCommands>
+			</Target>
+		</Build>
+		<Unit filename="/home/michael/projects/webui-client/algorithmsJSONGenerator/main.cpp">
+			<Option target="algorithms_JSON_generator"/>
+		</Unit>
+		<Unit filename="/home/michael/projects/webui-client/CMakeLists.txt">
+			<Option virtualFolder="CMake Files\"/>
+		</Unit>
+		<Unit filename="/home/michael/projects/webui-client/algorithmsJSONGenerator/CMakeLists.txt">
+			<Option virtualFolder="CMake Files\algorithmsJSONGenerator\"/>
+		</Unit>
+		<Unit filename="/home/michael/projects/webui-client/cmake/FindACTIVEMQ-CPP.cmake">
+			<Option virtualFolder="CMake Files\cmake\"/>
+		</Unit>
+		<Unit filename="/home/michael/projects/webui-client/cmake/FindALT.cmake">
+			<Option virtualFolder="CMake Files\cmake\"/>
+		</Unit>
+		<Unit filename="/home/michael/projects/webui-client/cmake/FindJSONCPP.cmake">
+			<Option virtualFolder="CMake Files\cmake\"/>
+		</Unit>
+		<Unit filename="/home/michael/projects/webui-client/worker/CMakeLists.txt">
+			<Option virtualFolder="CMake Files\worker\"/>
+		</Unit>
+		<Unit filename="/home/michael/projects/webui-client/workerTest/CMakeLists.txt">
+			<Option virtualFolder="CMake Files\workerTest\"/>
+		</Unit>
+	</Project>
+</CodeBlocks_project_file>
