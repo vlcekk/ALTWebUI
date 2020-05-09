@@ -14,10 +14,10 @@ repositories {
 val ktor_version = "1.3.2"
 dependencies {
     implementation(kotlin("stdlib-jdk8"))
-    implementation("io.ktor:ktor-server-core:$ktor_version")
-    implementation("io.ktor:ktor-server-netty:$ktor_version")
-    implementation(group = "org.apache.activemq", name = "activemq-all", version = "5.15.2")
-    implementation("com.beust:klaxon:5.0.1")
+    compile("io.ktor:ktor-server-core:$ktor_version")
+    compile("io.ktor:ktor-server-netty:$ktor_version")
+    compile(group = "org.apache.activemq", name = "activemq-all", version = "5.15.2")
+    compile("com.beust:klaxon:5.0.1")
 }
 
 tasks {
@@ -27,4 +27,12 @@ tasks {
     compileTestKotlin {
         kotlinOptions.jvmTarget = "1.8"
     }
+}
+
+tasks.withType<Jar> {
+    manifest {
+        attributes["Main-Class"] = "MainKt"
+    }
+
+    from(configurations.runtime.get().map {if (it.isDirectory) it else zipTree(it)})
 }
