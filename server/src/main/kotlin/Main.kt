@@ -2,6 +2,7 @@ import io.ktor.application.call
 import io.ktor.application.install
 import io.ktor.features.CORS
 import io.ktor.http.HttpHeaders
+import io.ktor.http.HttpMethod
 import io.ktor.request.receiveText
 import io.ktor.response.respond
 import io.ktor.routing.post
@@ -22,8 +23,10 @@ fun main() {
 
     embeddedServer(Netty, 3001) {
         install(CORS) {
+            method(HttpMethod.Post)
+            header(HttpHeaders.ContentType)
             header(HttpHeaders.AccessControlAllowOrigin)
-            host(host = "localhost:3000", schemes = listOf("http"))
+            host("localhost:3000", listOf("http"))
         }
 
         routing {

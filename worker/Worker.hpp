@@ -99,7 +99,10 @@ private:
             outputsJson[outputEntry.first] = outputEntry.second;
 
         std::cout << "evaluated task " << taskId << std::endl;
-        reply(session, responseProducer, taskId, outputsJson);
+
+        Json::Value responseJson;
+        responseJson["outputs"] = outputsJson;
+        reply(session, responseProducer, taskId, responseJson);
     }
 
     void replyError(cms::Session & session, cms::MessageProducer & responseProducer, int taskId, const char * errorMessage) {
