@@ -4,7 +4,8 @@
 #include "Worker.hpp"
 #include "utility.hpp"
 
-Worker worker;
+Worker * worker;
+std::promise<void> exitPromise;
 
 int main(int argc, char * argv[]) {
     if (argc == 2) {
@@ -19,22 +20,29 @@ int main(int argc, char * argv[]) {
 
     signal(SIGINT, [](int signal) {
         std::cout << "Stopping worker" << std::endl;
-        worker.stop();
+        exitPromise.set_value();
     });
 
     activemq::library::ActiveMQCPP::initializeLibrary();
+
+    worker = new Worker;
 
     int returnCode = EXIT_SUCCESS;
     std::cout << "Connecting to broker at " << argv[1] << std::endl;
 
     try {
-        worker.listen(argv[1], std::stoul(argv[2]));
+        worker->listen(argv[1], std::stoul(argv[2]));
     }
     catch (std::exception & e) {
         std::cerr << e.what() << std::endl;
         returnCode = EXIT_FAILURE;
     }
 
+    exitPromise.get_future().get();
+    std::cout << "exiting" << std::endl;
+    delete worker;
+
     activemq::library::ActiveMQCPP::shutdownLibrary();
+
     return returnCode;
 }

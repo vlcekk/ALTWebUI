@@ -11,46 +11,48 @@
 #include "graph/NodesFromJSONBuilder.hpp"
 #include "graph/topSort.hpp"
 
-class WorkerTimeoutException : public std::runtime_error {
-public:
-    explicit WorkerTimeoutException(const char * msg) : std::runtime_error(msg) {}
-};
 
-class Worker {
+class Worker : public cms::MessageListener {
 public:
-    Worker() : run(false) {};
+    explicit Worker() = default;
 
-    ~Worker() {
+    ~Worker() override {
         closeConnection();
     }
 
-    void listen(const char * url, unsigned int timeout) {
-        run = true;
-        std::chrono::milliseconds timeoutDuration(timeout);
-
-        std::unique_ptr<cms::ConnectionFactory> connectionFactory(cms::ConnectionFactory::createCMSConnectionFactory(url));
+    void listen(const char * brokerUrl, unsigned int timeout) {
+        timeoutDuration = std::chrono::milliseconds(timeout);
+        std::unique_ptr<cms::ConnectionFactory> connectionFactory(cms::ConnectionFactory::createCMSConnectionFactory(brokerUrl));
         connection = std::unique_ptr<cms::Connection>(connectionFactory->createConnection());
-        std::unique_ptr<cms::Session>
-            requestSession(connection->createSession(cms::Session::CLIENT_ACKNOWLEDGE)),
-            responseSession(connection->createSession(cms::Session::AUTO_ACKNOWLEDGE));
 
-        std::unique_ptr<cms::Queue> requestQueue(requestSession->createQueue("request?consumer.prefetchSize=1"));
-        std::unique_ptr<cms::Queue> responseQueue(responseSession->createQueue("response"));
-        std::unique_ptr<cms::MessageConsumer> requestConsumer(requestSession->createConsumer(requestQueue.get()));
-        std::unique_ptr<cms::MessageProducer> responseProducer(requestSession->createProducer(responseQueue.get()));
+        requestSession = std::unique_ptr<cms::Session>(connection->createSession(cms::Session::CLIENT_ACKNOWLEDGE)),
+        responseSession = std::unique_ptr<cms::Session>(connection->createSession(cms::Session::AUTO_ACKNOWLEDGE));
 
-        Json::Reader jsonReader;
+        requestQueue = std::unique_ptr<cms::Queue>(requestSession->createQueue("request?consumer.prefetchSize=1"));
+        responseQueue = std::unique_ptr<cms::Queue> (responseSession->createQueue("response"));
+        requestConsumer = std::unique_ptr<cms::MessageConsumer>(requestSession->createConsumer(requestQueue.get()));
+        responseProducer = std::unique_ptr<cms::MessageProducer> (requestSession->createProducer(responseQueue.get()));
 
+        requestConsumer->setMessageListener(this);
         connection->start();
+    }
 
-        while (run) {
-            std::unique_ptr<cms::TextMessage> message(dynamic_cast<cms::TextMessage*>(requestConsumer->receive()));
+    void closeConnection() {
+        if (requestConsumer) requestConsumer->close();
+        if (responseProducer) responseProducer->close();
+        if (connection) connection->close();
+    }
+
+    void onMessage(const cms::Message *message) override {
+            const auto * textMessage = dynamic_cast<const cms::TextMessage*>(message);
+
+            Json::Reader jsonReader;
 
             Json::Value json;
-            jsonReader.parse(message->getText(), json);
+            jsonReader.parse(textMessage->getText(), json);
             int taskId = json["taskId"].asInt();
 
-            std::cout << "Evaluating task " << json["taskId"].asInt() << std::endl;
+            std::cout << "evaluating task " << json["taskId"].asInt() << std::endl;
 
             auto future = std::async(std::launch::async, [& json] {
                 auto nodes = NodesFromJSONBuilder::NodesFromBody(json);
@@ -64,7 +66,8 @@ public:
                 replyError(*responseSession, *responseProducer, taskId, errorMessage);
                 message->acknowledge();
 
-                throw WorkerTimeoutException(errorMessage);
+                std::cerr << errorMessage << std::endl;
+                std::exit(EVALUATION_TIMEOUT);
             }
 
             std::shared_ptr<std::map<std::string, std::string>> outputMap;
@@ -74,25 +77,20 @@ public:
             } catch (std::exception & e) {
                 replyError(*responseSession, *responseProducer, taskId, e.what());
                 message->acknowledge();
-                continue;
+                return;
             }
 
             replyOutputs(*responseSession, *responseProducer, taskId, *outputMap);
             message->acknowledge();
-        }
-    }
-
-    void stop() {
-        run = false;
-    }
-
-    void closeConnection() {
-        if (connection) connection->close();
     }
 
 private:
-    bool run;
+    std::chrono::milliseconds timeoutDuration;
     std::unique_ptr<cms::Connection> connection;
+    std::unique_ptr<cms::Session> requestSession, responseSession;
+    std::unique_ptr<cms::Queue> requestQueue, responseQueue;
+    std::unique_ptr<cms::MessageConsumer> requestConsumer;
+    std::unique_ptr<cms::MessageProducer> responseProducer;
 
     void replyOutputs(cms::Session & session, cms::MessageProducer & responseProducer, int taskId, const std::map<std::string, std::string> & outputMap) {
         Json::Value outputsJson(Json::objectValue);
@@ -115,6 +113,8 @@ private:
         auto output = Json::FastWriter().write(json);
         responseProducer.send(session.createTextMessage(output));
     }
+
+
 };
 
 #endif //ALIB_WEB_WORKER_HPP
