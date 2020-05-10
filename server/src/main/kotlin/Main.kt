@@ -28,6 +28,7 @@ fun main() {
             header(HttpHeaders.AccessControlAllowOrigin)
             host("localhost:3000", listOf("http"))
             host("localhost:8090", listOf("http"))
+            host("webui.alt.pecka.me", listOf("https"))
         }
 
         routing {
