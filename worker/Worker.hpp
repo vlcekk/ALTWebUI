@@ -22,7 +22,7 @@ public:
 
     void listen(const char * brokerUrl, unsigned int timeout) {
         timeoutDuration = std::chrono::milliseconds(timeout);
-        std::unique_ptr<cms::ConnectionFactory> connectionFactory(cms::ConnectionFactory::createCMSConnectionFactory(brokerUrl));
+        std::unique_ptr<cms::ConnectionFactory> connectionFactory(cms::ConnectionFactory::createCMSConnectionFactory(std::string("failover:") + brokerUrl));
         connection = std::unique_ptr<cms::Connection>(connectionFactory->createConnection());
 
         requestSession = std::unique_ptr<cms::Session>(connection->createSession(cms::Session::CLIENT_ACKNOWLEDGE)),
