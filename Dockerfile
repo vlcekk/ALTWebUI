@@ -32,7 +32,11 @@ RUN apt update
 RUN apt install -y algorithms-library-snapshot
 RUN apt autoremove -y curl gnupg
 
-ENTRYPOINT [ "/app/alib_web_worker", "tcp://alib_web_server:61616", "30000" ]
+RUN echo $'#!/bin/sh \n\
+/app/alib_web_worker failover:tcp://$(getent hosts alib_web_server | cut -d" " -f1):61616 30000' >> ./entrypoint
+RUN chmod +x entrypoint
+
+ENTRYPOINT /app/entrypoint
 
 #-----------------------------------------------------------------------------------------
 

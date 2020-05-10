@@ -11,9 +11,6 @@ services:
     build:
       dockerfile: server/Dockerfile
       context: .
-    ports:
-      - "3001:3001"
-      - "61616:61616"
     restart: always
   alib_web_worker:
     build:

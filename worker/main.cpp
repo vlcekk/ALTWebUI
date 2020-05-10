@@ -34,7 +34,8 @@ int main(int argc, char * argv[]) {
         worker->listen(argv[1], std::stoul(argv[2]));
     }
     catch (std::exception & e) {
-        std::cerr << e.what() << std::endl;
+        std::cerr << "Error: " << e.what() << std::endl;
+        exitPromise.set_value();
         returnCode = EXIT_FAILURE;
     }
 

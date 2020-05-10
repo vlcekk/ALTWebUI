@@ -10,13 +10,12 @@ import io.ktor.routing.routing
 import io.ktor.server.engine.embeddedServer
 import io.ktor.server.netty.Netty
 import org.apache.activemq.broker.BrokerService
-import java.net.InetAddress
 
 
 fun main() {
     val broker = BrokerService()
     broker.brokerName = "broker"
-    broker.addConnector("tcp://${InetAddress.getLocalHost().hostName}:61616")
+    broker.addConnector("tcp://0.0.0.0:61616")
     broker.start()
 
     val evaluateHandler = EvaluateHandler(brokerUrl = "vm://${broker.brokerName}")
