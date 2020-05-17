@@ -9,8 +9,8 @@ COPY algorithmsJSONGenerator algorithmsJSONGenerator
 
 RUN apt update
 RUN apt install -y curl gnupg build-essential cmake libzmq3-dev libjsoncpp-dev pkg-config
-RUN echo 'deb https://repository.alt.pecka.me/debian buster main' >> /etc/apt/sources.list
-RUN curl https://alt.pecka.me/assets/alt.key | apt-key add -
+RUN echo 'deb https://alt.fit.cvut.cz/repo/debian buster main' >> /etc/apt/sources.list
+RUN curl https://alt.fit.cvut.cz/assets/alt.key | apt-key add -
 RUN	apt update
 RUN apt install -y algorithms-library-dev-snapshot
 RUN cmake .
@@ -26,8 +26,8 @@ COPY --from=alib_web_builder /app/alib_web_worker alib_web_worker
 
 RUN apt update
 RUN apt install -y curl gnupg libjsoncpp1
-RUN echo 'deb https://repository.alt.pecka.me/debian buster main' >> /etc/apt/sources.list
-RUN curl https://alt.pecka.me/assets/alt.key | apt-key add -
+RUN echo 'deb https://alt.fit.cvut.cz/repo/debian buster main' >> /etc/apt/sources.list
+RUN curl https://alt.fit.cvut.cz/assets/alt.key | apt-key add -
 RUN apt update
 RUN apt install -y algorithms-library-snapshot
 RUN apt autoremove -y curl gnupg

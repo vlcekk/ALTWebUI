@@ -1,4 +1,3 @@
-import config from '../config.json'
 import AlgorithmService, {
 	IAlgorithmService
 } from '../service/AlgorithmsService'
@@ -10,7 +9,7 @@ export interface ServiceState {
 }
 
 export const initialServiceState: ServiceState = {
-	algorithmsService: new AlgorithmService(config.apiUrl),
+	algorithmsService: new AlgorithmService(),
 }
 
 export const serviceActions = {}

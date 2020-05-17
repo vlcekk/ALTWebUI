@@ -6,7 +6,6 @@ import AlgorithmNode, { AlgorithmNodeType } from '../interfaces/AlgorithmNode'
 import { EvaluateResponse } from '../interfaces/EvaluateResponse'
 
 export interface IAlgorithmService {
-	readonly url: string
 	evaluate(data: AlgorithmGraph): Promise<Map<string, string>>
 }
 
@@ -22,12 +21,6 @@ const nodesToArray = (
 }
 
 class AlgorithmService implements IAlgorithmService {
-	readonly url: string
-
-	constructor(url: string) {
-		this.url = url
-	}
-
 	evaluate = async (data: AlgorithmGraph): Promise<Map<string, string>> => {
 		const edges = data.edges
 			.valueSeq()
@@ -108,10 +101,10 @@ class AlgorithmService implements IAlgorithmService {
 		let response: EvaluateResponse
 
 		try {
-			response = await fetch(this.url, {
+			response = await fetch('/api/evaluate', {
 				method: 'POST',
 				headers: {
-					'Content-Type': 'text/plain'
+					'Content-Type': 'application/json'
 				},
 				body: JSON.stringify({
 					algorithms,
