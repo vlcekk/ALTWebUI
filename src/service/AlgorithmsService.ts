@@ -1,103 +1,14 @@
-import { Map, Seq } from 'immutable'
-import { AlgorithmGraph } from '../interfaces/AlgorithmGraph'
-import exportData from '../utils/export/txt-fit'
-import StateData, { emptyAutomaton } from '../interfaces/StateData'
-import AlgorithmNode, { AlgorithmNodeType } from '../interfaces/AlgorithmNode'
+import { Map } from 'immutable'
+import { AlgorithmGraph, serialize } from '../interfaces/AlgorithmGraph'
 import { EvaluateResponse } from '../interfaces/EvaluateResponse'
 
 export interface IAlgorithmService {
 	evaluate(data: AlgorithmGraph): Promise<Map<string, string>>
 }
 
-const nodesToArray = (
-	nodes: Seq.Keyed<string, AlgorithmNode>,
-	filterType: AlgorithmNodeType
-) => {
-	return nodes
-		.valueSeq()
-		.filter((node) => node.nodeType === filterType)
-		.map((node) => node.id)
-		.toArray()
-}
-
 class AlgorithmService implements IAlgorithmService {
 	evaluate = async (data: AlgorithmGraph): Promise<Map<string, string>> => {
-		const edges = data.edges
-			.valueSeq()
-			.map((edge) => ({
-				from: edge.startNodeId,
-				to: edge.endNodeId,
-				paramIndex: edge.endParamIndex
-			}))
-			.toArray()
-
-		const nodes = data.nodes.toSeq()
-
-		const inputs = {
-			automatons: nodes
-				.filter((node) => node.nodeType === 'inputAutomaton')
-				.map((node) => ({
-					value: exportData(
-						(node?.value as StateData) ?? emptyAutomaton
-					)
-				}))
-				.toJS(),
-
-			strings: nodes
-				.filter((node) => node.nodeType === 'inputString')
-				.map((node) => ({
-					value: typeof node.value === 'string' ? node.value : ''
-				}))
-				.toJS(),
-
-			ints: nodes
-				.filter(
-					(node) =>
-						node.nodeType === 'inputInt' &&
-						typeof node.value === 'number'
-				)
-				.map((node) => ({
-					value: node.value
-				}))
-				.toJS(),
-
-			doubles: nodes
-				.filter(
-					(node) =>
-						node.nodeType === 'inputDouble' &&
-						typeof node.value === 'number'
-				)
-				.map((node) => ({
-					value: node.value
-				}))
-				.toJS(),
-
-			bools: nodes
-				.filter(
-					(node) =>
-						node.nodeType === 'inputBoolean' &&
-						typeof node.value === 'boolean'
-				)
-				.map((node) => ({
-					value: node.value
-				}))
-				.toJS()
-		}
-
-		const algorithms = nodes
-			.filter((node) => node.nodeType === 'algorithm')
-			.map((node) => ({
-				name: node.name,
-				templateParams: node.templateParams
-			}))
-			.toJS()
-
-		const outputs = {
-			outputs: nodesToArray(nodes, 'output'),
-			dotOutputs: nodesToArray(nodes, 'outputDot'),
-			automatonOutputs: nodesToArray(nodes, 'outputAutomaton')
-		}
-
+		const body = serialize(data)
 		let response: EvaluateResponse
 
 		try {
@@ -106,12 +17,7 @@ class AlgorithmService implements IAlgorithmService {
 				headers: {
 					'Content-Type': 'application/json'
 				},
-				body: JSON.stringify({
-					algorithms,
-					inputs,
-					outputs,
-					edges
-				})
+				body: JSON.stringify(body)
 			}).then((res) => res.json())
 		} catch (e) {
 			console.error(e)

@@ -63,28 +63,21 @@ public:
         const auto & inputs = root["inputs"];
         const auto & algorithms = root["algorithms"];
         const auto & outputs = root["outputs"];
-        const auto & automatons = inputs["automatons"];
         const auto & strings = inputs["strings"];
         const auto & ints = inputs["ints"];
         const auto & doubles = inputs["doubles"];
         const auto & bools = inputs["bools"];
-        const auto & automatonOutputs = outputs["automatonOutputs"];
-        const auto & outputNodes = outputs["outputs"];
-        const auto & dotOutputs= outputs["dotOutputs"];
-        const auto & edges = root["edges"];
+        const auto & edges = root["pipes"];
 
         if (inputs.isNull()) throw NodesFromJSONBuilderException("Missing inputs");
         if (outputs.isNull()) throw NodesFromJSONBuilderException("Missing outputs");
 
         if (!algorithms.isNull()) builder.withAlgorithmNodes(algorithms);
-        if (!automatons.isNull()) builder.withAutomatons(automatons);
         if (!strings.isNull()) builder.withStrings(strings);
         if (!ints.isNull()) builder.withInts(ints);
         if (!doubles.isNull()) builder.withDoubles(doubles);
         if (!bools.isNull()) builder.withBools(bools);
-        if (!automatons.isNull()) builder.withAutomatonOutputs(automatonOutputs);
-        if (!dotOutputs.isNull()) builder.withDotOutputs(dotOutputs);
-        if (!outputNodes.isNull()) builder.withOutputs(outputNodes);
+        if (!outputs.isNull()) builder.withOutputs(outputs);
         if (!edges.isNull()) builder.withEdges(edges);
 
         return builder.get();

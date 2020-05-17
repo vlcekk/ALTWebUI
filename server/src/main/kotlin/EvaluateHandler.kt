@@ -29,7 +29,7 @@ class EvaluateHandler(brokerUrl: String) {
         val json = Parser.default().parse(StringBuilder(request)) as JsonObject
         json["taskId"] = taskId
         requestProducer.send(session.createTextMessage(json.toJsonString(prettyPrint = false)))
-        println("Sent evaluate task $taskId")
+        println("Created evaluate task $taskId")
 
         awaitClose { callbackMap.remove(taskId) }
     }.take(1)
