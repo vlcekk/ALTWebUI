@@ -100,7 +100,7 @@ const EdgeContainer = (props: Props) => {
 	}
 
 	const fromPoint = outputParamNodePosition(startNode)
-	fromPoint.x -= paramNodeRadius
+	fromPoint.x += paramNodeRadius
 
 	const toPoint = inputParamNodePosition(endNode, data.endParamIndex)
 	toPoint.x -= paramNodeRadius
