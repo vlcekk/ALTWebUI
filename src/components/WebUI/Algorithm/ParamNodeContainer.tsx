@@ -29,7 +29,7 @@ const ParamNodeContainer = (props: ParamNodeContainerProps) => {
 			buildEdge: state.algorithmCanvas.buildEdge,
 			hasError: state.algorithmData.present.incompatibleEdges.some(
 				(edge) =>
-					edge.startNodeId === nodeId ||
+					edge.startNodeId === nodeId && paramIndex === undefined ||
 					(edge.endNodeId === nodeId &&
 						edge.endParamIndex === paramIndex)
 			),
