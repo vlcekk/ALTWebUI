@@ -5,20 +5,21 @@ import usePosition from './usePosition'
 import { ReduxState } from '../reducers'
 
 
-const useStatePosition = (
+const useAlgorithmPosition = (
 	canvas: React.RefObject<SVGSVGElement>,
-	allowChange: boolean
+	allowChange: boolean,
+	useGrid: boolean = true
 ) => {
-	const { mouseMode, grid, scale, offset } = useSelector(
+	const { grid, scale, offset, mouseDownOffset } = useSelector(
 		(state: ReduxState) => ({
-			mouseMode: state.toolbar.mouseMode,
 			grid: state.algorithmCanvas.gridOn,
 			scale: state.algorithmCanvas.scale,
-			offset: state.algorithmCanvas.offset
+			offset: state.algorithmCanvas.offset,
+			mouseDownOffset: state.algorithmCanvas.mouseDownOffset
 		})
 	)
 
-	return usePosition(canvas, allowChange, mouseMode, grid, scale, offset)
+	return usePosition(canvas, allowChange, 'default', grid && useGrid, scale, offset, mouseDownOffset)
 }
 
-export default useStatePosition
+export default useAlgorithmPosition

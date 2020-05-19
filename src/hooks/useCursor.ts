@@ -1,6 +1,6 @@
 import * as React from 'react'
 
-import Position, { snap, add, modX } from '../interfaces/Position'
+import Position, { snap, add, modX, subtract } from '../interfaces/Position'
 import { MouseMode } from '../reducers/toolbar'
 import { cursorPositionOnCanvas } from '../utils/positioning'
 
@@ -30,7 +30,8 @@ const useCursor = (
 	mouseMode: MouseMode,
 	gridOn: boolean,
 	scale: number,
-	offset: Position
+	offset: Position,
+	mouseDownOffset: Position
 ): Position => {
 	const [position, setPosition] = React.useState<Position>(defaultPosition)
 
@@ -51,14 +52,15 @@ const useCursor = (
 			// Snap to grid
 			if (gridOn) {
 				current = add(
-					snap(current, GRID_SIZE * scale),
+					snap(add(current, mouseDownOffset), GRID_SIZE * scale),
 					modX(offset, GRID_SIZE * scale)
 				)
 			}
 
+			
 			setPosition(current)
 		},
-		[canvasRef, mouseMode, gridOn, scale, offset, shouldMove]
+		[canvasRef, mouseMode, gridOn, scale, offset, shouldMove, mouseDownOffset]
 	)
 
 	React.useEffect(() => {
@@ -78,8 +80,8 @@ const useCursor = (
 			window.clientY
 		)
 
-		setPosition(gridOn ? snap(current, GRID_SIZE) : current)
-	}, [canvasRef, shouldMove, gridOn])
+		setPosition(gridOn ? snap(add(current, mouseDownOffset), GRID_SIZE) : current)
+	}, [canvasRef, shouldMove, gridOn, mouseDownOffset])
 
 	return position
 }

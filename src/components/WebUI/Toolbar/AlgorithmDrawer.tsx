@@ -17,7 +17,7 @@ import AlgorithmList from './AlgorithmList/AlgorithmList'
 import { algorithmCanvasActions } from '../../../reducers/algorithmCanvas'
 import { algorithmToolbarActions } from '../../../reducers/algorithmToolbar'
 import { ReduxState } from '../../../reducers'
-import { AlgorithmNodeType } from '../../../interfaces/AlgorithmNode'
+import { AlgorithmNodeType, AlgorithmNodeValue } from '../../../interfaces/AlgorithmNode'
 import { AlibType, AlgorithmParam } from '../../../interfaces/Algorithms'
 
 const { setBuildNode } = algorithmCanvasActions
@@ -50,7 +50,8 @@ export const AlgorithmDrawer = () => {
 			nodeType: AlgorithmNodeType,
 			name: string,
 			resultType: AlibType,
-			params: AlgorithmParam[]
+			params: AlgorithmParam[],
+			value?: AlgorithmNodeValue
 		) =>
 			batch(() => {
 				dispatch(
@@ -60,6 +61,7 @@ export const AlgorithmDrawer = () => {
 						params,
 						resultType,
 						height: 75,
+						value
 					})
 				)
 				dispatch(setBuildNode(true))
@@ -68,13 +70,14 @@ export const AlgorithmDrawer = () => {
 		[dispatch]
 	)
 
-	const handleStringInputClick = useCallback(
+	const handleInputClick = useCallback(
 		() =>
 			handleButtonClick(
 				'inputString',
 				'string',
 				'std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >',
-				[]
+				[],
+				''
 			),
 		[handleButtonClick]
 	)
@@ -135,7 +138,7 @@ export const AlgorithmDrawer = () => {
       open={toolbarOpen}
 		>
 			<List>
-				<ListItem button onClick={handleStringInputClick}>
+				<ListItem button onClick={handleInputClick}>
 					<ListItemText>Input</ListItemText>
 				</ListItem>
 				<ListItem button onClick={handleAutomatonInputClick}>

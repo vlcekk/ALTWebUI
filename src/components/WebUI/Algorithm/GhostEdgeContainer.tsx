@@ -37,7 +37,7 @@ const GhostEdgeContainer = (props: GhostEdgeContainerProps) => {
 		}
 	)
 
-	const position = useAlgorithmPosition(canvasRef, buildEdge)
+	const position = useAlgorithmPosition(canvasRef, buildEdge, false)
 
 	if ((startNode === undefined && endNode === undefined) || !buildEdge) return null
 

@@ -65,6 +65,7 @@ const ParamNodeContainer = (props: ParamNodeContainerProps) => {
 	const handleInputMouseUp = useCallback(
 		(e: React.MouseEvent) => {
 			e.stopPropagation()
+
 			if (
 				ghostEdge.startNodeId === nodeId ||
 				ghostEdge.endNodeId ||

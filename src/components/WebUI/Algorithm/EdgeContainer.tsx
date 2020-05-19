@@ -47,7 +47,8 @@ const edgeSelector = (id: string) => (state: ReduxState) => {
 		cursorMode: state.algorithmCanvas.cursorMode,
 		positioningNode: state.algorithmCanvas.positioningNode,
 		mouseDownOffset: state.algorithmCanvas.mouseDownOffset,
-		useLocalMove
+		useLocalMove,
+		gridOn: state.algorithmCanvas.gridOn
 	}
 }
 
@@ -58,7 +59,7 @@ const EdgeContainer = (props: Props) => {
 
 	const position = useAlgorithmPosition(
 		canvasRef,
-		state?.useLocalMove ?? true
+		state?.useLocalMove ?? true,
 	)
 
 	const tId = state ? state.data.id : ''
@@ -84,7 +85,8 @@ const EdgeContainer = (props: Props) => {
 		hasError,
 		positioningNode,
 		useLocalMove,
-		mouseDownOffset
+		mouseDownOffset,
+		gridOn
 	} = state
 
 	// Return if start or end states are missing
@@ -93,9 +95,9 @@ const EdgeContainer = (props: Props) => {
 	// Use local position if start or end nodes are being positioned
 	if (useLocalMove) {
 		if (startNode.id === positioningNode) {
-			startNode.position = add(position, mouseDownOffset)
+			startNode.position = gridOn ? position : add(position, mouseDownOffset)
 		} else {
-			endNode.position = add(position, mouseDownOffset)
+			endNode.position = gridOn ? position : add(position, mouseDownOffset)
 		}
 	}
 

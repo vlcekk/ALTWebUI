@@ -75,7 +75,8 @@ const nodeSelector = (id: string) => (state: ReduxState) => {
 		offset: state.algorithmCanvas.offset,
 		scale: state.algorithmCanvas.scale,
 		mouseDownOffset: state.algorithmCanvas.mouseDownOffset,
-		outputValue: state.algorithmData.present.outputValues.get(id)
+		outputValue: state.algorithmData.present.outputValues.get(id),
+		gridOn: state.algorithmCanvas.gridOn
 	}
 }
 
@@ -108,7 +109,8 @@ const NodeContainer = (props: Props) => {
 		offset,
 		scale,
 		mouseDownOffset,
-		outputValue
+		outputValue,
+		gridOn
 	} = useSelector(nodeSelector(id))
 
 	// When moving around in drag mode, use local position
@@ -202,7 +204,15 @@ const NodeContainer = (props: Props) => {
 				setMoving(false)
 				batch(() => {
 					dispatch(setPositioningNode(''))
-					dispatch(positionNode(id, add(position, mouseDownOffset)))
+					dispatch(
+						positionNode(
+							id,
+							add(
+								position,
+								gridOn ? { x: 0, y: 0 } : mouseDownOffset
+							)
+						)
+					)
 				})
 			}
 			// Select node
@@ -215,7 +225,8 @@ const NodeContainer = (props: Props) => {
 			isMoving,
 			setDragging,
 			position,
-			mouseDownOffset
+			mouseDownOffset,
+			gridOn
 		]
 	)
 
@@ -270,9 +281,10 @@ const NodeContainer = (props: Props) => {
 			ref={textRef}
 			data={{
 				...data,
-				position: isDraggingAndMoving
-					? add(position, mouseDownOffset)
-					: data.position
+				position:
+					isDraggingAndMoving
+						? gridOn ? position : add(position, mouseDownOffset)
+						: data.position
 			}}
 			isSelected={isSelected}
 			hasTransitionSelected={hasTransitionSelected}
