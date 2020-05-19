@@ -7,7 +7,7 @@ import { ReduxState } from '../reducers'
 const useStatePosition = (canvas: React.RefObject<SVGSVGElement>, allowChange: boolean) => {
     const { mouseMode, grid, scale, offset } = useSelector((state: ReduxState) => ({
         mouseMode: state.toolbar.mouseMode,
-        grid: state.algorithmCanvas.gridOn,
+        grid: state.stateCanvas.gridOn,
         scale: state.stateCanvas.scale,
         offset: state.stateCanvas.offset
     }))

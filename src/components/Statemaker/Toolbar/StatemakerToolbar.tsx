@@ -27,7 +27,7 @@ import { loadData } from '../../../utils/import'
 import positionForce from '../../../utils/positioning/force'
 import positionLayer from '../../../utils/positioning/layered'
 
-const { deselect, setCursorMode, zoom, setGrid } = stateCanvasActions
+const { deselect, setCursorMode, zoom, toggleGrid } = stateCanvasActions
 const { setErrors } = Actions
 
 const {
@@ -138,8 +138,8 @@ function StatemakerToolbar() {
 	}, [dispatch])
 
 	const handleToggleGrid = React.useCallback(() => {
-		dispatch(setGrid(!grid))
-	}, [dispatch, grid])
+		dispatch(toggleGrid())
+	}, [dispatch])
 
 	const handleToggleHint = React.useCallback(() => {
 		dispatch(toggleShowHint())

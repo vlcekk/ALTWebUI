@@ -46,8 +46,6 @@ export const canvasActionsFactory = (canvasId: string) => ({
 	/** Sets the offset from the center of dragged element */
 	setMouseDownOffset: (value: Position) =>
 		createCanvasAction(canvasId, 'setMouseDownOffset', value),
-	/** Sets grid on/off */
-	setGrid: (value: boolean) => createCanvasAction(canvasId, 'setGrid', value),
 	/** Toggles grid on/off */
 	toggleGrid: () => createCanvasAction(canvasId, 'toggleGrid')
 })
