@@ -62,6 +62,7 @@ function GhostNodeContainer(props: GhostNodeProps) {
 					templateParams: data.templateParams,
 					resultType: data.resultType,
 					nodeType: data.nodeType,
+					value: data.value
 				})
 			)
 			dispatch(setBuildNode(false))
