@@ -3,7 +3,7 @@
 
 #include <string>
 #include <json/json.h>
-#include "graph/InputNode.hpp"
+#include "../graph/InputNode.hpp"
 
 class IntNode : public InputNode<int> {
 public:
