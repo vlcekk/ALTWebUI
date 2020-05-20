@@ -48,7 +48,6 @@ ADD ./webui /app
 WORKDIR /app
 COPY --from=alib_web_builder /app/algorithms.json src/algorithms.json
 RUN if [ "${WEBUI_SKIP_BUILD}" != true ]; then \
-			echo '{ "apiUrl": "/api" }' > ./src/config.json && \
 			apk add --no-cache nodejs npm && \
 			npm install && \
 			npm run build; \
