@@ -6,7 +6,6 @@ build:
         - apk add --no-cache npm nodejs
     script:
         - npm install
-        - "echo '{ \"apiUrl\": \"/api\" }' > ./src/config.json"
         - CI=false npm run build
     artifacts:
         paths:
