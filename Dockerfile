@@ -44,7 +44,7 @@ FROM alpine:3.9 AS builder_webui
 
 ARG WEBUI_SKIP_BUILD
 
-ADD . /app
+ADD ./webui /app
 WORKDIR /app
 COPY --from=alib_web_builder /app/algorithms.json src/algorithms.json
 RUN if [ "${WEBUI_SKIP_BUILD}" != true ]; then \

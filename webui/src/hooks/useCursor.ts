@@ -1,6 +1,6 @@
 import * as React from 'react'
 
-import Position, { snap, add, modX, subtract } from '../interfaces/Position'
+import Position, { snap, add, modX } from '../interfaces/Position'
 import { MouseMode } from '../reducers/toolbar'
 import { cursorPositionOnCanvas } from '../utils/positioning'
 
