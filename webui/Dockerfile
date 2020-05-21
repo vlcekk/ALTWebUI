@@ -24,5 +24,5 @@ RUN apk add --no-cache nodejs npm && \
 
 FROM nginx:alpine as webui
 
-COPY nginx/default.conf /etc/nginx/conf.d/default.conf
+COPY webui/nginx/default.conf /etc/nginx/conf.d/default.conf
 COPY --from=builder_webui /app/build /usr/share/nginx/html
