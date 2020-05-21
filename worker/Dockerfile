@@ -12,7 +12,6 @@ RUN	apt update
 RUN apt install -y algorithms-library-dev-snapshot
 RUN cmake -DCMAKE_MODULE_PATH=cmake .
 RUN make
-RUN ./algorithmsJSONGenerator/algorithms_JSON_generator > algorithms.json
 
 #-----------------------------------------------------------------------------------------
 
@@ -20,6 +19,7 @@ FROM xtramike/activemqcpp:debian as alib_web_worker
 
 WORKDIR /app
 COPY --from=alib_web_builder /app/alib_web_worker alib_web_worker
+COPY worker/entrypoint.sh entrypoint.sh
 
 RUN apt update
 RUN apt install -y curl gnupg libjsoncpp1
@@ -29,8 +29,6 @@ RUN apt update
 RUN apt install -y algorithms-library-snapshot
 RUN apt autoremove -y curl gnupg
 
-RUN echo $'#!/bin/sh \n\
-/app/alib_web_worker failover:tcp://$(getent hosts alib_web_server | cut -d" " -f1):61616 30000' >> ./entrypoint
-RUN chmod +x entrypoint
+RUN chmod +x entrypoint.sh
 
-ENTRYPOINT /app/entrypoint
+ENTRYPOINT /app/entrypoint.sh
