@@ -12,7 +12,7 @@ class AlgorithmService implements IAlgorithmService {
 		let response: EvaluateResponse
 
 		try {
-			response = await fetch('/api/evaluate', {
+			response = await fetch('api/evaluate', {
 				method: 'POST',
 				headers: {
 					'Content-Type': 'application/json'

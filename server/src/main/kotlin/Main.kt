@@ -19,12 +19,10 @@ fun main() {
 
     embeddedServer(Netty, 3001) {
         routing {
-            route("/api") {
-                post("/evaluate") {
-                    val result = evaluateHandler.evaluate(call.receiveText())
-                    call.respond(result)
-                }
-            }
+            post("/evaluate") {
+                val result = evaluateHandler.evaluate(call.receiveText())
+                call.respond(result)
+            }   
         }
     }.start()
 }
