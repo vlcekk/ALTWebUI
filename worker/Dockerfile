@@ -1,11 +1,8 @@
 FROM xtramike/activemqcpp:debian as alib_web_builder
 
-COPY CMakeLists.txt app/
+COPY worker app/
+COPY cmake app/cmake
 WORKDIR /app
-COPY cmake cmake
-COPY worker worker
-COPY workerTest workerTest
-COPY algorithmsJSONGenerator algorithmsJSONGenerator
 
 RUN apt update
 RUN apt install -y curl gnupg build-essential cmake libzmq3-dev libjsoncpp-dev pkg-config
@@ -13,7 +10,7 @@ RUN echo 'deb https://alt.fit.cvut.cz/repo/debian buster main' >> /etc/apt/sourc
 RUN curl https://alt.fit.cvut.cz/assets/alt.key | apt-key add -
 RUN	apt update
 RUN apt install -y algorithms-library-dev-snapshot
-RUN cmake .
+RUN cmake -DCMAKE_MODULE_PATH=cmake .
 RUN make
 RUN ./algorithmsJSONGenerator/algorithms_JSON_generator > algorithms.json
 
@@ -37,25 +34,3 @@ RUN echo $'#!/bin/sh \n\
 RUN chmod +x entrypoint
 
 ENTRYPOINT /app/entrypoint
-
-#-----------------------------------------------------------------------------------------
-
-FROM alpine:3.9 AS builder_webui
-
-ARG WEBUI_SKIP_BUILD
-
-ADD ./webui /app
-WORKDIR /app
-COPY --from=alib_web_builder /app/algorithms.json src/algorithms.json
-RUN if [ "${WEBUI_SKIP_BUILD}" != true ]; then \
-			apk add --no-cache nodejs npm && \
-			npm install && \
-			npm run build; \
-		fi
-
-# ----------------------------------------------------------------------------------------
-
-FROM nginx:alpine as webui
-
-COPY nginx/default.conf /etc/nginx/conf.d/default.conf
-COPY --from=builder_webui /app/build /usr/share/nginx/html

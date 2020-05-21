@@ -8,6 +8,7 @@ import org.apache.activemq.ActiveMQSession
 import java.util.concurrent.ConcurrentHashMap
 import javax.jms.TextMessage
 
+
 class EvaluateHandler(brokerUrl: String) {
     private val connection = ActiveMQConnectionFactory(brokerUrl).createConnection()
     private val session = connection.createSession(false, ActiveMQSession.AUTO_ACKNOWLEDGE)
@@ -20,7 +21,7 @@ class EvaluateHandler(brokerUrl: String) {
     private var nextId: Int = 0
     private var listen: Boolean = true
 
-    suspend fun evaluate(request: String) = callbackFlow {
+    suspend fun evaluate(request: String): String = callbackFlow {
         val taskId = generateId()
         val callback: (String) -> Unit = { offer(it) }
 
@@ -32,8 +33,7 @@ class EvaluateHandler(brokerUrl: String) {
         println("Created evaluate task $taskId")
 
         awaitClose { callbackMap.remove(taskId) }
-    }.take(1)
-     .single()
+    }.first()
 
     fun stop() {
         listen = false
@@ -59,7 +59,7 @@ class EvaluateHandler(brokerUrl: String) {
                 val taskId = json["taskId"] as Int? ?: continue
                 json.remove("taskId")
 
-                val callback = callbackMap.remove(taskId) ?: continue
+                val callback = callbackMap[taskId] ?: continue
                 callback(json.toJsonString(prettyPrint = false))
             }
         }

@@ -2,3 +2,8 @@
 .vscode
 .idea
 node_modules
+CMakeCache.txt
+cmake_install.cmake
+CMakeFiles
+cmake-build-debug
+Makefile

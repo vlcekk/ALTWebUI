@@ -64,7 +64,6 @@ Json::Value getAlgorithmJSON(const ext::pair<std::string, ext::vector<std::strin
 
 Json::Value getAlgorithmsJSON() {
     Json::Value algorithmsJSON(Json::arrayValue);
-
     for (const auto & algorithm : abstraction::Registry::listAlgorithms())
         algorithmsJSON.append(getAlgorithmJSON(algorithm));
 
