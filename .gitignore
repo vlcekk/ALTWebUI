@@ -10,7 +10,7 @@
 /debug
 
 # production
-/build
+/webui/build
 /broker/build
 
 #cmake

@@ -7,7 +7,7 @@ WORKDIR /app
 RUN apk add jsoncpp-dev build-base cmake && \
     cmake -DCMAKE_MODULE_PATH=cmake . && \
     make && \
-    ./algorithms_json_generator > algorithms.json
+    ./algorithms_JSON_generator > algorithms.json
 
 #-----------------------------------------------------------------------------------------
 
