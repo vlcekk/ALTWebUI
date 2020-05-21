@@ -6,4 +6,4 @@ if [ -z "$ALT_WORKER_TIMEOUT" ]; then
 	ALT_WORKER_TIMEOUT=15000
 fi
 
-/app/alib_web_worker failover:tcp://"${ALT_WORKER_SERVER}" "$ALT_WORKER_TIMEOUT"
+/app/alib_web_worker tcp://"${ALT_WORKER_SERVER}" "$ALT_WORKER_TIMEOUT"
