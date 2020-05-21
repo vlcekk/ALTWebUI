@@ -1,4 +1,4 @@
-FROM gitlab.fit.cvut.cz:5000/algorithms-library-toolkit/automata-library:snapshot as algorithms_json_generator
+FROM gitlab.fit.cvut.cz:5000/algorithms-library-toolkit/automata-library/cli:snapshot as algorithms_json_generator
 
 ADD ./webui/algorithmsJSONGenerator /app
 ADD cmake ./app/cmake
