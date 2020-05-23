@@ -41,6 +41,7 @@ yarn-error.log*
 /docs
 
 .idea
+.vscode
 
 # server
 server/build
