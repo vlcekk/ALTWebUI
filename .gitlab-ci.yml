@@ -47,6 +47,24 @@ build:worker:
       - worker/build
     expire_in: 1 hour
 
+build:webui:
+  stage: build
+  image: gitlab.fit.cvut.cz:5000/algorithms-library-toolkit/automata-library/cli:snapshot
+  before_script:
+    - apk add --no-cache jsoncpp-dev build-base cmake nodejs npm
+  script:
+    - mkdir -p webui/algorithmsJSONGenerator/build && cd webui/algorithmsJSONGenerator/build
+    - cmake ..
+    - make -j$(grep -c processor /proc/cpuinfo)
+    - ./algorithms_JSON_generator > ../algorithms.json
+    - cd ../..
+    - npm install
+    - npm run build
+  artifacts:
+    paths:
+      - webui/build
+    expire_in: 1 hour
+
 # -----------------------------------------------------------------------------
 # test
 
