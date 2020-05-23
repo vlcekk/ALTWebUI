@@ -40,7 +40,7 @@ yarn-error.log*
 /exports
 /docs
 
-/.idea
+.idea
 
 # server
 server/build
