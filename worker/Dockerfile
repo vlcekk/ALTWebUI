@@ -1,34 +1,24 @@
-FROM xtramike/activemqcpp:debian as alib_web_builder
+FROM gitlab.fit.cvut.cz:5000/algorithms-library-toolkit/ci-docker-images/activemqcpp:latest AS activemqcpp
+
+#-----------------------------------------------------------------------------------------
+FROM gitlab.fit.cvut.cz:5000/algorithms-library-toolkit/automata-library/cli:snapshot AS builder
+
+RUN apk add --no-cache build-base cmake jsoncpp-dev pkgconf apr-dev
 
 COPY worker app/
 COPY cmake app/cmake
+COPY --from=activemqcpp /usr/local/ /usr/local/
 WORKDIR /app
 
-RUN apt update
-RUN apt install -y curl gnupg build-essential cmake libzmq3-dev libjsoncpp-dev pkg-config
-RUN echo 'deb https://alt.fit.cvut.cz/repo/debian buster main' >> /etc/apt/sources.list
-RUN curl https://alt.fit.cvut.cz/assets/alt.key | apt-key add -
-RUN	apt update
-RUN apt install -y algorithms-library-dev-snapshot
-RUN cmake -DCMAKE_MODULE_PATH=cmake .
-RUN make
+RUN cmake . && make -j$(grep -c processor /proc/cpuinfo) && make install
 
 #-----------------------------------------------------------------------------------------
 
-FROM xtramike/activemqcpp:debian as alib_web_worker
+FROM gitlab.fit.cvut.cz:5000/algorithms-library-toolkit/automata-library/cli:snapshot AS alib_web_worker
 
-WORKDIR /app
-COPY --from=alib_web_builder /app/alib_web_worker alib_web_worker
-COPY worker/entrypoint.sh entrypoint.sh
+COPY --from=activemqcpp /usr/local/ /usr/local/
+COPY --from=builder     /app/alib_web_worker /app/alib_web_worker
+COPY worker/entrypoint.sh /app/entrypoint.sh
 
-RUN apt update
-RUN apt install -y curl gnupg libjsoncpp1
-RUN echo 'deb https://alt.fit.cvut.cz/repo/debian buster main' >> /etc/apt/sources.list
-RUN curl https://alt.fit.cvut.cz/assets/alt.key | apt-key add -
-RUN apt update
-RUN apt install -y algorithms-library-snapshot
-RUN apt autoremove -y curl gnupg
-
-RUN chmod +x entrypoint.sh
-
+RUN chmod +x /app/entrypoint.sh
 ENTRYPOINT /app/entrypoint.sh
