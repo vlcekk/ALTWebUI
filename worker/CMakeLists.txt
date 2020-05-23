@@ -1,17 +1,42 @@
-cmake_minimum_required(VERSION 3.11.1)
+cmake_minimum_required(VERSION 3.11)
 project(alib_web_worker)
 
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/../cmake")
 
 set(CMAKE_CXX_STANDARD 17)
-set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++17 -pthread")
-
-add_library(alib_web_worker_lib
-        graph/AbstractNode.cpp graph/AbstractNode.hpp graph/Edge.cpp graph/Edge.hpp graph/AlgorithmNode.hpp graph/StringNode.hpp graph/OutputNode.hpp exception.cpp exception.hpp graph/NodesFromJSONBuilder.hpp graph/topSort.hpp graph/AlgorithmGraphEvaluator.hpp utility.hpp utility.cpp Worker.hpp graph/InputNode.hpp graph/IntNode.hpp graph/BoolNode.hpp graph/DoubleNode.hpp Worker.hpp graph/filterInvalidNodes.hpp)
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -pthread")
+set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -Wl,-no-as-needed")
 
 find_package(ALT REQUIRED)
 find_package(JSONCPP REQUIRED)
 find_package(ACTIVEMQ-CPP REQUIRED)
+
+# -------------------------------------------------------------
+# Worker as a static library - for tests
+
+add_library(alib_web_worker_lib STATIC
+	src/graph/AbstractNode.cpp
+	src/graph/AbstractNode.hpp
+	src/graph/Edge.cpp
+	src/graph/Edge.hpp
+	src/graph/AlgorithmGraphEvaluator.hpp
+	src/graph/AlgorithmNode.hpp
+	src/graph/BoolNode.hpp
+	src/graph/DoubleNode.hpp
+	src/graph/InputNode.hpp
+	src/graph/IntNode.hpp
+	src/graph/OutputNode.hpp
+	src/graph/NodesFromJSONBuilder.hpp
+	src/graph/StringNode.hpp
+	src/graph/filterInvalidNodes.hpp
+	src/graph/topSort.hpp
+	src/exception.cpp
+	src/exception.hpp
+	src/utility.hpp
+	src/utility.cpp
+	src/Worker.hpp
+	src/Worker.hpp
+	)
 
 target_link_libraries(alib_web_worker_lib
         ${ALT_LIBRARIES}
@@ -20,13 +45,46 @@ target_link_libraries(alib_web_worker_lib
         ${ACTIVEMQ-CPP_LIBRARIES}
 )
 
-target_include_directories(alib_web_worker_lib PUBLIC 
+target_include_directories(alib_web_worker_lib PUBLIC
+		${CMAKE_CURRENT_SOURCE_DIR}/src # anything that depends on this target should include this dir
         ${ALT_INCLUDE_DIR}
         ${JSONCPP_INCLUDE_DIR}
         ${ACTIVEMQ-CPP_INCLUDE_DIRS}
 )
 
-add_executable(alib_web_worker main.cpp)
-target_link_libraries(alib_web_worker alib_web_worker_lib)
+# -------------------------------------------------------------
+# Worker as an executable
 
-add_subdirectory(test)
+add_executable(alib_web_worker src/main.cpp)
+target_link_libraries(alib_web_worker alib_web_worker_lib)
+install(TARGETS alib_web_worker RUNTIME DESTINATION bin)
+
+# -------------------------------------------------------------
+# tests
+
+if(TESTING)
+	list(APPEND CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/lib/catch2/")
+	add_subdirectory(lib/catch2)
+
+	add_executable(test-alib_web_worker
+		test-src/main.cpp
+		test-src/filterInvalidNodesTest.cpp
+		test-src/topSortTest.cpp
+		test-src/AlgorithmEvaluatorTest.cpp
+		test-src/AlgorithmNodeTest.cpp
+		test-src/BoolNodeTest.cpp
+		test-src/NodeFromJsonBuilderTest.cpp
+		test-src/OutputNodeTest.cpp
+		test-src/StringNodeTest.cpp
+		)
+
+	#target_include_directories(test-alib_web_worker PUBLIC alib_web_worker_lib Catch2::Catch2)
+	target_link_libraries(test-alib_web_worker
+		alib_web_worker_lib
+		Catch2
+		)
+
+	include(CTest)
+	include(Catch)
+	catch_discover_tests(test-alib_web_worker)
+endif()
