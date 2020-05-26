@@ -146,11 +146,4 @@ describe('toolbar reducer', () => {
 			mouseMode: 'horizontal'
 		} as State)
 	})
-
-	it('toggles grid', () => {
-		expect(reducer(initialState, Actions.toggleGrid())).toEqual({
-			...initialState,
-			grid: !initialState.grid
-		} as State)
-	})
 })

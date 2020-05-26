@@ -74,61 +74,14 @@ describe('canvas reducer', () => {
 		expect(reducer(initialState, actions.deselect())).toEqual({
 			...initialState,
 			selectedNode: '',
-			selectedEdge: '',
-			// ghostTransition: {
-			// 	...initialState.ghostTransition,
-			// 	startState: '',
-			// 	endState: ''
-			// }
+			selectedEdge: ''
 		} as CanvasState)
 	})
-
-	// it('correctly updates ghost state', () => {
-	// 	expect(
-	// 		reducer(initialState, actions.updateGhostState({ size: 25 }))
-	// 	).toEqual({
-	// 		...initialState,
-	// 		ghostState: {
-	// 			...initialState.ghostState,
-	// 			size: 25
-	// 		}
-	// 	} as CanvasState)
-	// })
-
-	// it('correctly updates ghost transition', () => {
-	// 	expect(
-	// 		reducer(
-	// 			initialState,
-	// 			actions.updateGhostTransition({ startState: 'x' })
-	// 		)
-	// 	).toEqual({
-	// 		...initialState,
-	// 		ghostTransition: {
-	// 			...initialState.ghostTransition,
-	// 			startState: 'x'
-	// 		}
-	// 	} as CanvasState)
-	// })
 
 	it('correctly selects state', () => {
 		expect(reducer(initialState, actions.selectNode('x'))).toEqual({
 			...initialState,
 			selectedNode: 'x'
-		} as CanvasState)
-	})
-
-	it('correctly deselects state', () => {
-		expect(
-			reducer(
-				{
-					...initialState,
-					selectedNode: 'x'
-				},
-				actions.selectNode('x')
-			)
-		).toEqual({
-			...initialState,
-			selectedNode: ''
 		} as CanvasState)
 	})
 
@@ -153,18 +106,4 @@ describe('canvas reducer', () => {
 			selectedEdge: ''
 		} as CanvasState)
 	})
-
-	// it('correctly increases state id', () => {
-	// 	expect(reducer(initialState, actions.incrementStateNameId())).toEqual({
-	// 		...initialState,
-	// 		stateNameId: 2
-	// 	} as CanvasState)
-	// })
-
-	// it('correctly increases transition id', () => {
-	// 	expect(reducer(initialState, actions.incrementTransitionNameId())).toEqual({
-	// 		...initialState,
-	// 		transitionNameId: 2
-	// 	} as CanvasState)
-	// })
 })
