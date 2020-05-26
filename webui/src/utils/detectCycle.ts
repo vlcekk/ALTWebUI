@@ -9,7 +9,7 @@ interface PathEntry {
 /** Detects cycle in algorithm graph
  *	@returns Set of edge IDs that are in a cycle in a component that contains startNodeId
  */
-export const detectCycles = (edges: Set<AlgorithmEdge>): Set<string> => {
+export const detectCycles = (edges: Set<Omit<AlgorithmEdge, 'endParamIndex'>>): Set<string> => {
 	let visited = Set<string>()
 
 	const _detectCycle = (
