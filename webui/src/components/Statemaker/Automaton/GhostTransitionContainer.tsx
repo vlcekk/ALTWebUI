@@ -20,7 +20,7 @@ function GhostTransitionContainer(props: GhostTransitionProps) {
 	const { canvasRef } = props
 	const { data, startState, buildTransition } = useSelector(
 		(state: ReduxState) => {
-			const transition = state.toolbar.ghostTransition
+			const transition = state.stateUI.ghostTransition
 			// Find the correct start state
 			const startState = transition
 				? state.stateData.present.states[transition.startState]
@@ -29,10 +29,10 @@ function GhostTransitionContainer(props: GhostTransitionProps) {
 			return {
 				data: {
 					...transition,
-					name: transition.name + state.toolbar.transitionNameId
+					name: transition.name + state.stateUI.transitionNameId
 				},
 				startState,
-				buildTransition: state.toolbar.buildTransition
+				buildTransition: state.stateUI.buildTransition
 			}
 		}
 	)

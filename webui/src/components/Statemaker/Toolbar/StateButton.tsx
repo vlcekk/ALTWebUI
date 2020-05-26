@@ -29,8 +29,8 @@ function StateButton(props: Props) {
 	const { selected } = useSelector(
 		(state: ReduxState) => ({
 			selected:
-				state.toolbar.buildState &&
-				state.toolbar.buildStateType === variant
+				state.stateUI.buildState &&
+				state.stateUI.buildStateType === variant
 		})
 	)
 

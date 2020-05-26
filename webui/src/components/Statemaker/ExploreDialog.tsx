@@ -78,7 +78,7 @@ function ExploreDialog() {
 	const [toggle, setToggle] = React.useState(showStorage)
 	const { show } = useSelector(
 		(state: ReduxState) => ({
-			show: state.toolbar.showExplore,
+			show: state.stateUI.showExplore,
 			data: state.stateData.present
 		})
 	)

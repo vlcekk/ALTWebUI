@@ -18,9 +18,9 @@ import { Close as CloseIcon } from '@material-ui/icons'
 import { useSnackbar } from 'notistack'
 import { saveAs } from 'file-saver'
 import { ReduxState } from '../../../reducers'
-import { algorithmToolbarActions } from '../../../reducers/algorithmToolbar'
+import { algorithmUIActions } from '../../../reducers/algorithmUI'
 
-const { setDotDialogOpen } = algorithmToolbarActions
+const { setDotDialogOpen } = algorithmUIActions
 
 const useStyles = makeStyles({
 	dialogTitle: {
@@ -61,8 +61,8 @@ export const DotDialog = () => {
 	const classes = useStyles()
 	const dispatch = useDispatch()
 	const { open, dotContent } = useSelector((state: ReduxState) => ({
-		open: state.algorithmToolbar.dotDialogOpen,
-		dotContent: state.algorithmToolbar.dotDialogContent
+		open: state.algorithmUI.dotDialogOpen,
+		dotContent: state.algorithmUI.dotDialogContent
 	}))
 
 	const { enqueueSnackbar } = useSnackbar()

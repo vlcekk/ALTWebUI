@@ -113,9 +113,9 @@ function Hint() {
 		selectedTransition
 	} = useSelector(
 		(state: ReduxState) => ({
-			showHint: state.toolbar.showHint,
-			buildState: state.toolbar.buildState,
-			buildTransition: state.toolbar.buildTransition,
+			showHint: state.stateUI.showHint,
+			buildState: state.stateUI.buildState,
+			buildTransition: state.stateUI.buildTransition,
 			selectedState: state.stateCanvas.selectedNode,
 			selectedTransition: state.stateCanvas.selectedEdge
 		})

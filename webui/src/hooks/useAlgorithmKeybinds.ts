@@ -19,7 +19,7 @@ export const useAlgorithmKeybinds = () => {
 	} = useSelector((state: ReduxState) => ({
 		selectedNode: state.algorithmCanvas.selectedNode,
 		selectedEdge: state.algorithmCanvas.selectedEdge,
-		algorithmToolbarOpen: state.algorithmToolbar.toolbarOpen,
+		algorithmToolbarOpen: state.algorithmUI.toolbarOpen,
 		algorithmData: state.algorithmData.present,
 		algorithmService: state.service.algorithmsService
 	}))

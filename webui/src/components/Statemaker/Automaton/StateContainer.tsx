@@ -55,10 +55,10 @@ const stateSelector = (id: string) => (state: ReduxState) => {
 			state.stateData.present.states,
 			state.stateData.present.states[id]
 		),
-		buildTransition: state.toolbar.buildTransition,
+		buildTransition: state.stateUI.buildTransition,
 		selectedTransition: state.stateCanvas.selectedEdge,
-		ghostTransition: state.toolbar.ghostTransition,
-		transitionNameId: state.toolbar.transitionNameId,
+		ghostTransition: state.stateUI.ghostTransition,
+		transitionNameId: state.stateUI.transitionNameId,
 		cursorMode: state.stateCanvas.cursorMode,
 		positioningState: state.stateCanvas.positioningNode
 	}

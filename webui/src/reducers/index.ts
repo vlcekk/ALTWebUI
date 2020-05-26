@@ -20,11 +20,11 @@ import dataReducer, {
 	State as DataState,
 	initialState as initialDataState
 } from './stateData'
-import toolbarReducer, {
-	Actions as ToolbarActions,
+import stateUIReducer, {
+	stateUIActions as ToolbarActions,
 	State as ToolbarState,
-	initialState as initialToolbarState
-} from './toolbar'
+	initialStateUIState as initialToolbarState
+} from './stateUI'
 import {
 	ServiceState,
 	initialServiceState,
@@ -38,11 +38,11 @@ import {
 	AlgorithmGraphState
 } from './algorithmData'
 import {
-	AlgorithmToolbarState,
-	algorithmToolbarActions,
-	algorithmToolbarReducer,
-	initialAlgorithmToolbarState
-} from './algorithmToolbar'
+	AlgorithmUIState,
+	algorithmUIActions,
+	algorithmUIReducer,
+	initialAlgorithmUIState
+} from './algorithmUI'
 
 const undoStatemakerActionType = 'undoStatemaker'
 const redoStatemakerActionType = 'redoStatemaker'
@@ -56,7 +56,7 @@ export const Actions = {
 	...ToolbarActions,
 	...serviceActions,
 	...algorithmDataActions,
-	...algorithmToolbarActions,
+	...algorithmUIActions,
 	undoStatemaker: () => createAction(undoStatemakerActionType),
 	redoStatemaker: () => createAction(redoStatemakerActionType),
 	undoAlgorithm: () => createAction(undoAlgorithmActionType),
@@ -70,9 +70,9 @@ export interface ReduxState {
 	algorithmCanvas: AlgorithmCanvasState
 	stateData: StateWithHistory<DataState>
 	algorithmData: StateWithHistory<AlgorithmGraphState>
-	toolbar: ToolbarState
+	stateUI: ToolbarState
 	service: ServiceState
-	algorithmToolbar: AlgorithmToolbarState
+	algorithmUI: AlgorithmUIState
 }
 
 export const initialState: ReduxState = {
@@ -96,9 +96,9 @@ export const initialState: ReduxState = {
 		index: 1,
 		limit: 10
 	},
-	toolbar: initialToolbarState,
+	stateUI: initialToolbarState,
 	service: initialServiceState,
-	algorithmToolbar: initialAlgorithmToolbarState
+	algorithmUI: initialAlgorithmUIState
 }
 
 /** Main app reducer */
@@ -120,9 +120,9 @@ const reducer = combineReducers<ReduxState>({
 			'deleteEdge'
 		].includes(action.type)
 	}),
-	toolbar: toolbarReducer,
+	stateUI: stateUIReducer,
 	service: serviceReducer as any,
-	algorithmToolbar: algorithmToolbarReducer
+	algorithmUI: algorithmUIReducer
 })
 
 export default reducer

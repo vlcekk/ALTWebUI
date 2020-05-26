@@ -17,7 +17,7 @@ function TransitionButton() {
 	const dispatch = useDispatch()
 	const { selected } = useSelector(
 		(state: ReduxState) => ({
-			selected: state.toolbar.buildTransition
+			selected: state.stateUI.buildTransition
 		})
 	)
 

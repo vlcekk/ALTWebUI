@@ -15,13 +15,13 @@ import {
 import { batch, useDispatch, useSelector } from 'react-redux'
 import AlgorithmList from './AlgorithmList/AlgorithmList'
 import { algorithmCanvasActions } from '../../../reducers/algorithmCanvas'
-import { algorithmToolbarActions } from '../../../reducers/algorithmToolbar'
+import { algorithmUIActions } from '../../../reducers/algorithmUI'
 import { ReduxState } from '../../../reducers'
 import { AlgorithmNodeType, AlgorithmNodeValue } from '../../../interfaces/AlgorithmNode'
 import { AlibType, AlgorithmParam } from '../../../interfaces/Algorithms'
 
 const { setBuildNode } = algorithmCanvasActions
-const { updateGhostNode, setAlgorithmToolbarOpen } = algorithmToolbarActions
+const { updateGhostNode, setAlgorithmToolbarOpen } = algorithmUIActions
 
 const useStyles = makeStyles<WebUITheme>((theme) => ({
 	drawer: {
@@ -38,7 +38,7 @@ export const AlgorithmDrawer = () => {
 
 	const { toolbarOpen } = useSelector((state: ReduxState) => ({
 		algorithmService: state.service.algorithmsService,
-		toolbarOpen: state.algorithmToolbar.toolbarOpen,
+		toolbarOpen: state.algorithmUI.toolbarOpen,
 	}))
 
 	const drawerClassNames = useMemo(() => ({ paper: classes.drawerPaper }), [

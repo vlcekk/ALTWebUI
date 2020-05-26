@@ -23,7 +23,7 @@ const GhostEdgeContainer = (props: GhostEdgeContainerProps) => {
 	const { canvasRef } = props
 	const { data, startNode, endNode, buildEdge } = useSelector(
 		(state: ReduxState) => {
-			const ghostEdge = state.algorithmToolbar.ghostEdge
+			const ghostEdge = state.algorithmUI.ghostEdge
 			const nodes = state.algorithmData.present.nodes
 
 			return {

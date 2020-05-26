@@ -18,7 +18,7 @@ function PositionButton() {
 	const dispatch = useDispatch()
 	const { algorithm } = useSelector(
 		(state: ReduxState) => ({
-			algorithm: state.toolbar.algorithm
+			algorithm: state.stateUI.algorithm
 		})
 	)
 

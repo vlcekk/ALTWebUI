@@ -2,7 +2,7 @@ import * as React from 'react'
 
 import useCursor from '../hooks/useCursor'
 import Position, { round, normalize } from '../interfaces/Position'
-import { MouseMode } from '../reducers/toolbar'
+import { MouseMode } from '../reducers/stateUI'
 
 /**
  * Cursor position relative to application scale and offset

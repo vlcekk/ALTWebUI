@@ -25,7 +25,7 @@ const ParamNodeContainer = (props: ParamNodeContainerProps) => {
 	const { edges, ghostEdge, buildEdge, hasError, cursorMode } = useSelector(
 		(state: ReduxState) => ({
 			edges: state.algorithmData.present.edges,
-			ghostEdge: state.algorithmToolbar.ghostEdge,
+			ghostEdge: state.algorithmUI.ghostEdge,
 			buildEdge: state.algorithmCanvas.buildEdge,
 			hasError: state.algorithmData.present.incompatibleEdges.some(
 				(edge) =>

@@ -19,7 +19,7 @@ const useStyles = makeStyles({
 
 export const EvaluatingDialog = () => {
 	const { open } = useSelector((state: ReduxState) => ({
-		open: state.algorithmToolbar.evaluatingDialogOpen,
+		open: state.algorithmUI.evaluatingDialogOpen,
 	}))
 
 	const classes = useStyles()

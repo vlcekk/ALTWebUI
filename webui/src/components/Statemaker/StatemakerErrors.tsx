@@ -15,7 +15,7 @@ function Errors() {
 		(state: ReduxState) => ({
 			canvas: state.stateCanvas,
 			data: state.stateData.present,
-			toolbarErrors: state.toolbar.errors
+			toolbarErrors: state.stateUI.errors
 		})
 	)
 	const errors = [...getErrors(data, canvas), ...toolbarErrors]

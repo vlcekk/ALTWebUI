@@ -11,13 +11,13 @@ import {
 import DoneIcon from '@material-ui/icons/Done'
 import CloseIcon from '@material-ui/icons/Close'
 import Statemaker from './Statemaker'
-import { algorithmToolbarActions } from '../../reducers/algorithmToolbar'
+import { algorithmUIActions } from '../../reducers/algorithmUI'
 import { algorithmDataActions } from '../../reducers/algorithmData'
 import useStatemakerKeyBindings from '../../hooks/useStatemakerKeyBindings'
 import { WebUITheme } from '../../interfaces/Theme'
 
 const { setInputAutomaton } = algorithmDataActions
-const { setStatemakerOpen } = algorithmToolbarActions
+const { setStatemakerOpen } = algorithmUIActions
 
 const useStyles = makeStyles<WebUITheme>((theme) => ({
 	dialogContentRoot: {
@@ -70,12 +70,12 @@ const StatemakerDialog = () => {
 		stateData,
 		showApplyButton,
 	} = useSelector((state: ReduxState) => ({
-		statemakerOpen: state.algorithmToolbar.statemakerOpen,
+		statemakerOpen: state.algorithmUI.statemakerOpen,
 		editedNode: state.algorithmData.present.nodes.get(
 			state.algorithmCanvas.selectedNode
 		),
 		stateData: state.stateData.present,
-		showApplyButton: state.algorithmToolbar.showStatemakerApplyButton,
+		showApplyButton: state.algorithmUI.showStatemakerApplyButton,
 	}))
 
 	const handleDialogClose = useCallback(

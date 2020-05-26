@@ -28,7 +28,7 @@ function Confirm() {
 	const classes = useStyles()
 	const { text } = useSelector(
 		(state: ReduxState) => ({
-			text: state.toolbar.confirmText
+			text: state.stateUI.confirmText
 		})
 	)
 

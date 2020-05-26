@@ -5,7 +5,7 @@ import ITransition from '../interfaces/Transition'
 type PositioningAlgorithm = 'force' | 'layer'
 export type MouseMode = 'vertical' | 'horizontal' | 'default'
 
-export const Actions = {
+export const stateUIActions = {
 	/** Sets input to text */
 	setInput: (text: string) => createAction('setInput', text),
 	/** Sets positioning alg type */
@@ -51,7 +51,7 @@ export const Actions = {
 	incrementTransitionNameId: () => createAction('incrementTransitionNameId'),
 }
 
-export type Actions = ActionsUnion<typeof Actions>
+export type StateUIActions = ActionsUnion<typeof stateUIActions>
 
 export interface State {
 	/** Text input value */
@@ -84,7 +84,7 @@ export interface State {
 	transitionNameId: number
 }
 
-export const initialState: State = {
+export const initialStateUIState: State = {
 	input: '',
 	errors: [],
 	buildState: false,
@@ -113,7 +113,7 @@ export const initialState: State = {
 	transitionNameId: 1
 }
 
-function reducer(state = initialState, action: Actions): State {
+function reducer(state = initialStateUIState, action: StateUIActions): State {
 	switch (action.type) {
 		case 'setInput': {
 			return {

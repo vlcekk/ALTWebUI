@@ -18,10 +18,10 @@ import {
 } from '@material-ui/core'
 import CloseIcon from '@material-ui/icons/Close'
 import { ReduxState } from '../../../reducers'
-import { algorithmToolbarActions } from '../../../reducers/algorithmToolbar'
+import { algorithmUIActions } from '../../../reducers/algorithmUI'
 import { algorithmDataActions } from '../../../reducers/algorithmData'
 
-const { closeInputDialog } = algorithmToolbarActions
+const { closeInputDialog } = algorithmUIActions
 const {
 	setInputString,
 	setInputNumber: setInputInt,
@@ -76,10 +76,10 @@ const InputDialog = () => {
 
 	const { open, initialValue, editedNode } = useSelector(
 		(state: ReduxState) => ({
-			open: state.algorithmToolbar.inputDialog.open,
-			initialValue: state.algorithmToolbar.inputDialog.initialValue,
+			open: state.algorithmUI.inputDialog.open,
+			initialValue: state.algorithmUI.inputDialog.initialValue,
 			editedNode: state.algorithmData.present.nodes.get(
-				state.algorithmToolbar.inputDialog.editedNodeId
+				state.algorithmUI.inputDialog.editedNodeId
 			)
 		})
 	)

@@ -3,7 +3,7 @@ import AlgorithmNode from '../interfaces/AlgorithmNode'
 import AlgorithmEdge from '../interfaces/AlgorithmEdge'
 import { AlgorithmDataActions } from './algorithmData'
 
-export interface AlgorithmToolbarState {
+export interface AlgorithmUIState {
 	/** Open/close Statemaker dialog */
 	statemakerOpen: boolean
 	/** Show/hide Statemaker apply and cancel buttons */
@@ -27,7 +27,7 @@ export interface AlgorithmToolbarState {
 	}
 }
 
-export const initialAlgorithmToolbarState: AlgorithmToolbarState = {
+export const initialAlgorithmUIState: AlgorithmUIState = {
 	statemakerOpen: false,
 	showStatemakerApplyButton: false,
 	stringDialogContent: '',
@@ -60,7 +60,7 @@ export const initialAlgorithmToolbarState: AlgorithmToolbarState = {
 	}
 }
 
-export const algorithmToolbarActions = {
+export const algorithmUIActions = {
 	/** Opens/closes statemaker */
 	setStatemakerOpen: (value: boolean, showButtons: boolean = false) =>
 		createAction('setStatemakerOpen', { value, showButtons }),
@@ -99,13 +99,13 @@ export const algorithmToolbarActions = {
 	closeInputDialog: () => createAction('closeInputDialog')
 }
 
-export type AlgorithmToolbarActions = ActionsUnion<
-	typeof algorithmToolbarActions
+export type AlgorithmUIActions = ActionsUnion<
+	typeof algorithmUIActions
 >
 
-export const algorithmToolbarReducer = (
-	state: AlgorithmToolbarState = initialAlgorithmToolbarState,
-	action: AlgorithmToolbarActions | AlgorithmDataActions
+export const algorithmUIReducer = (
+	state: AlgorithmUIState = initialAlgorithmUIState,
+	action: AlgorithmUIActions | AlgorithmDataActions
 ) => {
 	switch (action.type) {
 		case 'setStatemakerOpen': {

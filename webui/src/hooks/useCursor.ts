@@ -1,7 +1,7 @@
 import * as React from 'react'
 
 import Position, { snap, add, modX } from '../interfaces/Position'
-import { MouseMode } from '../reducers/toolbar'
+import { MouseMode } from '../reducers/stateUI'
 import { cursorPositionOnCanvas } from '../utils/positioning'
 
 const GRID_SIZE = 25

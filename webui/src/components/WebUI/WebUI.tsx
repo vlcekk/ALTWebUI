@@ -14,11 +14,11 @@ import AlgorithmCanvas from '../AlgorithmCanvas'
 import AlgorithmToolbar from './Toolbar/AlgorithmToolbar'
 import { useDispatch, useSelector } from 'react-redux'
 import { ReduxState } from '../../reducers'
-import { algorithmToolbarActions } from '../../reducers/algorithmToolbar'
+import { algorithmUIActions } from '../../reducers/algorithmUI'
 import { WebUITheme } from '../../interfaces/Theme'
 import { useAlgorithmKeybinds } from '../../hooks/useAlgorithmKeybinds'
 
-const { setAlgorithmToolbarOpen } = algorithmToolbarActions
+const { setAlgorithmToolbarOpen } = algorithmUIActions
 
 // styles based on https://material-ui.com/components/drawers/#PersistentDrawerLeft.tsx
 const useStyles = makeStyles<WebUITheme>((theme) => ({
@@ -49,7 +49,7 @@ const useStyles = makeStyles<WebUITheme>((theme) => ({
 export const WebUI = () => {
 	const dispatch = useDispatch()
 	const { toolbarOpen } = useSelector((state: ReduxState) => ({
-		toolbarOpen: state.algorithmToolbar.toolbarOpen
+		toolbarOpen: state.algorithmUI.toolbarOpen
 	}))
 	const classes = useStyles()
 

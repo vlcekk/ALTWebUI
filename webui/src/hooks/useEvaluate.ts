@@ -1,13 +1,13 @@
 import { useCallback } from 'react'
 import { batch, useDispatch, useSelector } from 'react-redux'
 import { Map } from 'immutable'
-import { algorithmToolbarActions } from '../reducers/algorithmToolbar'
+import { algorithmUIActions } from '../reducers/algorithmUI'
 import { algorithmDataActions } from '../reducers/algorithmData'
 import { ReduxState } from '../reducers'
 import { useSnackbar } from 'notistack'
 
 const { setOutputValues } = algorithmDataActions
-const { setEvaluatingDialogOpen } = algorithmToolbarActions
+const { setEvaluatingDialogOpen } = algorithmUIActions
 
 export const useEvaluate = () => {
 	const dispatch = useDispatch()

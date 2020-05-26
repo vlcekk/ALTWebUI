@@ -94,7 +94,7 @@ function StatemakerToolbar() {
 	const { cursorMode, grid, algorithm } = useSelector((state: ReduxState) => ({
 		cursorMode: state.stateCanvas.cursorMode,
 		grid: state.stateCanvas.gridOn,
-		algorithm: state.toolbar.algorithm
+		algorithm: state.stateUI.algorithm
 	}))
 
 	const handleSetCursorModeFactory = React.useCallback(
