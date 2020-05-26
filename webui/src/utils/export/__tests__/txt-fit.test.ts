@@ -3,7 +3,8 @@ import Map from '../../../interfaces/Map'
 import State from '../../../interfaces/State'
 import Transition from '../../../interfaces/Transition'
 
-import exportData, { classifyAutomaton } from '../txt-fit'
+import exportData from '../txt-fit'
+import { classifyAutomaton } from '../../../interfaces/AutomatonTypes'
 
 type StateMap = Map<State>
 type TransitionMap = Map<Transition>

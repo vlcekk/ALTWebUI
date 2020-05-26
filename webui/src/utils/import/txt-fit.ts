@@ -21,6 +21,11 @@ interface ParseResult {
 	remaining: string
 }
 
+/** Parses string to index
+ * 
+ * @param str String to parse
+ * @param index index to parse to
+ */
 const parseToIndex = (str: string, index: number): ParseResult => ({
 	parsed: str.substring(0, index + 1),
 	remaining: str.substring(index + 1)
@@ -32,7 +37,11 @@ const closingSymbolMap: { [key: string]: string } = {
 	'{': '}'
 }
 
-const parseParenStateName = (stateString: string) => {
+/** Parses state name that is enclosed in parentheses, for example when the state name is a set
+ * 
+ * @param stateString String to parse from
+ */
+const parseParenStateName = (stateString: string): ParseResult => {
 	const endIndex = stateString.search(closingSymbolMap[stateString[0]])
 	return parseToIndex(stateString, endIndex)
 }
@@ -41,6 +50,7 @@ const parseStateName = (stateString: string) => {
 	if (['(', '[', '{'].includes(stateString[0]))
 		return parseParenStateName(stateString)
 
+	// closing symbol of the state name
 	const closingSymbol = stateString.match(/^[^\s]+\|/) ? '|' : /\s/
 	const endIndex = stateString.search(closingSymbol)
 
@@ -49,6 +59,7 @@ const parseStateName = (stateString: string) => {
 		endIndex !== -1 ? endIndex : stateString.length - 1
 	)
 
+	// trim whitespace
 	parseResult.parsed = parseResult.parsed.trim()
 
 	return parseResult
@@ -62,17 +73,24 @@ const _parseTransitions = (
 	const trimmedStateString = stateString.trimStart()
 	const [transitionName, ...remainingTransitionNames] = transitionNames
 
+	// line is empty and there is no more transition entries to parse
 	if (trimmedStateString === '' && transitionNames.length === 0) return acc
+	// line is empty but there are undefined transitions
 	if (trimmedStateString === '')
 		throw new Error(
 			`Missing transition entry for transition value ${transitionName}`
 		)
+
+	// line has extra transition entries
 	if (transitionNames.length === 0)
 		throw new Error(`Transition entry too long`)
 
+	// parse the name of the state
 	const { parsed, remaining } = parseStateName(trimmedStateString)
 
 	const trimmedRemaining = remaining.trimStart()
+
+	// if transition is defined, add it to the new accumulator
 	const newAcc =
 		parsed !== '-'
 			? [...acc, { endState: parsed, name: transitionName }]

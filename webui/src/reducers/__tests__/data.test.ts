@@ -1,8 +1,16 @@
+jest.mock('uuid', () => {
+	let id = 0
+	return { v4: () => (++id).toString(), reset: () => (id = 0) }
+})
+
 import reducer, { initialState, Actions, State } from '../stateData'
 import force from '../../utils/positioning/force'
 import layered from '../../utils/positioning/layered'
 
 describe('data reducer', () => {
+
+	afterAll(() => jest.resetModules())
+
 	it('adds state', () => {
 		jest.mock('uuid')
 		expect(

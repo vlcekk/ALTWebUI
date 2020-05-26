@@ -1,7 +1,7 @@
 import validate from '../txt-fit'
 
 const data: any[][] = [
-	['FA', '1', '2', {}],
+	['DFA', '1', '2', {}],
 	['a', 'b', 'b', '-'],
 	['b', 'b', '-'],
 	['c', 2, 'b', '-']
@@ -11,8 +11,8 @@ test('expect error with file 0 lines', () => {
 	expect(validate([])).toEqual(['Missing data lines'])
 })
 
-test('expect error with file id not DFA', () => {
-	expect(validate([[]])).toEqual(['Data identifier type is not DFA'])
+test('expect error with unknown identifier', () => {
+	expect(validate([[]])).toHaveLength(1)
 })
 
 test('expect get correct errors', () => {

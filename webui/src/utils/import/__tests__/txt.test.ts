@@ -1,3 +1,10 @@
+jest.mock('uuid', () => {
+	let id = 0
+	return { v4: () => (++id).toString(), reset: () => (id = 0) }
+})
+
+import uuid from 'uuid'
+
 import importData from '../txt'
 
 import StateData from '../../../interfaces/StateData'
@@ -93,14 +100,11 @@ s2	t3	s5
 s4	t4	s1`
 
 describe('import txt', () => {
-	afterEach(() => {
-		jest.resetModules()
-	})
-	beforeEach(() => {
-		jest.mock('uuid')
-	})
-
+	beforeEach(() => (uuid as any).reset())
+	
 	it('converts', () => {
 		expect(importData(file)).toEqual(data)
 	})
+	
+	afterAll(() => jest.resetModules())
 })

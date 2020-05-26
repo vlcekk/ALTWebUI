@@ -15,7 +15,7 @@ const validate: ValidateFn<any> = data => {
 		return [...errors, 'Missing data lines']
 	}
 
-	const [id] = data[0][0].split(/\s/)
+	const [id] = data[0][0]?.split(/\s/) ?? []
 	
 	// Check for file identifier
 	if (!automatonTypes.some(automatonType => automatonType === id)) 
