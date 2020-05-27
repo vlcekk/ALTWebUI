@@ -5,6 +5,8 @@ import { ReduxState } from '../reducers'
 import { Actions } from '../reducers'
 import { useEvaluate } from './useEvaluate'
 import { algorithmCanvasActions } from '../reducers/algorithmCanvas'
+import { useAlgorithmExport } from './useAlgorithmExport'
+import { useAlgorithmImport } from './useAlgorithmImport'
 
 const { toggleGrid, setCursorMode } = algorithmCanvasActions
 const { deleteNode, deleteEdge } = algorithmDataActions
@@ -34,10 +36,14 @@ export const useAlgorithmKeybinds = () => {
 	)
 
 	const evaluate = useEvaluate()
+	 const handleExport = useAlgorithmExport()
+	 const handleImport = useAlgorithmImport()
 
 	const onKeyDown = useCallback(
 		(e: React.KeyboardEvent) => {
 			e.stopPropagation()
+			e.preventDefault()
+
 			switch (e.key) {
 				case 'Delete':
 					handleDelete()
@@ -63,9 +69,15 @@ export const useAlgorithmKeybinds = () => {
 				case 'l':
 					dispatch(setCursorMode('select'))
 					break
+				case 's': 
+					if (e.ctrlKey) handleExport()
+					break
+				case 'o':
+					if (e.ctrlKey) handleImport()
+					break
 			}
 		},
-		[dispatch, handleDelete, algorithmToolbarOpen, evaluate]
+		[dispatch, handleDelete, algorithmToolbarOpen, evaluate, handleImport, handleExport]
 	)
 
 	return {

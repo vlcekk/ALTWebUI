@@ -1,10 +1,10 @@
 import React from 'react'
 import { Paper } from '@material-ui/core'
-import ElementButton from '../../Toolbar/ElementButton'
 import {
-	CloudDownload as DownloadIcon,
+	CloudDownload as DownloadIcon
 } from '@material-ui/icons'
 import ImportButton, { ImportButtonProps } from '../../Statemaker/Toolbar/ImportButton'
+import ElementButton from '../../Toolbar/ElementButton'
 
 interface AlgorithmImportExportToolbarProps {
 	onExport?: (e: React.MouseEvent) => void
@@ -20,6 +20,6 @@ export const AlgorithmImportExportToolbar = (
 			label="Export to file"
 			onAction={props.onExport}
 		/>
-		<ImportButton onImport={props.onImport} />
+		<ImportButton onImport={props.onImport}/>
 	</Paper>
 )

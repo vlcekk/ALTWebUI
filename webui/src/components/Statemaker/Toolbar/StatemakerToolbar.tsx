@@ -18,14 +18,16 @@ import StateButton from './StateButton'
 import TransitionButton from './TransitionButton'
 import PositionButton from './PositionButton'
 import SetAlgorithmButton from './SetAlgorithmButton'
-import ImportButton from './ImportButton'
-import ExportButton from './ExportButton'
+
 import SaveButton from './SaveButton'
 import { stateCanvasActions } from '../../../reducers/stateCanvas'
 import { CanvasToolbar } from '../../Toolbar/CanvasToolbar'
 import { loadData } from '../../../utils/import'
 import positionForce from '../../../utils/positioning/force'
 import positionLayer from '../../../utils/positioning/layered'
+import { upload } from '../../../utils/upload'
+import ImportButton from './ImportButton'
+import ExportButton from './ExportButton'
 
 const { deselect, setCursorMode, zoom, toggleGrid } = stateCanvasActions
 const { setErrors } = Actions
@@ -157,10 +159,11 @@ function StatemakerToolbar() {
 		dispatch(redoStatemaker())
 	}, [dispatch])
 
-	const handleImport = React.useCallback((filename: string, data: string) => {
+	const handleImport = React.useCallback(async () => {
+		const { filename, content } = await upload()
 		const filenameArr = filename.split('.')
 		// Loads and converts data to JSON
-		const result = loadData(data, filenameArr[filenameArr.length - 1])
+		const result = loadData(content, filenameArr[filenameArr.length - 1])
 		let chosenPosition = positionLayer
 		if (algorithm === 'force') chosenPosition = positionForce
 
