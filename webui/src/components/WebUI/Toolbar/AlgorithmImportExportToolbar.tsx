@@ -17,7 +17,7 @@ export const AlgorithmImportExportToolbar = (
 	<Paper>
 		<ElementButton
 			Icon={DownloadIcon}
-			label="Export"
+			label="Export to file"
 			onAction={props.onExport}
 		/>
 		<ImportButton onImport={props.onImport} />

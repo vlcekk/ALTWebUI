@@ -69,6 +69,32 @@ export const initialAlgorithmState: AlgorithmGraphState = {
 const incompatibleTypeError = (from: AlibType, to: AlibType) =>
 	`Type ${from} is not castable to type ${to}`
 
+export const localStorageAlgorithmReducer = (state?: AlgorithmGraphState, action?: any) => {	
+	if (state === undefined) {
+		const savedGraph = window.localStorage.getItem('webui_graph')
+
+		if (savedGraph === null) return algorithmReducer(state, action)
+
+		const parsedGraph = JSON.parse(savedGraph)
+
+		const loadedState: AlgorithmGraphState = {
+			nodes: Map(parsedGraph.nodes),
+			edges: Map(parsedGraph.edges),
+			outputValues: Map(parsedGraph.outputValues),
+			cycleEdges: Set(parsedGraph.cycleEdges),
+			incompatibleEdges: Set(parsedGraph.incompatibleEdges),
+			errors: parsedGraph.errors
+		}
+
+		return algorithmReducer(loadedState, action)
+	}
+	
+	const newState = algorithmReducer(state, action)
+	window.localStorage.setItem('webui_graph', JSON.stringify(newState))
+
+	return newState
+}
+
 export const algorithmReducer = (
 	state = initialAlgorithmState,
 	action: AlgorithmDataActions

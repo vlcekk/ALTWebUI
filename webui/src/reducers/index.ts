@@ -34,7 +34,7 @@ import {
 import {
 	initialAlgorithmState,
 	algorithmDataActions,
-	algorithmReducer,
+	localStorageAlgorithmReducer as algorithmReducer,
 	AlgorithmGraphState
 } from './algorithmData'
 import {
