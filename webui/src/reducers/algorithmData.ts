@@ -46,7 +46,9 @@ export const algorithmDataActions = {
 	deleteEdge: (id: string) => createAction('deleteEdge', id),
 
 	importGraph: (data: Omit<AlgorithmGraph, 'outputValues'>) =>
-		createAction('importGraph', data)
+		createAction('importGraph', data),
+
+	clear: () => createAction('clear')
 }
 
 export type AlgorithmDataActions = ActionsUnion<typeof algorithmDataActions>
@@ -329,6 +331,9 @@ export const algorithmReducer = (
 				errors,
 				incompatibleEdges
 			}
+		}
+		case 'clear' : {
+			return initialAlgorithmState
 		}
 		default: {
 			return state

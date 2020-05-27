@@ -22,7 +22,7 @@ import ElementButton from '../../Toolbar/ElementButton'
 import { Actions } from '../../../reducers'
 
 const { toggleGrid, setCursorMode, zoom } = algorithmCanvasActions
-const { importGraph } = algorithmDataActions
+const { importGraph, clear } = algorithmDataActions
 const { undoAlgorithm, redoAlgorithm } = Actions
 
 const useStyles = makeStyles((theme) => ({
@@ -124,6 +124,7 @@ export const AlgorithmCanvasToolbar = () => {
 
 	const handleUndo = useCallback(() => dispatch(undoAlgorithm()), [dispatch])
 	const handleRedo = useCallback(() => dispatch(redoAlgorithm()), [dispatch])
+	const handleClear = useCallback(() => dispatch(clear()), [dispatch])
 
 	return (
 		<div className={classes.root}>
@@ -141,12 +142,17 @@ export const AlgorithmCanvasToolbar = () => {
 					Icon={UndoIcon}
 					label="Undo"
 					onAction={handleUndo}
-				></ElementButton>
+				/>
 				<ElementButton
 					Icon={RedoIcon}
 					label="Redo"
 					onAction={handleRedo}
-				></ElementButton>
+				/>
+				<ElementButton
+					Icon={CloseIcon}
+					label="Clear canvas"
+					onAction={handleClear}
+				/>
 			</Paper>
 			<AlgorithmImportExportToolbar
 				onExport={handleExport}

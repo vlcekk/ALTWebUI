@@ -118,7 +118,8 @@ const reducer = combineReducers<ReduxState>({
 			'addEdge',
 			'positionNode',
 			'deleteNode',
-			'deleteEdge'
+			'deleteEdge',
+			'clear'
 		].includes(action.type)
 	}),
 	stateUI: stateUIReducer,
