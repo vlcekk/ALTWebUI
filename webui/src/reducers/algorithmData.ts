@@ -69,9 +69,14 @@ export const initialAlgorithmState: AlgorithmGraphState = {
 const incompatibleTypeError = (from: AlibType, to: AlibType) =>
 	`Type ${from} is not castable to type ${to}`
 
-export const localStorageAlgorithmReducer = (state?: AlgorithmGraphState, action?: any) => {	
+const localStorageKey = 'webui_graph'
+
+export const localStorageAlgorithmReducer = (
+	state?: AlgorithmGraphState,
+	action?: any
+) => {
 	if (state === undefined) {
-		const savedGraph = window.localStorage.getItem('webui_graph')
+		const savedGraph = window.localStorage.getItem(localStorageKey)
 
 		if (savedGraph === null) return algorithmReducer(state, action)
 
@@ -88,9 +93,22 @@ export const localStorageAlgorithmReducer = (state?: AlgorithmGraphState, action
 
 		return algorithmReducer(loadedState, action)
 	}
-	
+
 	const newState = algorithmReducer(state, action)
-	window.localStorage.setItem('webui_graph', JSON.stringify(newState))
+
+	if (
+		newState !== state ||
+		['undoAlgorithm', 'redoAlgorithm'].includes(action.type)
+	) {
+		try {
+			window.localStorage.setItem(
+				localStorageKey,
+				JSON.stringify(newState)
+			)
+		} catch (e) {
+			console.error(e)
+		}
+	}
 
 	return newState
 }

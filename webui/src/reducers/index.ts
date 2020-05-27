@@ -112,6 +112,7 @@ const reducer = combineReducers<ReduxState>({
 	algorithmData: undoable(algorithmReducer, {
 		undoType: undoAlgorithmActionType,
 		redoType: redoAlgorithmActionType,
+		neverSkipReducer: true,
 		filter: (action) => [
 			'addNode',
 			'addEdge',
