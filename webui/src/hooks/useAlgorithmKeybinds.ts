@@ -9,7 +9,7 @@ import { useAlgorithmExport } from './useAlgorithmExport'
 import { useAlgorithmImport } from './useAlgorithmImport'
 
 const { toggleGrid, setCursorMode } = algorithmCanvasActions
-const { deleteNode, deleteEdge } = algorithmDataActions
+const { deleteNode, deleteEdge, clear } = algorithmDataActions
 const { undoAlgorithm, redoAlgorithm, setAlgorithmToolbarOpen } = Actions
 
 export const useAlgorithmKeybinds = () => {
@@ -74,6 +74,9 @@ export const useAlgorithmKeybinds = () => {
 					break
 				case 'o':
 					if (e.ctrlKey) handleImport()
+					break
+				case 'x':
+					if (e.ctrlKey) dispatch(clear())
 					break
 			}
 		},
