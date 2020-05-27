@@ -172,8 +172,6 @@ function StateContainer(props: Props) {
 			} else if (isMoving) {
 				// State is in drag mode
 				// Stop dragging and set position
-				setDragging(false)
-				setMoving(false)
 				batch(() => {
 					dispatch(setPositioningState(''))
 					dispatch(updateState(id, { position }))
@@ -185,6 +183,9 @@ function StateContainer(props: Props) {
 					dispatch(setInput(data.name))
 				})
 			}
+
+			setDragging(false)
+			setMoving(false)
 		},
 		[
 			dispatch,
