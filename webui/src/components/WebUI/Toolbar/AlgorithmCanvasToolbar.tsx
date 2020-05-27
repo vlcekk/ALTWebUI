@@ -4,7 +4,8 @@ import { makeStyles, Paper } from '@material-ui/core'
 import {
 	Close as CloseIcon,
 	Undo as UndoIcon,
-	Redo as RedoIcon
+	Redo as RedoIcon,
+	Delete as DeleteIcon
 } from '@material-ui/icons'
 import { CanvasToolbar } from '../../Toolbar/CanvasToolbar'
 import { ReduxState } from '../../../reducers'
@@ -17,6 +18,7 @@ import ElementButton from '../../Toolbar/ElementButton'
 import { Actions } from '../../../reducers'
 import { useAlgorithmExport } from '../../../hooks/useAlgorithmExport'
 import { useAlgorithmImport } from '../../../hooks/useAlgorithmImport'
+import { useAlgorithmDelete } from '../../../hooks/useAlgorithmDelete'
 
 const { toggleGrid, setCursorMode, zoom } = algorithmCanvasActions
 const { clear } = algorithmDataActions
@@ -51,12 +53,17 @@ const useStyles = makeStyles((theme) => ({
 export const AlgorithmCanvasToolbar = () => {
 	const dispatch = useDispatch()
 	const classes = useStyles()
-	const { cursorMode, gridOn } = useSelector(
+	const { cursorMode, gridOn, elementSelected } = useSelector(
 		(state: ReduxState) => ({
 			cursorMode: state.algorithmCanvas.cursorMode,
-			gridOn: state.algorithmCanvas.gridOn
+			gridOn: state.algorithmCanvas.gridOn,
+			elementSelected:
+				state.algorithmCanvas.selectedNode ||
+				state.algorithmCanvas.selectedEdge
 		})
 	)
+
+	const handleDelete = useAlgorithmDelete()
 
 	const handleSelectCursorModeFactory = useCallback(
 		(cursorMode: CursorMode) => () => dispatch(setCursorMode(cursorMode)),
@@ -90,6 +97,14 @@ export const AlgorithmCanvasToolbar = () => {
 
 	return (
 		<div className={classes.root}>
+			<Paper>
+				<ElementButton
+					Icon={DeleteIcon}
+					label="Delete selected"
+					isDisabled={!elementSelected}
+					onAction={handleDelete}
+				/>
+			</Paper>
 			<CanvasToolbar
 				cursorMode={cursorMode}
 				gridOn={gridOn}
