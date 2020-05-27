@@ -1,6 +1,11 @@
 import React, { useCallback } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { makeStyles } from '@material-ui/core'
+import { makeStyles, Paper } from '@material-ui/core'
+import {
+	Close as CloseIcon,
+	Undo as UndoIcon,
+	Redo as RedoIcon
+} from '@material-ui/icons'
 import { saveAs } from 'file-saver'
 import { CanvasToolbar } from '../../Toolbar/CanvasToolbar'
 import { ReduxState } from '../../../reducers'
@@ -13,9 +18,12 @@ import {
 } from '../../../interfaces/AlgorithmGraph'
 import { algorithmDataActions } from '../../../reducers/algorithmData'
 import { useSnackbar } from 'notistack'
+import ElementButton from '../../Toolbar/ElementButton'
+import { Actions } from '../../../reducers'
 
 const { toggleGrid, setCursorMode, zoom } = algorithmCanvasActions
 const { importGraph } = algorithmDataActions
+const { undoAlgorithm, redoAlgorithm } = Actions
 
 const useStyles = makeStyles((theme) => ({
 	root: {
@@ -114,6 +122,9 @@ export const AlgorithmCanvasToolbar = () => {
 		[dispatch, enqueueSnackbar]
 	)
 
+	const handleUndo = useCallback(() => dispatch(undoAlgorithm()), [dispatch])
+	const handleRedo = useCallback(() => dispatch(redoAlgorithm()), [dispatch])
+
 	return (
 		<div className={classes.root}>
 			<CanvasToolbar
@@ -125,6 +136,18 @@ export const AlgorithmCanvasToolbar = () => {
 				onZoomOut={handleZoomOut}
 				onGrid={handleGridToggle}
 			/>
+			<Paper>
+				<ElementButton
+					Icon={UndoIcon}
+					label="Undo"
+					onAction={handleUndo}
+				></ElementButton>
+				<ElementButton
+					Icon={RedoIcon}
+					label="Redo"
+					onAction={handleRedo}
+				></ElementButton>
+			</Paper>
 			<AlgorithmImportExportToolbar
 				onExport={handleExport}
 				onImport={handleImport}

@@ -54,6 +54,18 @@ export default interface AlgorithmNode {
 	value?: AlgorithmNodeValue
 }
 
+export const emptyNode = {
+	id: '',
+	nodeType: 'algorithm',
+	name: '',
+	position: {x: 0, y: 0},
+	height: 0,
+	width: 0,
+	params: [],
+	templateParams: [],
+	resultType: ''
+}
+
 export const isAlgorithmNode = (node: any): node is AlgorithmNode => {
 	if (!isString(node.id)) return false
 	if (!algorithmNodeTypes.includes(node.nodeType)) return false

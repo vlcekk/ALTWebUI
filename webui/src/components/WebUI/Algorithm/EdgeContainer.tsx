@@ -12,6 +12,7 @@ import Edge from './Edge'
 import { algorithmCanvasActions } from '../../../reducers/algorithmCanvas'
 import { add } from '../../../interfaces/Position'
 import { paramNodeRadius } from './ParamNode'
+import AlgorithmNode, { emptyNode } from '../../../interfaces/AlgorithmNode'
 
 interface Props {
 	/**Id of transition from data */
@@ -39,8 +40,8 @@ const edgeSelector = (id: string) => (state: ReduxState) => {
 	return {
 		data: edge,
 		isSelected: state.algorithmCanvas.selectedEdge === id,
-		startNode: nodes.get(startNodeId),
-		endNode: nodes.get(endNodeId),
+		startNode: { ...nodes.get(startNodeId, emptyNode) } as AlgorithmNode,
+		endNode: { ...nodes.get(endNodeId, emptyNode) } as AlgorithmNode,
 		hasError:
 			state.algorithmData.present.cycleEdges.contains(id) ||
 			state.algorithmData.present.incompatibleEdges.contains(edge),
