@@ -1,6 +1,6 @@
 import React from 'react'
 
-import Hint from './Hint'
+import Hint from './StatemakerHints'
 import Confirm from './Confirm'
 import Errors from './StatemakerErrors'
 import ExploreDialog from './ExploreDialog'
