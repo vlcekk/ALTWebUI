@@ -142,7 +142,7 @@ export const AlgorithmDrawer = () => {
 					<ListItemText>Input</ListItemText>
 				</ListItem>
 				<ListItem button onClick={handleAutomatonInputClick}>
-					<ListItemText>Automaton input</ListItemText>
+					<ListItemText>Automaton Input</ListItemText>
 				</ListItem>
 			</List>
 			<Divider />
