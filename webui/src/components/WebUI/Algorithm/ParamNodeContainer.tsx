@@ -36,7 +36,7 @@ const ParamNodeContainer = (props: ParamNodeContainerProps) => {
 				ghostEdge: state.algorithmUI.ghostEdge,
 				buildEdge: state.algorithmCanvas.buildEdge,
 				hasError: edges.some((edge) =>
-					state.algorithmData.present.incompatibleEdges.has(edge)
+					state.algorithmData.present.incompatibleEdges.some(({ id }) => id === edge.id)
 				),
 				cursorMode: state.algorithmCanvas.cursorMode
 			}

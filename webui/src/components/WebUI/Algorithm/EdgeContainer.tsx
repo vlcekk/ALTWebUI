@@ -15,7 +15,6 @@ import { paramNodeRadius } from './ParamNode'
 import AlgorithmNode, { emptyNode } from '../../../interfaces/AlgorithmNode'
 
 interface Props {
-	/**Id of transition from data */
 	id: string
 	canvasRef: React.RefObject<SVGSVGElement>
 }
@@ -44,7 +43,7 @@ const edgeSelector = (id: string) => (state: ReduxState) => {
 		endNode: { ...nodes.get(endNodeId, emptyNode) } as AlgorithmNode,
 		hasError:
 			state.algorithmData.present.cycleEdges.contains(id) ||
-			state.algorithmData.present.incompatibleEdges.contains(edge),
+			state.algorithmData.present.incompatibleEdges.some(edge => edge.id === id),
 		cursorMode: state.algorithmCanvas.cursorMode,
 		positioningNode: state.algorithmCanvas.positioningNode,
 		mouseDownOffset: state.algorithmCanvas.mouseDownOffset,
@@ -89,7 +88,6 @@ const EdgeContainer = (props: Props) => {
 		mouseDownOffset,
 		gridOn
 	} = state
-
 	// Return if start or end states are missing
 	if (!startNode || !endNode) return null
 
