@@ -35,7 +35,7 @@ const useStyles = makeStyles({
  * @param {Props} props
  * @returns
  */
-function ElementButton(props: Props) {
+const ElementButton = (props: Props) => {
 	const { Icon, label, onAction, event, className, isDisabled } = props
 	const classes = useStyles()
 
@@ -73,8 +73,4 @@ function ElementButton(props: Props) {
 	)
 }
 
-export default React.memo(
-	ElementButton,
-	(prev, next) =>
-		prev.selected === next.selected && prev.onAction === next.onAction
-)
+export default ElementButton

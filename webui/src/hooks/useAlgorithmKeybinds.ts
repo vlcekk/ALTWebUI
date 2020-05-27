@@ -1,5 +1,5 @@
 import React, { useCallback } from 'react'
-import { useDispatch, useSelector, batch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { algorithmDataActions } from '../reducers/algorithmData'
 import { ReduxState } from '../reducers'
 import { Actions } from '../reducers'

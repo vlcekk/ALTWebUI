@@ -53,13 +53,15 @@ const useStyles = makeStyles((theme) => ({
 export const AlgorithmCanvasToolbar = () => {
 	const dispatch = useDispatch()
 	const classes = useStyles()
-	const { cursorMode, gridOn, elementSelected } = useSelector(
+	const { cursorMode, gridOn, elementSelected, pastEmpty, futureEmpty } = useSelector(
 		(state: ReduxState) => ({
 			cursorMode: state.algorithmCanvas.cursorMode,
 			gridOn: state.algorithmCanvas.gridOn,
 			elementSelected:
 				state.algorithmCanvas.selectedNode ||
-				state.algorithmCanvas.selectedEdge
+				state.algorithmCanvas.selectedEdge,
+			pastEmpty: state.algorithmData.past.length === 0,
+			futureEmpty: state.algorithmData.future.length === 0
 		})
 	)
 
@@ -119,11 +121,13 @@ export const AlgorithmCanvasToolbar = () => {
 					Icon={UndoIcon}
 					label="Undo"
 					onAction={handleUndo}
+					isDisabled={pastEmpty}
 				/>
 				<ElementButton
 					Icon={RedoIcon}
 					label="Redo"
 					onAction={handleRedo}
+					isDisabled={futureEmpty}
 				/>
 				<ElementButton
 					Icon={CloseIcon}
