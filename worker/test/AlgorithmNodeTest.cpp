@@ -24,6 +24,10 @@ public:
     [[nodiscard]] bool isOutput() const override {
         return false;
     }
+
+    [[nodiscard]] bool isInput() const override {
+        return false;
+    }
 };
 
 TEST_CASE("AlgorithmNode evaluate") {

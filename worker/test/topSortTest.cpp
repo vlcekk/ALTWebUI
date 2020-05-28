@@ -25,6 +25,10 @@ public:
         return output;
     }
 
+    [[nodiscard]] bool isInput() const override {
+        return false;
+    }
+
 private:
     bool output;
 };

@@ -18,6 +18,10 @@ public:
         return false;
     }
 
+    [[nodiscard]] bool isInput() const final {
+        return true;
+    }
+
     void evaluate(abstraction::TemporariesHolder & environment) override {
         passResultToChilds(params[0]);
     }

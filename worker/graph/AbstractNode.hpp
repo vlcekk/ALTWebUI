@@ -42,6 +42,10 @@ public:
 
     void createEdge(const std::shared_ptr<AbstractNode> & to, int paramIndex);
 
+    bool removeEdge(const Edge & edge) {
+        return edges.erase(edge);
+    }
+
     const std::string & getId() const {
         return id;
     }
@@ -69,6 +73,8 @@ public:
     }
 
     virtual bool isOutput() const = 0;
+
+    virtual bool isInput() const = 0;
 
 protected:
     const std::string id;

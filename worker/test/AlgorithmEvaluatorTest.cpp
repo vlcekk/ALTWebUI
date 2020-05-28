@@ -44,6 +44,10 @@ public:
         return output;
     }
 
+    [[nodiscard]] bool isInput() const override {
+        return output;
+    }
+
 private:
     bool output;
     std::string result;

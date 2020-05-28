@@ -18,7 +18,11 @@ public:
         : AbstractNode(id, jsonObject), algorithmName(jsonObject["name"].asString()) {}
 
 
-    [[nodiscard]] bool isOutput() const  {
+    [[nodiscard]] bool isOutput() const override {
+        return false;
+    }
+
+    [[nodiscard]] bool isInput() const override {
         return false;
     }
 

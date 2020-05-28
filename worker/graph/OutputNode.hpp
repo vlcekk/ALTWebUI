@@ -20,6 +20,10 @@ public:
         return true;
     }
 
+    [[nodiscard]] bool isInput() const final {
+        return false;
+    }
+
     [[nodiscard]] std::string & getResult() override {
         return result;
     }
