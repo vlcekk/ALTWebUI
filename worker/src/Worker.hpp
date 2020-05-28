@@ -7,6 +7,7 @@
 #include <json/value.h>
 #include <json/json.h>
 #include <future>
+#include <iomanip>
 #include "graph/AlgorithmGraphEvaluator.hpp"
 #include "graph/NodesFromJSONBuilder.hpp"
 #include "graph/topSort.hpp"
@@ -15,7 +16,7 @@
 
 class Worker : public cms::MessageListener {
 public:
-    explicit Worker() = default;
+    explicit Worker(bool debug = false) : debug(debug), timeoutDuration() {};
 
     ~Worker() override {
         closeConnection();
@@ -56,7 +57,8 @@ public:
 			std::string errs;
             int taskId = json["taskId"].asInt();
 
-            std::cout << "evaluating task " << json["taskId"].asInt() << std::endl;
+            std::cout << getTimestamp() << '\t' << "Evaluating task " << json["taskId"].asInt() << std::endl;
+            if (debug) std::cout << json << std::endl;
 
             auto future = std::async(std::launch::async, [& json] {
                 auto nodes = NodesFromJSONBuilder::NodesFromBody(json);
@@ -66,12 +68,11 @@ public:
             });
 
             if (future.wait_for(timeoutDuration) == std::future_status::timeout) {
-                const char * errorMessage = "Evaluation timed out";
+                std::string errorMessage = getTimestamp() + "\tEvaluation timed out";
 
-                replyError(*responseSession, *responseProducer, taskId, errorMessage);
+                replyError(*responseSession, *responseProducer, taskId, errorMessage.c_str());
                 message->acknowledge();
 
-                std::cerr << errorMessage << std::endl;
                 std::exit(EVALUATION_TIMEOUT);
             }
 
@@ -85,11 +86,13 @@ public:
                 return;
             }
 
+            std::cout << getTimestamp() << '\t' << "Evaluated task " << taskId << std::endl;
             replyOutputs(*responseSession, *responseProducer, taskId, *outputMap);
             message->acknowledge();
     }
 
 private:
+    bool debug;
     std::chrono::milliseconds timeoutDuration;
     std::unique_ptr<cms::Connection> connection;
     std::unique_ptr<cms::Session> requestSession, responseSession;
@@ -103,14 +106,14 @@ private:
         for (const auto &outputEntry : outputMap)
             outputsJson[outputEntry.first] = outputEntry.second;
 
-        std::cout << "evaluated task " << taskId << std::endl;
-
         Json::Value responseJson;
         responseJson["outputs"] = outputsJson;
+
         reply(session, responseProducer, taskId, responseJson);
     }
 
     void replyError(cms::Session & session, cms::MessageProducer & responseProducer, int taskId, const char * errorMessage) {
+        std::cout << getTimestamp() << '\t' << "Error: " << errorMessage << std::endl;
         Json::Value errorJson;
         errorJson["error"] = errorMessage;
         reply(session, responseProducer, taskId, errorJson);
@@ -120,9 +123,21 @@ private:
         json["taskId"] = taskId;
 		auto output = Json::writeString(Json::StreamWriterBuilder(), json);
         responseProducer.send(session.createTextMessage(output));
+
+        std::cout << getTimestamp() << '\t' << "Replied to task " << taskId << std::endl;
+        if (debug) std::cout << json << std::endl;
     }
 
+    std::string getTimestamp() const {
+        std::string str;
+        std::stringstream stream;
 
+        std::time_t time = std::chrono::system_clock::to_time_t(std::chrono::system_clock::now());
+        stream << std::put_time(std::localtime( &time ), "%FT%T%z");
+        stream >> str;
+
+        return str;
+    }
 };
 
 #endif //ALIB_WEB_WORKER_HPP
