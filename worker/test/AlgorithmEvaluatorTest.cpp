@@ -7,7 +7,6 @@
 #include "utility.hpp"
 #include "graph/AlgorithmGraphEvaluator.hpp"
 #include "graph/AbstractNode.hpp"
-#include "graph/AutomatonNode.hpp"
 #include "graph/AlgorithmNode.hpp"
 #include "graph/OutputNode.hpp"
 
@@ -138,21 +137,21 @@ TEST_CASE("Evaluate graph with multiple inputs and outputs") {
     REQUIRE((*result)["4"] == "3");
 }
 
-TEST_CASE("Evaluate automaton") {
-    auto automatonNode = std::make_shared<AutomatonNode>("1", "NFA 0 1\n>0 0|1 1\n<1 - -\n", ext::vector<std::string>());
-    auto algorithmNode = std::make_shared<AlgorithmNode>("2", "automaton::determinize::Determinize", ext::vector<std::string>());
-    auto outputNode = std::make_shared<OutputNode>("3");
-
-    automatonNode->createEdge(algorithmNode, 0);
-    algorithmNode->createEdge(outputNode, 0);
-
-    auto queue = std::make_shared<std::queue<std::shared_ptr<AbstractNode>>>();
-
-    queue->push(automatonNode);
-    queue->push(algorithmNode);
-    queue->push(outputNode);
-
-    auto result = AlgorithmGraphEvaluator(queue).evaluate();
-
-    REQUIRE(result->size() == 1);
-}
+//TEST_CASE("Evaluate automaton") {
+//    auto automatonNode = std::make_shared<AutomatonNode>("1", "NFA 0 1\n>0 0|1 1\n<1 - -\n", ext::vector<std::string>());
+//    auto algorithmNode = std::make_shared<AlgorithmNode>("2", "automaton::determinize::Determinize", ext::vector<std::string>());
+//    auto outputNode = std::make_shared<OutputNode>("3");
+//
+//    automatonNode->createEdge(algorithmNode, 0);
+//    algorithmNode->createEdge(outputNode, 0);
+//
+//    auto queue = std::make_shared<std::queue<std::shared_ptr<AbstractNode>>>();
+//
+//    queue->push(automatonNode);
+//    queue->push(algorithmNode);
+//    queue->push(outputNode);
+//
+//    auto result = AlgorithmGraphEvaluator(queue).evaluate();
+//
+//    REQUIRE(result->size() == 1);
+//}

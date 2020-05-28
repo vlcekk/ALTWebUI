@@ -13,11 +13,8 @@
 #include <json/json.h>
 #include "AbstractNode.hpp"
 #include "AlgorithmNode.hpp"
-#include "AutomatonNode.hpp"
 #include "StringNode.hpp"
 #include "OutputNode.hpp"
-#include "AutomatonOutputNode.hpp"
-#include "DotOutputNode.hpp"
 #include "IntNode.hpp"
 #include "BoolNode.hpp"
 #include "DoubleNode.hpp"
@@ -30,8 +27,6 @@ public:
 
 class INodesFromJSONBuilder {
 public:
-    virtual INodesFromJSONBuilder & withAutomatons(const Json::Value & automatonsJson) = 0;
-
     virtual INodesFromJSONBuilder & withStrings(const Json::Value & stringNodesJson) = 0;
 
     virtual INodesFromJSONBuilder & withInts(const Json::Value & intNodesJson) = 0;
@@ -43,10 +38,6 @@ public:
     virtual INodesFromJSONBuilder & withAlgorithmNodes(const Json::Value & algorithmNodesJson) = 0;
 
     virtual INodesFromJSONBuilder & withOutputs(const Json::Value & outputsJson) = 0;
-
-    virtual INodesFromJSONBuilder & withAutomatonOutputs(const Json::Value & outputsJson) = 0;
-
-    virtual INodesFromJSONBuilder & withDotOutputs(const Json::Value & outputsJson) = 0;
 
     virtual INodesFromJSONBuilder & withEdges(const Json::Value & edgesJson) = 0;
 
@@ -98,11 +89,6 @@ public:
         return *this;
     }
 
-    NodesFromJSONBuilder & withAutomatons(const Json::Value & automatonsJson) override {
-        createNodes<AutomatonNode>(automatonsJson);
-        return *this;
-    }
-
     NodesFromJSONBuilder & withStrings(const Json::Value & stringNodesJson) override {
         createNodes<StringNode>(stringNodesJson);
         return *this;
@@ -115,16 +101,6 @@ public:
 
     NodesFromJSONBuilder & withOutputs(const Json::Value & outputsJson) override {
         createOutputNodes<OutputNode>(outputsJson);
-        return *this;
-    }
-
-    NodesFromJSONBuilder & withAutomatonOutputs(const Json::Value & automatonOutputsJson) override {
-        createOutputNodes<AutomatonOutputNode>(automatonOutputsJson);
-        return *this;
-    }
-
-    NodesFromJSONBuilder & withDotOutputs(const Json::Value & dotOutputsJson) override {
-        createOutputNodes<DotOutputNode>(dotOutputsJson);
         return *this;
     }
 

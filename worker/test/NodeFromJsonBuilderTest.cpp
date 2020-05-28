@@ -46,7 +46,6 @@ TEST_CASE("Empty graph get correctly constructed") {
     Json::Value emptyArray(Json::arrayValue);
 
     auto nodeMap = NodesFromJSONBuilder()
-            .withAutomatons(emptyJson)
             .withStrings(emptyJson)
             .withAlgorithmNodes(emptyJson)
             .withOutputs(emptyArray)
@@ -66,13 +65,12 @@ TEST_CASE("Graph gets correctly constructed from JSON") {
                          "    }"
                          "  },"
                          "  \"inputs\": {"
-                         "    \"automatons\": {"
+                         "    \"strings\": {"
                          "      \"1\": {"
                          "        \"value\": \"ENFA\\tTransition1\\nState1\\tState2\\nState2\\t-\","
                          "        \"degree\": 0"
                          "      }"
-                         "    },"
-                         "    \"strings\": {}"
+                         "    }"
                          "  },"
                          "  \"outputs\": ["
                          "    \"3\""
@@ -92,14 +90,13 @@ TEST_CASE("Graph gets correctly constructed from JSON") {
                          "}", json);
 
     const auto nodeMap = NodesFromJSONBuilder()
-            .withAutomatons(json["inputs"]["automatons"])
             .withStrings(json["inputs"]["strings"])
             .withAlgorithmNodes(json["algorithmNodes"])
             .withOutputs(json["outputs"])
             .withEdges(json["edges"])
             .get();
 
-    auto node1 = std::make_shared<AutomatonNode>("1", "ENFA\tTransition1\nState1\tState2\nState2\t-", ext::vector<std::string>());
+    auto node1 = std::make_shared<StringNode>("1", "ENFA\tTransition1\nState1\tState2\nState2\t-", ext::vector<std::string>());
     auto node2 = std::make_shared<AlgorithmNode>("2", "automaton::determinize::Determinize", ext::vector<std::string>());
     auto node3 = std::make_shared<OutputNode>("3");
 
@@ -122,12 +119,12 @@ TEST_CASE("Algorithm graph with 2 inputs gets correctly constructed") {
                                                      "  },"
                                                      "  \"inputs\": {"
                                                      "    \"automatons\": {"
+                                                     "    },"
+                                                     "    \"strings\": {"
                                                      "      \"1\": {"
                                                      "        \"value\": \"ENFA\\tTransition1\\nState1\\tState2\\nState2\\t-\","
                                                      "        \"degree\": 0"
-                                                     "      }"
-                                                     "    },"
-                                                     "    \"strings\": {"
+                                                     "      },"
                                                      "      \"2\": {"
                                                      "        \"degree\": 0,"
                                                      "        \"value\": \"foo\""
@@ -157,16 +154,13 @@ TEST_CASE("Algorithm graph with 2 inputs gets correctly constructed") {
                                                      "}", json);
 
     auto nodeMap = NodesFromJSONBuilder()
-            .withAutomatons(json["inputs"]["automatons"])
             .withStrings(json["inputs"]["strings"])
             .withAlgorithmNodes(json["algorithmNodes"])
             .withOutputs(json["outputs"])
             .withEdges(json["edges"])
             .get();
 
-    auto automaton = "ENFA\tTransition1\nState1\tState2\nState2\t-";
-
-    auto node1 = std::make_shared<AutomatonNode>("1", automaton, ext::vector<std::string>());
+    auto node1 = std::make_shared<StringNode>("1", "ENFA\tTransition1\nState1\tState2\nState2\t-", ext::vector<std::string>());
     auto node2 = std::make_shared<StringNode>("2", "foo", ext::vector<std::string>());
     auto node3 = std::make_shared<AlgorithmNode>("3", "compare::AutomatonCompare", ext::vector<std::string>());
     auto node4 = std::make_shared<OutputNode>("4");
@@ -196,12 +190,13 @@ TEST_CASE("Graph with 2 components gets correctly constructed") {
                                                      "  },"
                                                      "  \"inputs\": {"
                                                      "    \"automatons\": {"
+
+                                                     "    },"
+                                                     "    \"strings\": {"
                                                      "      \"1\": {"
                                                      "        \"value\": \"ENFA\\tTransition1\\nState1\\tState2\\nState2\\t-\","
                                                      "        \"degree\": 0"
-                                                     "      }"
-                                                     "    },"
-                                                     "    \"strings\": {"
+                                                     "      },"
                                                      "      \"4\": {"
                                                      "        \"degree\": 0,"
                                                      "        \"value\": \"foo\""
@@ -236,16 +231,13 @@ TEST_CASE("Graph with 2 components gets correctly constructed") {
                                                      "  ]"
                                                      "}", json);
     auto nodeMap = NodesFromJSONBuilder()
-            .withAutomatons(json["inputs"]["automatons"])
             .withStrings(json["inputs"]["strings"])
             .withAlgorithmNodes(json["algorithmNodes"])
             .withOutputs(json["outputs"])
             .withEdges(json["edges"])
             .get();
 
-    auto automaton = "ENFA\tTransition1\nState1\tState2\nState2\t-";
-
-    auto node1 = std::make_shared<AutomatonNode>("1", automaton, ext::vector<std::string>());
+    auto node1 = std::make_shared<StringNode>("1", "ENFA\tTransition1\nState1\tState2\nState2\t-", ext::vector<std::string>());
     auto node2 = std::make_shared<AlgorithmNode>("2", "automaton::determinize::Determinize", ext::vector<std::string>());
     auto node3 = std::make_shared<OutputNode>("3");
     auto node4 = std::make_shared<StringNode>("4", "foo", ext::vector<std::string>());
@@ -270,13 +262,12 @@ TEST_CASE("Graph with fork gets correctly constructed") {
     Json::Reader().parse("{"
                                                      "  \"algorithmNodes\": {},"
                                                      "  \"inputs\": {"
-                                                     "    \"automatons\": {"
+                                                     "    \"strings\": {"
                                                      "      \"1\": {"
                                                      "        \"value\": \"ENFA\\tTransition1\\nState1\\tState2\\nState2\\t-\","
                                                      "        \"degree\": 0"
                                                      "      }"
-                                                     "    },"
-                                                     "    \"strings\": {}"
+                                                     "    }"
                                                      "  },"
                                                      "  \"outputs\": ["
                                                      "    \"2\","
@@ -297,16 +288,13 @@ TEST_CASE("Graph with fork gets correctly constructed") {
                                                      "}", json);
 
     auto nodeMap = NodesFromJSONBuilder()
-            .withAutomatons(json["inputs"]["automatons"])
             .withStrings(json["inputs"]["strings"])
             .withAlgorithmNodes(json["algorithmNodes"])
             .withOutputs(json["outputs"])
             .withEdges(json["edges"])
             .get();
 
-    auto automaton = "ENFA\tTransition1\nState1\tState2\nState2\t-";
-
-    auto node1 = std::make_shared<AutomatonNode>("1", automaton, ext::vector<std::string>());
+    auto node1 = std::make_shared<StringNode>("1", "ENFA\tTransition1\nState1\tState2\nState2\t-", ext::vector<std::string>());
     auto node2 = std::make_shared<OutputNode>("2");
     auto node3 = std::make_shared<OutputNode>("3");
 
@@ -327,20 +315,13 @@ TEST_CASE("Graph with Automaton and Dot ouputs") {
                                                      "      \"degree\": 1\n"
                                                      "    }\n"
                                                      "  },\n"
-                                                     "  \"automatonInputs\": {\n"
+                                                     "  \"stringInputs\": {\n"
                                                      "    \"1\": {\n"
                                                      "      \"value\": \"NFA\\t1\\t0\\n>0\\t1|0\\t0\\n<1\\t-\\t-\",\n"
                                                      "      \"degree\": 0\n"
                                                      "    }\n"
                                                      "  },\n"
-                                                     "  \"stringInputs\": {},\n"
-                                                     "  \"outputs\": [],\n"
-                                                     "  \"automatonOutputs\": [\n"
-                                                     "    \"3\"\n"
-                                                     "  ],\n"
-                                                     "  \"dotOutputs\": [\n"
-                                                     "    \"4\"\n"
-                                                     "  ],\n"
+                                                     "  \"outputs\": [\"4\", \"3\"],\n"
                                                      "  \"edges\": [\n"
                                                      "    {\n"
                                                      "      \"from\": \"1\",\n"
@@ -361,19 +342,16 @@ TEST_CASE("Graph with Automaton and Dot ouputs") {
                                                      "}", json);
 
     auto nodeMap = NodesFromJSONBuilder()
-            .withAutomatons(json["automatonInputs"])
             .withStrings(json["stringInputs"])
             .withAlgorithmNodes(json["algorithmNodes"])
             .withOutputs(json["outputs"])
-            .withAutomatonOutputs(json["automatonOutputs"])
-            .withDotOutputs(json["dotOutputs"])
             .withEdges(json["edges"])
             .get();
 
-    auto node1 = std::make_shared<AutomatonNode>("1", "NFA	1\t0\n>0\t1|0\t0\n<1\t-\t-", ext::vector<std::string>());
+    auto node1 = std::make_shared<StringNode>("1", "NFA	1\t0\n>0\t1|0\t0\n<1\t-\t-", ext::vector<std::string>());
     auto node2 = std::make_shared<AlgorithmNode>("2", "automaton::determinize::Determinize", ext::vector<std::string>());
-    auto node3 = std::make_shared<AutomatonOutputNode>("3");
-    auto node4 = std::make_shared<DotOutputNode>("4");
+    auto node3 = std::make_shared<OutputNode>("3");
+    auto node4 = std::make_shared<OutputNode>("4");
 
     node1->createEdge(node2, 0);
     node2->createEdge(node3, 0);
