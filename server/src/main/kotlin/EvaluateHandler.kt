@@ -5,6 +5,8 @@ import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.*
 import org.apache.activemq.ActiveMQConnectionFactory
 import org.apache.activemq.ActiveMQSession
+import java.time.Instant
+import java.time.format.DateTimeFormatter
 import java.util.concurrent.ConcurrentHashMap
 import javax.jms.TextMessage
 
@@ -30,9 +32,12 @@ class EvaluateHandler(brokerUrl: String) {
         val json = Parser.default().parse(StringBuilder(request)) as JsonObject
         json["taskId"] = taskId
         requestProducer.send(session.createTextMessage(json.toJsonString(prettyPrint = false)))
-        println("Created evaluate task $taskId")
+        println("${timestamp()} Created evaluate task $taskId")
 
-        awaitClose { callbackMap.remove(taskId) }
+        awaitClose {
+            println("${timestamp()} Received evaluate result $taskId")
+            callbackMap.remove(taskId)
+        }
     }.first()
 
     fun stop() {
@@ -46,6 +51,8 @@ class EvaluateHandler(brokerUrl: String) {
 
         return nextId++
     }
+
+    private fun timestamp() = DateTimeFormatter.ISO_INSTANT.format(Instant.now())
 
     init {
         connection.start()
