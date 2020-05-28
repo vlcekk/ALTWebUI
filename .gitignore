@@ -19,6 +19,9 @@
 cmake_install.cmake
 Makefile
 *CMakeFiles
+CTestTestfile.cmake
+DartConfiguration.tcl
+test-alib_web_worker_include*
 
 #cmake targets
 alib_web*
