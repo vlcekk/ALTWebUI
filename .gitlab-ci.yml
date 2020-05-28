@@ -81,6 +81,18 @@ test:worker:
     - cd worker/build
     - ctest --output-on-failure . -j$(grep -c processor /proc/cpuinfo)
 
+test:webui:
+  stage: test
+  image: alpine:latest
+  dependencies:
+    - build:worker
+  before_script:
+    - apk add --no-cache nodejs npm
+  script:
+    - cd webui
+    - npm install
+    - CI=true npm test
+
 # -----------------------------------------------------------------------------
 # build and deploy images
 
