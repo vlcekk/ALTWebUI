@@ -47,10 +47,12 @@ public:
     void onMessage(const cms::Message *message) override {
             const auto * textMessage = dynamic_cast<const cms::TextMessage*>(message);
 
-            Json::Reader jsonReader;
-
+            Json::CharReaderBuilder jsonReaderBuilder;
+            const std::unique_ptr<Json::CharReader> jsonReader(jsonReaderBuilder.newCharReader());
             Json::Value json;
-            jsonReader.parse(textMessage->getText(), json);
+
+			std::string errs;
+            jsonReader->parse(textMessage->getText().c_str(), textMessage->getText().c_str() + textMessage->getText().size(), &json, &errs);
             int taskId = json["taskId"].asInt();
 
             std::cout << "evaluating task " << json["taskId"].asInt() << std::endl;
@@ -115,7 +117,7 @@ private:
 
     void reply(cms::Session & session, cms::MessageProducer & responseProducer, int taskId, Json::Value & json) {
         json["taskId"] = taskId;
-        auto output = Json::FastWriter().write(json);
+		auto output = Json::writeString(Json::StreamWriterBuilder(), json);
         responseProducer.send(session.createTextMessage(output));
     }
 

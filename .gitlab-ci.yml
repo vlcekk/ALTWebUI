@@ -1,4 +1,7 @@
 stages:
+  - prepare
+  - build
+  - test
   - deploy
   - notify
 
@@ -13,6 +16,82 @@ stages:
     - apk add --no-cache docker
     - docker login -u gitlab-ci-token -p $CI_JOB_TOKEN $CI_REGISTRY
     - docker info
+
+# -----------------------------------------------------------------------------
+# smoke builds
+
+prepare:activemqcpp:
+  stage: prepare
+  image: gitlab.fit.cvut.cz:5000/algorithms-library-toolkit/ci-docker-images/activemqcpp:latest
+  script:
+    - cp -R /usr/local usrlocal
+  artifacts:
+    paths:
+      - usrlocal
+    expire_in: 1 hour
+
+build:worker:
+  stage: build
+  image: gitlab.fit.cvut.cz:5000/algorithms-library-toolkit/automata-library/cli:snapshot
+  dependencies:
+    - prepare:activemqcpp
+  before_script:
+    - cp -R usrlocal/* /usr/local
+    - apk add --no-cache build-base cmake jsoncpp-dev pkgconf apr-dev
+  script:
+    - mkdir -p worker/build && cd worker/build
+    - cmake .. -DTESTING=1
+    - make -j$(grep -c processor /proc/cpuinfo)
+  artifacts:
+    paths:
+      - worker/build
+    expire_in: 1 hour
+
+build:webui:
+  stage: build
+  image: gitlab.fit.cvut.cz:5000/algorithms-library-toolkit/automata-library/cli:snapshot
+  before_script:
+    - apk add --no-cache jsoncpp-dev build-base cmake nodejs npm
+  script:
+    - mkdir -p webui/algorithmsJSONGenerator/build && cd webui/algorithmsJSONGenerator/build
+    - cmake ..
+    - make -j$(grep -c processor /proc/cpuinfo)
+    - ./algorithms_JSON_generator > ../algorithms.json
+    - cd ../..
+    - npm install
+    - npm run build
+  artifacts:
+    paths:
+      - webui/build
+    expire_in: 1 hour
+
+# -----------------------------------------------------------------------------
+# test
+
+test:worker:
+  stage: test
+  image: gitlab.fit.cvut.cz:5000/algorithms-library-toolkit/automata-library/cli:snapshot
+  dependencies:
+    - build:worker
+    - prepare:activemqcpp
+  before_script:
+    - cp -R usrlocal/* /usr/local
+    - apk add --no-cache cmake jsoncpp apr libuuid
+  script:
+    - cd worker/build
+    - ctest --output-on-failure . -j$(grep -c processor /proc/cpuinfo)
+
+test:webui:
+  stage: test
+  image: alpine:latest
+  dependencies:
+    - build:worker
+  before_script:
+    - apk add --no-cache nodejs npm
+  script:
+    - cd webui
+    - npm install
+    - CI=true npm test
 
 # -----------------------------------------------------------------------------
 # build and deploy images

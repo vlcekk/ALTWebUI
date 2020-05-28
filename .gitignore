@@ -40,7 +40,9 @@ yarn-error.log*
 /exports
 /docs
 
-/.idea
+.idea
+.vscode
+*.cbp
 
 # server
 server/build
