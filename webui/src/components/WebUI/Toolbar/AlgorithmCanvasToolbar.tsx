@@ -6,7 +6,7 @@ import {
 	Undo as UndoIcon,
 	Redo as RedoIcon,
 	Delete as DeleteIcon,
-	Help as HelpIcon
+	HelpOutline as HelpIcon
 } from '@material-ui/icons'
 import { CanvasToolbar } from '../../Toolbar/CanvasToolbar'
 import { ReduxState } from '../../../reducers'
