@@ -47,12 +47,13 @@ public:
     void onMessage(const cms::Message *message) override {
             const auto * textMessage = dynamic_cast<const cms::TextMessage*>(message);
 
-            Json::CharReaderBuilder jsonReaderBuilder;
-            const std::unique_ptr<Json::CharReader> jsonReader(jsonReaderBuilder.newCharReader());
             Json::Value json;
 
+            std::stringstream stream;
+            stream << textMessage->getText();
+            stream >> json;
+
 			std::string errs;
-            jsonReader->parse(textMessage->getText().c_str(), textMessage->getText().c_str() + textMessage->getText().size(), &json, &errs);
             int taskId = json["taskId"].asInt();
 
             std::cout << "evaluating task " << json["taskId"].asInt() << std::endl;
