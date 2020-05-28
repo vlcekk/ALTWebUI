@@ -5,7 +5,8 @@ import {
 	Close as CloseIcon,
 	Undo as UndoIcon,
 	Redo as RedoIcon,
-	Delete as DeleteIcon
+	Delete as DeleteIcon,
+	Help as HelpIcon
 } from '@material-ui/icons'
 import { CanvasToolbar } from '../../Toolbar/CanvasToolbar'
 import { ReduxState } from '../../../reducers'
@@ -19,10 +20,12 @@ import { Actions } from '../../../reducers'
 import { useAlgorithmExport } from '../../../hooks/useAlgorithmExport'
 import { useAlgorithmImport } from '../../../hooks/useAlgorithmImport'
 import { useAlgorithmDelete } from '../../../hooks/useAlgorithmDelete'
+import { algorithmUIActions } from '../../../reducers/algorithmUI'
 
 const { toggleGrid, setCursorMode, zoom } = algorithmCanvasActions
 const { clear } = algorithmDataActions
 const { undoAlgorithm, redoAlgorithm } = Actions
+const { toggleHint } = algorithmUIActions
 
 const useStyles = makeStyles((theme) => ({
 	root: {
@@ -53,17 +56,21 @@ const useStyles = makeStyles((theme) => ({
 export const AlgorithmCanvasToolbar = () => {
 	const dispatch = useDispatch()
 	const classes = useStyles()
-	const { cursorMode, gridOn, elementSelected, pastEmpty, futureEmpty } = useSelector(
-		(state: ReduxState) => ({
-			cursorMode: state.algorithmCanvas.cursorMode,
-			gridOn: state.algorithmCanvas.gridOn,
-			elementSelected:
-				state.algorithmCanvas.selectedNode ||
-				state.algorithmCanvas.selectedEdge,
-			pastEmpty: state.algorithmData.past.length === 0,
-			futureEmpty: state.algorithmData.future.length === 0
-		})
-	)
+	const {
+		cursorMode,
+		gridOn,
+		elementSelected,
+		pastEmpty,
+		futureEmpty
+	} = useSelector((state: ReduxState) => ({
+		cursorMode: state.algorithmCanvas.cursorMode,
+		gridOn: state.algorithmCanvas.gridOn,
+		elementSelected:
+			state.algorithmCanvas.selectedNode ||
+			state.algorithmCanvas.selectedEdge,
+		pastEmpty: state.algorithmData.past.length === 0,
+		futureEmpty: state.algorithmData.future.length === 0
+	}))
 
 	const handleDelete = useAlgorithmDelete()
 
@@ -96,6 +103,7 @@ export const AlgorithmCanvasToolbar = () => {
 	const handleUndo = useCallback(() => dispatch(undoAlgorithm()), [dispatch])
 	const handleRedo = useCallback(() => dispatch(redoAlgorithm()), [dispatch])
 	const handleClear = useCallback(() => dispatch(clear()), [dispatch])
+	const handleToggleHint = useCallback(() => dispatch(toggleHint()), [dispatch])
 
 	return (
 		<div className={classes.root}>
@@ -139,6 +147,13 @@ export const AlgorithmCanvasToolbar = () => {
 				onExport={handleExport}
 				onImport={handleImport}
 			/>
+			<Paper>
+				<ElementButton
+					Icon={HelpIcon}
+					label="Toggle hint"
+					onAction={handleToggleHint}
+				/>
+			</Paper>
 		</div>
 	)
 }

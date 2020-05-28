@@ -9,6 +9,7 @@ import { AlgorithmDrawer } from './AlgorithmDrawer'
 import { WebUITheme } from '../../../interfaces/Theme'
 import { AlgorithmCanvasToolbar } from './AlgorithmCanvasToolbar'
 import { StringDialog } from '../Dialog/StringDialog'
+import { AlgorithmHints } from '../AlgorithmHints'
 
 const useStyles = makeStyles<WebUITheme>((theme) => ({
 	root: {
@@ -42,6 +43,7 @@ const AlgorithmToolbar = () => {
 			<DotDialog />
 			<EvaluatingDialog />
 			<AlgorithmCanvasToolbar />
+			<AlgorithmHints />
 		</div>
 	)
 }

@@ -8,9 +8,11 @@ import { algorithmCanvasActions } from '../reducers/algorithmCanvas'
 import { useAlgorithmExport } from './useAlgorithmExport'
 import { useAlgorithmImport } from './useAlgorithmImport'
 import { useAlgorithmDelete } from './useAlgorithmDelete'
+import { algorithmUIActions } from '../reducers/algorithmUI'
 
 const { toggleGrid, setCursorMode } = algorithmCanvasActions
 const { clear } = algorithmDataActions
+const { toggleHint } = algorithmUIActions
 const { undoAlgorithm, redoAlgorithm, setAlgorithmToolbarOpen } = Actions
 
 export const useAlgorithmKeybinds = () => {
@@ -65,6 +67,9 @@ export const useAlgorithmKeybinds = () => {
 					break
 				case 'x':
 					if (e.ctrlKey) dispatch(clear())
+					break
+				case 'h': 
+					dispatch(toggleHint())
 					break
 			}
 		},

@@ -25,6 +25,7 @@ export interface AlgorithmUIState {
 		initialValue: any
 		editedNodeId: string
 	}
+	showHint: boolean
 }
 
 export const initialAlgorithmUIState: AlgorithmUIState = {
@@ -57,7 +58,8 @@ export const initialAlgorithmUIState: AlgorithmUIState = {
 		open: false,
 		initialValue: '',
 		editedNodeId: ''
-	}
+	},
+	showHint: true
 }
 
 export const algorithmUIActions = {
@@ -96,7 +98,9 @@ export const algorithmUIActions = {
 	openInputDialog: (editedNodeId: string, initialValue: any = '') =>
 		createAction('openInputDialog', { editedNodeId, initialValue }),
 
-	closeInputDialog: () => createAction('closeInputDialog')
+	closeInputDialog: () => createAction('closeInputDialog'),
+
+	toggleHint: () => createAction('toggleHint')
 }
 
 export type AlgorithmUIActions = ActionsUnion<
@@ -194,6 +198,12 @@ export const algorithmUIReducer = (
 			return {
 				...state,
 				toolbarOpen: true
+			}
+		}
+		case 'toggleHint': {
+			return {
+				...state,
+				showHint: !state.showHint
 			}
 		}
 		default:
