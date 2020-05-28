@@ -69,7 +69,7 @@ export const StringDialog = () => {
 			maxWidth="sm"
 		>
 			<DialogTitle disableTypography className={classes.dialogTitle}>
-				<Typography variant="h6">String editor</Typography>
+				<Typography variant="h6">Output</Typography>
 				<IconButton onClick={handleClose}>
 					<CloseIcon />
 				</IconButton>
