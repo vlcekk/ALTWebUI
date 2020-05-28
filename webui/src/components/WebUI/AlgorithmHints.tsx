@@ -6,6 +6,7 @@ import { Hints } from '../Hints'
 
 const hints: string[][] = [
   ['Open/close sidebar', 'A'],
+  ['Evaluate', 'E'],
 	['Delete selected', 'Del'],
 	['Select mode', 'L'],
 	['Move mode', 'M'],
