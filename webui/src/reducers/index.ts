@@ -44,10 +44,10 @@ import {
 	initialAlgorithmUIState
 } from './algorithmUI'
 
-const undoStatemakerActionType = 'undoStatemaker'
-const redoStatemakerActionType = 'redoStatemaker'
-const undoAlgorithmActionType = 'undoAlgorithm'
-const redoAlgorithmActionType = 'redoAlgorithm'
+export const undoStatemakerActionType = 'undoStatemaker'
+export const redoStatemakerActionType = 'redoStatemaker'
+export const undoAlgorithmActionType = 'undoAlgorithm'
+export const redoAlgorithmActionType = 'redoAlgorithm'
 
 export const Actions = {
 	...stateCanvasActions,

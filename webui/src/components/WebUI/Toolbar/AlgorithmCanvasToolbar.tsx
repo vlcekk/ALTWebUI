@@ -105,18 +105,12 @@ export const AlgorithmCanvasToolbar = () => {
 	const handleUndo = useCallback(() => dispatch(undoAlgorithm()), [dispatch])
 	const handleRedo = useCallback(() => dispatch(redoAlgorithm()), [dispatch])
 	const handleClear = useCallback(() => dispatch(clear()), [dispatch])
-	const handleToggleHint = useCallback(() => dispatch(toggleHint()), [dispatch])
+	const handleToggleHint = useCallback(() => dispatch(toggleHint()), [
+		dispatch
+	])
 
 	return (
 		<div className={classes.root}>
-			<Paper>
-				<ElementButton
-					Icon={DeleteIcon}
-					label="Delete selected"
-					isDisabled={!elementSelected}
-					onAction={handleDelete}
-				/>
-			</Paper>
 			<CanvasToolbar
 				cursorMode={cursorMode}
 				gridOn={gridOn}
@@ -127,6 +121,12 @@ export const AlgorithmCanvasToolbar = () => {
 				onGrid={handleGridToggle}
 			/>
 			<Paper>
+				<ElementButton
+					Icon={DeleteIcon}
+					label="Delete selected"
+					isDisabled={!elementSelected}
+					onAction={handleDelete}
+				/>
 				<ElementButton
 					Icon={UndoIcon}
 					label="Undo"
