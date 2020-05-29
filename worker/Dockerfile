@@ -20,5 +20,5 @@ COPY --from=activemqcpp /usr/local/ /usr/local/
 COPY --from=builder     /usr/local/bin/alib_web_worker /usr/local/bin/alib_web_worker
 COPY worker/entrypoint.sh /app/entrypoint.sh
 
-RUN chmod +x /app/entrypoint.sh
+RUN apk add jsoncpp apr && chmod +x /app/entrypoint.sh
 ENTRYPOINT /app/entrypoint.sh
