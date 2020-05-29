@@ -155,7 +155,6 @@ export const algorithmReducer = (
 			if (
 				fromType !== undefined &&
 				toType !== undefined &&
-				![fromType, toType].includes('abstraction::UnspecifiedType') &&
 				!isCastable(fromType, toType)
 			) {
 				incompatibleEdges = incompatibleEdges.add(newEdge)

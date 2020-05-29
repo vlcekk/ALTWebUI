@@ -19,5 +19,6 @@ algorithms
 	})
 
 export const isCastable = (from: AlibType, to: AlibType) =>
+	[from, to].includes('abstraction::UnspecifiedType') ||
 	removeTemplate(from) === removeTemplate(to) ||
 	casts[removeTemplate(from)]?.includes(removeTemplate(to))
