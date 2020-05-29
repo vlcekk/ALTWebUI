@@ -2,7 +2,7 @@
 #include <string>
 #include <memory>
 #include <utility>
-#include <queue>
+#include <forward_list>
 #include "graph/AbstractNode.hpp"
 #include "graph/topSort.hpp"
 
@@ -17,7 +17,7 @@ std::string generateId() {
 
 class DummyNode : public AbstractNode {
 public:
-    explicit DummyNode(bool isOutput = false) : AbstractNode(generateId(), ext::vector<std::string>()), output(isOutput) {}
+    explicit DummyNode(bool isInput = false, bool isOutput = false) : AbstractNode(generateId(), ext::vector<std::string>()), input(isInput), output(isOutput) {}
 
     void evaluate(abstraction::TemporariesHolder & environment) override {}
 
@@ -26,11 +26,11 @@ public:
     }
 
     [[nodiscard]] bool isInput() const override {
-        return false;
+        return input;
     }
 
 private:
-    bool output;
+    bool input, output;
 };
 
 template <typename T>
@@ -49,44 +49,44 @@ std::map<std::string, std::shared_ptr<AbstractNode>> nodesToMap(const std::vecto
     return nodeMap;
 }
 
-void checkQueue(std::shared_ptr<std::queue<std::shared_ptr<AbstractNode>>> & nodeQueue, const std::vector<std::shared_ptr<AbstractNode>> & nodes) {
+void checkList(std::shared_ptr<std::forward_list<std::shared_ptr<AbstractNode>>> & sortedNodes, const std::vector<std::shared_ptr<AbstractNode>> & nodes) {
     for (const auto & node : nodes) {
-        REQUIRE_FALSE(nodeQueue->empty());
+        auto & sortedNode = sortedNodes->front();
 
-        auto & nodeFromQueue = nodeQueue->front();
-        REQUIRE(nodeFromQueue == node);
+        REQUIRE(sortedNode);
+        REQUIRE(sortedNode == node);
 
-        nodeQueue->pop();
+        sortedNodes->pop_front();
     }
 
-    REQUIRE(nodeQueue->empty());
+    REQUIRE(sortedNodes->empty());
 }
 
 TEST_CASE("Topsort path") {
     nextId = 0;
 
     std::vector<std::shared_ptr<AbstractNode>> nodes {
+        std::make_shared<DummyNode>(true),
         std::make_shared<DummyNode>(),
-        std::make_shared<DummyNode>(),
-        std::make_shared<DummyNode>(true)
+        std::make_shared<DummyNode>(false,true)
     };
 
     nodes[0]->createEdge(nodes[1], 0);
     nodes[1]->createEdge(nodes[2], 0);
 
     auto nodeMap = nodesToMap(nodes);
-    auto nodeQueue = topSort(nodeMap);
+    auto sortedNodes = topSort(nodeMap);
 
-    checkQueue(nodeQueue, nodes);
+    checkList(sortedNodes, nodes);
 }
 
 TEST_CASE("Topsort join") {
     nextId = 0;
 
     std::vector<std::shared_ptr<AbstractNode>> nodes {
-            std::make_shared<DummyNode>(),
             std::make_shared<DummyNode>(true),
-            std::make_shared<DummyNode>(),
+            std::make_shared<DummyNode>(false, true),
+            std::make_shared<DummyNode>(true),
     };
 
     nodes[0]->createEdge(nodes[1], 0);
@@ -97,38 +97,38 @@ TEST_CASE("Topsort join") {
     swapIndexes(nodes, 0, 2);
     swapIndexes(nodes, 1, 2);
 
-    auto nodeQueue = topSort(nodeMap);
+    auto sortedNodes = topSort(nodeMap);
 
-    checkQueue(nodeQueue, nodes);
+    checkList(sortedNodes, nodes);
 }
 
 TEST_CASE("Topsort fork") {
     nextId = 0;
 
     std::vector<std::shared_ptr<AbstractNode>> nodes {
-            std::make_shared<DummyNode>(),
             std::make_shared<DummyNode>(true),
-            std::make_shared<DummyNode>(true)
+            std::make_shared<DummyNode>(false,true),
+            std::make_shared<DummyNode>(false, true)
     };
 
     nodes[0]->createEdge(nodes[2], 0);
     nodes[0]->createEdge(nodes[1], 1);
 
     auto nodeMap = nodesToMap(nodes);
-    auto nodeQueue = topSort(nodeMap);
+    auto sortedNodes = topSort(nodeMap);
 
-    checkQueue(nodeQueue, nodes);
+    checkList(sortedNodes, nodes);
 }
 
 TEST_CASE("Topsort multiple components") {
     std::vector<std::shared_ptr<AbstractNode>> nodes {
-            std::make_shared<DummyNode>(),
-            std::make_shared<DummyNode>(),
             std::make_shared<DummyNode>(true),
+            std::make_shared<DummyNode>(),
+            std::make_shared<DummyNode>(false, true),
 
+            std::make_shared<DummyNode>(true),
             std::make_shared<DummyNode>(),
-            std::make_shared<DummyNode>(),
-            std::make_shared<DummyNode>(true)
+            std::make_shared<DummyNode>(false, true)
     };
 
     nodes[0]->createEdge(nodes[1], 0);
@@ -141,7 +141,63 @@ TEST_CASE("Topsort multiple components") {
     swapIndexes(nodes, 2, 5);
 
     auto nodeMap = nodesToMap(nodes);
-    auto nodeQueue = topSort(nodeMap);
+    auto sortedNodes = topSort(nodeMap);
 
-    checkQueue(nodeQueue, nodes);
+    checkList(sortedNodes, nodes);
+}
+
+TEST_CASE("Filter component without input node") {
+    std::vector<std::shared_ptr<AbstractNode>> nodesVec {
+            std::make_shared<DummyNode>(true),
+            std::make_shared<DummyNode>(false, true)
+    };
+
+    nodesVec[0]->createEdge(nodesVec[1], 0);
+
+    auto nodeMap = nodesToMap(nodesVec);
+
+    auto spareNode = std::make_shared<DummyNode>(false, true);
+    nodeMap[spareNode->getId()] = spareNode;
+
+    auto sortedNodes = topSort(nodeMap);
+
+    checkList(sortedNodes, nodesVec);
+}
+
+TEST_CASE("Filter component without output node") {
+    std::vector<std::shared_ptr<AbstractNode>> nodesVec {
+            std::make_shared<DummyNode>(true),
+            std::make_shared<DummyNode>(false, true)
+    };
+
+    nodesVec[0]->createEdge(nodesVec[1], 0);
+
+    auto nodeMap = nodesToMap(nodesVec);
+
+    auto spareNode = std::make_shared<DummyNode>(true);
+    nodeMap[spareNode->getId()] = spareNode;
+
+    auto sortedNodes = topSort(nodeMap);
+
+    checkList(sortedNodes, nodesVec);
+}
+
+TEST_CASE("Filter component with non-terminated branch") {
+    std::vector<std::shared_ptr<AbstractNode>> nodesVec {
+            std::make_shared<DummyNode>(true),
+            std::make_shared<DummyNode>(false, true)
+    };
+
+    nodesVec[0]->createEdge(nodesVec[1], 0);
+
+    auto nodeMap = nodesToMap(nodesVec);
+
+    auto spareNode = std::make_shared<DummyNode>();
+    nodeMap[spareNode->getId()] = spareNode;
+
+    nodesVec[0]->createEdge(spareNode, 0);
+
+    auto sortedNodes = topSort(nodeMap);
+
+    checkList(sortedNodes, nodesVec);
 }

@@ -2,13 +2,11 @@
 #include <string>
 #include <utility>
 #include <memory>
-#include <queue>
+#include <forward_list>
 #include <abstraction/ValueHolder.hpp>
 #include "utility.hpp"
 #include "graph/AlgorithmGraphEvaluator.hpp"
 #include "graph/AbstractNode.hpp"
-#include "graph/AlgorithmNode.hpp"
-#include "graph/OutputNode.hpp"
 
 
 int abstractValueToInt(const std::shared_ptr<abstraction::Value> & val) {
@@ -54,20 +52,20 @@ private:
 };
 
 TEST_CASE("Evaluate empty graph") {
-    auto result = AlgorithmGraphEvaluator(std::make_shared<std::queue<std::shared_ptr<AbstractNode>>>()).evaluate();
+    auto result = AlgorithmGraphEvaluator(std::make_shared<std::forward_list<std::shared_ptr<AbstractNode>>>()).evaluate();
     REQUIRE(result->empty());
 }
 
 TEST_CASE("Evaluate graph with 1 input and 1 output") {
-    auto queue = std::make_shared<std::queue<std::shared_ptr<AbstractNode>>>();
+    auto queue = std::make_shared<std::forward_list<std::shared_ptr<AbstractNode>>>();
 
     auto node1 = std::make_shared<DummyEvalNode>("1", false);
     auto node2 = std::make_shared<DummyEvalNode>("2", true);
 
     node1->createEdge(node2, 0);
 
-    queue->push(node1);
-    queue->push(node2);
+    queue->push_front(node2);
+    queue->push_front(node1);
 
     auto result = AlgorithmGraphEvaluator(queue).evaluate();
 
@@ -76,7 +74,7 @@ TEST_CASE("Evaluate graph with 1 input and 1 output") {
 }
 
 TEST_CASE("Evaluate graph with multiple inputs") {
-    auto queue = std::make_shared<std::queue<std::shared_ptr<AbstractNode>>>();
+    auto queue = std::make_shared<std::forward_list<std::shared_ptr<AbstractNode>>>();
 
     auto node1 = std::make_shared<DummyEvalNode>("1", false);
     auto node2 = std::make_shared<DummyEvalNode>("2", false);
@@ -85,9 +83,9 @@ TEST_CASE("Evaluate graph with multiple inputs") {
     node1->createEdge(node3, 0);
     node2->createEdge(node3, 1);
 
-    queue->push(node1);
-    queue->push(node2);
-    queue->push(node3);
+    queue->push_front(node3);
+    queue->push_front(node2);
+    queue->push_front(node1);
 
     auto result = AlgorithmGraphEvaluator(queue).evaluate();
 
@@ -96,7 +94,7 @@ TEST_CASE("Evaluate graph with multiple inputs") {
 }
 
 TEST_CASE("Evaluate graph with multiple outputs") {
-    auto queue = std::make_shared<std::queue<std::shared_ptr<AbstractNode>>>();
+    auto queue = std::make_shared<std::forward_list<std::shared_ptr<AbstractNode>>>();
 
     auto node1 = std::make_shared<DummyEvalNode>("1", false);
     auto node2 = std::make_shared<DummyEvalNode>("2", true);
@@ -105,9 +103,9 @@ TEST_CASE("Evaluate graph with multiple outputs") {
     node1->createEdge(node2, 0);
     node1->createEdge(node3, 0);
 
-    queue->push(node1);
-    queue->push(node2);
-    queue->push(node3);
+    queue->push_front(node3);
+    queue->push_front(node2);
+    queue->push_front(node1);
 
     auto result = AlgorithmGraphEvaluator(queue).evaluate();
 
@@ -117,7 +115,7 @@ TEST_CASE("Evaluate graph with multiple outputs") {
 }
 
 TEST_CASE("Evaluate graph with multiple inputs and outputs") {
-    auto queue = std::make_shared<std::queue<std::shared_ptr<AbstractNode>>>();
+    auto queue = std::make_shared<std::forward_list<std::shared_ptr<AbstractNode>>>();
 
     auto node1 = std::make_shared<DummyEvalNode>("1", false);
     auto node2 = std::make_shared<DummyEvalNode>("2", false);
@@ -129,10 +127,10 @@ TEST_CASE("Evaluate graph with multiple inputs and outputs") {
     node2->createEdge(node3, 1);
     node2->createEdge(node4, 0);
 
-    queue->push(node1);
-    queue->push(node2);
-    queue->push(node3);
-    queue->push(node4);
+    queue->push_front(node4);
+    queue->push_front(node3);
+    queue->push_front(node2);
+    queue->push_front(node1);
 
     auto result = AlgorithmGraphEvaluator(queue).evaluate();
 

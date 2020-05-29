@@ -11,7 +11,7 @@
 #include "graph/AlgorithmGraphEvaluator.hpp"
 #include "graph/NodesFromJSONBuilder.hpp"
 #include "graph/topSort.hpp"
-#include "graph/filterInvalidNodes.hpp"
+#include "graph/topSort.hpp"
 
 
 class Worker : public cms::MessageListener {
@@ -62,8 +62,7 @@ public:
 
             auto future = std::async(std::launch::async, [& json] {
                 auto nodes = NodesFromJSONBuilder::NodesFromBody(json);
-                auto filteredNodes = filterInvalidNodes(*nodes);
-                auto sortedNodes = topSort(*filteredNodes);
+                auto sortedNodes = topSort(*nodes);
                 return AlgorithmGraphEvaluator(sortedNodes).evaluate();
             });
 
