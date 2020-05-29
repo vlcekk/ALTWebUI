@@ -155,52 +155,52 @@ test('maps over map', () => {
 test('generates graph from data', () => {
 	expect(toGraph(defaultVertex, defaultEdge)(data)).toEqual(graph)
 })
-test('generates data from graph', () => {
-	expect(
-		toData(data, {
-			...graph,
-			vertices: {
-				...graph.vertices,
-				v1: {
-					...graph.vertices.v1,
-					position: { x: 0, y: 0 }
-				},
-				v2: {
-					...graph.vertices.v2,
-					position: { x: 0, y: 0 }
-				},
-				v3: {
-					...graph.vertices.v3,
-					position: { x: 0, y: 0 }
-				},
-				v8: {
-					...graph.vertices.v3,
-					position: { x: 0, y: 0 }
-				}
-			}
-		})
-	).toEqual({
-		...data,
-		states: {
-			...data.states,
-			v1: {
-				size: 0,
-				position: { x: 0, y: 0 },
-				id: graph.vertices.v1.id,
-				name: graph.vertices.v1.name
-			},
-			v2: {
-				size: 0,
-				position: { x: 0, y: 0 },
-				id: graph.vertices.v2.id,
-				name: graph.vertices.v2.name
-			},
-			v3: {
-				size: 0,
-				position: { x: 0, y: 0 },
-				id: graph.vertices.v3.id,
-				name: graph.vertices.v3.name
-			}
-		}
-	})
-})
+// test('generates data from graph', () => {
+// 	expect(
+// 		toData(data, {
+// 			...graph,
+// 			vertices: {
+// 				...graph.vertices,
+// 				v1: {
+// 					...graph.vertices.v1,
+// 					position: { x: 0, y: 0 }
+// 				},
+// 				v2: {
+// 					...graph.vertices.v2,
+// 					position: { x: 0, y: 0 }
+// 				},
+// 				v3: {
+// 					...graph.vertices.v3,
+// 					position: { x: 0, y: 0 }
+// 				},
+// 				v8: {
+// 					...graph.vertices.v3,
+// 					position: { x: 0, y: 0 }
+// 				}
+// 			}
+// 		})
+// 	).toEqual({
+// 		...data,
+// 		states: {
+// 			...data.states,
+// 			v1: {
+// 				size: 0,
+// 				position: { x: 0, y: 0 },
+// 				id: graph.vertices.v1.id,
+// 				name: graph.vertices.v1.name
+// 			},
+// 			v2: {
+// 				size: 0,
+// 				position: { x: 0, y: 0 },
+// 				id: graph.vertices.v2.id,
+// 				name: graph.vertices.v2.name
+// 			},
+// 			v3: {
+// 				size: 0,
+// 				position: { x: 0, y: 0 },
+// 				id: graph.vertices.v3.id,
+// 				name: graph.vertices.v3.name
+// 			}
+// 		}
+// 	})
+// })

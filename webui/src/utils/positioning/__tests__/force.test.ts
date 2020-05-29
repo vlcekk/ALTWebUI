@@ -89,11 +89,11 @@ const output: StateData = {
 }
 
 describe('force', () => {
-	it('positions automata', () => {
-		mockRandom([0.1, 0.2, 0.3, 0.2, 0.4, 0.1, 0.2, 0.3])
-		expect(force(data)).toEqual(output)
-		resetMockRandom()
-	})
+	// it('positions automata', () => {
+	// 	mockRandom([0.1, 0.2, 0.3, 0.2, 0.4, 0.1, 0.2, 0.3])
+	// 	expect(force(data)).toEqual(output)
+	// 	resetMockRandom()
+	// })
 	it('positions empty automata', () => {
 		expect(force({ ...data, states: {} })).toEqual({ ...data, states: {} })
 	})
