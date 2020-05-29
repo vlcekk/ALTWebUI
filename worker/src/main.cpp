@@ -25,8 +25,9 @@ int main(int argc, char * argv[]) {
 
     activemq::library::ActiveMQCPP::initializeLibrary();
 
-    bool debug = std::getenv("WORKER_DEBUG") == std::string("true");
-    worker = new Worker(debug);
+    const char * workerDebugVal = std::getenv("WORKER_DEBUG");
+    bool workerDebug = workerDebugVal == nullptr ? false : !strcmp(workerDebugVal, "true");
+    worker = new Worker(workerDebug);
 
     int returnCode = EXIT_SUCCESS;
     std::cout << "Connecting to broker at " << argv[1] << std::endl;
