@@ -28,9 +28,8 @@ add_library(alib_web_worker_lib STATIC
 	src/graph/OutputNode.hpp
 	src/graph/NodesFromJSONBuilder.hpp
 	src/graph/StringNode.hpp
-	src/graph/filterInvalidNodes.hpp
-	src/graph/topSort.hpp
-	src/exception.cpp
+		src/graph/topSort.hpp
+        src/exception.cpp
 	src/exception.hpp
 	src/utility.hpp
 	src/utility.cpp
@@ -68,8 +67,7 @@ if(TESTING)
 
 	add_executable(test-alib_web_worker
 		test-src/main.cpp
-		test-src/filterInvalidNodesTest.cpp
-		test-src/topSortTest.cpp
+            test-src/topSortTest.cpp
 		test-src/AlgorithmEvaluatorTest.cpp
 		test-src/AlgorithmNodeTest.cpp
 		test-src/BoolNodeTest.cpp
