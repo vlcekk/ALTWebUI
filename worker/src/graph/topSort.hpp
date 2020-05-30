@@ -9,9 +9,10 @@
 #include <stdexcept>
 #include "AbstractNode.hpp"
 
-class TopSortException : public std::logic_error {
+class TopSortException : public std::logic_error
+{
 public:
-    explicit TopSortException(const std::string & msg) : std::logic_error(msg) {}
+    explicit TopSortException(const std::string &msg) : std::logic_error(msg) {}
 };
 
 /**
@@ -23,23 +24,23 @@ public:
  * @return True if the node has path to output node, false if not
  */
 bool traverseNodes(
-        std::shared_ptr<AbstractNode> & node,
-        std::set<Edge> & visitedEdges,
-        std::set<std::shared_ptr<AbstractNode>> & validNodes,
-        std::forward_list<std::shared_ptr<AbstractNode>> & topSort) {
-    // already has been visited and is valid
-    if (validNodes.find(node) != validNodes.end()) return true;
-
+    std::shared_ptr<AbstractNode> & node,
+    std::set<Edge> & visitedEdges,
+    std::set<std::shared_ptr<AbstractNode>> & validNodes,
+    std::forward_list<std::shared_ptr<AbstractNode>> & topSort) {
+    if (validNodes.find(node) != validNodes.end())
+        // already has been visited in previous traversals and is valid
+        return true;
     // output can't have any child nodes
     bool res = node->isOutput();
-
     // list of edges to remove is needed because you can't delete edge during iteration of edges
     std::forward_list<Edge> edgesToRemove;
-
     for (const auto & edge : node->getEdges()) {
         auto child = edge.getNode();
-        // has been visited in current traversal, this means a cycle exists
-        if (visitedEdges.find(edge) != visitedEdges.end()) throw TopSortException("Cycle detected");
+
+        if (visitedEdges.find(edge) != visitedEdges.end())
+            // has been visited in current traversal, this means a cycle exists
+            throw TopSortException("Cycle detected");
 
         visitedEdges.insert(edge);
         if (traverseNodes(child, visitedEdges, validNodes, topSort)) {
@@ -47,15 +48,15 @@ bool traverseNodes(
             res = true;
             continue;
         }
-
+        // child node is invalid, remove the edge to the child
         edgesToRemove.push_front(edge);
     }
-
     // remove all edges to invalid nodes
     for (auto & edge : edgesToRemove)
         node->removeEdge(edge);
 
     if (res) {
+        // node is valid
         validNodes.insert(node);
         topSort.push_front(node);
     }
@@ -64,23 +65,24 @@ bool traverseNodes(
 }
 
 /**
- * Deletes all nodes that don't have a path to output node
- * @param nodes Map of nodes to filter
- * @return Map of filtered nodes
+ * Topologically sorts nodes and also filters out nodes which are not part of a path between input and output node
+ * @param nodes Map of nodes to sort
+ * @return Topologically sorted nodes
  */
-std::shared_ptr<std::forward_list<std::shared_ptr<AbstractNode>>> topSort(std::map<std::string, std::shared_ptr<AbstractNode>> & nodes) {
-    auto validNodes = std::set<std::shared_ptr<AbstractNode>>();
-    auto topSort = std::make_shared<std::forward_list<std::shared_ptr<AbstractNode>>>();
+std::shared_ptr<std::forward_list<std::shared_ptr<AbstractNode>>> topSort(const std::map<std::string, std::shared_ptr<AbstractNode>> & nodes) {
+    std::set<std::shared_ptr<AbstractNode>> validNodes;
+    auto topSortedNodes = std::make_shared<std::forward_list<std::shared_ptr<AbstractNode>>>();
 
-    for (const auto & nodeIt : nodes) {
+    for (const auto &nodeIt : nodes) {
         auto node = nodeIt.second;
-        if (!node->isInput()) continue;
+        if (!node->isInput())
+            continue;
 
         std::set<Edge> visitedEdges;
-        traverseNodes(node, visitedEdges, validNodes, *topSort);
+        traverseNodes(node, visitedEdges, validNodes, *topSortedNodes);
     }
 
-    return topSort;
+    return topSortedNodes;
 }
 
 #endif //ALIB_WEB_WORKER_FILTERINVALIDNODES_HPP

@@ -54,10 +54,9 @@ public:
             stream << textMessage->getText();
             stream >> json;
 
-			std::string errs;
             int taskId = json["taskId"].asInt();
 
-            std::cout << getTimestamp() << '\t' << "Evaluating task " << json["taskId"].asInt() << std::endl;
+            std::cout << getTimestamp() << '\t' << "Evaluating task " << taskId << std::endl;
             if (debug) std::cout << json << std::endl;
 
             auto future = std::async(std::launch::async, [& json] {
@@ -67,9 +66,7 @@ public:
             });
 
             if (future.wait_for(timeoutDuration) == std::future_status::timeout) {
-                std::string errorMessage = getTimestamp() + "\tEvaluation timed out";
-
-                replyError(*responseSession, *responseProducer, taskId, errorMessage.c_str());
+                replyError(*responseSession, taskId, "Evaluation timed out");
                 message->acknowledge();
 
                 std::exit(EVALUATION_TIMEOUT);
@@ -80,13 +77,12 @@ public:
             try {
                 outputMap = future.get();
             } catch (std::exception & e) {
-                replyError(*responseSession, *responseProducer, taskId, e.what());
+                replyError(*responseSession, taskId, e.what());
                 message->acknowledge();
                 return;
             }
 
-            std::cout << getTimestamp() << '\t' << "Evaluated task " << taskId << std::endl;
-            replyOutputs(*responseSession, *responseProducer, taskId, *outputMap);
+            replyOutputs(*responseSession, taskId, *outputMap);
             message->acknowledge();
     }
 
@@ -99,7 +95,8 @@ private:
     std::unique_ptr<cms::MessageConsumer> requestConsumer;
     std::unique_ptr<cms::MessageProducer> responseProducer;
 
-    void replyOutputs(cms::Session & session, cms::MessageProducer & responseProducer, int taskId, const std::map<std::string, std::string> & outputMap) {
+    void replyOutputs(cms::Session & session, int taskId, const std::map<std::string, std::string> & outputMap) {
+        std::cout << getTimestamp() << '\t' << "Evaluated task " << taskId << std::endl;
         Json::Value outputsJson(Json::objectValue);
 
         for (const auto &outputEntry : outputMap)
@@ -108,26 +105,26 @@ private:
         Json::Value responseJson;
         responseJson["outputs"] = outputsJson;
 
-        reply(session, responseProducer, taskId, responseJson);
+        reply(session, taskId, responseJson);
     }
 
-    void replyError(cms::Session & session, cms::MessageProducer & responseProducer, int taskId, const char * errorMessage) {
+    void replyError(cms::Session & session, int taskId, const char * errorMessage) {
         std::cout << getTimestamp() << '\t' << "Error: " << errorMessage << std::endl;
         Json::Value errorJson;
         errorJson["error"] = errorMessage;
-        reply(session, responseProducer, taskId, errorJson);
+        reply(session, taskId, errorJson);
     };
 
-    void reply(cms::Session & session, cms::MessageProducer & responseProducer, int taskId, Json::Value & json) {
+    void reply(cms::Session & session, int taskId, Json::Value & json) {
         json["taskId"] = taskId;
 		auto output = Json::writeString(Json::StreamWriterBuilder(), json);
-        responseProducer.send(session.createTextMessage(output));
+        responseProducer->send(session.createTextMessage(output));
 
         std::cout << getTimestamp() << '\t' << "Replied to task " << taskId << std::endl;
         if (debug) std::cout << json << std::endl;
     }
 
-    std::string getTimestamp() const {
+    static std::string getTimestamp() {
         std::string str;
         std::stringstream stream;
 

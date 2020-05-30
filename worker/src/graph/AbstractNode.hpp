@@ -54,10 +54,6 @@ public:
         return degree;
     }
 
-    int decrementDegree() {
-        return --degree;
-    }
-
     const std::set<Edge> & getEdges() const {
         return edges;
     }
