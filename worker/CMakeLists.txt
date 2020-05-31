@@ -29,6 +29,7 @@ add_library(alib_web_worker_lib STATIC
 	src/graph/NodesFromJSONBuilder.hpp
 	src/graph/StringNode.hpp
 	src/graph/topSort.hpp
+	src/graph/topSort.cpp
     src/exception.cpp
 	src/exception.hpp
 	src/utility.hpp
