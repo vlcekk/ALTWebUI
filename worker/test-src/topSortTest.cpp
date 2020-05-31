@@ -3,7 +3,7 @@
 #include <memory>
 #include <utility>
 #include <forward_list>
-#include "graph/AbstractNode.hpp"
+#include "graph/nodes/AbstractNode.hpp"
 #include "graph/topSort.hpp"
 
 

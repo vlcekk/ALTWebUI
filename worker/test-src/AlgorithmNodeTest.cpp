@@ -3,10 +3,10 @@
 #include <list>
 #include "catch.hpp"
 #include "utility.hpp"
-#include "graph/AlgorithmNode.hpp"
-#include "graph/AbstractNode.hpp"
-#include "graph/IntNode.hpp"
-#include "graph/BoolNode.hpp"
+#include "graph/nodes/AlgorithmNode.hpp"
+#include "graph/nodes/AbstractNode.hpp"
+#include "graph/nodes/IntNode.hpp"
+#include "graph/nodes/BoolNode.hpp"
 
 class AlgorithmTestNodeMock : public AbstractNode {
 public:

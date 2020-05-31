@@ -15,25 +15,25 @@ find_package(ACTIVEMQ-CPP REQUIRED)
 # Worker as a static library - for tests
 
 add_library(alib_web_worker_lib STATIC
-	src/graph/AbstractNode.cpp
-	src/graph/AbstractNode.hpp
+	src/graph/nodes/AbstractNode.cpp
+	src/graph/nodes/AbstractNode.hpp
+	src/graph/nodes/AlgorithmNode.hpp
+	src/graph/nodes/AlgorithmNode.cpp
+	src/graph/nodes/BoolNode.hpp
+	src/graph/nodes/BoolNode.cpp
+	src/graph/nodes/DoubleNode.hpp
+	src/graph/nodes/DoubleNode.cpp
+	src/graph/nodes/InputNode.hpp
+	src/graph/nodes/IntNode.hpp
+	src/graph/nodes/IntNode.cpp
+	src/graph/nodes/OutputNode.hpp
+	src/graph/nodes/OutputNode.cpp
+	src/graph/nodes/StringNode.cpp
+	src/graph/nodes/StringNode.hpp
+	src/graph/AlgorithmGraphEvaluator.hpp
 	src/graph/Edge.cpp
 	src/graph/Edge.hpp
-	src/graph/AlgorithmGraphEvaluator.hpp
-	src/graph/AlgorithmNode.hpp
-	src/graph/AlgorithmNode.cpp
-	src/graph/BoolNode.hpp
-	src/graph/BoolNode.cpp
-	src/graph/DoubleNode.hpp
-	src/graph/DoubleNode.cpp
-	src/graph/InputNode.hpp
-	src/graph/IntNode.hpp
-	src/graph/IntNode.cpp
-	src/graph/OutputNode.hpp
-	src/graph/OutputNode.cpp
 	src/graph/NodesFromJSONBuilder.hpp
-	src/graph/StringNode.cpp
-	src/graph/StringNode.hpp
 	src/graph/topSort.hpp
 	src/graph/topSort.cpp
     src/exception.cpp
@@ -74,7 +74,7 @@ if(TESTING)
 
 	add_executable(test-alib_web_worker
 		test-src/main.cpp
-            test-src/topSortTest.cpp
+		test-src/topSortTest.cpp
 		test-src/AlgorithmEvaluatorTest.cpp
 		test-src/AlgorithmNodeTest.cpp
 		test-src/BoolNodeTest.cpp

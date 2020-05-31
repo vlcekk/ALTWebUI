@@ -4,7 +4,7 @@
 #include <string>
 #include <alib/vector>
 #include <json/json.h>
-#include "graph/InputNode.hpp"
+#include "graph/nodes/InputNode.hpp"
 
 class IntNode : public InputNode<int> {
 public:

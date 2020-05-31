@@ -1,7 +1,7 @@
 #include "catch.hpp"
 #include <environment/Environment.h>
-#include "graph/BoolNode.hpp"
-#include "graph/OutputNode.hpp"
+#include "graph/nodes/BoolNode.hpp"
+#include "graph/nodes/OutputNode.hpp"
 
 
 TEST_CASE("BoolNode evaluate") {

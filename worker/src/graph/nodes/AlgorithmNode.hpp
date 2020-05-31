@@ -3,7 +3,8 @@
 
 #include <string>
 #include <json/value.h>
-#include "graph/AbstractNode.hpp"
+#include <abstraction/TemporariesHolder.h>
+#include "graph/nodes/AbstractNode.hpp"
 
 class AlgorithmNode : public AbstractNode {
 public:

@@ -1,4 +1,4 @@
-#include "graph/AbstractNode.hpp"
+#include "graph/nodes/AbstractNode.hpp"
 #include "graph/Edge.hpp"
 
 AbstractNode::AbstractNode(const std::string & id, const ext::vector<std::string> & templateParams)

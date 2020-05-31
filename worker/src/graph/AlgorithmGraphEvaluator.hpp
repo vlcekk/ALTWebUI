@@ -7,7 +7,7 @@
 #include <forward_list>
 #include <utility>
 #include <environment/Environment.h>
-#include "AbstractNode.hpp"
+#include "graph/nodes/AbstractNode.hpp"
 
 
 class IAlgorithmEvaluator {

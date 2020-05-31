@@ -1,8 +1,8 @@
 #include <string>
 #include <environment/Environment.h>
 #include "catch.hpp"
-#include "graph/OutputNode.hpp"
-#include "graph/StringNode.hpp"
+#include "graph/nodes/OutputNode.hpp"
+#include "graph/nodes/StringNode.hpp"
 
 
 TEST_CASE("OutputNode evaluate") {

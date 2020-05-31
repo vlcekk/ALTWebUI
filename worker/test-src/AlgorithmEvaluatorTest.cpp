@@ -6,7 +6,7 @@
 #include <abstraction/ValueHolder.hpp>
 #include "utility.hpp"
 #include "graph/AlgorithmGraphEvaluator.hpp"
-#include "graph/AbstractNode.hpp"
+#include "graph/nodes/AbstractNode.hpp"
 
 
 int abstractValueToInt(const std::shared_ptr<abstraction::Value> & val) {

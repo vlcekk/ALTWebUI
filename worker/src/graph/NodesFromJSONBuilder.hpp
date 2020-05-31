@@ -11,13 +11,13 @@
 #include <memory>
 #include <stdexcept>
 #include <json/json.h>
-#include "AbstractNode.hpp"
-#include "AlgorithmNode.hpp"
-#include "StringNode.hpp"
-#include "OutputNode.hpp"
-#include "IntNode.hpp"
-#include "BoolNode.hpp"
-#include "DoubleNode.hpp"
+#include "graph/nodes/AbstractNode.hpp"
+#include "graph/nodes/AlgorithmNode.hpp"
+#include "graph/nodes/StringNode.hpp"
+#include "graph/nodes/OutputNode.hpp"
+#include "graph/nodes/IntNode.hpp"
+#include "graph/nodes/BoolNode.hpp"
+#include "graph/nodes/DoubleNode.hpp"
 
 
 class NodesFromJSONBuilderException : public std::logic_error {
