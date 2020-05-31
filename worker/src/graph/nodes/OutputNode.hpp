@@ -5,7 +5,7 @@
 #include <abstraction/TemporariesHolder.h>
 #include <alib/vector>
 #include "graph/nodes/AbstractNode.hpp"
-#include "utility.hpp"
+#include "util/utility.hpp"
 
 class OutputNode : public AbstractNode {
 public:

@@ -1,6 +1,6 @@
 #include <json/json.h>
 #include "catch.hpp"
-#include "utility.hpp"
+#include "util/utility.hpp"
 #include "graph/NodesFromJSONBuilder.hpp"
 
 
@@ -34,7 +34,7 @@ void checkEdges(const std::set<Edge> & a, const std::set<Edge> & b) {
 void checkNodes(AbstractNode & a, AbstractNode & b) {
     REQUIRE (a.getId() == b.getId());
     REQUIRE (a.isOutput() == b.isOutput());
-    REQUIRE (a.getDegree() == b.getDegree());
+    REQUIRE (a.getInDegree() == b.getInDegree());
     checkParams(a.getParams(), b.getParams());
 
     checkEdges(a.getEdges(), b.getEdges());

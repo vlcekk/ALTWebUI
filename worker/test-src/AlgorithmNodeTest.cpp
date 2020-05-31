@@ -2,7 +2,7 @@
 #include <environment/Environment.h>
 #include <list>
 #include "catch.hpp"
-#include "utility.hpp"
+#include "util/utility.hpp"
 #include "graph/nodes/AlgorithmNode.hpp"
 #include "graph/nodes/AbstractNode.hpp"
 #include "graph/nodes/IntNode.hpp"
@@ -21,11 +21,11 @@ public:
         passResultToChilds(params[0]);
     }
 
-    [[nodiscard]] bool isOutput() const override {
+    bool isOutput() const override {
         return false;
     }
 
-    [[nodiscard]] bool isInput() const override {
+    bool isInput() const override {
         return false;
     }
 };

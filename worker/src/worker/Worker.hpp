@@ -4,17 +4,25 @@
 #include <chrono>
 #include <cms/Connection.h>
 #include <json/value.h>
+#include "graph/nodes/IAlgorithmEvaluator.hpp"
+#include "graph/INodesFromJSONBuilderFactory.hpp"
+#include "ITaskLogger.hpp"
 
 class Worker : public cms::MessageListener {
 public:
-    explicit Worker(bool debug = false);
+    explicit Worker(
+            std::shared_ptr<IAlgorithmEvaluator> evaluator,
+            std::shared_ptr<INodesFromJSONBuilderFactory> nodesFromJSONBuilderFactory,
+            std::shared_ptr<ITaskLogger> logger);
     ~Worker() override;
     void listen(const char * brokerUrl, unsigned int timeout);
     void closeConnection();
     void onMessage(const cms::Message *message) override;
 
 private:
-    bool debug;
+    std::shared_ptr<IAlgorithmEvaluator> evaluator;
+    std::shared_ptr<INodesFromJSONBuilderFactory> nodesFromJSONBuilderFactory;
+    std::shared_ptr<ITaskLogger> logger;
     std::chrono::milliseconds timeoutDuration;
     std::unique_ptr<cms::Connection> connection;
     std::unique_ptr<cms::Session> requestSession, responseSession;

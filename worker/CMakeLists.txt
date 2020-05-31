@@ -23,6 +23,7 @@ add_library(alib_web_worker_lib STATIC
 	src/graph/nodes/BoolNode.cpp
 	src/graph/nodes/DoubleNode.hpp
 	src/graph/nodes/DoubleNode.cpp
+	src/graph/nodes/IAlgorithmEvaluator.hpp
 	src/graph/nodes/InputNode.hpp
 	src/graph/nodes/IntNode.hpp
 	src/graph/nodes/IntNode.cpp
@@ -30,18 +31,20 @@ add_library(alib_web_worker_lib STATIC
 	src/graph/nodes/OutputNode.cpp
 	src/graph/nodes/StringNode.cpp
 	src/graph/nodes/StringNode.hpp
-	src/graph/AlgorithmGraphEvaluator.hpp
+	src/graph/AlgorithmEvaluator.hpp
 	src/graph/Edge.cpp
 	src/graph/Edge.hpp
+	src/graph/INodesFromJSONBuilder.hpp
+	src/graph/INodesFromJSONBuilderFactory.hpp
 	src/graph/NodesFromJSONBuilder.hpp
+	src/graph/NodesFromJSONBuilderFactory.cpp
+	src/graph/NodesFromJSONBuilderFactory.hpp
 	src/graph/topSort.hpp
 	src/graph/topSort.cpp
-    src/exception.cpp
-	src/exception.hpp
-	src/utility.hpp
-	src/utility.cpp
-	src/Worker.hpp
-	src/Worker.cpp
+	src/util/exception.cpp
+	src/util/exception.hpp
+	src/util/utility.hpp
+	src/util/utility.cpp
 	)
 
 target_link_libraries(alib_web_worker_lib
@@ -61,7 +64,16 @@ target_include_directories(alib_web_worker_lib PUBLIC
 # -------------------------------------------------------------
 # Worker as an executable
 
-add_executable(alib_web_worker src/main.cpp)
+add_executable(alib_web_worker
+		src/main.cpp
+		src/worker/DebugStdoutLogger.cpp
+		src/worker/DebugStdoutLogger.hpp
+		src/worker/ITaskLogger.hpp
+		src/worker/StdoutTaskLogger.cpp
+		src/worker/StdoutTaskLogger.hpp
+		src/worker/Worker.hpp
+		src/worker/Worker.cpp
+		)
 target_link_libraries(alib_web_worker alib_web_worker_lib)
 install(TARGETS alib_web_worker RUNTIME DESTINATION bin)
 
@@ -81,7 +93,7 @@ if(TESTING)
 		test-src/NodeFromJsonBuilderTest.cpp
 		test-src/OutputNodeTest.cpp
 		test-src/StringNodeTest.cpp
-		)
+            )
 
 	#target_include_directories(test-alib_web_worker PUBLIC alib_web_worker_lib Catch2::Catch2)
 	target_link_libraries(test-alib_web_worker

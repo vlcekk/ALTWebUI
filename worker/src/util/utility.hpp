@@ -14,6 +14,5 @@
 #define EVALUATION_TIMEOUT 4
 
 std::string abstractValueToString(const std::shared_ptr<abstraction::Value> & val);
-std::string getTimestamp();
 
 #endif //ALIB_WEB_UTILITY_HPP

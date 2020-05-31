@@ -13,11 +13,11 @@ public:
         setParam(std::make_shared<abstraction::ValueHolder<T>>(T(value), true), 0);
     }
 
-    [[nodiscard]] bool isOutput() const final {
+    bool isOutput() const final {
         return false;
     }
 
-    [[nodiscard]] bool isInput() const final {
+    bool isInput() const final {
         return true;
     }
 

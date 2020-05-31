@@ -8,7 +8,7 @@
 #include <alib/vector>
 #include <abstraction/TemporariesHolder.h>
 #include "graph/Edge.hpp"
-#include "exception.hpp"
+#include "util/exception.hpp"
 
 class NodeException : public std::logic_error {
 public:
@@ -27,7 +27,7 @@ public:
     bool removeEdge(const Edge & edge);
 
     const std::string & getId() const;
-    int getDegree() const;
+    int getInDegree() const;
     const std::set<Edge> & getEdges() const;
 
     const std::map<int, std::shared_ptr<abstraction::Value>> & getParams() const;
@@ -41,7 +41,7 @@ public:
 
 protected:
     const std::string id;
-    int degree;
+    int inDegree;
     std::set<Edge> edges;
     std::map<int, std::shared_ptr<abstraction::Value>> params;
     ext::vector<std::string> templateParams;

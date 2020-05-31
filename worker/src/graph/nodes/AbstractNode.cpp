@@ -3,7 +3,7 @@
 
 AbstractNode::AbstractNode(const std::string & id, const ext::vector<std::string> & templateParams)
     : id(id)
-    , degree(0)
+    , inDegree(0)
     , templateParams(templateParams) {
 
 }
@@ -31,8 +31,8 @@ const std::string & AbstractNode::getId() const {
     return id;
 }
 
-int AbstractNode::getDegree() const {
-    return degree;
+int AbstractNode::getInDegree() const {
+    return inDegree;
 }
 
 const std::set<Edge> & AbstractNode::getEdges() const {
@@ -49,7 +49,7 @@ std::string & AbstractNode::getResult() {
 
 void AbstractNode::createEdge(const std::shared_ptr<AbstractNode> & to, int paramIndex) {
     edges.insert(Edge(to, paramIndex));
-    ++(to->degree);
+    ++(to->inDegree);
 }
 
 void AbstractNode::passResultToChilds(const std::shared_ptr<abstraction::Value> & result) {

@@ -7,9 +7,13 @@ TopSortException::TopSortException(const std::string &msg)
 
 bool traverseNodes(
     std::shared_ptr<AbstractNode> & node,
-    std::set<Edge> & visitedEdges,
+    std::set<std::shared_ptr<AbstractNode>> & visitedNodes,
     std::set<std::shared_ptr<AbstractNode>> & validNodes,
     std::forward_list<std::shared_ptr<AbstractNode>> & topSort) {
+    if (!visitedNodes.insert(node).second)
+        // has been visited in current traversal, this means a cycle exists
+        throw TopSortException("Cycle detected");
+
     if (validNodes.find(node) != validNodes.end())
         // already has been visited in previous traversals and is valid
         return true;
@@ -20,12 +24,7 @@ bool traverseNodes(
     for (const auto & edge : node->getEdges()) {
         auto child = edge.getNode();
 
-        if (visitedEdges.find(edge) != visitedEdges.end())
-            // has been visited in current traversal, this means a cycle exists
-            throw TopSortException("Cycle detected");
-
-        visitedEdges.insert(edge);
-        if (traverseNodes(child, visitedEdges, validNodes, topSort)) {
+        if (traverseNodes(child, visitedNodes, validNodes, topSort)) {
             // this node is valid
             res = true;
             continue;
@@ -43,11 +42,13 @@ bool traverseNodes(
         topSort.push_front(node);
     }
 
+    visitedNodes.erase(node);
     return res;
 }
 
 std::shared_ptr<std::forward_list<std::shared_ptr<AbstractNode>>> topSort(const std::map<std::string, std::shared_ptr<AbstractNode>> & nodes) {
     std::set<std::shared_ptr<AbstractNode>> validNodes;
+    std::set<std::shared_ptr<AbstractNode>> visitedEdges;
     auto topSortedNodes = std::make_shared<std::forward_list<std::shared_ptr<AbstractNode>>>();
 
     for (const auto &nodeIt : nodes) {
@@ -55,7 +56,6 @@ std::shared_ptr<std::forward_list<std::shared_ptr<AbstractNode>>> topSort(const 
         if (!node->isInput())
             continue;
 
-        std::set<Edge> visitedEdges;
         traverseNodes(node, visitedEdges, validNodes, *topSortedNodes);
     }
 

@@ -2,10 +2,16 @@
 #include <csignal>
 #include <future>
 #include <activemq/library/ActiveMQCPP.h>
-#include "utility.hpp"
-#include "Worker.hpp"
+#include "util/utility.hpp"
+#include "worker/Worker.hpp"
+#include "worker/StdoutTaskLogger.hpp"
+#include "worker/DebugStdoutLogger.hpp"
+#include "graph/AlgorithmEvaluator.hpp"
+#include "graph/NodesFromJSONBuilderFactory.hpp"
 
-Worker * worker;
+std::unique_ptr<Worker> worker;
+
+// used for blocking the main thread
 std::promise<void> exitPromise;
 
 int main(int argc, char * argv[]) {
@@ -28,7 +34,17 @@ int main(int argc, char * argv[]) {
 
     const char * workerDebugVal = std::getenv("WORKER_DEBUG");
     bool workerDebug = workerDebugVal == nullptr ? false : !strcmp(workerDebugVal, "true");
-    worker = new Worker(workerDebug);
+
+    std::shared_ptr<ITaskLogger> taskLogger = std::make_shared<StdoutTaskLogger>();
+
+    if (workerDebug)
+        taskLogger = std::make_shared<DebugStdoutLogger>();
+
+    worker = std::make_unique<Worker>(
+                std::make_shared<AlgorithmEvaluator>(),
+                std::make_shared<NodesFromJSONBuilderFactory>(),
+                taskLogger
+             );
 
     int returnCode = EXIT_SUCCESS;
     std::cout << "Connecting to broker at " << argv[1] << std::endl;
@@ -43,9 +59,9 @@ int main(int argc, char * argv[]) {
     }
 
     exitPromise.get_future().get();
-    std::cout << "exiting" << std::endl;
-    delete worker;
+    std::cout << "Shuting down" << std::endl;
 
+    worker->closeConnection();
     activemq::library::ActiveMQCPP::shutdownLibrary();
 
     return returnCode;

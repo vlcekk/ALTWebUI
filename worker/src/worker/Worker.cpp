@@ -2,20 +2,23 @@
 
 #include <future>
 #include <memory>
+#include <utility>
 #include <cms/Connection.h>
 #include <cms/ConnectionFactory.h>
 #include <json/value.h>
 #include <json/json.h>
-#include "graph/AlgorithmGraphEvaluator.hpp"
+#include "graph/AlgorithmEvaluator.hpp"
 #include "graph/NodesFromJSONBuilder.hpp"
-#include "graph/topSort.hpp"
 
 
-Worker::Worker(bool debug)
-    : debug(debug)
-    , timeoutDuration() {
-
-};
+Worker::Worker(
+        std::shared_ptr<IAlgorithmEvaluator> evaluator,
+        std::shared_ptr<INodesFromJSONBuilderFactory> nodesFromJSONBuilderFactory,
+        std::shared_ptr<ITaskLogger> logger)
+        : evaluator(std::move(evaluator)),
+          nodesFromJSONBuilderFactory(std::move(nodesFromJSONBuilderFactory)),
+          logger(std::move(logger)),
+          timeoutDuration() {};
 
 Worker::~Worker() {
     closeConnection();
@@ -55,13 +58,12 @@ void Worker::onMessage(const cms::Message *message) {
 
     int taskId = json["taskId"].asInt();
 
-    std::cout << getTimestamp() << '\t' << "Evaluating task " << taskId << std::endl;
-    if (debug) std::cout << json << std::endl;
+    logger->logRequest(taskId, json);
 
-    auto future = std::async(std::launch::async, [& json] {
-        auto nodes = NodesFromJSONBuilder::NodesFromBody(json);
-        auto sortedNodes = topSort(*nodes);
-        return AlgorithmGraphEvaluator(sortedNodes).evaluate();
+    auto future = std::async(std::launch::async,[& json, evaluator = evaluator, nodesFromJSONBuilderFactory = nodesFromJSONBuilderFactory] {
+        auto builder = nodesFromJSONBuilderFactory->createBuilder();
+        auto nodes = builder->withRoot(json).get();
+        return evaluator->evaluate(*nodes);
     });
 
     if (future.wait_for(timeoutDuration) == std::future_status::timeout) {
@@ -86,7 +88,7 @@ void Worker::onMessage(const cms::Message *message) {
 }
 
 void Worker::replyOutputs(cms::Session & session, int taskId, const std::map<std::string, std::string> & outputMap) {
-    std::cout << getTimestamp() << '\t' << "Evaluated task " << taskId << std::endl;
+    logger->logEvaluation(taskId);
     Json::Value outputsJson(Json::objectValue);
 
     for (const auto &outputEntry : outputMap)
@@ -99,7 +101,7 @@ void Worker::replyOutputs(cms::Session & session, int taskId, const std::map<std
 }
 
 void Worker::replyError(cms::Session & session, int taskId, const char * errorMessage) {
-    std::cout << getTimestamp() << '\t' << "Error: " << errorMessage << std::endl;
+    logger->logError(taskId, errorMessage);
     Json::Value errorJson;
     errorJson["error"] = errorMessage;
     reply(session, taskId, errorJson);
@@ -109,7 +111,5 @@ void Worker::reply(cms::Session & session, int taskId, Json::Value & json) {
     json["taskId"] = taskId;
     auto output = Json::writeString(Json::StreamWriterBuilder(), json);
     responseProducer->send(session.createTextMessage(output));
-
-    std::cout << getTimestamp() << '\t' << "Replied to task " << taskId << std::endl;
-    if (debug) std::cout << json << std::endl;
+    logger->logResponse(taskId, json);
 }
