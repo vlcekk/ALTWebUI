@@ -1,8 +1,9 @@
 #include <iostream>
 #include <csignal>
+#include <future>
 #include <activemq/library/ActiveMQCPP.h>
-#include "Worker.hpp"
 #include "utility.hpp"
+#include "Worker.hpp"
 
 Worker * worker;
 std::promise<void> exitPromise;

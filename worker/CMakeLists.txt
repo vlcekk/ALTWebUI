@@ -28,13 +28,13 @@ add_library(alib_web_worker_lib STATIC
 	src/graph/OutputNode.hpp
 	src/graph/NodesFromJSONBuilder.hpp
 	src/graph/StringNode.hpp
-		src/graph/topSort.hpp
-        src/exception.cpp
+	src/graph/topSort.hpp
+    src/exception.cpp
 	src/exception.hpp
 	src/utility.hpp
 	src/utility.cpp
 	src/Worker.hpp
-	src/Worker.hpp
+	src/Worker.cpp
 	)
 
 target_link_libraries(alib_web_worker_lib
