@@ -2,15 +2,14 @@
 #define ALIB_WEB_BOOLNODE_HPP
 
 #include <string>
+#include <alib/vector>
 #include <json/json.h>
-#include "../graph/InputNode.hpp"
+#include "graph/InputNode.hpp"
 
 class BoolNode : public InputNode<bool> {
 public:
-    BoolNode(const std::string & id, bool value, const ext::vector<std::string> & templateParams)
-            : InputNode(id, value, templateParams) {}
-
-    BoolNode(const std::string & id, const Json::Value & json) : InputNode(id, json["value"].asBool(), {}) {}
+    BoolNode(const std::string & id, bool value, const ext::vector<std::string> & templateParams);
+    BoolNode(const std::string & id, const Json::Value & json);
 };
 
 #endif //ALIB_WEB_INTNODE_HPP

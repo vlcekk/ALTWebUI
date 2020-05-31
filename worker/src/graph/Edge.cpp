@@ -1,5 +1,5 @@
-#include "Edge.hpp"
-
+#include "graph/AbstractNode.hpp"
+#include "graph/Edge.hpp"
 
 std::shared_ptr<AbstractNode> Edge::getNode() const {
     return node;

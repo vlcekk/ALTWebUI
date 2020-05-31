@@ -2,15 +2,14 @@
 #define ALIB_WEB_INTNODE_HPP
 
 #include <string>
+#include <alib/vector>
 #include <json/json.h>
-#include "../graph/InputNode.hpp"
+#include "graph/InputNode.hpp"
 
 class IntNode : public InputNode<int> {
 public:
-    IntNode(const std::string & id, int value, const ext::vector<std::string> & templateParams)
-        : InputNode(id, value, templateParams) {}
-
-        IntNode(const std::string & id, const Json::Value & json) : InputNode(id, json["value"].asInt(), {}) {}
+    IntNode(const std::string & id, int value, const ext::vector<std::string> & templateParams);
+    IntNode(const std::string & id, const Json::Value & json);
 };
 
 #endif //ALIB_WEB_INTNODE_HPP

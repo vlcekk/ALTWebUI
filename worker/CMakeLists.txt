@@ -21,12 +21,18 @@ add_library(alib_web_worker_lib STATIC
 	src/graph/Edge.hpp
 	src/graph/AlgorithmGraphEvaluator.hpp
 	src/graph/AlgorithmNode.hpp
+	src/graph/AlgorithmNode.cpp
 	src/graph/BoolNode.hpp
+	src/graph/BoolNode.cpp
 	src/graph/DoubleNode.hpp
+	src/graph/DoubleNode.cpp
 	src/graph/InputNode.hpp
 	src/graph/IntNode.hpp
+	src/graph/IntNode.cpp
 	src/graph/OutputNode.hpp
+	src/graph/OutputNode.cpp
 	src/graph/NodesFromJSONBuilder.hpp
+	src/graph/StringNode.cpp
 	src/graph/StringNode.hpp
 	src/graph/topSort.hpp
 	src/graph/topSort.cpp

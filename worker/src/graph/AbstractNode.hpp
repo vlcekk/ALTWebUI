@@ -1,18 +1,14 @@
 #ifndef ALIB_WEB_ABSTRACTNODE_HPP
 #define ALIB_WEB_ABSTRACTNODE_HPP
 
-class Edge;
-
-#include <string>
-#include <utility>
+#include <memory>
 #include <stdexcept>
+#include <string>
+#include <json/value.h>
 #include <alib/vector>
-#include <abstraction/Value.hpp>
 #include <abstraction/TemporariesHolder.h>
-#include <json/json.h>
-#include "Edge.hpp"
-#include "../exception.hpp"
-
+#include "graph/Edge.hpp"
+#include "exception.hpp"
 
 class NodeException : public std::logic_error {
 public:
@@ -21,55 +17,26 @@ public:
 
 class AbstractNode {
 public:
-    AbstractNode(const std::string & id, const ext::vector<std::string> & templateParams)
-        : id(id), degree(0), templateParams(templateParams) {}
-
-    AbstractNode(const std::string & id, const Json::Value & json) : AbstractNode(id, ext::vector<std::string>()) {
-        const Json::Value & templateParamsJSON = json["templateParams"];
-
-        if (!templateParamsJSON.isArray() && !templateParamsJSON.isNull())
-            throw std::invalid_argument("templateParams in JSON are not of JSON type array or null");
-
-        for (const Json::Value & templateParam : templateParamsJSON) {
-            if (!templateParam.isString())
-                throw std::invalid_argument("templateParam is not of type string");
-
-            this->templateParams.push_back(templateParam.asString());
-        }
-    }
+    AbstractNode(const std::string & id, const ext::vector<std::string> & templateParams);
+    AbstractNode(const std::string & id, const Json::Value & json);
 
     virtual ~AbstractNode() = default;
 
     void createEdge(const std::shared_ptr<AbstractNode> & to, int paramIndex);
 
-    bool removeEdge(const Edge & edge) {
-        return edges.erase(edge);
-    }
+    bool removeEdge(const Edge & edge);
 
-    const std::string & getId() const {
-        return id;
-    }
+    const std::string & getId() const;
+    int getDegree() const;
+    const std::set<Edge> & getEdges() const;
 
-    int getDegree() const {
-        return degree;
-    }
-
-    const std::set<Edge> & getEdges() const {
-        return edges;
-    }
-
-    const std::map<int, std::shared_ptr<abstraction::Value>> & getParams() const {
-        return params;
-    }
+    const std::map<int, std::shared_ptr<abstraction::Value>> & getParams() const;
 
     virtual void evaluate(abstraction::TemporariesHolder & environment) = 0;
 
-    virtual std::string & getResult() {
-        throw NotImplementedException("Method is not implemented");
-    }
+    virtual std::string & getResult();
 
     virtual bool isOutput() const = 0;
-
     virtual bool isInput() const = 0;
 
 protected:
@@ -83,21 +50,7 @@ protected:
         params[index] = value;
     }
 
-    ext::vector<std::shared_ptr<abstraction::Value>> getParamsVec() {
-        ext::vector<std::shared_ptr<abstraction::Value>> paramsVec;
-        paramsVec.reserve(params.size());
-
-        int prevParamIndex = -1;
-        for (const auto & param : params) {
-            if (prevParamIndex != param.first - 1)
-                throw NodeException(std::string("Algorithm node ") + id + " is missing parameter");
-
-            prevParamIndex = param.first;
-            paramsVec.push_back(param.second);
-        }
-
-        return paramsVec;
-    }
+    ext::vector<std::shared_ptr<abstraction::Value>> getParamsVec();
 
     void passResultToChilds(const std::shared_ptr<abstraction::Value> & result);
 };
