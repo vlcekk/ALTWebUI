@@ -66,8 +66,8 @@ target_include_directories(alib_web_worker_lib PUBLIC
 
 add_executable(alib_web_worker
 		src/main.cpp
-		src/worker/DebugStdoutLogger.cpp
-		src/worker/DebugStdoutLogger.hpp
+        src/worker/DebugStdoutTaskLogger.cpp
+        src/worker/DebugStdoutTaskLogger.hpp
 		src/worker/ITaskLogger.hpp
 		src/worker/StdoutTaskLogger.cpp
 		src/worker/StdoutTaskLogger.hpp

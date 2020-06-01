@@ -8,18 +8,23 @@
 #include "graph/INodesFromJSONBuilderFactory.hpp"
 #include "ITaskLogger.hpp"
 
-class Worker : public cms::MessageListener {
+class WorkerTimeoutException : public std::runtime_error {
+public:
+    explicit WorkerTimeoutException(const std::string & message);
+};
+
+class Worker {
 public:
     explicit Worker(
             std::shared_ptr<IAlgorithmEvaluator> evaluator,
             std::shared_ptr<INodesFromJSONBuilderFactory> nodesFromJSONBuilderFactory,
             std::shared_ptr<ITaskLogger> logger);
-    ~Worker() override;
+    ~Worker();
     void listen(const char * brokerUrl, unsigned int timeout);
-    void closeConnection();
-    void onMessage(const cms::Message *message) override;
+    void stopListening();
 
 private:
+    bool run = false;
     std::shared_ptr<IAlgorithmEvaluator> evaluator;
     std::shared_ptr<INodesFromJSONBuilderFactory> nodesFromJSONBuilderFactory;
     std::shared_ptr<ITaskLogger> logger;
@@ -30,6 +35,8 @@ private:
     std::unique_ptr<cms::MessageConsumer> requestConsumer;
     std::unique_ptr<cms::MessageProducer> responseProducer;
 
+    void closeConnection();
+    void listenForMessages();
     void replyOutputs(cms::Session & session, int taskId, const std::map<std::string, std::string> & outputMap);
     void replyError(cms::Session & session, int taskId, const char * errorMessage);
     void reply(cms::Session & session, int taskId, Json::Value & json);

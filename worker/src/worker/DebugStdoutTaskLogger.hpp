@@ -1,10 +1,10 @@
-#ifndef ALIB_WEB_WORKER_DEBUGSTDOUTLOGGER_HPP
-#define ALIB_WEB_WORKER_DEBUGSTDOUTLOGGER_HPP
+#ifndef ALIB_WEB_WORKER_DEBUGSTDOUTTASKLOGGER_HPP
+#define ALIB_WEB_WORKER_DEBUGSTDOUTTASKLOGGER_HPP
 
 #include "ITaskLogger.hpp"
 #include "StdoutTaskLogger.hpp"
 
-class DebugStdoutLogger : public ITaskLogger {
+class DebugStdoutTaskLogger : public ITaskLogger {
 public:
     void logRequest(int taskId, const Json::Value &request) override;
 
@@ -19,4 +19,4 @@ private:
 };
 
 
-#endif //ALIB_WEB_WORKER_DEBUGSTDOUTLOGGER_HPP
+#endif //ALIB_WEB_WORKER_DEBUGSTDOUTTASKLOGGER_HPP

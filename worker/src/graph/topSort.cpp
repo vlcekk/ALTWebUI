@@ -14,9 +14,11 @@ bool traverseNodes(
         // has been visited in current traversal, this means a cycle exists
         throw TopSortException("Cycle detected");
 
-    if (validNodes.find(node) != validNodes.end())
+    if (validNodes.find(node) != validNodes.end()) {
         // already has been visited in previous traversals and is valid
+        visitedNodes.erase(node);
         return true;
+    }
     // output can't have any child nodes
     bool res = node->isOutput();
     // list of edges to remove is needed because you can't delete edge during iteration of edges

@@ -8,8 +8,9 @@
 #include <json/value.h>
 #include <json/json.h>
 #include "graph/AlgorithmEvaluator.hpp"
-#include "graph/NodesFromJSONBuilder.hpp"
 
+
+WorkerTimeoutException::WorkerTimeoutException(const std::string &message) : std::runtime_error(message) {}
 
 Worker::Worker(
         std::shared_ptr<IAlgorithmEvaluator> evaluator,
@@ -37,54 +38,81 @@ void Worker::listen(const char * brokerUrl, unsigned int timeout) {
     requestConsumer = std::unique_ptr<cms::MessageConsumer>(requestSession->createConsumer(requestQueue.get()));
     responseProducer = std::unique_ptr<cms::MessageProducer> (requestSession->createProducer(responseQueue.get()));
 
-    requestConsumer->setMessageListener(this);
     connection->start();
+
+    run = true;
+    listenForMessages();
+}
+
+void Worker::stopListening() {
+    run = false;
+    closeConnection();
 }
 
 void Worker::closeConnection() {
-    if (requestConsumer) requestConsumer->close();
-    if (responseProducer) responseProducer->close();
-    if (connection) connection->close();
+    if (!connection) return;
+
+    connection->close();
+
+    connection = nullptr;
+    requestSession = nullptr;
+    responseSession = nullptr;
+    requestQueue = nullptr;
+    responseQueue = nullptr;
+    requestConsumer = nullptr;
+    responseProducer = nullptr;
 }
 
-void Worker::onMessage(const cms::Message *message) {
-    const auto * textMessage = dynamic_cast<const cms::TextMessage*>(message);
+void Worker::listenForMessages() {
+    while (run) {
+        std::unique_ptr<const cms::TextMessage> message(
+                dynamic_cast<const cms::TextMessage *>(requestConsumer->receive())
+        );
 
-    Json::Value json;
+        Json::Value json;
 
-    std::stringstream stream;
-    stream << textMessage->getText();
-    stream >> json;
+        std::stringstream stream;
+        stream << message->getText();
+        stream >> json;
 
-    int taskId = json["taskId"].asInt();
+        int taskId = json["taskId"].asInt();
 
-    logger->logRequest(taskId, json);
+        logger->logRequest(taskId, json);
 
-    auto future = std::async(std::launch::async,[& json, evaluator = evaluator, nodesFromJSONBuilderFactory = nodesFromJSONBuilderFactory] {
-        auto builder = nodesFromJSONBuilderFactory->createBuilder();
-        auto nodes = builder->withRoot(json).get();
-        return evaluator->evaluate(*nodes);
-    });
+        std::packaged_task<std::shared_ptr<std::map<std::string, std::string>>()> task(
+                [& json, evaluator = evaluator, nodesFromJSONBuilderFactory = nodesFromJSONBuilderFactory] {
+                    auto builder = nodesFromJSONBuilderFactory->createBuilder();
+                    auto nodes = builder->withRoot(json).get();
+                    return evaluator->evaluate(*nodes);
+        });
 
-    if (future.wait_for(timeoutDuration) == std::future_status::timeout) {
-        replyError(*responseSession, taskId, "Evaluation timed out");
+        auto future = task.get_future();
+        std::thread evalThread(std::move(task));
+
+        if (future.wait_for(timeoutDuration) == std::future_status::timeout) {
+            evalThread.detach();
+
+            const char * errorMessage = "Evaluation timed out";
+            replyError(*responseSession, taskId, errorMessage);
+            message->acknowledge();
+
+            throw WorkerTimeoutException(errorMessage);
+        }
+
+        evalThread.join();
+        std::shared_ptr<std::map<std::string, std::string>> outputMap;
+
+        try {
+            outputMap = future.get();
+        } catch (std::exception &e) {
+            replyError(*responseSession, taskId, e.what());
+            message->acknowledge();
+            continue;
+        }
+
+        replyOutputs(*responseSession, taskId, *outputMap);
         message->acknowledge();
-
-        std::exit(EVALUATION_TIMEOUT);
     }
-
-    std::shared_ptr<std::map<std::string, std::string>> outputMap;
-
-    try {
-        outputMap = future.get();
-    } catch (std::exception & e) {
-        replyError(*responseSession, taskId, e.what());
-        message->acknowledge();
-        return;
-    }
-
-    replyOutputs(*responseSession, taskId, *outputMap);
-    message->acknowledge();
 }
 
 void Worker::replyOutputs(cms::Session & session, int taskId, const std::map<std::string, std::string> & outputMap) {
