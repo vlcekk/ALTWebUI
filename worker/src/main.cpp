@@ -32,8 +32,8 @@ int main(int argc, char * argv[]) {
 
     activemq::library::ActiveMQCPP::initializeLibrary();
 
-    const char * workerDebugVal = std::getenv("WORKER_DEBUG");
-    bool workerDebug = workerDebugVal == nullptr ? false : !strcmp(workerDebugVal, "true");
+    const char * workerDebugVal = std::getenv("ALT_WORKER_DEBUG"); // TODO: Make this a parameter (--debug). Handle the env var inside entrypoint.sh
+    bool workerDebug = workerDebugVal != nullptr; // ? false : !strcmp(workerDebugVal, "true"); // It is sufficient just to *define* the variable
 
     std::shared_ptr<ITaskLogger> taskLogger = std::make_shared<StdoutTaskLogger>();
 
