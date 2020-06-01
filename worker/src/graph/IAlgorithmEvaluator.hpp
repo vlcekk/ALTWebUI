@@ -3,7 +3,7 @@
 
 #include <memory>
 #include <map>
-#include "AbstractNode.hpp"
+#include "graph/nodes/AbstractNode.hpp"
 
 class IAlgorithmEvaluator {
 public:

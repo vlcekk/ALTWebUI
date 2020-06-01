@@ -23,7 +23,7 @@ add_library(alib_web_worker_lib STATIC
 	src/graph/nodes/BoolNode.cpp
 	src/graph/nodes/DoubleNode.hpp
 	src/graph/nodes/DoubleNode.cpp
-	src/graph/nodes/IAlgorithmEvaluator.hpp
+        src/graph/IAlgorithmEvaluator.hpp
 	src/graph/nodes/InputNode.hpp
 	src/graph/nodes/IntNode.hpp
 	src/graph/nodes/IntNode.cpp
@@ -45,7 +45,7 @@ add_library(alib_web_worker_lib STATIC
 	src/util/exception.hpp
 	src/util/utility.hpp
 	src/util/utility.cpp
-	)
+		src/graph/NodesFromJSONBuilder.cpp)
 
 target_link_libraries(alib_web_worker_lib
         ${ALT_LIBRARIES}

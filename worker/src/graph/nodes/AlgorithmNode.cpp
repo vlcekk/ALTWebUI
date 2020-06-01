@@ -20,3 +20,19 @@ void AlgorithmNode::evaluate(abstraction::TemporariesHolder & environment) {
     auto result = abstraction::EvalHelper::evalAlgorithm(environment, algorithmName, templateParams, getParamsVec(), abstraction::AlgorithmCategories::AlgorithmCategory::NONE);
     passResultToChilds(result);
 }
+
+ext::vector<std::shared_ptr<abstraction::Value>> AlgorithmNode::getParamsVec() {
+    ext::vector<std::shared_ptr<abstraction::Value>> paramsVec;
+    paramsVec.reserve(params.size());
+
+    int prevParamIndex = -1;
+    for (const auto & param : params) {
+        if (prevParamIndex != param.first - 1)
+            throw NodeException(std::string("Algorithm node ") + id + " is missing parameter");
+
+        prevParamIndex = param.first;
+        paramsVec.push_back(param.second);
+    }
+
+    return paramsVec;
+}

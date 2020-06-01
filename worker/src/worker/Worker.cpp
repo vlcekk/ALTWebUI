@@ -30,9 +30,12 @@ void Worker::listen(const char * brokerUrl, unsigned int timeout) {
     std::unique_ptr<cms::ConnectionFactory> connectionFactory(cms::ConnectionFactory::createCMSConnectionFactory(brokerUrl));
     connection = std::unique_ptr<cms::Connection>(connectionFactory->createConnection());
 
+    // each request message needs to be manually acknowledged once it's processed
+    // this is needed so the worker can only receive at most one message at any given moment
     requestSession = std::unique_ptr<cms::Session>(connection->createSession(cms::Session::CLIENT_ACKNOWLEDGE)),
-        responseSession = std::unique_ptr<cms::Session>(connection->createSession(cms::Session::AUTO_ACKNOWLEDGE));
+    responseSession = std::unique_ptr<cms::Session>(connection->createSession(cms::Session::AUTO_ACKNOWLEDGE));
 
+    // prefetchSize=1 is need so the worker can only receive one unacknowledged message at a time
     requestQueue = std::unique_ptr<cms::Queue>(requestSession->createQueue("request?consumer.prefetchSize=1"));
     responseQueue = std::unique_ptr<cms::Queue> (responseSession->createQueue("response"));
     requestConsumer = std::unique_ptr<cms::MessageConsumer>(requestSession->createConsumer(requestQueue.get()));
@@ -70,7 +73,7 @@ void Worker::listenForMessages() {
         );
 
         Json::Value json;
-
+        // parse JSON
         std::stringstream stream;
         stream << message->getText();
         stream >> json;
@@ -90,6 +93,7 @@ void Worker::listenForMessages() {
         std::thread evalThread(std::move(task));
 
         if (future.wait_for(timeoutDuration) == std::future_status::timeout) {
+            // evalThread needs to be detached so the exception can be thrown
             evalThread.detach();
 
             const char * errorMessage = "Evaluation timed out";

@@ -56,19 +56,3 @@ void AbstractNode::passResultToChilds(const std::shared_ptr<abstraction::Value> 
     for (const auto & edge : edges)
         edge.getNode()->setParam(result, edge.getParamIndex());
 }
-
-ext::vector<std::shared_ptr<abstraction::Value>> AbstractNode::getParamsVec() {
-    ext::vector<std::shared_ptr<abstraction::Value>> paramsVec;
-    paramsVec.reserve(params.size());
-
-    int prevParamIndex = -1;
-    for (const auto & param : params) {
-        if (prevParamIndex != param.first - 1)
-            throw NodeException(std::string("Algorithm node ") + id + " is missing parameter");
-
-        prevParamIndex = param.first;
-        paramsVec.push_back(param.second);
-    }
-
-    return paramsVec;
-}

@@ -6,6 +6,9 @@
 #include <json/json.h>
 #include "graph/nodes/InputNode.hpp"
 
+/**
+ * InputNode representing double value
+ */
 class DoubleNode : public InputNode<double> {
 public:
     DoubleNode(const std::string & id, double value, const ext::vector<std::string> & templateParams);

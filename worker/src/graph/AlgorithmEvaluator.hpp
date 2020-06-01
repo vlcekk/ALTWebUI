@@ -7,7 +7,7 @@
 #include <forward_list>
 #include <utility>
 #include <environment/Environment.h>
-#include <graph/nodes/IAlgorithmEvaluator.hpp>
+#include <graph/IAlgorithmEvaluator.hpp>
 #include "graph/nodes/AbstractNode.hpp"
 #include "topSort.hpp"
 
