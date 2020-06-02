@@ -45,7 +45,7 @@ add_library(alib_web_worker_lib STATIC
 	src/util/exception.hpp
 	src/util/utility.hpp
 	src/util/utility.cpp
-		src/graph/NodesFromJSONBuilder.cpp)
+		src/graph/NodesFromJSONBuilder.cpp src/graph/AlgorithmEvaluator.cpp)
 
 target_link_libraries(alib_web_worker_lib
         ${ALT_LIBRARIES}
