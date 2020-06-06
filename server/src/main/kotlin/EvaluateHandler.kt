@@ -45,6 +45,7 @@ class EvaluateHandler(brokerUrl: String) {
         connection.close()
     }
 
+    @Synchronized
     private fun generateId(): Int {
         if (nextId == Int.MAX_VALUE)
             nextId = Int.MIN_VALUE

@@ -141,7 +141,7 @@ export const DotDialog = () => {
 					id="saveMenu"
 					anchorEl={menuAnchor}
 					open={Boolean(menuAnchor)}
-					onClose={handleDialogClose}
+					onClose={handleMenuClose}
 				>
 					<MenuItem onClick={handleDOTDownload}>DOT</MenuItem>
 					<MenuItem onClick={handleSVGDownload}>SVG</MenuItem>
