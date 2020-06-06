@@ -120,14 +120,6 @@ const NodeContainer = (props: Props) => {
 	// Ref to state name
 	const textRef = useTextSize(data?.name ?? '', handleUpdate, false)
 
-	// Disallow click on elements behind
-	const handleClick = React.useCallback(
-		(e: React.MouseEvent<SVGRectElement>) => {
-			e.nativeEvent.stopImmediatePropagation()
-		},
-		[]
-	)
-
 	// Dragging state
 	const handleMouseMove = React.useCallback(
 		(e: React.MouseEvent<SVGRectElement>) => {
@@ -294,7 +286,6 @@ const NodeContainer = (props: Props) => {
 			onMouseDown={handleMouseDown}
 			onMouseUp={handleMouseUp}
 			onMouseMove={handleMouseMove}
-			onClick={handleClick}
 			onEdit={handleEdit}
 			onView={handleView}
 		/>
