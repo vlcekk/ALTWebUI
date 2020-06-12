@@ -28,7 +28,10 @@ const useStyles = makeStyles({
 		pointerEvents: 'none',
 		marginRight: 8,
 		marginBottom: 8,
-		textAlign: 'right'
+		textAlign: 'right',
+		'@media (max-height: 935px)': {
+				right: 48
+		}
 	}
 })
 

@@ -19,6 +19,9 @@ const useStyles = makeStyles<WebUITheme>((theme) => ({
 		position: 'absolute',
 		bottom: theme.spacing(2),
 		right: theme.spacing(2),
+		'@media (max-height: 640px)': {
+			right: theme.spacing(2) + 40
+		}
 	},
 }))
 
