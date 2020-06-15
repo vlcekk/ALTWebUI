@@ -21,6 +21,7 @@ const { setStatemakerOpen } = algorithmUIActions
 
 const useStyles = makeStyles<WebUITheme>((theme) => ({
 	dialogContentRoot: {
+		height: '100%',
 		overflow: 'visible',
 		padding: 'unset',
 		'&:first-child': {
