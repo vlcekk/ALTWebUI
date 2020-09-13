@@ -17,6 +17,7 @@ import { ReduxState } from '../../reducers'
 import { algorithmUIActions } from '../../reducers/algorithmUI'
 import { WebUITheme } from '../../interfaces/Theme'
 import { useAlgorithmKeybinds } from '../../hooks/useAlgorithmKeybinds'
+import { QueryImporter } from './QueryImporter'
 
 const { setAlgorithmToolbarOpen } = algorithmUIActions
 
@@ -80,6 +81,7 @@ export const WebUI = () => {
 			</AppBar>
 			<AlgorithmToolbar />
 			<AlgorithmCanvas />
+			<QueryImporter />
 		</div>
 	)
 }
