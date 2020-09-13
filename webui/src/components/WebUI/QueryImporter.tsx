@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, memo } from 'react'
+import { useLayoutEffect, memo } from 'react'
 import { useDispatch } from 'react-redux'
 import { algorithmGraphFromJSON } from '../../interfaces/AlgorithmGraph'
 import { algorithmDataActions } from '../../reducers/algorithmData'
@@ -10,6 +10,7 @@ export const QueryImporter = memo(() => {
 	const dispatch = useDispatch()
 	const { enqueueSnackbar } = useSnackbar()
 
+  // eslint-disable-next-line
 	useLayoutEffect(() => {
 		const urlParams = new URLSearchParams(window.location.search)
 		const importUrl = urlParams.get('importUrl')
@@ -25,7 +26,8 @@ export const QueryImporter = memo(() => {
 				enqueueSnackbar('Error while importing project', {
 					variant: 'error'
 				})
-			})
+      })
+      // eslint-disable-next-line
 	}, [])
 
 	return null
