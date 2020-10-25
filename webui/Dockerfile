@@ -1,13 +1,18 @@
-FROM gitlab.fit.cvut.cz:5000/algorithms-library-toolkit/automata-library/cli:snapshot as algorithms_json_generator
+FROM gitlab.fit.cvut.cz:5000/algorithms-library-toolkit/automata-library/cli:snapshot as static_files_generator
 
-ADD ./webui/algorithmsJSONGenerator /app
+ARG VERSION="<unknown>"
+
+ADD ./webui/json_generators /app
 ADD cmake ./app/cmake
 WORKDIR /app
 
-RUN apk add jsoncpp-dev build-base cmake && \
-    cmake -DCMAKE_MODULE_PATH=cmake . && \
-    make && \
-    ./algorithms_JSON_generator > algorithms.json
+RUN apk add jsoncpp-dev build-base cmake
+RUN cmake . -DCMAKE_MODULE_PATH=cmake && \
+    make -j2 && \
+    mkdir -p static_jsons/ && \
+    ./algorithms-json         > static_jsons/algorithms.json && \
+    ./version-json "$VERSION" > static_jsons/version.json
+
 
 #-----------------------------------------------------------------------------------------
 
@@ -15,7 +20,7 @@ FROM alpine:3.9 AS builder_webui
 
 ADD ./webui /app
 WORKDIR /app
-COPY --from=algorithms_json_generator /app/algorithms.json src/algorithms.json
+COPY --from=static_files_generator /app/static_jsons/ src/static_jsons/
 RUN apk add --no-cache nodejs npm && \
 		npm install && \
 		npm run build

@@ -3,12 +3,14 @@ import {
 	makeStyles,
 	AppBar,
 	Toolbar,
-	Typography,
-	IconButton
+	Popover,
+	IconButton,
+	Grid,
 } from '@material-ui/core'
 import {
 	ArrowForwardIos as ArrowRightIcon,
-	ArrowBackIos as ArrowLeftIcon
+	ArrowBackIos as ArrowLeftIcon,
+	Info,
 } from '@material-ui/icons'
 import AlgorithmCanvas from '../AlgorithmCanvas'
 import AlgorithmToolbar from './Toolbar/AlgorithmToolbar'
@@ -18,6 +20,7 @@ import { algorithmUIActions } from '../../reducers/algorithmUI'
 import { WebUITheme } from '../../interfaces/Theme'
 import { useAlgorithmKeybinds } from '../../hooks/useAlgorithmKeybinds'
 import { QueryImporter } from './QueryImporter'
+import { WebUIAboutBox } from './WebUIAboutBox'
 
 const { setAlgorithmToolbarOpen } = algorithmUIActions
 
@@ -44,7 +47,10 @@ const useStyles = makeStyles<WebUITheme>((theme) => ({
 	},
 	toolbar: {
 		paddingLeft: '0px'
-	}
+	},
+	popover: {
+      pointerEvents: 'none',
+    },
 }))
 
 export const WebUI = () => {
@@ -60,6 +66,17 @@ export const WebUI = () => {
 		dispatch(setAlgorithmToolbarOpen(!toolbarOpen))
 	}, [dispatch, toolbarOpen])
 
+	/* version popover */
+	const [anchorEl, setAnchorEl] = React.useState<HTMLElement | null>(null);
+	const handlePopoverOpen = (event: React.MouseEvent<HTMLElement, MouseEvent>) => {
+		setAnchorEl(event.currentTarget);
+	};
+	const handlePopoverClose = () => {
+		setAnchorEl(null);
+	};
+	const open = Boolean(anchorEl);
+
+
 	return (
 		<div
 			className={classes.root}
@@ -68,15 +85,36 @@ export const WebUI = () => {
 		>
 			<AppBar className={classes.appBar} data-shift={toolbarOpen}>
 				<Toolbar className={classes.toolbar} variant="dense">
-					<IconButton
-						color="inherit"
-						onClick={handleToolbarButtonClick}
-					>
-						{toolbarOpen ? <ArrowLeftIcon /> : <ArrowRightIcon />}
-					</IconButton>
-					<Typography variant="h6" noWrap>
-						ALT WebUI
-					</Typography>
+					<Grid container justify="space-between">
+						<IconButton
+							color="inherit"
+							onClick={handleToolbarButtonClick}
+						>
+							{toolbarOpen ? <ArrowLeftIcon /> : <ArrowRightIcon />}
+						</IconButton>
+						<IconButton
+							color="inherit"
+							aria-owns={open ? 'mouse-over-popover' : undefined}
+							aria-haspopup="true"
+							onMouseEnter={handlePopoverOpen}
+							onMouseLeave={handlePopoverClose}
+						>
+							<Info />
+						</IconButton>
+						<Popover
+							id="mouse-over-popover"
+							className={classes.popover}
+							classes={{ paper: classes.paper, }}
+							open={open}
+							anchorEl={anchorEl}
+							anchorOrigin={{ vertical: 'bottom', horizontal: 'left', }}
+							transformOrigin={{ vertical: 'top', horizontal: 'left', }}
+							onClose={handlePopoverClose}
+							disableRestoreFocus
+						>
+							<WebUIAboutBox />
+						</Popover>
+					</Grid>
 				</Toolbar>
 			</AppBar>
 			<AlgorithmToolbar />

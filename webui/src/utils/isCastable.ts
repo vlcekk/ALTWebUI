@@ -1,5 +1,5 @@
 import { AlibType } from '../interfaces/Algorithms'
-import { casts as castsJSON, algorithms } from '../algorithms.json'
+import { casts as castsJSON, algorithms } from '../static_jsons/algorithms.json'
 import { removeTemplate } from './removeTemplate'
 
 const casts = Object.fromEntries(
