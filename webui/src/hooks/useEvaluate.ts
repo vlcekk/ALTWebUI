@@ -5,6 +5,8 @@ import { algorithmUIActions } from '../reducers/algorithmUI'
 import { algorithmDataActions } from '../reducers/algorithmData'
 import { ReduxState } from '../reducers'
 import { useSnackbar } from 'notistack'
+import { EvaluateResponseError } from '../interfaces/EvaluateResponseError'
+import { createEvalErrorMessage } from '../components/EvalErrorSnackbar'
 
 const { setOutputValues } = algorithmDataActions
 const { setEvaluatingDialogOpen } = algorithmUIActions
@@ -32,10 +34,15 @@ export const useEvaluate = () => {
 		try {
 			result = await algorithmService.evaluate(algorithmData)
 		} catch (e) {
-			enqueueSnackbar(
-				e.message ?? (typeof e === 'string' ? e : 'Evaluation failed'),
-				{ variant: 'error' }
-			)
+			if (e instanceof EvaluateResponseError) {
+				enqueueSnackbar(createEvalErrorMessage(e), { variant: 'error' });
+			} else {
+				enqueueSnackbar(
+					e.message ?? (typeof e === 'string' ? e : 'Evaluation failed'),
+					{ variant: 'error' }
+				)
+			}
+
 			dispatch(setEvaluatingDialogOpen(false))
 			return
 		}

@@ -1,5 +1,5 @@
 export interface EvaluateResponse {
-  error?: string
+  error?: string[],
   outputs?: {
     [outputId: string]: string
   }

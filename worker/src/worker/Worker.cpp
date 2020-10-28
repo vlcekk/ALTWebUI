@@ -1,5 +1,7 @@
 #include "Worker.hpp"
 
+#include <algorithm>
+#include <alib/exception>
 #include <future>
 #include <memory>
 #include <utility>
@@ -109,7 +111,7 @@ void Worker::listenForMessages() {
         try {
             outputMap = future.get();
         } catch (std::exception &e) {
-            replyError(*responseSession, taskId, e.what());
+            replyError(*responseSession, taskId, e);
             message->acknowledge();
             continue;
         }
@@ -135,7 +137,25 @@ void Worker::replyOutputs(cms::Session & session, int taskId, const std::map<std
 void Worker::replyError(cms::Session & session, int taskId, const char * errorMessage) {
     logger->logError(taskId, errorMessage);
     Json::Value errorJson;
-    errorJson["error"] = errorMessage;
+    errorJson["error"][0] = errorMessage;
+    reply(session, taskId, errorJson);
+}
+void Worker::replyError(cms::Session & session, int taskId, const std::exception& exception) {
+	alib::ExceptionHandler::NestedExceptionContainer exceptions;
+	alib::ExceptionHandler::handle ( exceptions );
+
+	std::ostringstream oss;
+	alib::ExceptionHandler::handle ( oss );
+	std::string logMessage = oss.str ( );
+	std::transform ( logMessage.begin(), logMessage.end(), logMessage.begin(), [](char x) { return x == '\n' ? ' ' : x; });
+
+    logger->logError(taskId, logMessage.c_str());
+    Json::Value errorJson;
+
+	for ( size_t i = 0; i < exceptions.getExceptions ( ).size ( ); i++ ) {
+		errorJson["error"][static_cast<int>(i)] = exceptions.getExceptions()[i].desc.value();
+	}
+
     reply(session, taskId, errorJson);
 }
 

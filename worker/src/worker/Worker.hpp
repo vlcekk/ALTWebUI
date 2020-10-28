@@ -50,6 +50,7 @@ private:
     void listenForMessages();
     void replyOutputs(cms::Session & session, int taskId, const std::map<std::string, std::string> & outputMap);
     void replyError(cms::Session & session, int taskId, const char * errorMessage);
+    void replyError(cms::Session & session, int taskId, const std::exception& esception);
     void reply(cms::Session & session, int taskId, Json::Value & json);
 };
 
