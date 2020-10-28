@@ -61,7 +61,8 @@ export const AlgorithmDrawer = () => {
 						params,
 						resultType,
 						height: 75,
-						value
+						value,
+						templateParams: [],
 					})
 				)
 				dispatch(setBuildNode(true))
