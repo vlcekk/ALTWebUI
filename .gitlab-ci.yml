@@ -103,33 +103,63 @@ test:webui:
   stage: deploy
   script:
     - SERVICE="$(echo $CI_JOB_NAME | cut -d':' -f2)"
-    - IMAGE="${CI_REGISTRY_IMAGE}/${SERVICE}:latest"
+    - TAG="$(echo $CI_JOB_NAME | cut -d':' -f3)"
+    - IMAGE="${CI_REGISTRY_IMAGE}/${SERVICE}:${TAG}"
     - docker build -f $DOCKERFILE $CONTEXT -t $IMAGE --target $TARGET --build-arg VERSION=$CI_COMMIT_SHORT_SHA
     - docker push ${IMAGE}
 
-.deploy:latest:
-  extends: .deploy
+.deploy:latest: &deploy-latest
   only:
     - master
+.deploy:staging: &deploy-staging
+  only:
+    - staging
 
-deploy:server:latest:
-  extends: .deploy:latest
+.deploy:server:
+  extends: .deploy
   variables:
     DOCKERFILE: "server/Dockerfile"
     CONTEXT: "."
     TARGET: "alib_web_server"
-deploy:client:latest:
-  extends: .deploy:latest
+
+.deploy:client:
+  extends: .deploy
   variables:
     DOCKERFILE: "webui/Dockerfile"
     CONTEXT: "."
     TARGET: "webui"
-deploy:worker:latest:
-  extends: .deploy:latest
+
+.deploy:worker:
+  extends: .deploy
   variables:
     DOCKERFILE: "worker/Dockerfile"
     CONTEXT: "."
     TARGET: "alib_web_worker"
+
+deploy:server:latest:
+  <<: *deploy-latest
+  extends: .deploy:server
+
+deploy:server:staging:
+  <<: *deploy-staging
+  extends: .deploy:server
+
+deploy:client:latest:
+  <<: *deploy-latest
+  extends: .deploy:client
+
+deploy:client:staging:
+  <<: *deploy-staging
+  extends: .deploy:client
+
+deploy:worker:latest:
+  <<: *deploy-latest
+  extends: .deploy:worker
+
+deploy:worker:staging:
+  <<: *deploy-staging
+  extends: .deploy:worker
+
 
 # -----------------------------------------------------------------------------
 # notify
@@ -151,4 +181,4 @@ notify:altvm:
     PROJECT_ID: "22206"
   only:
     - master
-
+    - staging
