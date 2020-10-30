@@ -2,10 +2,9 @@
 #include <csignal>
 #include <future>
 #include <activemq/library/ActiveMQCPP.h>
+#include "util/logger.hpp"
 #include "util/utility.hpp"
 #include "worker/Worker.hpp"
-#include "worker/StdoutTaskLogger.hpp"
-#include "worker/DebugStdoutTaskLogger.hpp"
 #include "graph/AlgorithmEvaluator.hpp"
 #include "graph/NodesFromJSONBuilderFactory.hpp"
 
@@ -36,33 +35,32 @@ int main(int argc, char * argv[]) {
     const char * workerDebugVal = std::getenv("ALT_WORKER_DEBUG"); // TODO: Make this a parameter (--debug). Handle the env var inside entrypoint.sh
     bool workerDebug = workerDebugVal != nullptr; // ? false : !strcmp(workerDebugVal, "true"); // It is sufficient just to *define* the variable
 
-    std::shared_ptr<ITaskLogger> taskLogger = std::make_shared<StdoutTaskLogger>();
-
-    if (workerDebug)
-        taskLogger = std::make_shared<DebugStdoutTaskLogger>();
+    if (workerDebug) {
+        spdlog::set_level(spdlog::level::debug);
+    }
 
     worker = std::make_unique<Worker>(
                 std::make_shared<AlgorithmEvaluator>(),
-                std::make_shared<NodesFromJSONBuilderFactory>(),
-                taskLogger
+                std::make_shared<NodesFromJSONBuilderFactory>()
              );
 
     int returnCode = EXIT_SUCCESS;
-    std::cout << "Connecting to broker at " << argv[1] << std::endl;
+    spdlog::info("Connecting to broker {}", argv[1]);
+    spdlog::info("Timeout set to {} milliseconds", std::stoul(argv[2]));
 
     try {
         worker->listen(argv[1], std::stoul(argv[2]));
     }
     catch (WorkerTimeoutException & e) {
-        std::cerr << "Error: " << e.what() << std::endl;
+        spdlog::error("{}", e.what());
         returnCode = EVALUATION_TIMEOUT;
     }
     catch (std::exception & e) {
-        std::cerr << "Error: " << e.what() << std::endl;
+        spdlog::error("{}", e.what());
         returnCode = EXIT_FAILURE;
     }
 
-    std::cout << "Shutting down" << std::endl;
+    spdlog::info("Shutting down");
 
     worker = nullptr;
     activemq::library::ActiveMQCPP::shutdownLibrary();

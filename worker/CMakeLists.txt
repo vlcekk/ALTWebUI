@@ -10,6 +10,7 @@ find_package(Threads REQUIRED)
 find_package(ALT REQUIRED)
 find_package(JSONCPP REQUIRED)
 find_package(ACTIVEMQ-CPP REQUIRED)
+find_package(spdlog REQUIRED)
 
 # -------------------------------------------------------------
 # Worker as a static library - for tests
@@ -45,6 +46,7 @@ add_library(alib_web_worker_lib STATIC
 	src/graph/nodes/StringNode.hpp
 	src/util/exception.cpp
 	src/util/exception.hpp
+	src/util/logger.hpp
 	src/util/utility.hpp
 	src/util/utility.cpp
 )
@@ -54,6 +56,7 @@ target_link_libraries(alib_web_worker_lib
         ${JSONCPP_LIBRARIES}
         ${ZMQ_LIBRARIES}
         ${ACTIVEMQ-CPP_LIBRARIES}
+		spdlog::spdlog
 )
 
 target_include_directories(alib_web_worker_lib PUBLIC
@@ -68,11 +71,6 @@ target_include_directories(alib_web_worker_lib PUBLIC
 
 add_executable(alib_web_worker
 		src/main.cpp
-        src/worker/DebugStdoutTaskLogger.cpp
-        src/worker/DebugStdoutTaskLogger.hpp
-		src/worker/ITaskLogger.hpp
-		src/worker/StdoutTaskLogger.cpp
-		src/worker/StdoutTaskLogger.hpp
 		src/worker/Worker.hpp
 		src/worker/Worker.cpp
 		)

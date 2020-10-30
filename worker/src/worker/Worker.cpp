@@ -16,11 +16,9 @@ WorkerTimeoutException::WorkerTimeoutException(const std::string &message) : std
 
 Worker::Worker(
         std::shared_ptr<IAlgorithmEvaluator> evaluator,
-        std::shared_ptr<INodesFromJSONBuilderFactory> nodesFromJSONBuilderFactory,
-        std::shared_ptr<ITaskLogger> logger)
+        std::shared_ptr<INodesFromJSONBuilderFactory> nodesFromJSONBuilderFactory)
         : evaluator(std::move(evaluator)),
           nodesFromJSONBuilderFactory(std::move(nodesFromJSONBuilderFactory)),
-          logger(std::move(logger)),
           timeoutDuration() {};
 
 Worker::~Worker() {
@@ -74,15 +72,18 @@ void Worker::listenForMessages() {
                 dynamic_cast<const cms::TextMessage *>(requestConsumer->receive())
         );
 
-        Json::Value json;
+        spdlog::debug("Received message");
+
         // parse JSON
+        Json::Value json;
         std::stringstream stream;
         stream << message->getText();
         stream >> json;
 
         int taskId = json["taskId"].asInt();
 
-        logger->logRequest(taskId, json);
+        spdlog::info("Task {}: Decoded", taskId);
+        spdlog::debug("{}", message->getText());
 
         std::packaged_task<std::shared_ptr<std::map<std::string, std::string>>()> task(
                 [& json, evaluator = evaluator, nodesFromJSONBuilderFactory = nodesFromJSONBuilderFactory] {
@@ -122,7 +123,6 @@ void Worker::listenForMessages() {
 }
 
 void Worker::replyOutputs(cms::Session & session, int taskId, const std::map<std::string, std::string> & outputMap) {
-    logger->logEvaluation(taskId);
     Json::Value outputsJson(Json::objectValue);
 
     for (const auto &outputEntry : outputMap)
@@ -135,23 +135,22 @@ void Worker::replyOutputs(cms::Session & session, int taskId, const std::map<std
 }
 
 void Worker::replyError(cms::Session & session, int taskId, const char * errorMessage) {
-    logger->logError(taskId, errorMessage);
+    spdlog::info("Task {}: Error: {}", errorMessage);
     Json::Value errorJson;
     errorJson["error"][0] = errorMessage;
     reply(session, taskId, errorJson);
 }
 void Worker::replyError(cms::Session & session, int taskId, const std::exception& exception) {
-	alib::ExceptionHandler::NestedExceptionContainer exceptions;
-	alib::ExceptionHandler::handle ( exceptions );
-
 	std::ostringstream oss;
 	alib::ExceptionHandler::handle ( oss );
 	std::string logMessage = oss.str ( );
-	std::transform ( logMessage.begin(), logMessage.end(), logMessage.begin(), [](char x) { return x == '\n' ? ' ' : x; });
+	std::transform(logMessage.begin(), logMessage.end(), logMessage.begin(), [](char x) { return x == '\n' ? ' ' : x; });
 
-    logger->logError(taskId, logMessage.c_str());
+    spdlog::info("Task {}: Error: {}", taskId, logMessage);
+
+    alib::ExceptionHandler::NestedExceptionContainer exceptions;
+    alib::ExceptionHandler::handle ( exceptions );
     Json::Value errorJson;
-
 	for ( size_t i = 0; i < exceptions.getExceptions ( ).size ( ); i++ ) {
 		errorJson["error"][static_cast<int>(i)] = exceptions.getExceptions()[i].desc.value();
 	}
@@ -162,6 +161,8 @@ void Worker::replyError(cms::Session & session, int taskId, const std::exception
 void Worker::reply(cms::Session & session, int taskId, Json::Value & json) {
     json["taskId"] = taskId;
     auto output = Json::writeString(Json::StreamWriterBuilder(), json);
+    spdlog::info("Task {}: Replying", taskId);
+    spdlog::debug("{}", output);
+
     responseProducer->send(session.createTextMessage(output));
-    logger->logResponse(taskId, json);
 }

@@ -6,7 +6,7 @@
 #include <json/value.h>
 #include "graph/IAlgorithmEvaluator.hpp"
 #include "graph/INodesFromJSONBuilderFactory.hpp"
-#include "ITaskLogger.hpp"
+#include "util/logger.hpp"
 
 class WorkerTimeoutException : public std::runtime_error {
 public:
@@ -20,8 +20,7 @@ class Worker {
 public:
     explicit Worker(
             std::shared_ptr<IAlgorithmEvaluator> evaluator,
-            std::shared_ptr<INodesFromJSONBuilderFactory> nodesFromJSONBuilderFactory,
-            std::shared_ptr<ITaskLogger> logger);
+            std::shared_ptr<INodesFromJSONBuilderFactory> nodesFromJSONBuilderFactory);
     ~Worker();
     /**
      * Connects to the broker and starts synchronously receiveing messages
@@ -38,7 +37,6 @@ private:
     bool run = false;
     std::shared_ptr<IAlgorithmEvaluator> evaluator;
     std::shared_ptr<INodesFromJSONBuilderFactory> nodesFromJSONBuilderFactory;
-    std::shared_ptr<ITaskLogger> logger;
     std::chrono::milliseconds timeoutDuration;
     std::unique_ptr<cms::Connection> connection;
     std::unique_ptr<cms::Session> requestSession, responseSession;

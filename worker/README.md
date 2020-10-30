@@ -9,6 +9,7 @@ Worker consumes requests from the [ActiveMQ](https://activemq.apache.org/) broke
 - [ALT](https://alt.fit.cvut.cz/)
 - [activemq-cpp](https://activemq.apache.org/components/cms/)
 - [jsoncpp](https://github.com/open-source-parsers/jsoncpp)
+- [spdlog](https://github.com/gabime/spdlog)
 
 ## Compiling
 1. `cd <project_dir>/worker`

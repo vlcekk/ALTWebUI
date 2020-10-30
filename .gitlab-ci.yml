@@ -37,7 +37,7 @@ build:worker:
     - prepare:activemqcpp
   before_script:
     - cp -R usrlocal/* /usr/local
-    - apk add --no-cache build-base cmake jsoncpp-dev pkgconf apr-dev
+    - apk add --no-cache build-base cmake jsoncpp-dev pkgconf apr-dev spdlog-dev
   script:
     - mkdir -p worker/build && cd worker/build
     - cmake .. -DTESTING=1
@@ -78,7 +78,7 @@ test:worker:
     - prepare:activemqcpp
   before_script:
     - cp -R usrlocal/* /usr/local
-    - apk add --no-cache cmake jsoncpp apr libuuid
+    - apk add --no-cache cmake jsoncpp apr libuuid spdlog
   script:
     - cd worker/build
     - ctest --output-on-failure . -j$(grep -c processor /proc/cpuinfo)
