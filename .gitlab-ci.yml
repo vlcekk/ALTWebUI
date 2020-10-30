@@ -83,6 +83,19 @@ test:worker:
     - cd worker/build
     - ctest --output-on-failure . -j$(grep -c processor /proc/cpuinfo)
 
+test:worker:clang-format:
+  stage: test
+  image: gitlab.fit.cvut.cz:5000/algorithms-library-toolkit/ci-docker-images/alt-builder:latest
+  script:
+    - ANCESTOR=$(git merge-base origin/master HEAD) # find nearest common ancestor between HEAD and master
+    - git diff $ANCESTOR..HEAD | tee orig.patch | /usr/share/clang/clang-format-10/clang-format-diff.py -p1 | sed "s/+++ /+++ b\//    g;s/--- /--- a\//g" > clang-format.patch
+    - if [[ -s clang-format.patch ]]; then cat clang-format.patch; echo "Download the patch in the artifact directory"; false; fi     # file exists and has nonzero size - fail
+  artifacts:
+    when: always
+    paths:
+      - orig.patch
+      - clang-format.patch
+
 test:webui:
   stage: test
   image: alpine:latest
