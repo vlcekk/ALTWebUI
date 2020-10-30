@@ -1,0 +1,18 @@
+---
+BasedOnStyle:  WebKit
+Standard: Cpp11
+Cpp11BracedListStyle: true
+IncludeCategories:
+  - Regex:           '^<'
+    Priority:        1
+  - Regex:           '.*'
+    Priority:        2
+IncludeIsMainRegex: '__disabled__feature__$'
+NamespaceIndentation: None
+MaxEmptyLinesToKeep: 2
+AlwaysBreakTemplateDeclarations: true
+AlignEscapedNewlinesLeft: true
+AlignAfterOpenBracket: Align
+BinPackArguments: false
+BinPackParameters: false
+...

@@ -2,30 +2,35 @@
 
 #include <algorithm>
 #include <alib/exception>
-#include <future>
-#include <memory>
-#include <utility>
 #include <cms/Connection.h>
 #include <cms/ConnectionFactory.h>
-#include <json/value.h>
+#include <future>
 #include <json/json.h>
+#include <json/value.h>
+#include <memory>
+#include <utility>
 #include "graph/AlgorithmEvaluator.hpp"
 
 
-WorkerTimeoutException::WorkerTimeoutException(const std::string &message) : std::runtime_error(message) {}
+WorkerTimeoutException::WorkerTimeoutException(const std::string& message)
+    : std::runtime_error(message)
+{
+}
 
 Worker::Worker(
-        std::shared_ptr<IAlgorithmEvaluator> evaluator,
-        std::shared_ptr<INodesFromJSONBuilderFactory> nodesFromJSONBuilderFactory)
-        : evaluator(std::move(evaluator)),
-          nodesFromJSONBuilderFactory(std::move(nodesFromJSONBuilderFactory)),
-          timeoutDuration() {};
+    std::shared_ptr<IAlgorithmEvaluator> evaluator,
+    std::shared_ptr<INodesFromJSONBuilderFactory> nodesFromJSONBuilderFactory)
+    : evaluator(std::move(evaluator))
+    , nodesFromJSONBuilderFactory(std::move(nodesFromJSONBuilderFactory))
+    , timeoutDuration() {};
 
-Worker::~Worker() {
+Worker::~Worker()
+{
     closeConnection();
 }
 
-void Worker::listen(const char * brokerUrl, unsigned int timeout) {
+void Worker::listen(const char* brokerUrl, unsigned int timeout)
+{
     timeoutDuration = std::chrono::milliseconds(timeout);
     std::unique_ptr<cms::ConnectionFactory> connectionFactory(cms::ConnectionFactory::createCMSConnectionFactory(brokerUrl));
     connection = std::unique_ptr<cms::Connection>(connectionFactory->createConnection());
@@ -37,9 +42,9 @@ void Worker::listen(const char * brokerUrl, unsigned int timeout) {
 
     // prefetchSize=1 is need so the worker can only receive one unacknowledged message at a time
     requestQueue = std::unique_ptr<cms::Queue>(requestSession->createQueue("request?consumer.prefetchSize=1"));
-    responseQueue = std::unique_ptr<cms::Queue> (responseSession->createQueue("response"));
+    responseQueue = std::unique_ptr<cms::Queue>(responseSession->createQueue("response"));
     requestConsumer = std::unique_ptr<cms::MessageConsumer>(requestSession->createConsumer(requestQueue.get()));
-    responseProducer = std::unique_ptr<cms::MessageProducer> (requestSession->createProducer(responseQueue.get()));
+    responseProducer = std::unique_ptr<cms::MessageProducer>(requestSession->createProducer(responseQueue.get()));
 
     connection->start();
 
@@ -47,13 +52,16 @@ void Worker::listen(const char * brokerUrl, unsigned int timeout) {
     listenForMessages();
 }
 
-void Worker::stopListening() {
+void Worker::stopListening()
+{
     run = false;
     closeConnection();
 }
 
-void Worker::closeConnection() {
-    if (!connection) return;
+void Worker::closeConnection()
+{
+    if (!connection)
+        return;
 
     connection->close();
 
@@ -66,11 +74,11 @@ void Worker::closeConnection() {
     responseProducer = nullptr;
 }
 
-void Worker::listenForMessages() {
+void Worker::listenForMessages()
+{
     while (run) {
         std::unique_ptr<const cms::TextMessage> message(
-                dynamic_cast<const cms::TextMessage *>(requestConsumer->receive())
-        );
+            dynamic_cast<const cms::TextMessage*>(requestConsumer->receive()));
 
         spdlog::debug("Received message");
 
@@ -86,11 +94,11 @@ void Worker::listenForMessages() {
         spdlog::debug("{}", message->getText());
 
         std::packaged_task<std::shared_ptr<std::map<std::string, std::string>>()> task(
-                [& json, evaluator = evaluator, nodesFromJSONBuilderFactory = nodesFromJSONBuilderFactory] {
-                    auto builder = nodesFromJSONBuilderFactory->createBuilder();
-                    auto nodes = builder->withRoot(json).get();
-                    return evaluator->evaluate(*nodes);
-        });
+            [&json, evaluator = evaluator, nodesFromJSONBuilderFactory = nodesFromJSONBuilderFactory] {
+                auto builder = nodesFromJSONBuilderFactory->createBuilder();
+                auto nodes = builder->withRoot(json).get();
+                return evaluator->evaluate(*nodes);
+            });
 
         auto future = task.get_future();
         std::thread evalThread(std::move(task));
@@ -99,7 +107,7 @@ void Worker::listenForMessages() {
             // evalThread needs to be detached so the exception can be thrown
             evalThread.detach();
 
-            const char * errorMessage = "Evaluation timed out";
+            const char* errorMessage = "Evaluation timed out";
             replyError(*responseSession, taskId, errorMessage);
             message->acknowledge();
 
@@ -111,7 +119,7 @@ void Worker::listenForMessages() {
 
         try {
             outputMap = future.get();
-        } catch (std::exception &e) {
+        } catch (std::exception& e) {
             replyError(*responseSession, taskId, e);
             message->acknowledge();
             continue;
@@ -122,10 +130,11 @@ void Worker::listenForMessages() {
     }
 }
 
-void Worker::replyOutputs(cms::Session & session, int taskId, const std::map<std::string, std::string> & outputMap) {
+void Worker::replyOutputs(cms::Session& session, int taskId, const std::map<std::string, std::string>& outputMap)
+{
     Json::Value outputsJson(Json::objectValue);
 
-    for (const auto &outputEntry : outputMap)
+    for (const auto& outputEntry : outputMap)
         outputsJson[outputEntry.first] = outputEntry.second;
 
     Json::Value responseJson;
@@ -134,31 +143,34 @@ void Worker::replyOutputs(cms::Session & session, int taskId, const std::map<std
     reply(session, taskId, responseJson);
 }
 
-void Worker::replyError(cms::Session & session, int taskId, const char * errorMessage) {
+void Worker::replyError(cms::Session& session, int taskId, const char* errorMessage)
+{
     spdlog::info("Task {}: Error: {}", errorMessage);
     Json::Value errorJson;
     errorJson["error"][0] = errorMessage;
     reply(session, taskId, errorJson);
 }
-void Worker::replyError(cms::Session & session, int taskId, const std::exception& exception) {
-	std::ostringstream oss;
-	alib::ExceptionHandler::handle ( oss );
-	std::string logMessage = oss.str ( );
-	std::transform(logMessage.begin(), logMessage.end(), logMessage.begin(), [](char x) { return x == '\n' ? ' ' : x; });
+void Worker::replyError(cms::Session& session, int taskId, const std::exception& exception)
+{
+    std::ostringstream oss;
+    alib::ExceptionHandler::handle(oss);
+    std::string logMessage = oss.str();
+    std::transform(logMessage.begin(), logMessage.end(), logMessage.begin(), [](char x) { return x == '\n' ? ' ' : x; });
 
     spdlog::info("Task {}: Error: {}", taskId, logMessage);
 
     alib::ExceptionHandler::NestedExceptionContainer exceptions;
-    alib::ExceptionHandler::handle ( exceptions );
+    alib::ExceptionHandler::handle(exceptions);
     Json::Value errorJson;
-	for ( size_t i = 0; i < exceptions.getExceptions ( ).size ( ); i++ ) {
-		errorJson["error"][static_cast<int>(i)] = exceptions.getExceptions()[i].desc.value();
-	}
+    for (size_t i = 0; i < exceptions.getExceptions().size(); i++) {
+        errorJson["error"][static_cast<int>(i)] = exceptions.getExceptions()[i].desc.value();
+    }
 
     reply(session, taskId, errorJson);
 }
 
-void Worker::reply(cms::Session & session, int taskId, Json::Value & json) {
+void Worker::reply(cms::Session& session, int taskId, Json::Value& json)
+{
     json["taskId"] = taskId;
     auto output = Json::writeString(Json::StreamWriterBuilder(), json);
     spdlog::info("Task {}: Replying", taskId);

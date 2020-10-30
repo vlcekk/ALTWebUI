@@ -1,13 +1,14 @@
+#include <abstraction/ValueHolder.hpp>
+#include <registry/Registry.h>
 #include "utility.hpp"
-#include <iomanip>
 
-std::string abstractValueToString(const std::shared_ptr<abstraction::Value> & val) {
-    std::shared_ptr<abstraction::OperationAbstraction> op = abstraction::Registry::getValuePrinterAbstraction(
-            val->getType());
+std::string abstractValueToString(const std::shared_ptr<abstraction::Value>& val)
+{
+    std::shared_ptr<abstraction::OperationAbstraction> op = abstraction::Registry::getValuePrinterAbstraction(val->getType());
 
     std::ostringstream oss;
     op->attachInput(val, 0);
-    op->attachInput(std::make_shared<abstraction::ValueHolder<std::ostream &>>(oss, false), 1);
+    op->attachInput(std::make_shared<abstraction::ValueHolder<std::ostream&>>(oss, false), 1);
     if (!op->eval())
         throw std::logic_error("Could not convert value to string");
     return oss.str();

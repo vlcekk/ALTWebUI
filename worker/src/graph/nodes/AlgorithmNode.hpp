@@ -1,24 +1,22 @@
-#ifndef ALIB_WEB_ALGORITHMNODE_HPP
-#define ALIB_WEB_ALGORITHMNODE_HPP
-
-#include <string>
-#include <json/value.h>
+#pragma once
 #include <abstraction/TemporariesHolder.h>
+#include <json/value.h>
+#include <string>
 #include "graph/nodes/AbstractNode.hpp"
 
 class AlgorithmNode : public AbstractNode {
 public:
-    AlgorithmNode(const std::string & id, std::string algorithmName, const ext::vector<std::string> & templateParams);
-    AlgorithmNode(const std::string & id, const Json::Value & jsonObject);
+    AlgorithmNode(const std::string& id, std::string algorithmName, const ext::vector<std::string>& templateParams);
+    AlgorithmNode(const std::string& id, const Json::Value& jsonObject);
 
-    [[nodiscard]] bool isOutput() const override;
-    [[nodiscard]] bool isInput() const override;
+    bool isOutput() const override;
+    bool isInput() const override;
 
     /**
      * Evaluates the alib algorithm of given name with given parameters and template parameters
      * @param environment Environment to evaluate the algorithm in
      */
-    void evaluate(abstraction::TemporariesHolder & environment) override;
+    void evaluate(abstraction::TemporariesHolder& environment) override;
 
 private:
     const std::string algorithmName;
@@ -29,5 +27,3 @@ private:
      */
     ext::vector<std::shared_ptr<abstraction::Value>> getParamsVec();
 };
-
-#endif //ALIB_WEB_ALGORITHMNODE_HPP

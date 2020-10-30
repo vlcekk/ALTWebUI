@@ -1,12 +1,7 @@
-#ifndef ALIB_WEB_EXCEPTION_HPP
-#define ALIB_WEB_EXCEPTION_HPP
-
+#pragma once
 #include <stdexcept>
 
-class NotImplementedException : public std::logic_error
-{
+class NotImplementedException : public std::logic_error {
 public:
-    explicit NotImplementedException(const char *msg);
+    explicit NotImplementedException(const char* msg);
 };
-
-#endif //ALIB_WEB_EXCEPTION_HPP

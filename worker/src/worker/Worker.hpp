@@ -1,6 +1,4 @@
-#ifndef ALIB_WEB_WORKER_HPP
-#define ALIB_WEB_WORKER_HPP
-
+#pragma once
 #include <chrono>
 #include <cms/Connection.h>
 #include <json/value.h>
@@ -10,7 +8,7 @@
 
 class WorkerTimeoutException : public std::runtime_error {
 public:
-    explicit WorkerTimeoutException(const std::string & message);
+    explicit WorkerTimeoutException(const std::string& message);
 };
 
 /**
@@ -19,15 +17,15 @@ public:
 class Worker {
 public:
     explicit Worker(
-            std::shared_ptr<IAlgorithmEvaluator> evaluator,
-            std::shared_ptr<INodesFromJSONBuilderFactory> nodesFromJSONBuilderFactory);
+        std::shared_ptr<IAlgorithmEvaluator> evaluator,
+        std::shared_ptr<INodesFromJSONBuilderFactory> nodesFromJSONBuilderFactory);
     ~Worker();
     /**
      * Connects to the broker and starts synchronously receiveing messages
      * @param brokerUrl url of the broker
      * @param timeout evaluation timeout duration
      */
-    void listen(const char * brokerUrl, unsigned int timeout);
+    void listen(const char* brokerUrl, unsigned int timeout);
     /**
      * Stops listening for messages and closes connection
      */
@@ -46,10 +44,8 @@ private:
 
     void closeConnection();
     void listenForMessages();
-    void replyOutputs(cms::Session & session, int taskId, const std::map<std::string, std::string> & outputMap);
-    void replyError(cms::Session & session, int taskId, const char * errorMessage);
-    void replyError(cms::Session & session, int taskId, const std::exception& esception);
-    void reply(cms::Session & session, int taskId, Json::Value & json);
+    void replyOutputs(cms::Session& session, int taskId, const std::map<std::string, std::string>& outputMap);
+    void replyError(cms::Session& session, int taskId, const char* errorMessage);
+    void replyError(cms::Session& session, int taskId, const std::exception& esception);
+    void reply(cms::Session& session, int taskId, Json::Value& json);
 };
-
-#endif //ALIB_WEB_WORKER_HPP

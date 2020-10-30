@@ -1,24 +1,25 @@
-#include <iostream>
+#include <activemq/library/ActiveMQCPP.h>
 #include <csignal>
 #include <future>
-#include <activemq/library/ActiveMQCPP.h>
+#include <iostream>
+#include "graph/AlgorithmEvaluator.hpp"
+#include "graph/NodesFromJSONBuilderFactory.hpp"
 #include "util/logger.hpp"
 #include "util/utility.hpp"
 #include "worker/Worker.hpp"
-#include "graph/AlgorithmEvaluator.hpp"
-#include "graph/NodesFromJSONBuilderFactory.hpp"
 
 std::unique_ptr<Worker> worker;
 
-int main(int argc, char * argv[]) {
+int main(int argc, char* argv[])
+{
     if (argc == 2) {
         std::cerr << "Specify broker url and timeout in milliseconds" << std::endl;
-        return ARGUMENTS_NOT_SPECIFIED;
+        return EXIT_FAILURE;
     }
 
     if (argc > 3) {
         std::cerr << "Too many arguments" << std::endl;
-        return TOO_MANY_ARGS;
+        return EXIT_FAILURE;
     }
 
     signal(SIGINT, [](int signal) {
@@ -32,7 +33,7 @@ int main(int argc, char * argv[]) {
 
     activemq::library::ActiveMQCPP::initializeLibrary();
 
-    const char * workerDebugVal = std::getenv("ALT_WORKER_DEBUG"); // TODO: Make this a parameter (--debug). Handle the env var inside entrypoint.sh
+    const char* workerDebugVal = std::getenv("ALT_WORKER_DEBUG"); // TODO: Make this a parameter (--debug). Handle the env var inside entrypoint.sh
     bool workerDebug = workerDebugVal != nullptr; // ? false : !strcmp(workerDebugVal, "true"); // It is sufficient just to *define* the variable
 
     if (workerDebug) {
@@ -40,9 +41,8 @@ int main(int argc, char * argv[]) {
     }
 
     worker = std::make_unique<Worker>(
-                std::make_shared<AlgorithmEvaluator>(),
-                std::make_shared<NodesFromJSONBuilderFactory>()
-             );
+        std::make_shared<AlgorithmEvaluator>(),
+        std::make_shared<NodesFromJSONBuilderFactory>());
 
     int returnCode = EXIT_SUCCESS;
     spdlog::info("Connecting to broker {}", argv[1]);
@@ -50,12 +50,10 @@ int main(int argc, char * argv[]) {
 
     try {
         worker->listen(argv[1], std::stoul(argv[2]));
-    }
-    catch (WorkerTimeoutException & e) {
+    } catch (WorkerTimeoutException& e) {
         spdlog::error("{}", e.what());
-        returnCode = EVALUATION_TIMEOUT;
-    }
-    catch (std::exception & e) {
+        returnCode = EXIT_FAILURE;
+    } catch (std::exception& e) {
         spdlog::error("{}", e.what());
         returnCode = EXIT_FAILURE;
     }

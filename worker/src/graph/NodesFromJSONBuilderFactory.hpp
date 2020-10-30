@@ -1,5 +1,4 @@
-#ifndef ALIB_WEB_WORKER_NODESFROMJSONBUILDERFACTORY_HPP
-#define ALIB_WEB_WORKER_NODESFROMJSONBUILDERFACTORY_HPP
+#pragma once
 
 #include "INodesFromJSONBuilderFactory.hpp"
 
@@ -9,6 +8,3 @@ public:
 
     std::shared_ptr<INodesFromJSONBuilder> createBuilder() override;
 };
-
-
-#endif //ALIB_WEB_WORKER_NODESFROMJSONBUILDERFACTORY_HPP
