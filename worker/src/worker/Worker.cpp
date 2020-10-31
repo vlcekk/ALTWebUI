@@ -1,4 +1,3 @@
-#include "Worker.hpp"
 #include <alib/exception>
 #include <cms/Connection.h>
 #include <cms/ConnectionFactory.h>
@@ -8,6 +7,7 @@
 #include <json/value.h>
 #include <memory>
 #include <utility>
+#include "Worker.hpp"
 #include "graph/AlgorithmEvaluator.hpp"
 
 volatile sig_atomic_t g_exit = 0;
@@ -27,7 +27,6 @@ Worker::Worker(std::string brokerURL, std::chrono::milliseconds timeout, std::sh
     , m_requestConsumer(m_requestSession->createConsumer(m_requestQueue.get()))
     , m_responseProducer(m_requestSession->createProducer(m_responseQueue.get()))
 {
-
 }
 
 Worker::~Worker()
@@ -50,14 +49,14 @@ void Worker::listen()
         std::unique_ptr<const cms::TextMessage> message;
 
         {
-            cms::Message *msg = m_requestConsumer->receive(MESSAGE_RECEIVE_TIMEOUT_MS);
+            cms::Message* msg = m_requestConsumer->receive(MESSAGE_RECEIVE_TIMEOUT_MS);
             if (msg == nullptr && g_exit == 1) {
                 break;
             } else if (msg == nullptr) {
                 continue;
             }
 
-            message.reset(dynamic_cast<const cms::TextMessage *>(msg));
+            message.reset(dynamic_cast<const cms::TextMessage*>(msg));
         }
 
         spdlog::debug("Received message");
@@ -81,7 +80,7 @@ void Worker::listen()
         spdlog::info("Task {}: Decoded", taskId);
         spdlog::debug("{}", message->getText());
 
-        std::packaged_task<std::shared_ptr<std::map<std::string, std::string>>()> task(
+        std::packaged_task<std::map<std::string, std::string>()> task(
             [&json, evaluator = m_evaluator, nodesFromJSONBuilderFactory = m_nodesFromJSONBuilderFactory] {
                 auto builder = nodesFromJSONBuilderFactory->createBuilder();
                 auto nodes = builder->withRoot(json).get();
@@ -103,7 +102,7 @@ void Worker::listen()
         }
 
         evalThread.join();
-        std::shared_ptr<std::map<std::string, std::string>> outputMap;
+        std::map<std::string, std::string> outputMap;
 
         try {
             outputMap = future.get();
@@ -113,7 +112,7 @@ void Worker::listen()
             continue;
         }
 
-        replyOutputs(*m_responseSession, taskId, *outputMap);
+        replyOutputs(*m_responseSession, taskId, outputMap);
         message->acknowledge();
     }
 }

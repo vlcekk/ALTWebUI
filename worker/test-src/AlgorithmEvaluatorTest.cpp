@@ -90,7 +90,7 @@ TEST_CASE("Evaluate empty graph")
 {
     auto nodes = std::map<std::string, std::shared_ptr<AbstractNode>>();
     auto result = AlgorithmEvaluator().evaluate(nodes);
-    REQUIRE(result->empty());
+    REQUIRE(result.empty());
 }
 
 TEST_CASE("Evaluate graph with 1 input and 1 output")
@@ -105,8 +105,8 @@ TEST_CASE("Evaluate graph with 1 input and 1 output")
 
     auto result = AlgorithmEvaluator().evaluate(nodes);
 
-    REQUIRE(result->size() == 1);
-    REQUIRE((*result)["1"] == "2");
+    REQUIRE(result.size() == 1);
+    REQUIRE(result["1"] == "2");
 }
 
 TEST_CASE("Evaluate graph with multiple inputs")
@@ -123,8 +123,8 @@ TEST_CASE("Evaluate graph with multiple inputs")
     auto nodes = nodesVecToMap(nodesVec);
     auto result = AlgorithmEvaluator().evaluate(nodes);
 
-    REQUIRE(result->size() == 1);
-    REQUIRE((*result)["2"] == "3");
+    REQUIRE(result.size() == 1);
+    REQUIRE(result["2"] == "3");
 }
 
 TEST_CASE("Evaluate graph with multiple outputs")
@@ -142,9 +142,9 @@ TEST_CASE("Evaluate graph with multiple outputs")
     auto nodes = nodesVecToMap(nodesVec);
     auto result = AlgorithmEvaluator().evaluate(nodes);
 
-    REQUIRE(result->size() == 2);
-    REQUIRE((*result)["1"] == "2");
-    REQUIRE((*result)["2"] == "2");
+    REQUIRE(result.size() == 2);
+    REQUIRE(result["1"] == "2");
+    REQUIRE(result["2"] == "2");
 }
 
 TEST_CASE("Evaluate graph with multiple inputs and outputs")
@@ -170,9 +170,9 @@ TEST_CASE("Evaluate graph with multiple inputs and outputs")
 
     auto nodes = nodesVecToMap(nodesVec);
     auto result = AlgorithmEvaluator().evaluate(nodes);
-    REQUIRE(result->size() == 2);
-    REQUIRE((*result)["3"] == "3");
-    REQUIRE((*result)["2"] == "4");
+    REQUIRE(result.size() == 2);
+    REQUIRE(result["3"] == "3");
+    REQUIRE(result["2"] == "4");
 }
 
 #if 0
@@ -192,6 +192,6 @@ TEST_CASE("Evaluate automaton") {
 
     auto result = AlgorithmEvaluator(queue).evaluate();
 
-    REQUIRE(result->size() == 1);
+    REQUIRE(result.size() == 1);
 }
 #endif

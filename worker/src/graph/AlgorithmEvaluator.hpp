@@ -12,5 +12,5 @@
 
 class AlgorithmEvaluator : public IAlgorithmEvaluator {
 public:
-    std::shared_ptr<std::map<std::string, std::string>> evaluate(std::map<std::string, std::shared_ptr<AbstractNode>>& nodes) override;
+    std::map<std::string, std::string> evaluate(std::map<std::string, std::shared_ptr<AbstractNode>>& nodes) override;
 };
