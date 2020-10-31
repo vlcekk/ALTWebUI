@@ -3,14 +3,14 @@ FROM gitlab.fit.cvut.cz:5000/algorithms-library-toolkit/ci-docker-images/activem
 #-----------------------------------------------------------------------------------------
 FROM gitlab.fit.cvut.cz:5000/algorithms-library-toolkit/automata-library/cli:snapshot AS builder
 
-RUN apk add --no-cache build-base cmake jsoncpp-dev pkgconf apr-dev
+RUN apk add --no-cache build-base cmake jsoncpp-dev pkgconf apr-dev samurai
 
 COPY worker /build/worker
 COPY cmake /build/cmake
 COPY --from=activemqcpp /usr/local/ /usr/local/
 WORKDIR /build/worker
 
-RUN cmake . && make -j$(grep -c processor /proc/cpuinfo) && make install
+RUN cmake . -GNinja && ninja -j$(grep -c processor /proc/cpuinfo) && ninja install
 
 #-----------------------------------------------------------------------------------------
 

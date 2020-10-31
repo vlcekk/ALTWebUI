@@ -6,9 +6,9 @@ ADD ./webui/json_generators /app
 ADD cmake ./app/cmake
 WORKDIR /app
 
-RUN apk add jsoncpp-dev build-base cmake
-RUN cmake . -DCMAKE_MODULE_PATH=cmake && \
-    make -j2 && \
+RUN apk add jsoncpp-dev build-base cmake samurai
+RUN cmake . -DCMAKE_MODULE_PATH=cmake -GNinja && \
+    ninja -j$(grep -c processor /proc/cpuinfo) && \
     mkdir -p static_jsons/ && \
     ./algorithms-json         > static_jsons/algorithms.json && \
     ./version-json "$VERSION" > static_jsons/version.json
