@@ -1,7 +1,6 @@
 #include <activemq/library/ActiveMQCPP.h>
 #include <argparse/argparse.hpp>
 #include <csignal>
-#include <future>
 #include <iostream>
 #include "graph/AlgorithmEvaluator.hpp"
 #include "graph/NodesFromJSONBuilderFactory.hpp"
@@ -10,6 +9,17 @@
 #include "worker/Worker.hpp"
 
 std::unique_ptr<Worker> worker;
+
+/** @short Extract log level from a CLI option */
+spdlog::level::level_enum parseLogLevel(int option)
+{
+    static_assert(spdlog::level::trace < spdlog::level::off, "spdlog::level levels have changed");
+    static_assert(spdlog::level::off == 6, "spdlog::level levels have changed");
+    if (option < 0 || option > 5)
+        throw std::runtime_error("Log level invalid or out-of-range");
+
+    return static_cast<spdlog::level::level_enum>(5 - option);
+}
 
 int main(int argc, char* argv[])
 {
@@ -22,6 +32,11 @@ int main(int argc, char* argv[])
         .help("Timeout of a single job.")
         .action([](const std::string& val) { return std::stoul(val); });
 
+    program.add_argument("-v", "--log-level")
+        .help("Log level. Values: 0 (off), 1 (error), ..., 5 (trace).")
+        .default_value(3)
+        .action([](const std::string& val) { return std::stoi(val); });
+
     signal(SIGINT, [](int signal) {
         std::cout << "Stopping worker" << std::endl;
 
@@ -31,34 +46,19 @@ int main(int argc, char* argv[])
         std::exit(EXIT_SUCCESS);
     });
 
+    int returnCode = EXIT_SUCCESS;
     try {
         program.parse_args(argc, argv);
-    } catch (const std::runtime_error& e) {
-        spdlog::error("{}", e.what());
-        return 1;
-    }
+        activemq::library::ActiveMQCPP::initializeLibrary();
 
-    activemq::library::ActiveMQCPP::initializeLibrary();
+        std::string brokerURL = program.get<std::string>("brokerURL");
+        long unsigned int timeout = program.get<long unsigned int>("timeout");
+        spdlog::set_level(parseLogLevel(program.get<int>("--log-level")));
 
-    const char* workerDebugVal = std::getenv("ALT_WORKER_DEBUG"); // TODO: Make this a parameter (--debug). Handle the env var inside entrypoint.sh
-    bool workerDebug = workerDebugVal != nullptr; // ? false : !strcmp(workerDebugVal, "true"); // It is sufficient just to *define* the variable
+        spdlog::info("Connecting to broker {}", brokerURL);
+        spdlog::info("Timeout set to {} milliseconds", timeout);
 
-    if (workerDebug) {
-        spdlog::set_level(spdlog::level::debug);
-    }
-
-    worker = std::make_unique<Worker>(
-        std::make_shared<AlgorithmEvaluator>(),
-        std::make_shared<NodesFromJSONBuilderFactory>());
-
-    std::string brokerURL = program.get<std::string>("brokerURL");
-    long unsigned int timeout = program.get<long unsigned int>("timeout");
-
-    int returnCode = EXIT_SUCCESS;
-    spdlog::info("Connecting to broker {}", brokerURL);
-    spdlog::info("Timeout set to {} milliseconds", timeout);
-
-    try {
+        worker = std::make_unique<Worker>(std::make_shared<AlgorithmEvaluator>(), std::make_shared<NodesFromJSONBuilderFactory>());
         worker->listen(brokerURL.c_str(), timeout);
     } catch (WorkerTimeoutException& e) {
         spdlog::error("{}", e.what());
@@ -69,8 +69,6 @@ int main(int argc, char* argv[])
     }
 
     spdlog::info("Shutting down");
-
-    worker = nullptr;
     activemq::library::ActiveMQCPP::shutdownLibrary();
 
     return returnCode;
