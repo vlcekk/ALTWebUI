@@ -82,8 +82,7 @@ install(TARGETS alib_web_worker RUNTIME DESTINATION bin)
 
 include(CTest)
 if(BUILD_TESTING)
-	list(APPEND CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/lib/catch2/")
-	add_subdirectory(lib/catch2)
+	find_package(Catch2 REQUIRED)
 
 	add_executable(test-alib_web_worker
 		test-src/main.cpp
@@ -94,12 +93,11 @@ if(BUILD_TESTING)
 		test-src/NodeFromJsonBuilderTest.cpp
 		test-src/OutputNodeTest.cpp
 		test-src/StringNodeTest.cpp
-            )
+		)
 
-	#target_include_directories(test-alib_web_worker PUBLIC alib_web_worker_lib Catch2::Catch2)
 	target_link_libraries(test-alib_web_worker
 		alib_web_worker_lib
-		Catch2
+		Catch2::Catch2
 		)
 
 	include(Catch)

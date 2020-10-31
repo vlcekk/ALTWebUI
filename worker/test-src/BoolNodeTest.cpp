@@ -1,5 +1,5 @@
+#include "testing.hpp"
 #include <environment/Environment.h>
-#include "catch.hpp"
 #include "graph/nodes/BoolNode.hpp"
 #include "graph/nodes/OutputNode.hpp"
 

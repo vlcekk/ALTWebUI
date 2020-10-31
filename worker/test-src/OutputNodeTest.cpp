@@ -1,11 +1,12 @@
-#include <string>
+#include "testing.hpp"
 #include <environment/Environment.h>
-#include "catch.hpp"
+#include <string>
 #include "graph/nodes/OutputNode.hpp"
 #include "graph/nodes/StringNode.hpp"
 
 
-TEST_CASE("OutputNode evaluate") {
+TEST_CASE("OutputNode evaluate")
+{
     std::string string = "test";
     StringNode input("", string, ext::vector<std::string>());
     auto node = std::make_shared<OutputNode>("");

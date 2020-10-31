@@ -1,5 +1,5 @@
+#include "testing.hpp"
 #include <json/json.h>
-#include "catch.hpp"
 #include "graph/NodesFromJSONBuilder.hpp"
 #include "util/utility.hpp"
 

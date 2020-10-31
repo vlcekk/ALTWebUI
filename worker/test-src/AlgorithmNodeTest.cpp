@@ -1,7 +1,7 @@
+#include "testing.hpp"
 #include <environment/Environment.h>
 #include <list>
 #include <string>
-#include "catch.hpp"
 #include "graph/nodes/AbstractNode.hpp"
 #include "graph/nodes/AlgorithmNode.hpp"
 #include "graph/nodes/BoolNode.hpp"

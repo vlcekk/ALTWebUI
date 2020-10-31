@@ -1,9 +1,9 @@
+#include "testing.hpp"
 #include <abstraction/ValueHolder.hpp>
 #include <forward_list>
 #include <memory>
 #include <string>
 #include <utility>
-#include "catch.hpp"
 #include "graph/AlgorithmEvaluator.hpp"
 #include "graph/nodes/AbstractNode.hpp"
 #include "util/utility.hpp"

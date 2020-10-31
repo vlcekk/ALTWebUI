@@ -1,8 +1,8 @@
+#include "testing.hpp"
 #include <abstraction/ValueHolder.hpp>
 #include <forward_list>
 #include <memory>
 #include <utility>
-#include "catch.hpp"
 #include "graph/nodes/AbstractNode.hpp"
 #include "graph/topSort.hpp"
 #include "util/utility.hpp"

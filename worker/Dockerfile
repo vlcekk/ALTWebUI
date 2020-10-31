@@ -3,7 +3,7 @@ FROM gitlab.fit.cvut.cz:5000/algorithms-library-toolkit/ci-docker-images/activem
 #-----------------------------------------------------------------------------------------
 FROM gitlab.fit.cvut.cz:5000/algorithms-library-toolkit/automata-library/cli:snapshot AS builder
 
-RUN apk add --no-cache build-base cmake jsoncpp-dev pkgconf apr-dev samurai spdlog-dev
+RUN apk add --no-cache build-base cmake jsoncpp-dev pkgconf apr-dev samurai spdlog-dev catch2
 
 COPY worker /build/worker
 COPY cmake /build/cmake
