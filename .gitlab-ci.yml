@@ -38,6 +38,7 @@ build:worker:
   before_script:
     - cp -R usrlocal/* /usr/local
     - apk add --no-cache build-base cmake jsoncpp-dev pkgconf apr-dev spdlog-dev catch2
+    - wget https://github.com/p-ranav/argparse/archive/v2.1.zip && unzip v2.1.zip && cd argparse-2.1 && cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr . && make && make install && cd ..
   script:
     - mkdir -p worker/build && cd worker/build
     - cmake ..

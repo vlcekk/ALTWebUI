@@ -11,6 +11,7 @@ find_package(ALT REQUIRED)
 find_package(JSONCPP REQUIRED)
 find_package(ACTIVEMQ-CPP REQUIRED)
 find_package(spdlog REQUIRED)
+find_package(argparse REQUIRED)
 
 # -------------------------------------------------------------
 # Worker as a static library - for tests

@@ -1,4 +1,5 @@
 #include <activemq/library/ActiveMQCPP.h>
+#include <argparse/argparse.hpp>
 #include <csignal>
 #include <future>
 #include <iostream>
@@ -12,15 +13,14 @@ std::unique_ptr<Worker> worker;
 
 int main(int argc, char* argv[])
 {
-    if (argc == 2) {
-        std::cerr << "Specify broker url and timeout in milliseconds" << std::endl;
-        return EXIT_FAILURE;
-    }
+    argparse::ArgumentParser program("alt-webui-worker");
 
-    if (argc > 3) {
-        std::cerr << "Too many arguments" << std::endl;
-        return EXIT_FAILURE;
-    }
+    program.add_argument("brokerURL")
+        .help("URL of the broker to connect to.");
+
+    program.add_argument("timeout")
+        .help("Timeout of a single job.")
+        .action([](const std::string& val) { return std::stoul(val); });
 
     signal(SIGINT, [](int signal) {
         std::cout << "Stopping worker" << std::endl;
@@ -30,6 +30,13 @@ int main(int argc, char* argv[])
         activemq::library::ActiveMQCPP::shutdownLibrary();
         std::exit(EXIT_SUCCESS);
     });
+
+    try {
+        program.parse_args(argc, argv);
+    } catch (const std::runtime_error& e) {
+        spdlog::error("{}", e.what());
+        return 1;
+    }
 
     activemq::library::ActiveMQCPP::initializeLibrary();
 
@@ -44,12 +51,15 @@ int main(int argc, char* argv[])
         std::make_shared<AlgorithmEvaluator>(),
         std::make_shared<NodesFromJSONBuilderFactory>());
 
+    std::string brokerURL = program.get<std::string>("brokerURL");
+    long unsigned int timeout = program.get<long unsigned int>("timeout");
+
     int returnCode = EXIT_SUCCESS;
-    spdlog::info("Connecting to broker {}", argv[1]);
-    spdlog::info("Timeout set to {} milliseconds", std::stoul(argv[2]));
+    spdlog::info("Connecting to broker {}", brokerURL);
+    spdlog::info("Timeout set to {} milliseconds", timeout);
 
     try {
-        worker->listen(argv[1], std::stoul(argv[2]));
+        worker->listen(brokerURL.c_str(), timeout);
     } catch (WorkerTimeoutException& e) {
         spdlog::error("{}", e.what());
         returnCode = EXIT_FAILURE;
