@@ -1,9 +1,8 @@
 #include "Worker.hpp"
-
-#include <algorithm>
 #include <alib/exception>
 #include <cms/Connection.h>
 #include <cms/ConnectionFactory.h>
+#include <csignal>
 #include <future>
 #include <json/json.h>
 #include <json/value.h>
@@ -11,82 +10,71 @@
 #include <utility>
 #include "graph/AlgorithmEvaluator.hpp"
 
+volatile sig_atomic_t g_exit = 0;
 
-WorkerTimeoutException::WorkerTimeoutException(const std::string& message)
-    : std::runtime_error(message)
+Worker::Worker(std::string brokerURL, std::chrono::milliseconds timeout, std::shared_ptr<IAlgorithmEvaluator> evaluator, std::shared_ptr<INodesFromJSONBuilderFactory> nodesFromJSONBuilderFactory)
+    : m_brokerURL(std::move(brokerURL))
+    , m_timeout(std::move(timeout))
+    , m_evaluator(std::move(evaluator))
+    , m_nodesFromJSONBuilderFactory(std::move(nodesFromJSONBuilderFactory))
+    , m_connection(cms::ConnectionFactory::createCMSConnectionFactory(m_brokerURL)->createConnection())
+    // each request message needs to be manually acknowledged once it's processed, this is needed so the worker can only receive at most one message at any given moment
+    , m_requestSession(m_connection->createSession(cms::Session::CLIENT_ACKNOWLEDGE))
+    , m_responseSession(m_connection->createSession(cms::Session::AUTO_ACKNOWLEDGE))
+    // prefetchSize=1 is need so the worker can only receive one unacknowledged message at a time
+    , m_requestQueue(m_requestSession->createQueue("request?consumer.prefetchSize=1"))
+    , m_responseQueue(m_responseSession->createQueue("response"))
+    , m_requestConsumer(m_requestSession->createConsumer(m_requestQueue.get()))
+    , m_responseProducer(m_requestSession->createProducer(m_responseQueue.get()))
 {
-}
 
-Worker::Worker(
-    std::shared_ptr<IAlgorithmEvaluator> evaluator,
-    std::shared_ptr<INodesFromJSONBuilderFactory> nodesFromJSONBuilderFactory)
-    : evaluator(std::move(evaluator))
-    , nodesFromJSONBuilderFactory(std::move(nodesFromJSONBuilderFactory))
-    , timeoutDuration() {};
+}
 
 Worker::~Worker()
 {
-    closeConnection();
+    m_connection->close();
 }
 
-void Worker::listen(const char* brokerUrl, unsigned int timeout)
+void Worker::listen()
 {
-    timeoutDuration = std::chrono::milliseconds(timeout);
-    std::unique_ptr<cms::ConnectionFactory> connectionFactory(cms::ConnectionFactory::createCMSConnectionFactory(brokerUrl));
-    connection = std::unique_ptr<cms::Connection>(connectionFactory->createConnection());
+    m_connection->start();
 
-    // each request message needs to be manually acknowledged once it's processed
-    // this is needed so the worker can only receive at most one message at any given moment
-    requestSession = std::unique_ptr<cms::Session>(connection->createSession(cms::Session::CLIENT_ACKNOWLEDGE)),
-    responseSession = std::unique_ptr<cms::Session>(connection->createSession(cms::Session::AUTO_ACKNOWLEDGE));
+    // Install sighandler for SIGTERM
+    struct sigaction sigact;
+    memset(&sigact, 0, sizeof(sigact));
+    sigact.sa_handler = [](int) { g_exit = 1; };
+    sigact.sa_flags = SA_SIGINFO;
+    sigaction(SIGTERM, &sigact, nullptr);
 
-    // prefetchSize=1 is need so the worker can only receive one unacknowledged message at a time
-    requestQueue = std::unique_ptr<cms::Queue>(requestSession->createQueue("request?consumer.prefetchSize=1"));
-    responseQueue = std::unique_ptr<cms::Queue>(responseSession->createQueue("response"));
-    requestConsumer = std::unique_ptr<cms::MessageConsumer>(requestSession->createConsumer(requestQueue.get()));
-    responseProducer = std::unique_ptr<cms::MessageProducer>(requestSession->createProducer(responseQueue.get()));
+    while (true) {
+        std::unique_ptr<const cms::TextMessage> message;
 
-    connection->start();
+        {
+            cms::Message *msg = m_requestConsumer->receive(MESSAGE_RECEIVE_TIMEOUT_MS);
+            if (msg == nullptr && g_exit == 1) {
+                break;
+            } else if (msg == nullptr) {
+                continue;
+            }
 
-    run = true;
-    listenForMessages();
-}
-
-void Worker::stopListening()
-{
-    run = false;
-    closeConnection();
-}
-
-void Worker::closeConnection()
-{
-    if (!connection)
-        return;
-
-    connection->close();
-
-    connection = nullptr;
-    requestSession = nullptr;
-    responseSession = nullptr;
-    requestQueue = nullptr;
-    responseQueue = nullptr;
-    requestConsumer = nullptr;
-    responseProducer = nullptr;
-}
-
-void Worker::listenForMessages()
-{
-    while (run) {
-        std::unique_ptr<const cms::TextMessage> message(
-            dynamic_cast<const cms::TextMessage*>(requestConsumer->receive()));
+            message.reset(dynamic_cast<const cms::TextMessage *>(msg));
+        }
 
         spdlog::debug("Received message");
+        if (message.get() == nullptr) {
+            spdlog::warn("Not a cms::TextMessage");
+            message->acknowledge();
+            continue;
+        }
 
         // parse JSON
         Json::Value json;
-        std::stringstream stream;
-        stream << message->getText();
-        stream >> json;
+
+        {
+            std::stringstream stream;
+            stream << message->getText();
+            stream >> json;
+        }
 
         int taskId = json["taskId"].asInt();
 
@@ -94,7 +82,7 @@ void Worker::listenForMessages()
         spdlog::debug("{}", message->getText());
 
         std::packaged_task<std::shared_ptr<std::map<std::string, std::string>>()> task(
-            [&json, evaluator = evaluator, nodesFromJSONBuilderFactory = nodesFromJSONBuilderFactory] {
+            [&json, evaluator = m_evaluator, nodesFromJSONBuilderFactory = m_nodesFromJSONBuilderFactory] {
                 auto builder = nodesFromJSONBuilderFactory->createBuilder();
                 auto nodes = builder->withRoot(json).get();
                 return evaluator->evaluate(*nodes);
@@ -103,15 +91,15 @@ void Worker::listenForMessages()
         auto future = task.get_future();
         std::thread evalThread(std::move(task));
 
-        if (future.wait_for(timeoutDuration) == std::future_status::timeout) {
+        if (future.wait_for(m_timeout) == std::future_status::timeout) {
             // evalThread needs to be detached so the exception can be thrown
             evalThread.detach();
 
             const char* errorMessage = "Evaluation timed out";
-            replyError(*responseSession, taskId, errorMessage);
+            replyError(*m_responseSession, taskId, errorMessage);
             message->acknowledge();
 
-            throw WorkerTimeoutException(errorMessage);
+            throw std::runtime_error(errorMessage);
         }
 
         evalThread.join();
@@ -120,12 +108,12 @@ void Worker::listenForMessages()
         try {
             outputMap = future.get();
         } catch (std::exception& e) {
-            replyError(*responseSession, taskId, e);
+            replyError(*m_responseSession, taskId, e);
             message->acknowledge();
             continue;
         }
 
-        replyOutputs(*responseSession, taskId, *outputMap);
+        replyOutputs(*m_responseSession, taskId, *outputMap);
         message->acknowledge();
     }
 }
@@ -176,5 +164,5 @@ void Worker::reply(cms::Session& session, int taskId, Json::Value& json)
     spdlog::info("Task {}: Replying", taskId);
     spdlog::debug("{}", output);
 
-    responseProducer->send(session.createTextMessage(output));
+    m_responseProducer->send(session.createTextMessage(output));
 }

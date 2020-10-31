@@ -1,14 +1,12 @@
 #include <activemq/library/ActiveMQCPP.h>
 #include <argparse/argparse.hpp>
-#include <csignal>
+#include <chrono>
 #include <iostream>
 #include "graph/AlgorithmEvaluator.hpp"
 #include "graph/NodesFromJSONBuilderFactory.hpp"
 #include "util/logger.hpp"
 #include "util/utility.hpp"
 #include "worker/Worker.hpp"
-
-std::unique_ptr<Worker> worker;
 
 /** @short Extract log level from a CLI option */
 spdlog::level::level_enum parseLogLevel(int option)
@@ -37,19 +35,11 @@ int main(int argc, char* argv[])
         .default_value(3)
         .action([](const std::string& val) { return std::stoi(val); });
 
-    signal(SIGINT, [](int signal) {
-        std::cout << "Stopping worker" << std::endl;
-
-        worker = nullptr;
-
-        activemq::library::ActiveMQCPP::shutdownLibrary();
-        std::exit(EXIT_SUCCESS);
-    });
-
     int returnCode = EXIT_SUCCESS;
+    activemq::library::ActiveMQCPP::initializeLibrary();
+
     try {
         program.parse_args(argc, argv);
-        activemq::library::ActiveMQCPP::initializeLibrary();
 
         std::string brokerURL = program.get<std::string>("brokerURL");
         long unsigned int timeout = program.get<long unsigned int>("timeout");
@@ -58,11 +48,10 @@ int main(int argc, char* argv[])
         spdlog::info("Connecting to broker {}", brokerURL);
         spdlog::info("Timeout set to {} milliseconds", timeout);
 
-        worker = std::make_unique<Worker>(std::make_shared<AlgorithmEvaluator>(), std::make_shared<NodesFromJSONBuilderFactory>());
-        worker->listen(brokerURL.c_str(), timeout);
-    } catch (WorkerTimeoutException& e) {
-        spdlog::error("{}", e.what());
-        returnCode = EXIT_FAILURE;
+        auto evaluator = std::make_shared<AlgorithmEvaluator>();
+        auto builder = std::make_shared<NodesFromJSONBuilderFactory>();
+        auto worker = std::make_unique<Worker>(brokerURL, std::chrono::milliseconds(timeout), evaluator, builder);
+        worker->listen();
     } catch (std::exception& e) {
         spdlog::error("{}", e.what());
         returnCode = EXIT_FAILURE;

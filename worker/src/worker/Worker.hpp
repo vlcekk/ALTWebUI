@@ -6,44 +6,39 @@
 #include "graph/INodesFromJSONBuilderFactory.hpp"
 #include "util/logger.hpp"
 
-class WorkerTimeoutException : public std::runtime_error {
-public:
-    explicit WorkerTimeoutException(const std::string& message);
-};
-
 /**
  * Class representing an individual worker
  */
 class Worker {
 public:
-    explicit Worker(
-        std::shared_ptr<IAlgorithmEvaluator> evaluator,
-        std::shared_ptr<INodesFromJSONBuilderFactory> nodesFromJSONBuilderFactory);
-    ~Worker();
     /**
-     * Connects to the broker and starts synchronously receiveing messages
+     * Connects to the broker. Specify timeout
+     *
+     * @tparam Duration std::chrono:: time specification of a job timeout
      * @param brokerUrl url of the broker
      * @param timeout evaluation timeout duration
+     * @param evaluator
+     * @param nodesFromJSONBuilderFactory
      */
-    void listen(const char* brokerUrl, unsigned int timeout);
-    /**
-     * Stops listening for messages and closes connection
-     */
-    void stopListening();
+    Worker(std::string brokerURL, std::chrono::milliseconds timeout, std::shared_ptr<IAlgorithmEvaluator> evaluator, std::shared_ptr<INodesFromJSONBuilderFactory> nodesFromJSONBuilderFactory);
+
+    ~Worker();
+
+    /** @brief starts synchronously receiveing messages */
+    void listen();
 
 private:
-    bool run = false;
-    std::shared_ptr<IAlgorithmEvaluator> evaluator;
-    std::shared_ptr<INodesFromJSONBuilderFactory> nodesFromJSONBuilderFactory;
-    std::chrono::milliseconds timeoutDuration;
-    std::unique_ptr<cms::Connection> connection;
-    std::unique_ptr<cms::Session> requestSession, responseSession;
-    std::unique_ptr<cms::Queue> requestQueue, responseQueue;
-    std::unique_ptr<cms::MessageConsumer> requestConsumer;
-    std::unique_ptr<cms::MessageProducer> responseProducer;
+    static const int MESSAGE_RECEIVE_TIMEOUT_MS = 1000;
+    std::string m_brokerURL;
+    std::chrono::milliseconds m_timeout;
+    std::shared_ptr<IAlgorithmEvaluator> m_evaluator;
+    std::shared_ptr<INodesFromJSONBuilderFactory> m_nodesFromJSONBuilderFactory;
+    std::unique_ptr<cms::Connection> m_connection;
+    std::unique_ptr<cms::Session> m_requestSession, m_responseSession;
+    std::unique_ptr<cms::Queue> m_requestQueue, m_responseQueue;
+    std::unique_ptr<cms::MessageConsumer> m_requestConsumer;
+    std::unique_ptr<cms::MessageProducer> m_responseProducer;
 
-    void closeConnection();
-    void listenForMessages();
     void replyOutputs(cms::Session& session, int taskId, const std::map<std::string, std::string>& outputMap);
     void replyError(cms::Session& session, int taskId, const char* errorMessage);
     void replyError(cms::Session& session, int taskId, const std::exception& esception);
