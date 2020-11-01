@@ -1,3 +1,4 @@
+#include "graph/nodes/AbstractNode.hpp"
 #include "topSort.hpp"
 
 TopSortException::TopSortException(const std::string& msg)

@@ -5,7 +5,8 @@
 #include <stdexcept>
 #include <string>
 #include "graph/Edge.hpp"
-#include "graph/nodes/AbstractNode.hpp"
+
+class AbstractNode;
 
 class TopSortException : public std::logic_error {
 public:

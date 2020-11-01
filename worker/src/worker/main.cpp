@@ -1,12 +1,10 @@
 #include <activemq/library/ActiveMQCPP.h>
 #include <argparse/argparse.hpp>
 #include <chrono>
+#include <filesystem>
 #include <iostream>
-#include "graph/AlgorithmEvaluator.hpp"
-#include "graph/NodesFromJSONBuilderFactory.hpp"
-#include "util/logger.hpp"
-#include "util/utility.hpp"
-#include "worker/Worker.hpp"
+#include "logger.hpp"
+#include "worker.hpp"
 
 /** @short Extract log level from a CLI option */
 spdlog::level::level_enum parseLogLevel(int option)
@@ -19,6 +17,12 @@ spdlog::level::level_enum parseLogLevel(int option)
     return static_cast<spdlog::level::level_enum>(5 - option);
 }
 
+void validateEvaluator(const std::filesystem::path& pathToEvaluator)
+{
+    if (!std::filesystem::exists(pathToEvaluator))
+        throw std::runtime_error("Path to evaluator is not a valid path");
+}
+
 int main(int argc, char* argv[])
 {
     argparse::ArgumentParser program("alt-webui-worker");
@@ -26,8 +30,11 @@ int main(int argc, char* argv[])
     program.add_argument("brokerURL")
         .help("URL of the broker to connect to.");
 
+    program.add_argument("evaluator")
+        .help("Path to evaluator");
+
     program.add_argument("timeout")
-        .help("Timeout of a single job.")
+        .help("Timeout (in milliseconds) of a single job.")
         .action([](const std::string& val) { return std::stoul(val); });
 
     program.add_argument("-v", "--log-level")
@@ -42,15 +49,17 @@ int main(int argc, char* argv[])
         program.parse_args(argc, argv);
 
         std::string brokerURL = program.get<std::string>("brokerURL");
+        std::filesystem::path evaluatorPath = program.get<std::string>("evaluator");
         long unsigned int timeout = program.get<long unsigned int>("timeout");
+
         spdlog::set_level(parseLogLevel(program.get<int>("--log-level")));
+        validateEvaluator(evaluatorPath);
 
         spdlog::info("Connecting to broker {}", brokerURL);
         spdlog::info("Timeout set to {} milliseconds", timeout);
+        spdlog::info("Evaluator is: {}", std::string(evaluatorPath));
 
-        auto evaluator = std::make_shared<AlgorithmEvaluator>();
-        auto builder = std::make_shared<NodesFromJSONBuilderFactory>();
-        auto worker = std::make_unique<Worker>(brokerURL, std::chrono::milliseconds(timeout), evaluator, builder);
+        auto worker = std::make_unique<Worker>(brokerURL, std::chrono::milliseconds(timeout), evaluatorPath);
         worker->listen();
     } catch (std::exception& e) {
         spdlog::error("{}", e.what());

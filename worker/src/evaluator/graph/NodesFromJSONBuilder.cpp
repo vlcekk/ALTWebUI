@@ -1,4 +1,10 @@
 #include "NodesFromJSONBuilder.hpp"
+#include "graph/nodes/AlgorithmNode.hpp"
+#include "graph/nodes/BoolNode.hpp"
+#include "graph/nodes/DoubleNode.hpp"
+#include "graph/nodes/IntNode.hpp"
+#include "graph/nodes/OutputNode.hpp"
+#include "graph/nodes/StringNode.hpp"
 
 NodesFromJSONBuilder& NodesFromJSONBuilder::withRoot(const Json::Value& root)
 {

@@ -1,7 +1,8 @@
 #pragma once
 
 #include <memory>
-#include "INodesFromJSONBuilder.hpp"
+
+class INodesFromJSONBuilder;
 
 class INodesFromJSONBuilderFactory {
 public:

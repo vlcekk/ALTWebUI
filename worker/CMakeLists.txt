@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.11)
-project(alib_web_worker)
+project(alt-webui-worker)
 
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/../cmake")
 
@@ -14,69 +14,92 @@ find_package(spdlog REQUIRED)
 find_package(argparse REQUIRED)
 
 # -------------------------------------------------------------
-# Worker as a static library - for tests
+# Evaluator as a static library - for tests
 
-add_library(alib_web_worker_lib STATIC
-	src/graph/AlgorithmEvaluator.hpp
-	src/graph/AlgorithmEvaluator.cpp
-	src/graph/IAlgorithmEvaluator.hpp
-	src/graph/Edge.cpp
-	src/graph/Edge.hpp
-	src/graph/INodesFromJSONBuilder.hpp
-	src/graph/INodesFromJSONBuilderFactory.hpp
-	src/graph/NodesFromJSONBuilder.cpp
-	src/graph/NodesFromJSONBuilder.hpp
-	src/graph/NodesFromJSONBuilderFactory.cpp
-	src/graph/NodesFromJSONBuilderFactory.hpp
-	src/graph/topSort.hpp
-	src/graph/topSort.cpp
-	src/graph/nodes/AbstractNode.cpp
-	src/graph/nodes/AbstractNode.hpp
-	src/graph/nodes/AlgorithmNode.hpp
-	src/graph/nodes/AlgorithmNode.cpp
-	src/graph/nodes/BoolNode.hpp
-	src/graph/nodes/BoolNode.cpp
-	src/graph/nodes/DoubleNode.hpp
-	src/graph/nodes/DoubleNode.cpp
-	src/graph/nodes/InputNode.hpp
-	src/graph/nodes/IntNode.hpp
-	src/graph/nodes/IntNode.cpp
-	src/graph/nodes/OutputNode.hpp
-	src/graph/nodes/OutputNode.cpp
-	src/graph/nodes/StringNode.cpp
-	src/graph/nodes/StringNode.hpp
-	src/util/exception.cpp
-	src/util/exception.hpp
-	src/util/logger.hpp
-	src/util/utility.hpp
-	src/util/utility.cpp
+add_library(alt-webui-worker-evaluator_lib STATIC
+	src/evaluator/evaluator.cpp
+	src/evaluator/evaluator.hpp
+	src/evaluator/graph/AlgorithmEvaluator.hpp
+	src/evaluator/graph/AlgorithmEvaluator.cpp
+	src/evaluator/graph/Edge.cpp
+	src/evaluator/graph/Edge.hpp
+	src/evaluator/graph/INodesFromJSONBuilder.hpp
+	src/evaluator/graph/INodesFromJSONBuilderFactory.hpp
+	src/evaluator/graph/NodesFromJSONBuilder.cpp
+	src/evaluator/graph/NodesFromJSONBuilder.hpp
+	src/evaluator/graph/NodesFromJSONBuilderFactory.cpp
+	src/evaluator/graph/NodesFromJSONBuilderFactory.hpp
+	src/evaluator/graph/topSort.hpp
+	src/evaluator/graph/topSort.cpp
+	src/evaluator/graph/nodes/AbstractNode.cpp
+	src/evaluator/graph/nodes/AbstractNode.hpp
+	src/evaluator/graph/nodes/AlgorithmNode.hpp
+	src/evaluator/graph/nodes/AlgorithmNode.cpp
+	src/evaluator/graph/nodes/BoolNode.hpp
+	src/evaluator/graph/nodes/BoolNode.cpp
+	src/evaluator/graph/nodes/DoubleNode.hpp
+	src/evaluator/graph/nodes/DoubleNode.cpp
+	src/evaluator/graph/nodes/InputNode.hpp
+	src/evaluator/graph/nodes/IntNode.hpp
+	src/evaluator/graph/nodes/IntNode.cpp
+	src/evaluator/graph/nodes/OutputNode.hpp
+	src/evaluator/graph/nodes/OutputNode.cpp
+	src/evaluator/graph/nodes/StringNode.cpp
+	src/evaluator/graph/nodes/StringNode.hpp
+	src/evaluator/util/exception.cpp
+	src/evaluator/util/exception.hpp
+	src/evaluator/util/utility.hpp
+	src/evaluator/util/utility.cpp
 )
 
-target_link_libraries(alib_web_worker_lib
-        ${ALT_LIBRARIES}
-        ${JSONCPP_LIBRARIES}
-        ${ZMQ_LIBRARIES}
-        ${ACTIVEMQ-CPP_LIBRARIES}
-		spdlog::spdlog
+target_link_libraries(alt-webui-worker-evaluator_lib
+	PUBLIC
+		${ALT_LIBRARIES}
+		${JSONCPP_LIBRARIES}
 )
 
-target_include_directories(alib_web_worker_lib PUBLIC
-		${CMAKE_CURRENT_SOURCE_DIR}/src # anything that depends on this target should include this dir
+target_include_directories(alt-webui-worker-evaluator_lib
+	PUBLIC
+		${CMAKE_CURRENT_SOURCE_DIR}/src/evaluator
         ${ALT_INCLUDE_DIR}
         ${JSONCPP_INCLUDE_DIR}
-        ${ACTIVEMQ-CPP_INCLUDE_DIRS}
 )
+
+# Evaluator as an executable
+add_executable(alt-webui-worker-evaluator src/evaluator/main.cpp)
+target_link_libraries(alt-webui-worker-evaluator
+	PUBLIC
+		alt-webui-worker-evaluator_lib
+		Threads::Threads
+	)
+
+install(TARGETS alt-webui-worker-evaluator RUNTIME DESTINATION bin)
 
 # -------------------------------------------------------------
 # Worker as an executable
 
-add_executable(alib_web_worker
-		src/main.cpp
-		src/worker/Worker.hpp
-		src/worker/Worker.cpp
-		)
-target_link_libraries(alib_web_worker alib_web_worker_lib Threads::Threads)
-install(TARGETS alib_web_worker RUNTIME DESTINATION bin)
+add_executable(alt-webui-worker
+	src/worker/main.cpp
+	src/worker/logger.hpp
+	src/worker/runner.hpp
+	src/worker/runner.cpp
+	src/worker/worker.hpp
+	src/worker/worker.cpp
+	)
+target_link_libraries(alt-webui-worker
+	PUBLIC
+		${ZMQ_LIBRARIES}
+		${ACTIVEMQ-CPP_LIBRARIES}
+		${JSONCPP_LIBRARIES}
+		spdlog::spdlog
+	)
+target_include_directories(alt-webui-worker
+	PUBLIC
+		${CMAKE_CURRENT_SOURCE_DIR}/src/worker
+		${ACTIVEMQ-CPP_INCLUDE_DIRS}
+	)
+
+install(TARGETS alt-webui-worker RUNTIME DESTINATION bin)
 
 # -------------------------------------------------------------
 # tests
@@ -84,23 +107,27 @@ install(TARGETS alib_web_worker RUNTIME DESTINATION bin)
 include(CTest)
 if(BUILD_TESTING)
 	find_package(Catch2 REQUIRED)
+	include(Catch)
 
-	add_executable(test-alib_web_worker
+	add_executable(test_alt-webui-worker-evaluator
 		test-src/main.cpp
-		test-src/topSortTest.cpp
-		test-src/AlgorithmEvaluatorTest.cpp
-		test-src/AlgorithmNodeTest.cpp
-		test-src/BoolNodeTest.cpp
-		test-src/NodeFromJsonBuilderTest.cpp
-		test-src/OutputNodeTest.cpp
-		test-src/StringNodeTest.cpp
+		test-src/evaluator/topSortTest.cpp
+		test-src/evaluator/AlgorithmEvaluatorTest.cpp
+		test-src/evaluator/AlgorithmNodeTest.cpp
+		test-src/evaluator/BoolNodeTest.cpp
+		test-src/evaluator/NodeFromJsonBuilderTest.cpp
+		test-src/evaluator/OutputNodeTest.cpp
+		test-src/evaluator/StringNodeTest.cpp
 		)
 
-	target_link_libraries(test-alib_web_worker
-		alib_web_worker_lib
+	target_link_libraries(test_alt-webui-worker-evaluator
+		alt-webui-worker-evaluator_lib
 		Catch2::Catch2
 		)
+	target_include_directories(test_alt-webui-worker-evaluator
+		PUBLIC
+			${CMAKE_CURRENT_SOURCE_DIR}/test-src
+		)
 
-	include(Catch)
-	catch_discover_tests(test-alib_web_worker)
+	catch_discover_tests(test_alt-webui-worker-evaluator)
 endif()

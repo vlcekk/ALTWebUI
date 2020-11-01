@@ -1,4 +1,7 @@
+#include <environment/Environment.h>
 #include "AlgorithmEvaluator.hpp"
+#include "graph/nodes/AbstractNode.hpp"
+#include "graph/topSort.hpp"
 
 std::map<std::string, std::string> AlgorithmEvaluator::evaluate(std::map<std::string, std::shared_ptr<AbstractNode>>& nodes)
 {

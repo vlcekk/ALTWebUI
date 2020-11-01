@@ -11,4 +11,4 @@ else
   DEBUG_OPTIONS=""
 fi
 
-alib_web_worker tcp://"${ALT_WORKER_SERVER}" "$ALT_WORKER_TIMEOUT" $DEBUG_OPTIONS
+/usr/local/bin/alt-webui-worker tcp://"${ALT_WORKER_SERVER}" /usr/local/bin/alt-webui-worker-evaluator "$ALT_WORKER_TIMEOUT" $DEBUG_OPTIONS

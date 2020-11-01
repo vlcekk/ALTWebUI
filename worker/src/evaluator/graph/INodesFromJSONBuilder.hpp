@@ -2,7 +2,8 @@
 #include <json/json.h>
 #include <memory>
 #include <string>
-#include "graph/nodes/AbstractNode.hpp"
+
+class AbstractNode;
 
 
 class INodesFromJSONBuilder {

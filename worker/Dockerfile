@@ -26,7 +26,8 @@ RUN cmake . -GNinja && ninja -j$(grep -c processor /proc/cpuinfo) && ninja insta
 FROM gitlab.fit.cvut.cz:5000/algorithms-library-toolkit/automata-library/cli:snapshot AS alib_web_worker
 
 COPY --from=activemqcpp /usr/local/ /usr/local/
-COPY --from=builder     /usr/local/bin/alib_web_worker /usr/local/bin/alib_web_worker
+COPY --from=builder     /usr/local/bin/alt-webui-worker           /usr/local/bin/
+COPY --from=builder     /usr/local/bin/alt-webui-worker-evaluator /usr/local/bin/
 COPY worker/entrypoint.sh /app/entrypoint.sh
 
 RUN apk add jsoncpp apr spdlog && chmod +x /app/entrypoint.sh
