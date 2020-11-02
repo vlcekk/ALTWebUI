@@ -2,7 +2,8 @@ stages:
   - prepare
   - build
   - test
-  - deploy
+  - docker-build
+  - docker-deploy
   - notify
 
 .docker: &docker
@@ -110,69 +111,103 @@ test:webui:
     - CI=true npm test
 
 # -----------------------------------------------------------------------------
-# build and deploy images
+# build docker images
 
-.deploy:
+.docker-build:
   <<: *docker
-  stage: deploy
+  stage: docker-build
   script:
     - SERVICE="$(echo $CI_JOB_NAME | cut -d':' -f2)"
-    - TAG="$(echo $CI_JOB_NAME | cut -d':' -f3)"
-    - IMAGE="${CI_REGISTRY_IMAGE}/${SERVICE}:${TAG}"
-    - docker build -f $DOCKERFILE $CONTEXT -t $IMAGE --target $TARGET --build-arg VERSION=$CI_COMMIT_SHORT_SHA
-    - docker push ${IMAGE}
+    - TAG="ci-$CI_COMMIT_SHORT_SHA"
+    - IMAGE="${CI_REGISTRY_IMAGE}/${SERVICE}"
+    - docker build -f $DOCKERFILE $CONTEXT -t "${IMAGE}:${TAG}" --target $TARGET --build-arg VERSION=$CI_COMMIT_SHORT_SHA
+    - docker save -o images.tar "${IMAGE}:${TAG}"
+  artifacts:
+    paths:
+      - images.tar
+    expire_in: 1 hour
 
-.deploy:latest: &deploy-latest
-  only:
-    - master
-.deploy:staging: &deploy-staging
-  only:
-    - staging
-
-.deploy:server:
-  extends: .deploy
+docker-build:server:
+  extends: .docker-build
   variables:
     DOCKERFILE: "server/Dockerfile"
     CONTEXT: "."
     TARGET: "alib_web_server"
 
-.deploy:client:
-  extends: .deploy
+docker-build:client:
+  extends: .docker-build
   variables:
     DOCKERFILE: "webui/Dockerfile"
     CONTEXT: "."
     TARGET: "webui"
 
-.deploy:worker:
-  extends: .deploy
+docker-build:worker:
+  extends: .docker-build
   variables:
     DOCKERFILE: "worker/Dockerfile"
     CONTEXT: "."
     TARGET: "alib_web_worker"
 
-deploy:server:latest:
-  <<: *deploy-latest
-  extends: .deploy:server
+# -----------------------------------------------------------------------------
+# deploy docker images
 
-deploy:server:staging:
-  <<: *deploy-staging
-  extends: .deploy:server
+.docker-deploy:
+  <<: *docker
+  stage: docker-deploy
+  script:
+    - SERVICE="$(echo $CI_JOB_NAME | cut -d':' -f2)"
+    - OLDTAG="ci-${CI_COMMIT_SHORT_SHA}"
+    - TAG="$(echo $CI_JOB_NAME | cut -d':' -f3)"
+    - IMAGE="${CI_REGISTRY_IMAGE}/${SERVICE}"
+    - docker load -i images.tar
+    - docker tag "${IMAGE}:${OLDTAG}" "${IMAGE}:${TAG}"
+    - docker push "${IMAGE}:${TAG}"
 
-deploy:client:latest:
-  <<: *deploy-latest
-  extends: .deploy:client
+.docker-deploy:latest: &docker-deploy-latest
+  only:
+    - master
+.docker-deploy:staging: &docker-deploy-staging
+  only:
+    - staging
 
-deploy:client:staging:
-  <<: *deploy-staging
-  extends: .deploy:client
+.docker-deploy:server:
+  extends: .docker-deploy
+  dependencies:
+    - docker-build:server
 
-deploy:worker:latest:
-  <<: *deploy-latest
-  extends: .deploy:worker
+.docker-deploy:client:
+  extends: .docker-deploy
+  dependencies:
+    - docker-build:client
 
-deploy:worker:staging:
-  <<: *deploy-staging
-  extends: .deploy:worker
+.docker-deploy:worker:
+  extends: .docker-deploy
+  dependencies:
+    - docker-build:worker
+
+docker-deploy:server:latest:
+  <<: *docker-deploy-latest
+  extends: .docker-deploy:server
+
+docker-deploy:server:staging:
+  <<: *docker-deploy-staging
+  extends: .docker-deploy:server
+
+docker-deploy:client:latest:
+  <<: *docker-deploy-latest
+  extends: .docker-deploy:client
+
+docker-deploy:client:staging:
+  <<: *docker-deploy-staging
+  extends: .docker-deploy:client
+
+docker-deploy:worker:latest:
+  <<: *docker-deploy-latest
+  extends: .docker-deploy:worker
+
+docker-deploy:worker:staging:
+  <<: *docker-deploy-staging
+  extends: .docker-deploy:worker
 
 
 # -----------------------------------------------------------------------------
