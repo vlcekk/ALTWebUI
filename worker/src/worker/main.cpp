@@ -42,11 +42,26 @@ int main(int argc, char* argv[])
         .default_value(3)
         .action([](const std::string& val) { return std::stoi(val); });
 
+    program.add_argument("--log-stderr")
+        .help("Log warnings and errors to stderr instead of stdout.")
+        .default_value(false)
+        .implicit_value(true);
+
     int returnCode = EXIT_SUCCESS;
     activemq::library::ActiveMQCPP::initializeLibrary();
 
     try {
         program.parse_args(argc, argv);
+
+        if (program.get<bool>("--log-stderr")) {
+            auto sink = std::make_shared<loglevel_dist_sink_st>();
+            sink->add_sink(std::make_shared<spdlog::sinks::stdout_sink_st>(), spdlog::level::trace, spdlog::level::info);
+            sink->add_sink(std::make_shared<spdlog::sinks::stderr_sink_st>(), spdlog::level::warn, spdlog::level::n_levels);
+
+            // set default logger's sink
+            spdlog::default_logger()->sinks().clear();
+            spdlog::default_logger()->sinks().push_back(sink);
+        }
 
         std::string brokerURL = program.get<std::string>("brokerURL");
         std::filesystem::path evaluatorPath = program.get<std::string>("evaluator");
