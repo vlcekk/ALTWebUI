@@ -1,4 +1,4 @@
-FROM gitlab.fit.cvut.cz:5000/algorithms-library-toolkit/ci-docker-images/activemqcpp:latest AS activemqcpp
+FROM gitlab.fit.cvut.cz:5000/algorithms-library-toolkit/infrastructure/ci-docker-images/activemqcpp:latest AS activemqcpp
 
 #-----------------------------------------------------------------------------------------
 
