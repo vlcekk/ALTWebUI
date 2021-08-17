@@ -21,11 +21,6 @@ export function downloadData(data: StateData, variant: Variant) {
 	let metaType: 'application/json' | 'text/plain'
 	let fileType: 'json' | 'txt'
 	switch (variant) {
-		case 'json':
-			exportType = JSON
-			metaType = 'application/json'
-			fileType = 'json'
-			break
 		case 'json-xstate':
 			exportType = JSONXSTATE
 			metaType = 'application/json'
@@ -41,6 +36,7 @@ export function downloadData(data: StateData, variant: Variant) {
 			metaType = 'text/plain'
 			fileType = 'txt'
 			break
+		case 'json':
 		default:
 			exportType = JSON
 			metaType = 'application/json'
