@@ -14,7 +14,8 @@
 		"isolatedModules": true,
 		"noEmit": true,
 		"jsx": "preserve",
-		"types": ["jest"]
+		"types": ["jest"],
+		"baseUrl": "src",
 	},
 	"include": ["src"],
 	"exclude": ["**/__mocks__, /*"]
