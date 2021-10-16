@@ -52,7 +52,7 @@ TEST_CASE("AlgorithmNode evaluate")
     node->evaluate(environment);
 
 
-    REQUIRE(abstractValueToString(mockOutputNode->getParams().find(0)->second) == "(NFA states = {0, 1}inputAlphabet = {0, 1}initialState = 0finalStates = {1}transitions = {((0, 0), 0), ((0, 0), 1), ((0, 1), 1)})\n");
+    REQUIRE(abstractValueToString(mockOutputNode->getParams().find(0)->second) == "(NFA states = {0, 1} inputAlphabet = {0, 1} initialState = 0 finalStates = {1} transitions = {((0, 0), 0), ((0, 0), 1), ((0, 1), 1)})\n");
 }
 
 TEST_CASE("AlgorithmNode multiple params evaluate")
