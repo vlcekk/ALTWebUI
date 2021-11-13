@@ -1,6 +1,6 @@
 ---
 BasedOnStyle:  WebKit
-Standard: Cpp20
+Standard: c++20
 Cpp11BracedListStyle: true
 IncludeCategories:
   - Regex:           '^<'
