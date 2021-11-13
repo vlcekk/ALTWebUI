@@ -17,6 +17,7 @@ import { AlgorithmImportExportToolbar } from './AlgorithmImportExportToolbar'
 import { algorithmDataActions } from '../../../reducers/algorithmData'
 import ElementButton from '../../Toolbar/ElementButton'
 import { Actions } from '../../../reducers'
+import { useAlgorithmShare } from '../../../hooks/useAlgorithmShare'
 import { useAlgorithmExport } from '../../../hooks/useAlgorithmExport'
 import { useAlgorithmImport } from '../../../hooks/useAlgorithmImport'
 import { useAlgorithmDelete } from '../../../hooks/useAlgorithmDelete'
@@ -99,6 +100,7 @@ export const AlgorithmCanvasToolbar = () => {
 		dispatch
 	])
 
+	const handleShare = useAlgorithmShare()
 	const handleExport = useAlgorithmExport()
 	const handleImport = useAlgorithmImport()
 
@@ -146,6 +148,7 @@ export const AlgorithmCanvasToolbar = () => {
 				/>
 			</Paper>
 			<AlgorithmImportExportToolbar
+				onShare={handleShare}
 				onExport={handleExport}
 				onImport={handleImport}
 			/>
