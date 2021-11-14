@@ -23,7 +23,8 @@ export const useAlgorithmShare = () => {
 
     const json = JSON.stringify(exportData);
 
-    const url: string = window.location.host + '/?#' + Base64.encode(json)
+    const url: string = window.location.protocol + '//' +  window.location.host + window.location.pathname + '?#' + Base64.encode(json)
+
     navigator.clipboard.writeText(url)
 
     enqueueSnackbar(`Link copied to cliboard`, {variant: 'info'})
