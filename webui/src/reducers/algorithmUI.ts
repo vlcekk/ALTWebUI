@@ -70,9 +70,6 @@ export const algorithmUIActions = {
 	setStringDialogOpen: (value: boolean) =>
 		createAction('setStringDialogOpen', value),
 
-	setStringDialogContent: (value: string) =>
-		createAction('setStringDialogContent', value),
-
 	/** Opens/closes Dot dialog */
 	setDotDialogOpen: (value: boolean) =>
 		createAction('setDotDialogOpen', value),
