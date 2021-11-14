@@ -1,5 +1,8 @@
+#include <alib/functional>
+#include <alib/ostream>
 #include <common/AlgorithmCategories.hpp>
 #include <common/EvalHelper.h>
+#include <global/GlobalData.h>
 #include "AlgorithmNode.hpp"
 
 AlgorithmNode::AlgorithmNode(const std::string& id, std::string algorithmName, const ext::vector<std::string>& templateParams)
@@ -26,8 +29,16 @@ bool AlgorithmNode::isInput() const
 
 void AlgorithmNode::evaluate(abstraction::TemporariesHolder& environment)
 {
+    common::GlobalData::verbose = true;
+    ext::ostringstream logStream;
+    common::Streams::log = ext::reference_wrapper<ext::ostream>(logStream);
+
     auto result = abstraction::EvalHelper::evalAlgorithm(environment, algorithmName, templateParams, getParamsVec(), abstraction::AlgorithmCategories::AlgorithmCategory::NONE);
     passResultToChilds(result);
+
+    if (auto log = logStream.str(); !log.empty()) {
+        m_log = log;
+    }
 }
 
 ext::vector<std::shared_ptr<abstraction::Value>> AlgorithmNode::getParamsVec()
@@ -45,4 +56,9 @@ ext::vector<std::shared_ptr<abstraction::Value>> AlgorithmNode::getParamsVec()
     }
 
     return paramsVec;
+}
+
+std::optional<std::string> AlgorithmNode::getResult()
+{
+    return m_log;
 }

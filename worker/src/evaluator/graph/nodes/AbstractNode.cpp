@@ -49,11 +49,6 @@ const std::map<int, std::shared_ptr<abstraction::Value>>& AbstractNode::getParam
     return params;
 }
 
-std::string& AbstractNode::getResult()
-{
-    throw NotImplementedException("Method is not implemented");
-}
-
 void AbstractNode::createEdge(const std::shared_ptr<AbstractNode>& to, int paramIndex)
 {
     edges.insert(Edge(to, paramIndex));

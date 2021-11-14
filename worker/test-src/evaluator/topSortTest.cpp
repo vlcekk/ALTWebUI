@@ -65,7 +65,7 @@ public:
         result = strResult;
     }
 
-    std::string& getResult() override
+    std::optional<std::string> getResult() override
     {
         return result;
     }

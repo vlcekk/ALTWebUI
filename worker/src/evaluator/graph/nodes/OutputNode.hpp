@@ -19,7 +19,7 @@ public:
     /**
      * @return Output in the form of a string
      */
-    std::string& getResult() override;
+    std::optional<std::string> getResult() override;
 
     /**
      * Retrieves the parameter on index 0 and converts it to a string value

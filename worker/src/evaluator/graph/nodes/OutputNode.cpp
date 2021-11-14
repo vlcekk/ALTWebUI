@@ -20,7 +20,7 @@ bool OutputNode::isInput() const
     return false;
 }
 
-std::string& OutputNode::getResult()
+std::optional<std::string> OutputNode::getResult()
 {
     return result;
 }

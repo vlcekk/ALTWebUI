@@ -18,6 +18,11 @@ public:
      */
     void evaluate(abstraction::TemporariesHolder& environment) override;
 
+    /**
+     * @brief Returns result of an algorithm name, which is, verbose output (contents of common::Streams::log)
+     */
+    std::optional<std::string> getResult() override;
+
 private:
     const std::string algorithmName;
 
@@ -26,4 +31,6 @@ private:
      * @return vector of parameters
      */
     ext::vector<std::shared_ptr<abstraction::Value>> getParamsVec();
+
+    std::optional<std::string> m_log;
 };

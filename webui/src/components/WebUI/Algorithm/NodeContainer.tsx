@@ -265,6 +265,10 @@ const NodeContainer = (props: Props) => {
 				if (outputValue !== undefined)
 					dispatch(openStringDialog('Output', outputValue))
 				break
+			case 'algorithm':
+				if (outputValue !== undefined)
+					dispatch(openStringDialog('Algorithm verbose output', outputValue))
+				break
 		}
 	}, [dispatch, data.nodeType, outputValue])
 

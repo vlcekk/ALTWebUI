@@ -14,8 +14,9 @@ std::map<std::string, std::string> AlgorithmEvaluator::evaluate(std::map<std::st
         auto node = sortedNodes->front();
 
         node->evaluate(environment);
-        if (node->isOutput())
-            result[node->getId()] = node->getResult();
+        if (auto nodeRes = node->getResult(); nodeRes.has_value()) {
+            result[node->getId()] = nodeRes.value();
+        }
 
         sortedNodes->pop_front();
     }

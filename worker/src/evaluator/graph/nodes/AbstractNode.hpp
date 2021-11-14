@@ -3,6 +3,7 @@
 #include <alib/vector>
 #include <json/value.h>
 #include <memory>
+#include <optional>
 #include <stdexcept>
 #include <string>
 #include "graph/Edge.hpp"
@@ -69,11 +70,10 @@ public:
     virtual void evaluate(abstraction::TemporariesHolder& environment) = 0;
 
     /**
-     * Returns the result of the node, is not implemented by default
-     * @throws NotImplementedException
-     * @return The result of evaluation
+     * Returns the result of the node (result can be debug output)
+     * @return std::optionalresult of evaluation
      */
-    virtual std::string& getResult();
+    virtual std::optional<std::string> getResult() { return std::nullopt; }
 
     virtual bool isOutput() const = 0;
     virtual bool isInput() const = 0;
