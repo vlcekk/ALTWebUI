@@ -10,6 +10,7 @@ export interface AlgorithmUIState {
 	showStatemakerApplyButton: boolean
 	/** Open/close string edit dialog */
 	stringDialogOpen: boolean
+	stringDialogHeader: string
 	stringDialogContent: string
 	/** Open/close Dot dialog */
 	dotDialogOpen: boolean
@@ -32,6 +33,7 @@ export const initialAlgorithmUIState: AlgorithmUIState = {
 	statemakerOpen: false,
 	showStatemakerApplyButton: false,
 	stringDialogContent: '',
+	stringDialogHeader: '',
 	stringDialogOpen: false,
 	dotDialogOpen: false,
 	dotDialogContent: '',
@@ -89,8 +91,8 @@ export const algorithmUIActions = {
 	setAlgorithmToolbarOpen: (value: boolean) =>
 		createAction('setAlgorithmToolbarOpen', value),
 
-	openStringDialog: (content: string) =>
-		createAction('openStringDialog', content),
+	openStringDialog: (header: string, content: string) =>
+		createAction('openStringDialog', { header, content }),
 
 	openInputDialog: (editedNodeId: string, initialValue: any = '') =>
 		createAction('openInputDialog', { editedNodeId, initialValue }),
@@ -165,10 +167,12 @@ export const algorithmUIReducer = (
 			}
 		}
 		case 'openStringDialog': {
+			const { header, content } = action.payload
 			return {
 				...state,
 				stringDialogOpen: true,
-				stringDialogContent: action.payload
+				stringDialogHeader: header,
+				stringDialogContent: content,
 			}
 		}
 		case 'openInputDialog': {

@@ -263,7 +263,7 @@ const NodeContainer = (props: Props) => {
 				break
 			case 'output':
 				if (outputValue !== undefined)
-					dispatch(openStringDialog(outputValue))
+					dispatch(openStringDialog('Output', outputValue))
 				break
 		}
 	}, [dispatch, data.nodeType, outputValue])

@@ -43,9 +43,10 @@ export const StringDialog = () => {
 		[classes.dialogPaper]
 	)
 
-	const { open, content } = useSelector((state: ReduxState) => ({
+	const { open, content, header } = useSelector((state: ReduxState) => ({
 		open: state.algorithmUI.stringDialogOpen,
-		content: state.algorithmUI.stringDialogContent
+		content: state.algorithmUI.stringDialogContent,
+		header: state.algorithmUI.stringDialogHeader,
 	}))
 
 	const handleClose = useCallback(
@@ -69,7 +70,7 @@ export const StringDialog = () => {
 			maxWidth="sm"
 		>
 			<DialogTitle disableTypography className={classes.dialogTitle}>
-				<Typography variant="h6">Output</Typography>
+				<Typography variant="h6">{header}</Typography>
 				<IconButton onClick={handleClose}>
 					<CloseIcon />
 				</IconButton>
