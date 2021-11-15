@@ -1,4 +1,4 @@
-import React, { useCallback, useRef, ErrorInfo, useState } from 'react'
+import React, { useCallback, useRef, ErrorInfo, useState, memo } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import {
 	Dialog,
@@ -57,6 +57,14 @@ class GraphvizErrorBoundary extends React.Component<{}, { hasError: boolean }> {
 	}
 }
 
+const MemoizedDotDialogContent = memo(
+	({ dotContent }: { dotContent: string }) => (
+		<GraphvizErrorBoundary>
+			<Graphviz dot={dotContent} />
+		</GraphvizErrorBoundary>
+	)
+)
+
 export const DotDialog = () => {
 	const classes = useStyles()
 	const dispatch = useDispatch()
@@ -91,9 +99,9 @@ export const DotDialog = () => {
 	}, [dotContent, handleMenuClose])
 
 	const handleSVGDownload = useCallback(() => {
-		const svgElement = (contentRef.current?.firstChild as
-			| HTMLDivElement
-			| undefined)?.firstChild as SVGSVGElement | undefined
+		const svgElement = (
+			contentRef.current?.firstChild as HTMLDivElement | undefined
+		)?.firstChild as SVGSVGElement | undefined
 
 		if (!svgElement || svgElement.nodeName !== 'svg')
 			return enqueueSnackbar('DOT SVG output has not been rendered', {
@@ -123,9 +131,7 @@ export const DotDialog = () => {
 			</DialogTitle>
 			<Divider />
 			<DialogContent ref={contentRef}>
-				<GraphvizErrorBoundary>
-					<Graphviz dot={dotContent} />
-				</GraphvizErrorBoundary>
+				<MemoizedDotDialogContent dotContent={dotContent} />
 			</DialogContent>
 			<Divider />
 			<DialogActions>
