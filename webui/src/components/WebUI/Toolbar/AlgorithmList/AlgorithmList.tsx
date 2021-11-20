@@ -1,8 +1,9 @@
 import React, { useState, useCallback } from 'react'
-import { List, ListItem, TextField, makeStyles } from '@material-ui/core'
+import { Tooltip, List, ListItem, TextField, IconButton, makeStyles } from '@material-ui/core'
 import { categorizeAlgorithms } from '../../../../interfaces/AlgorithmCategory'
 import { AlgorithmCategoryList } from './AlgorithmCategoryList'
 import { algorithms as algorithmsJSON } from '../../../../static_jsons/algorithms.json'
+import { ClearOutlined } from '@material-ui/icons';
 
 const algorithms = categorizeAlgorithms(algorithmsJSON)
 
@@ -42,6 +43,11 @@ const AlgorithmList = () => {
 					onChange={handleFilterChange}
 					onKeyDown={handleKeyDown}
 				/>
+				<Tooltip title="Clear filter" aria-label="delete" placement="left">
+					<IconButton aria-label="delete" color="primary" onClick={() => setFilter('') }>
+						<ClearOutlined />
+					</IconButton>
+				</Tooltip>
 			</ListItem>
 			{algorithms
 				.valueSeq()
