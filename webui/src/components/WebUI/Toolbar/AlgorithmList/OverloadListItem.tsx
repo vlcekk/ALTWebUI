@@ -1,6 +1,7 @@
 import React, { useCallback } from 'react'
 import { Overload } from '../../../../interfaces/Algorithms'
 import {
+	List,
 	ListItem,
 	ListItemText,
 	Typography,
@@ -28,12 +29,15 @@ const useStyles = makeStyles({
 		flexDirection: 'column',
 		padding: 'unset',
 		'& > *': {
-			marginBottom: theme.spacing(1.5)
+			marginBottom: theme.spacing(0)
 		},
 		'& > :last-child': {
-			marginBottom: theme.spacing(0.5)
+			marginBottom: theme.spacing(0)
 		}
-	}
+	},
+	overload: {
+		padding: '0',
+	},
 })
 
 export const OverloadListItem = (props: OverloadListItemProps) => {
@@ -52,38 +56,35 @@ export const OverloadListItem = (props: OverloadListItemProps) => {
 					className={classes.listItemText}
 					disableTypography
 				>
-					{overload.params.length > 0 && (
-						<Typography variant="subtitle1">Parameters:</Typography>
-					)}
-					{overload.params.map((param, paramIndex) => (
-						<React.Fragment key={paramIndex}>
-							<Param {...param} nameVariant="subtitle2" />
-							<Divider />
-						</React.Fragment>
-					))}
-					<Param
-						name="Result:"
-						type={overload.resultType}
-						nameVariant="subtitle1"
-					/>
-					{overload.docs !== 'Documentation not avaiable.' && (
-						<>
-							<Divider />
-							<div>
-								{overload.docs
-									.split('\n')
-									.map((line, index) => (
-										<Typography
-											color="textSecondary"
-											key={'line' + index}
-											variant="body2"
-										>
-											{line}
-										</Typography>
-									))}
-							</div>
-						</>
-					)}
+					<List dense className={classes.overload}>
+						{overload.params.map((param, paramIndex) => (
+							<React.Fragment key={paramIndex}>
+								<Param {...param} order={paramIndex + 1} />
+							</React.Fragment>
+						))}
+						<Param
+							type={overload.resultType}
+							order="return"
+						/>
+						{overload.docs !== 'Documentation not avaiable.' && (
+							<>
+								<Divider />
+								<ListItemText>
+									{overload.docs
+										.split('\n')
+										.map((line, index) => (
+											<Typography
+												color="textSecondary"
+												key={'line' + index}
+												variant="body2"
+											>
+												{line}
+											</Typography>
+										))}
+								</ListItemText>
+							</>
+						)}
+					</List>
 				</ListItemText>
 			</ListItem>
 		</Paper>
