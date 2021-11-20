@@ -40,6 +40,21 @@ const useStyles = makeStyles({
 	},
 })
 
+function createParam(param: any, idx: number) {
+	// Let's consider param names that are named 'arg<i>' as unnamed, i.e., remove 'name' key
+	const ARG_REGEXP = /^arg\d+$/g
+	if (param.name.match(ARG_REGEXP)) {
+		const {name, ...nparam} = param;
+		param = nparam;
+	}
+
+	return (
+		<React.Fragment key={idx}>
+			<Param {...param} order={idx} />
+		</React.Fragment>
+	)
+}
+
 export const OverloadListItem = (props: OverloadListItemProps) => {
 	const { overload, onClick } = props
 	const classes = useStyles()
@@ -57,11 +72,7 @@ export const OverloadListItem = (props: OverloadListItemProps) => {
 					disableTypography
 				>
 					<List dense className={classes.overload}>
-						{overload.params.map((param, paramIndex) => (
-							<React.Fragment key={paramIndex}>
-								<Param {...param} order={paramIndex + 1} />
-							</React.Fragment>
-						))}
+						{overload.params.map((param, paramIndex) => createParam(param, paramIndex + 1))}
 						<Param
 							type={overload.resultType}
 							order="return"
