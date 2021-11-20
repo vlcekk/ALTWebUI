@@ -4,13 +4,13 @@ import {
 	List,
 	ListItem,
 	ListItemText,
-	Typography,
 	makeStyles,
 	Divider,
 	Paper
 } from '@material-ui/core'
 import { theme } from '../../../../interfaces/Theme'
 import { Param } from './Param'
+import { Doxygen } from './Doxygen'
 
 interface OverloadListItemProps {
 	overload: Overload
@@ -77,22 +77,10 @@ export const OverloadListItem = (props: OverloadListItemProps) => {
 							type={overload.resultType}
 							order="return"
 						/>
-						{overload.docs !== 'Documentation not avaiable.' && (
+						{overload.docs && (
 							<>
 								<Divider />
-								<ListItemText>
-									{overload.docs
-										.split('\n')
-										.map((line, index) => (
-											<Typography
-												color="textSecondary"
-												key={'line' + index}
-												variant="body2"
-											>
-												{line}
-											</Typography>
-										))}
-								</ListItemText>
+								<Doxygen docstring={overload.docs} />
 							</>
 						)}
 					</List>
