@@ -1,9 +1,9 @@
 #include <iostream>
-#include <registry/Registry.h>
 #include <json/json.h>
+#include <registry/Registry.h>
 
-
-Json::Value getAlgorithmOverloadJSON(const ext::tuple < abstraction::AlgorithmFullInfo, std::string > & overload) {
+Json::Value getAlgorithmOverloadJSON(const ext::tuple<abstraction::AlgorithmFullInfo, std::optional<std::string>>& overload)
+{
     Json::Value overloadJSON(Json::objectValue);
     Json::Value paramsJSON(Json::arrayValue);
 
@@ -28,7 +28,9 @@ Json::Value getAlgorithmOverloadJSON(const ext::tuple < abstraction::AlgorithmFu
 
     overloadJSON["resultType"] = info.getResult().first;
     overloadJSON["params"] = paramsJSON;
-    overloadJSON["docs"] = std::get<1>(overload);
+    if (auto docs = std::get<1>(overload)) {
+        overloadJSON["docs"] = *docs;
+    }
 
     return overloadJSON;
 }

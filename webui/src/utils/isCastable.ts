@@ -1,4 +1,4 @@
-import { AlibType } from '../interfaces/Algorithms'
+import { AlibType, Overload } from '../interfaces/Algorithms'
 import { casts as castsJSON, algorithms } from '../static_jsons/algorithms.json'
 import { removeTemplate } from './removeTemplate'
 
@@ -9,9 +9,9 @@ const casts = Object.fromEntries(
 	])
 )
 
-algorithms
-	.find((algorithm) => algorithm.name === 'convert::DotConverter')
-	?.overloads.map((overload) => removeTemplate(overload.params[0].type))
+let dotConverterOverloads: Overload[] | undefined = algorithms.find((algorithm) => algorithm.name === 'convert::DotConverter')?.overloads
+dotConverterOverloads
+	?.map((overload) => removeTemplate(overload.params[0].type))
 	.forEach((dotConvertible) => {
 		if (!casts[dotConvertible]) casts[dotConvertible] = []
 
