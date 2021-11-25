@@ -1,7 +1,7 @@
-#include <alib/functional>
-#include <alib/ostream>
 #include <common/AlgorithmCategories.hpp>
 #include <common/EvalHelper.h>
+#include <ext/functional>
+#include <ext/ostream>
 #include <global/GlobalData.h>
 #include "AlgorithmNode.hpp"
 
