@@ -1,6 +1,7 @@
 #pragma once
 #include <abstraction/TemporariesHolder.h>
 #include <ext/vector>
+#include <nlohmann/json_fwd.hpp>
 #include <string>
 #include "graph/nodes/AbstractNode.hpp"
 #include "util/utility.hpp"
@@ -11,7 +12,7 @@
 class OutputNode : public AbstractNode {
 public:
     explicit OutputNode(const std::string& id, const ext::vector<std::string>& templateParams = {});
-    explicit OutputNode(const std::string& id, const Json::Value& jsonObject);
+    explicit OutputNode(const std::string& id, const nlohmann::json& jsonObject);
 
     bool isOutput() const final;
     bool isInput() const final;

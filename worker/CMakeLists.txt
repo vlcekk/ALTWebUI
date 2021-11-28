@@ -8,10 +8,10 @@ set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -Wl,-no-as-needed")
 
 find_package(Threads REQUIRED)
 find_package(ALT REQUIRED)
-find_package(JSONCPP REQUIRED)
 find_package(ACTIVEMQ-CPP REQUIRED)
 find_package(spdlog REQUIRED)
 find_package(argparse REQUIRED)
+find_package(nlohmann_json 3.2.0 REQUIRED)
 
 # -------------------------------------------------------------
 # Evaluator as a static library - for tests
@@ -55,14 +55,14 @@ add_library(alt-webui-worker-evaluator_lib STATIC
 target_link_libraries(alt-webui-worker-evaluator_lib
 	PUBLIC
 		${ALT_LIBRARIES}
-		${JSONCPP_LIBRARIES}
+	PRIVATE
+		nlohmann_json::nlohmann_json
 )
 
 target_include_directories(alt-webui-worker-evaluator_lib
 	PUBLIC
 		${CMAKE_CURRENT_SOURCE_DIR}/src/evaluator
         ${ALT_INCLUDE_DIR}
-        ${JSONCPP_INCLUDE_DIR}
 )
 
 # Evaluator as an executable

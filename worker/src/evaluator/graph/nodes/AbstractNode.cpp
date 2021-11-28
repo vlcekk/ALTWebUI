@@ -1,5 +1,8 @@
+#include <nlohmann/json.hpp>
 #include "graph/Edge.hpp"
 #include "graph/nodes/AbstractNode.hpp"
+
+using json = nlohmann::json;
 
 AbstractNode::AbstractNode(const std::string& id, const ext::vector<std::string>& templateParams)
     : id(id)
@@ -8,19 +11,21 @@ AbstractNode::AbstractNode(const std::string& id, const ext::vector<std::string>
 {
 }
 
-AbstractNode::AbstractNode(const std::string& id, const Json::Value& json)
+AbstractNode::AbstractNode(const std::string& id, const json& json)
     : AbstractNode(id, ext::vector<std::string>())
 {
-    const Json::Value& templateParamsJSON = json["templateParams"];
+    if (json.contains("templateparams")) {
+        const auto& templateParamsJSON = json["templateParams"];
 
-    if (!templateParamsJSON.isArray() && !templateParamsJSON.isNull())
-        throw std::invalid_argument("templateParams in JSON are not of JSON type array or null");
+        if (!templateParamsJSON.is_array() && !templateParamsJSON.is_null())
+            throw std::invalid_argument("templateParams in JSON are not of JSON type array or null");
 
-    for (const Json::Value& templateParam : templateParamsJSON) {
-        if (!templateParam.isString())
-            throw std::invalid_argument("templateParam is not of type string");
+        for (const auto& [idx, templateParam] : templateParamsJSON.items()) {
+            if (!templateParam.is_string())
+                throw std::invalid_argument("templateParam is not of type string");
 
-        this->templateParams.push_back(templateParam.asString());
+            this->templateParams.push_back(templateParam);
+        }
     }
 }
 

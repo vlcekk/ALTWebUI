@@ -1,26 +1,29 @@
 #include <iostream>
-#include <json/json.h>
+#include <nlohmann/json.hpp>
 #include <registry/Registry.h>
 
-Json::Value getAlgorithmOverloadJSON(const ext::tuple<abstraction::AlgorithmFullInfo, std::optional<std::string>>& overload)
-{
-    Json::Value overloadJSON(Json::objectValue);
-    Json::Value paramsJSON(Json::arrayValue);
+using json = nlohmann::json;
 
-    const auto & info = std::get<0>(overload);
-    const auto & params = info.getParams();
+json getAlgorithmOverloadJSON(const ext::tuple<abstraction::AlgorithmFullInfo, std::optional<std::string>>& overload)
+{
+    json overloadJSON(json::object());
+    json paramsJSON(json::array());
+
+    const auto& info = std::get<0>(overload);
+    const auto& params = info.getParams();
     const auto & paramsNames = info.getParamNames();
 
     auto paramsIterator = params.cbegin();
     auto paramsNamesIterator = paramsNames.cbegin();
 
     while (paramsIterator != params.cend() || paramsNamesIterator != paramsNames.cend()) {
-        Json::Value paramJSON(Json::objectValue);;
+        json paramJSON(json::object());
+        ;
 
         paramJSON["name"] = *paramsNamesIterator;
         paramJSON["type"] = std::get<0>(*paramsIterator);
 
-        paramsJSON.append(paramJSON);
+        paramsJSON.push_back(paramJSON);
 
         ++paramsIterator;
         ++paramsNamesIterator;
@@ -35,27 +38,29 @@ Json::Value getAlgorithmOverloadJSON(const ext::tuple<abstraction::AlgorithmFull
     return overloadJSON;
 }
 
-Json::Value getAlgorithmOverloadsJSON(const ext::pair<std::string, ext::vector<std::string>> & algorithm) {
-    Json::Value overloadsJSON(Json::arrayValue);
+json getAlgorithmOverloadsJSON(const ext::pair<std::string, ext::vector<std::string>>& algorithm)
+{
+    json overloadsJSON(json::array());
 
-    for (const auto & overload : abstraction::Registry::listOverloads(algorithm.first, algorithm.second))
-        overloadsJSON.append(getAlgorithmOverloadJSON(overload));
+    for (const auto& overload : abstraction::Registry::listOverloads(algorithm.first, algorithm.second))
+        overloadsJSON.push_back(getAlgorithmOverloadJSON(overload));
 
     return overloadsJSON;
 }
 
+json getTypeParamsJSON(const ext::vector<std::string>& typeParams)
+{
+    json typeParamsJSON(json::array());
 
-Json::Value getTypeParamsJSON(const ext::vector<std::string> & typeParams) {
-    Json::Value typeParamsJSON(Json::arrayValue);
-
-    for (const auto & typeParam : typeParams)
-        typeParamsJSON.append(typeParam);
+    for (const auto& typeParam : typeParams)
+        typeParamsJSON.push_back(typeParam);
 
     return typeParamsJSON;
 }
 
-Json::Value getAlgorithmJSON(const ext::pair<std::string, ext::vector<std::string>> & algorithm) {
-    Json::Value algorithmJSON(Json::objectValue);
+json getAlgorithmJSON(const ext::pair<std::string, ext::vector<std::string>>& algorithm)
+{
+    json algorithmJSON(json::object());
 
     algorithmJSON["name"] = algorithm.first;
     algorithmJSON["templateParams"] = getTypeParamsJSON(algorithm.second);
@@ -64,34 +69,38 @@ Json::Value getAlgorithmJSON(const ext::pair<std::string, ext::vector<std::strin
     return algorithmJSON;
 }
 
-Json::Value getAlgorithmsJSON() {
-    Json::Value algorithmsJSON(Json::arrayValue);
-    for (const auto & algorithm : abstraction::Registry::listAlgorithms())
-        algorithmsJSON.append(getAlgorithmJSON(algorithm));
+json getAlgorithmsJSON()
+{
+    json algorithmsJSON(json::array());
+    for (const auto& algorithm : abstraction::Registry::listAlgorithms())
+        algorithmsJSON.push_back(getAlgorithmJSON(algorithm));
 
     return algorithmsJSON;
 }
 
-Json::Value getCastsJSON() {
-    Json::Value castsJSON(Json::objectValue);
+json getCastsJSON()
+{
+    json castsJSON(json::object());
 
-    for (const ext::tuple < std::string, std::string, bool > & castPair : abstraction::Registry::listCasts()) {
-        const auto & isExplicit = std::get<2>(castPair);
+    for (const ext::tuple<std::string, std::string, bool>& castPair : abstraction::Registry::listCasts()) {
+        const auto& isExplicit = std::get<2>(castPair);
         if (isExplicit) continue;
 
-        const auto & from = std::get<1>(castPair);
-        const auto & to = std::get<0>(castPair);
+        const auto& from = std::get<1>(castPair);
+        const auto& to = std::get<0>(castPair);
 
-        if (castsJSON[from].isNull()) castsJSON[from] = Json::Value(Json::arrayValue);
+        if (castsJSON[from].is_null())
+            castsJSON[from] = json(json::array());
 
-        castsJSON[from].append(to);
+        castsJSON[from].push_back(to);
     }
 
     return castsJSON;
 }
 
-int main() {
-    Json::Value root(Json::objectValue);
+int main()
+{
+    json root(json::object());
 
     root["algorithms"] = getAlgorithmsJSON();
     root["casts"] = getCastsJSON();

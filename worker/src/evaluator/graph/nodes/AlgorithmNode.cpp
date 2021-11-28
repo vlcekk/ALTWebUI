@@ -3,6 +3,7 @@
 #include <ext/functional>
 #include <ext/ostream>
 #include <global/GlobalData.h>
+#include <nlohmann/json.hpp>
 #include "AlgorithmNode.hpp"
 
 AlgorithmNode::AlgorithmNode(const std::string& id, std::string algorithmName, const ext::vector<std::string>& templateParams)
@@ -11,9 +12,9 @@ AlgorithmNode::AlgorithmNode(const std::string& id, std::string algorithmName, c
 {
 }
 
-AlgorithmNode::AlgorithmNode(const std::string& id, const Json::Value& jsonObject)
+AlgorithmNode::AlgorithmNode(const std::string& id, const nlohmann::json& jsonObject)
     : AbstractNode(id, jsonObject)
-    , algorithmName(jsonObject["name"].asString())
+    , algorithmName(jsonObject["name"])
 {
 }
 

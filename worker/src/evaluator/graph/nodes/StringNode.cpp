@@ -1,3 +1,4 @@
+#include <nlohmann/json.hpp>
 #include <string>
 #include "StringNode.hpp"
 
@@ -6,7 +7,7 @@ StringNode::StringNode(const std::string& id, const std::string& value, const ex
 {
 }
 
-StringNode::StringNode(const std::string& id, const Json::Value& jsonObject)
-    : InputNode(id, jsonObject["value"].asString(), {})
+StringNode::StringNode(const std::string& id, const nlohmann::json& jsonObject)
+    : InputNode(id, jsonObject["value"], {})
 {
 }

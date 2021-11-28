@@ -1,6 +1,6 @@
 #pragma once
 #include <ext/vector>
-#include <json/json.h>
+#include <nlohmann/json_fwd.hpp>
 #include <string>
 #include "graph/nodes/InputNode.hpp"
 
@@ -10,5 +10,5 @@
 class DoubleNode : public InputNode<double> {
 public:
     DoubleNode(const std::string& id, double value, const ext::vector<std::string>& templateParams);
-    DoubleNode(const std::string& id, const Json::Value& json);
+    DoubleNode(const std::string& id, const nlohmann::json& json);
 };

@@ -38,7 +38,7 @@ build:worker:
     - prepare:activemqcpp
   before_script:
     - cp -R usrlocal/* /usr/local
-    - apk add --no-cache build-base cmake jsoncpp-dev pkgconf apr-dev spdlog-dev catch2
+    - apk add --no-cache build-base cmake nlohmann-json pkgconf apr-dev spdlog-dev catch2
     - wget https://github.com/p-ranav/argparse/archive/v2.1.zip && unzip v2.1.zip && cd argparse-2.1 && cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr . && make && make install && cd ..
   script:
     - mkdir -p worker/build && cd worker/build
@@ -53,7 +53,7 @@ build:webui:
   stage: build
   image: gitlab.fit.cvut.cz:5000/algorithms-library-toolkit/automata-library/cli:snapshot
   before_script:
-    - apk add --no-cache jsoncpp-dev build-base cmake nodejs npm
+    - apk add --no-cache nlohmann-json build-base cmake nodejs npm
   script:
     - mkdir -p webui/json_generators/build && cd webui/json_generators/build
     - cmake ..

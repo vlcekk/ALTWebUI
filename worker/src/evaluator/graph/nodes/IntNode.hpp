@@ -1,6 +1,6 @@
 #pragma once
 #include <ext/vector>
-#include <json/json.h>
+#include <nlohmann/json_fwd.hpp>
 #include <string>
 #include "graph/nodes/InputNode.hpp"
 
@@ -10,5 +10,5 @@
 class IntNode : public InputNode<int> {
 public:
     IntNode(const std::string& id, int value, const ext::vector<std::string>& templateParams);
-    IntNode(const std::string& id, const Json::Value& json);
+    IntNode(const std::string& id, const nlohmann::json& json);
 };

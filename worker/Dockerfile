@@ -4,7 +4,7 @@ FROM gitlab.fit.cvut.cz:5000/algorithms-library-toolkit/infrastructure/ci-docker
 
 FROM gitlab.fit.cvut.cz:5000/algorithms-library-toolkit/automata-library/cli:snapshot AS builder
 
-RUN apk add --no-cache build-base cmake jsoncpp-dev pkgconf apr-dev samurai spdlog-dev catch2
+RUN apk add --no-cache build-base cmake nlohmann-json pkgconf apr-dev samurai spdlog-dev catch2
 
 COPY worker /build/worker
 COPY cmake /build/cmake
@@ -30,5 +30,5 @@ COPY --from=builder     /usr/local/bin/alt-webui-worker           /usr/local/bin
 COPY --from=builder     /usr/local/bin/alt-webui-worker-evaluator /usr/local/bin/
 COPY worker/entrypoint.sh /app/entrypoint.sh
 
-RUN apk add jsoncpp apr spdlog && chmod +x /app/entrypoint.sh
+RUN apk add apr spdlog && chmod +x /app/entrypoint.sh
 ENTRYPOINT /app/entrypoint.sh

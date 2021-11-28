@@ -1,13 +1,13 @@
 #pragma once
 #include <abstraction/TemporariesHolder.h>
-#include <json/value.h>
+#include <nlohmann/json_fwd.hpp>
 #include <string>
 #include "graph/nodes/AbstractNode.hpp"
 
 class AlgorithmNode : public AbstractNode {
 public:
     AlgorithmNode(const std::string& id, std::string algorithmName, const ext::vector<std::string>& templateParams);
-    AlgorithmNode(const std::string& id, const Json::Value& jsonObject);
+    AlgorithmNode(const std::string& id, const nlohmann::json& jsonObject);
 
     bool isOutput() const override;
     bool isInput() const override;

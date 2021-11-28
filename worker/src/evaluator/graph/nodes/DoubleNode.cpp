@@ -1,3 +1,4 @@
+#include <nlohmann/json.hpp>
 #include <string>
 #include "DoubleNode.hpp"
 
@@ -6,7 +7,7 @@ DoubleNode::DoubleNode(const std::string& id, double value, const ext::vector<st
 {
 }
 
-DoubleNode::DoubleNode(const std::string& id, const Json::Value& json)
-    : InputNode(id, json["value"].asDouble(), {})
+DoubleNode::DoubleNode(const std::string& id, const nlohmann::json& json)
+    : InputNode(id, json["value"], {})
 {
 }

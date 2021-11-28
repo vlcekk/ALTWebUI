@@ -38,7 +38,7 @@ To generate the algorithms JSON use the generator in the `algorithmsJSONGenerato
 ### Compiling
 
 1. Install `g++` and `cmake`
-2. Install [ALT](https://alt.fit.cvut.cz/) and [jsoncpp](https://github.com/open-source-parsers/jsoncpp) libraries
+2. Install [ALT](https://alt.fit.cvut.cz/) and [nlohmann/json](https://github.com/nlohmann/json) libraries
 3. `cd <project_dir>/algorithmsJSONGenerator`
 4. `cmake .`
 5. `make`

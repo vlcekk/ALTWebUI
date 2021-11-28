@@ -1,24 +1,21 @@
 #include <cms/Connection.h>
 #include <cms/ConnectionFactory.h>
 #include <csignal>
-#include <json/json.h>
-#include <json/value.h>
 #include <memory>
+#include <nlohmann/json.hpp>
 #include <utility>
 #include "runner.hpp"
 #include "worker.hpp"
 
 volatile sig_atomic_t g_exit = 0;
 
+using json = nlohmann::json;
+
 namespace impl {
 
-Json::Value parseJson(const std::string& jsonText)
+json parseJson(const std::string& jsonText)
 {
-    Json::Value json;
-    std::stringstream ss;
-    ss << jsonText;
-    ss >> json;
-    return json;
+    return json::parse(jsonText);
 }
 
 } /* namespace impl */
@@ -76,22 +73,20 @@ void Worker::listen()
             continue;
         }
 
-        int taskId = impl::parseJson(message->getText())["taskId"].asInt();
+        int taskId = impl::parseJson(message->getText())["taskId"];
 
         spdlog::info("Task {}: Decoded", taskId);
         spdlog::debug("{}", message->getText());
 
         auto [resultType, resultJsonText] = evaluate(m_timeout, message->getText(), m_evaluatorPath);
 
-        Json::Value reply;
+        json reply;
         if (resultType == ResultType::TIMEOUT) {
-            reply = Json::objectValue;
             reply["error"][0] = "Time limit exceeded.";
 
             spdlog::warn("Task {}: Evaluator timeouted", taskId);
             spdlog::warn("{}", message->getText());
         } else if (resultType == ResultType::SIGNAL) {
-            reply = Json::objectValue;
             reply["error"][0] = "Internal error. Something went bad on our side.";
 
             spdlog::error("Task {}: Evaluator was terminated with a non-timeout signal", taskId);
@@ -101,7 +96,7 @@ void Worker::listen()
         }
 
         reply["taskId"] = taskId;
-        auto output = Json::writeString(Json::StreamWriterBuilder(), reply);
+        auto output = reply.dump();
         spdlog::debug("Task {}: Sending reply", taskId);
         spdlog::debug("{}", output);
         m_responseProducer->send(m_responseSession->createTextMessage(output));

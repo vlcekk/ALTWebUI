@@ -1,8 +1,8 @@
 #pragma once
 #include <abstraction/TemporariesHolder.h>
 #include <ext/vector>
-#include <json/value.h>
 #include <memory>
+#include <nlohmann/json_fwd.hpp>
 #include <optional>
 #include <stdexcept>
 #include <string>
@@ -28,7 +28,7 @@ public:
      * @param templateParams
      */
     AbstractNode(const std::string& id, const ext::vector<std::string>& templateParams);
-    AbstractNode(const std::string& id, const Json::Value& json);
+    AbstractNode(const std::string& id, const nlohmann::json& json);
 
     virtual ~AbstractNode() = default;
 

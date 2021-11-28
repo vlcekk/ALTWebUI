@@ -1,11 +1,13 @@
 #pragma once
-#include <json/json.h>
 #include <map>
 #include <memory>
+#include <nlohmann/json_fwd.hpp>
 #include <stdexcept>
 #include <string>
 #include <utility>
 #include "graph/INodesFromJSONBuilder.hpp"
+
+using json = nlohmann::json;
 
 class NodesFromJSONBuilderException : public std::logic_error {
 public:
@@ -27,21 +29,21 @@ public:
      * @param root root object of the request JSON
      * @return reference to this
      */
-    NodesFromJSONBuilder& withRoot(const Json::Value& root) override;
+    NodesFromJSONBuilder& withRoot(const json& root) override;
 
-    NodesFromJSONBuilder& withInts(const Json::Value& intNodesJson) override;
+    NodesFromJSONBuilder& withInts(const json& intNodesJson) override;
 
-    NodesFromJSONBuilder& withDoubles(const Json::Value& doubleNodesJson) override;
+    NodesFromJSONBuilder& withDoubles(const json& doubleNodesJson) override;
 
-    NodesFromJSONBuilder& withBools(const Json::Value& boolNodesJson) override;
+    NodesFromJSONBuilder& withBools(const json& boolNodesJson) override;
 
-    NodesFromJSONBuilder& withStrings(const Json::Value& stringNodesJson) override;
+    NodesFromJSONBuilder& withStrings(const json& stringNodesJson) override;
 
-    NodesFromJSONBuilder& withAlgorithmNodes(const Json::Value& algorithmNodesJson) override;
+    NodesFromJSONBuilder& withAlgorithmNodes(const json& algorithmNodesJson) override;
 
-    NodesFromJSONBuilder& withOutputs(const Json::Value& outputsJson) override;
+    NodesFromJSONBuilder& withOutputs(const json& outputsJson) override;
 
-    NodesFromJSONBuilder& withEdges(const Json::Value& edgesJson) override;
+    NodesFromJSONBuilder& withEdges(const json& edgesJson) override;
 
     /**
      * Retrieves the built graph
@@ -53,10 +55,10 @@ private:
     std::shared_ptr<std::map<std::string, std::shared_ptr<AbstractNode>>> nodes;
 
     template <class NodeType>
-    void createNodes(const Json::Value& nodesJson);
+    void createNodes(const json& nodesJson);
 
     template <class OutputNodeType>
-    void createOutputNodes(const Json::Value& nodesJson);
+    void createOutputNodes(const json& nodesJson);
 
-    void linkNodes(const Json::Value& edgesJson);
+    void linkNodes(const json& edgesJson);
 };

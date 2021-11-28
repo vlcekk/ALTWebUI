@@ -1,3 +1,4 @@
+#include <nlohmann/json.hpp>
 #include "NodesFromJSONBuilder.hpp"
 #include "graph/nodes/AlgorithmNode.hpp"
 #include "graph/nodes/BoolNode.hpp"
@@ -6,7 +7,9 @@
 #include "graph/nodes/OutputNode.hpp"
 #include "graph/nodes/StringNode.hpp"
 
-NodesFromJSONBuilder& NodesFromJSONBuilder::withRoot(const Json::Value& root)
+using json = nlohmann::json;
+
+NodesFromJSONBuilder& NodesFromJSONBuilder::withRoot(const json& root)
 {
     const auto& inputs = root["inputs"];
     const auto& algorithms = root["algorithms"];
@@ -17,66 +20,66 @@ NodesFromJSONBuilder& NodesFromJSONBuilder::withRoot(const Json::Value& root)
     const auto& bools = inputs["bools"];
     const auto& edges = root["pipes"];
 
-    if (inputs.isNull())
+    if (inputs.is_null())
         throw NodesFromJSONBuilderException("Missing inputs");
-    if (outputs.isNull())
+    if (outputs.is_null())
         throw NodesFromJSONBuilderException("Missing outputs");
 
-    if (!algorithms.isNull())
+    if (!algorithms.is_null())
         withAlgorithmNodes(algorithms);
-    if (!strings.isNull())
+    if (!strings.is_null())
         withStrings(strings);
-    if (!ints.isNull())
+    if (!ints.is_null())
         withInts(ints);
-    if (!doubles.isNull())
+    if (!doubles.is_null())
         withDoubles(doubles);
-    if (!bools.isNull())
+    if (!bools.is_null())
         withBools(bools);
-    if (!outputs.isNull())
+    if (!outputs.is_null())
         withOutputs(outputs);
-    if (!edges.isNull())
+    if (!edges.is_null())
         withEdges(edges);
 
     return *this;
 }
 
-NodesFromJSONBuilder& NodesFromJSONBuilder::withInts(const Json::Value& intNodesJson)
+NodesFromJSONBuilder& NodesFromJSONBuilder::withInts(const json& intNodesJson)
 {
     createNodes<IntNode>(intNodesJson);
     return *this;
 }
 
-NodesFromJSONBuilder& NodesFromJSONBuilder::withDoubles(const Json::Value& doubleNodesJson)
+NodesFromJSONBuilder& NodesFromJSONBuilder::withDoubles(const json& doubleNodesJson)
 {
     createNodes<DoubleNode>(doubleNodesJson);
     return *this;
 }
 
-NodesFromJSONBuilder& NodesFromJSONBuilder::withBools(const Json::Value& boolNodesJson)
+NodesFromJSONBuilder& NodesFromJSONBuilder::withBools(const json& boolNodesJson)
 {
     createNodes<BoolNode>(boolNodesJson);
     return *this;
 }
 
-NodesFromJSONBuilder& NodesFromJSONBuilder::withStrings(const Json::Value& stringNodesJson)
+NodesFromJSONBuilder& NodesFromJSONBuilder::withStrings(const json& stringNodesJson)
 {
     createNodes<StringNode>(stringNodesJson);
     return *this;
 }
 
-NodesFromJSONBuilder& NodesFromJSONBuilder::withAlgorithmNodes(const Json::Value& algorithmNodesJson)
+NodesFromJSONBuilder& NodesFromJSONBuilder::withAlgorithmNodes(const json& algorithmNodesJson)
 {
     createNodes<AlgorithmNode>(algorithmNodesJson);
     return *this;
 }
 
-NodesFromJSONBuilder& NodesFromJSONBuilder::withOutputs(const Json::Value& outputsJson)
+NodesFromJSONBuilder& NodesFromJSONBuilder::withOutputs(const json& outputsJson)
 {
     createOutputNodes<OutputNode>(outputsJson);
     return *this;
 }
 
-NodesFromJSONBuilder& NodesFromJSONBuilder::withEdges(const Json::Value& edgesJson)
+NodesFromJSONBuilder& NodesFromJSONBuilder::withEdges(const json& edgesJson)
 {
     linkNodes(edgesJson);
     return *this;
@@ -88,68 +91,50 @@ std::shared_ptr<std::map<std::string, std::shared_ptr<AbstractNode>>> NodesFromJ
 }
 
 template <class NodeType>
-void NodesFromJSONBuilder::createNodes(const Json::Value& nodesJson)
+void NodesFromJSONBuilder::createNodes(const json& nodesJson)
 {
-    try {
-        for (const auto& nodeId : nodesJson.getMemberNames()) {
-            const auto& nodeObject = nodesJson[nodeId];
+    for (const auto& [key, val] : nodesJson.items()) {
+        if (!val.is_object())
+            throw NodesFromJSONBuilderException("Node " + key + " is not a JSON object");
 
-            if (!nodeObject.isObject())
-                throw NodesFromJSONBuilderException("Node " + nodeId + " is not a JSON object");
-
-            (*nodes)[nodeId] = std::make_shared<NodeType>(nodeId, nodeObject);
-        }
-    } catch (Json::Exception::exception& e) {
-        std::cerr << e.what() << std::endl;
-        throw NodesFromJSONBuilderException("JSON error");
+        (*nodes)[key] = std::make_shared<NodeType>(key, val);
     }
 }
 
 template <class OutputNodeType>
-void NodesFromJSONBuilder::createOutputNodes(const Json::Value& nodesJson)
+void NodesFromJSONBuilder::createOutputNodes(const json& nodesJson)
 {
-    if (!nodesJson.isArray())
+    if (!nodesJson.is_array())
         throw NodesFromJSONBuilderException("Invalid output nodes JSON");
 
-    try {
-        for (const auto& jsonValue : nodesJson) {
-            if (!jsonValue.isString())
-                throw NodesFromJSONBuilderException("Output node ID must be a string");
-            const auto& nodeId = jsonValue.asString();
+    for (const auto& [idx, val] : nodesJson.items()) {
+        if (!val.is_string())
+            throw NodesFromJSONBuilderException("Output node ID must be a string");
 
-            (*nodes)[nodeId] = std::make_shared<OutputNodeType>(nodeId);
-        }
-    } catch (Json::Exception::exception& e) {
-        std::cerr << e.what() << std::endl;
-        throw NodesFromJSONBuilderException("Invalid output nodes JSON");
+        const std::string& nodeId = val;
+        (*nodes)[nodeId] = std::make_shared<OutputNodeType>(nodeId);
     }
 }
 
-void NodesFromJSONBuilder::linkNodes(const Json::Value& edgesJson)
+void NodesFromJSONBuilder::linkNodes(const json& edgesJson)
 {
-    if (!edgesJson.isArray())
+    if (!edgesJson.is_array())
         throw NodesFromJSONBuilderException("Pipes must be of JSON array type");
-    try {
-        for (auto& edgeJson : edgesJson) {
-            const auto& startNodeId = edgeJson["from"].asString();
-            const auto& endNodeId = edgeJson["to"].asString();
-            const auto& paramIndex = edgeJson["paramIndex"].asInt();
 
-            const auto& startNodeIterator = nodes->find(startNodeId);
-            const auto& endNodeIterator = nodes->find(endNodeId);
+    for (auto& edgeJson : edgesJson) {
+        const std::string& startNodeId = edgeJson["from"];
+        const std::string& endNodeId = edgeJson["to"];
+        const int& paramIndex = edgeJson["paramIndex"];
 
-            if (startNodeIterator == nodes->end())
-                throw NodesFromJSONBuilderException("Node '" + startNodeId + "' doesn't exist");
-            if (endNodeIterator == nodes->end())
-                throw NodesFromJSONBuilderException("Node '" + endNodeId + "' doesn't exist");
+        const auto& startNodeIterator = nodes->find(startNodeId);
+        const auto& endNodeIterator = nodes->find(endNodeId);
 
-            startNodeIterator->second->createEdge(endNodeIterator->second, paramIndex);
-        }
-    }
+        if (startNodeIterator == nodes->end())
+            throw NodesFromJSONBuilderException("Node '" + std::string(startNodeId) + "' doesn't exist");
+        if (endNodeIterator == nodes->end())
+            throw NodesFromJSONBuilderException("Node '" + std::string(endNodeId) + "' doesn't exist");
 
-    catch (const Json::Exception::exception& e) {
-        std::cerr << e.what() << std::endl;
-        throw NodesFromJSONBuilderException("Invalid pipes JSON");
+        startNodeIterator->second->createEdge(endNodeIterator->second, paramIndex);
     }
 }
 

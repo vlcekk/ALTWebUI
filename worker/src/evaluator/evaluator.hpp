@@ -1,5 +1,5 @@
 #pragma once
-#include <json/value.h>
+#include <nlohmann/json_fwd.hpp>
 
 class AlgorithmEvaluator;
 class INodesFromJSONBuilderFactory;
@@ -8,7 +8,8 @@ class Worker {
 public:
     Worker(std::shared_ptr<AlgorithmEvaluator> evaluator, std::shared_ptr<INodesFromJSONBuilderFactory> nodesFromJSONBuilderFactory);
     ~Worker();
-    Json::Value eval(const Json::Value& json) const;
+    nlohmann::json eval(const nlohmann::json& object) const;
+
 
 private:
     std::shared_ptr<AlgorithmEvaluator> m_evaluator;

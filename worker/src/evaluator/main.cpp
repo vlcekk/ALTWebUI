@@ -1,18 +1,9 @@
 #include <iostream>
-#include <json/json.h>
+#include <nlohmann/json.hpp>
 #include "evaluator.hpp"
 #include "graph/AlgorithmEvaluator.hpp"
 #include "graph/NodesFromJSONBuilderFactory.hpp"
 #include "util/utility.hpp"
-
-Json::Value parseJson(const std::string& jsonText)
-{
-    Json::Value json;
-    std::stringstream ss;
-    ss << jsonText;
-    ss >> json;
-    return json;
-}
 
 int main(int argc, char* argv[])
 {
@@ -23,8 +14,8 @@ int main(int argc, char* argv[])
         auto builder = std::make_shared<NodesFromJSONBuilderFactory>();
         auto evalWorker = std::make_unique<Worker>(evaluator, builder);
 
-        auto result = evalWorker->eval(parseJson(jsonInput));
-        std::cout << Json::writeString(Json::StreamWriterBuilder(), result) << std::endl;
+        auto result = evalWorker->eval(nlohmann::json::parse(jsonInput));
+        std::cout << result.dump() << std::endl;
     } catch (std::exception& exception) {
         return EXIT_FAILURE;
     }

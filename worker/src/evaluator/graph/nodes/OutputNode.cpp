@@ -1,3 +1,4 @@
+#include <nlohmann/json.hpp>
 #include "OutputNode.hpp"
 
 OutputNode::OutputNode(const std::string& id, const ext::vector<std::string>& templateParams)
@@ -5,7 +6,7 @@ OutputNode::OutputNode(const std::string& id, const ext::vector<std::string>& te
 {
 }
 
-OutputNode::OutputNode(const std::string& id, const Json::Value& jsonObject)
+OutputNode::OutputNode(const std::string& id, const nlohmann::json& jsonObject)
     : AbstractNode(id, jsonObject)
 {
 }
