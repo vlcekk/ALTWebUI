@@ -1,4 +1,5 @@
-FROM gitlab.fit.cvut.cz:5000/algorithms-library-toolkit/automata-library/cli:snapshot as static_files_generator
+ARG BASE_IMAGE=gitlab.fit.cvut.cz:5000/algorithms-library-toolkit/automata-library/cli:snapshot
+FROM ${BASE_IMAGE} as static_files_generator
 
 ARG VERSION="<unknown>"
 

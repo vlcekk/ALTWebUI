@@ -1,8 +1,12 @@
+ARG BASE_IMAGE=gitlab.fit.cvut.cz:5000/algorithms-library-toolkit/automata-library/cli:snapshot
+
+#-----------------------------------------------------------------------------------------
+
 FROM gitlab.fit.cvut.cz:5000/algorithms-library-toolkit/infrastructure/ci-docker-images/activemqcpp:latest AS activemqcpp
 
 #-----------------------------------------------------------------------------------------
 
-FROM gitlab.fit.cvut.cz:5000/algorithms-library-toolkit/automata-library/cli:snapshot AS builder
+FROM ${BASE_IMAGE} as builder
 
 RUN apk add --no-cache build-base cmake jsoncpp-dev pkgconf apr-dev samurai spdlog-dev catch2
 
@@ -23,7 +27,7 @@ RUN cmake . -GNinja && ninja -j$(grep -c processor /proc/cpuinfo) && ninja insta
 
 #-----------------------------------------------------------------------------------------
 
-FROM gitlab.fit.cvut.cz:5000/algorithms-library-toolkit/automata-library/cli:snapshot AS alib_web_worker
+FROM ${BASE_IMAGE} AS alib_web_worker
 
 COPY --from=activemqcpp /usr/local/ /usr/local/
 COPY --from=builder     /usr/local/bin/alt-webui-worker           /usr/local/bin/
