@@ -16,7 +16,7 @@ RUN cmake . -DCMAKE_MODULE_PATH=cmake -GNinja && \
 
 #-----------------------------------------------------------------------------------------
 
-FROM alpine:3.9 AS builder_webui
+FROM alpine:3.15 AS builder_webui
 
 ADD ./webui /app
 WORKDIR /app
