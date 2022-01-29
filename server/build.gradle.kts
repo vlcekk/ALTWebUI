@@ -1,5 +1,5 @@
 plugins {
-    kotlin("jvm") version "1.3.72"
+    kotlin("jvm") version "1.5.31"
 }
 
 group = "org.example"
@@ -11,21 +11,21 @@ repositories {
 }
 
 
-val ktor_version = "1.3.2"
+val ktor_version = "1.6.7"
 dependencies {
-    implementation(kotlin("stdlib-jdk8"))
-    compile("io.ktor:ktor-server-core:$ktor_version")
-    compile("io.ktor:ktor-server-netty:$ktor_version")
-    compile(group = "org.apache.activemq", name = "activemq-all", version = "5.15.2")
-    compile("com.beust:klaxon:5.0.1")
+    implementation(kotlin("stdlib"))
+    implementation("io.ktor:ktor-server-core:$ktor_version")
+    implementation("io.ktor:ktor-server-netty:$ktor_version")
+    implementation(group = "org.apache.activemq", name = "activemq-all", version = "5.15.2")
+    implementation("com.beust:klaxon:5.0.13")
 }
 
 tasks {
     compileKotlin {
-        kotlinOptions.jvmTarget = "1.8"
+        kotlinOptions.jvmTarget = "16"
     }
     compileTestKotlin {
-        kotlinOptions.jvmTarget = "1.8"
+        kotlinOptions.jvmTarget = "16"
     }
 }
 
@@ -34,5 +34,8 @@ tasks.withType<Jar> {
         attributes["Main-Class"] = "MainKt"
     }
 
-    from(configurations.runtime.get().map {if (it.isDirectory) it else zipTree(it)})
+	from({
+		duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+		configurations.runtimeClasspath.get().map({ if (it.isDirectory) it else zipTree(it) })
+	})
 }

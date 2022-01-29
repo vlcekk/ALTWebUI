@@ -1,9 +1,9 @@
-FROM alpine:3.9 as alib_web_server
+FROM alpine:3.15 as alib_web_server
 
 ADD ./server /app
 WORKDIR /app
 
-RUN apk add --no-cache openjdk8 && \
+RUN apk add --no-cache openjdk16 && \
     ./gradlew build jar
 
 EXPOSE 3001 61616
