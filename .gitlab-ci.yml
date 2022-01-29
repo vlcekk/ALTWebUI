@@ -69,6 +69,19 @@ build:webui:
       - webui/src/static_jsons
     expire_in: 1 hour
 
+build:server:
+  stage: build
+  image: alpine:3.15
+  before_script:
+    - apk add --no-cache openjdk16
+  script:
+    - cd server
+    - ./gradlew build jar
+  artifacts:
+    paths:
+      - server/build/libs
+    expire_in: 1 hour
+
 # -----------------------------------------------------------------------------
 # test
 
