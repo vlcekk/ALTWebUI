@@ -78,8 +78,8 @@ void Worker::listen()
 
         auto taskId = message->getLongProperty("TaskID");
 
-        spdlog::info("Task {}: Decoded", taskId);
-        spdlog::debug("{}", message->getText());
+        spdlog::info("{}: Decoded", taskId);
+        spdlog::debug("{}: {}", taskId, message->getText());
 
         auto [resultType, resultJsonText] = evaluate(m_timeout, message->getText(), m_evaluatorPath);
 
@@ -88,27 +88,28 @@ void Worker::listen()
             reply = Json::objectValue;
             reply["error"][0] = "Time limit exceeded.";
 
-            spdlog::warn("Task {}: Evaluator timeouted", taskId);
-            spdlog::warn("{}", message->getText());
+            spdlog::warn("{}: Evaluator timeouted", taskId);
+            spdlog::warn("{}: {}", taskId, message->getText());
         } else if (resultType == ResultType::SIGNAL) {
             reply = Json::objectValue;
             reply["error"][0] = "Internal error. Something went bad on our side.";
 
-            spdlog::error("Task {}: Evaluator was terminated with a non-timeout signal", taskId);
-            spdlog::error("{}", message->getText());
+            spdlog::error("{}: Evaluator was terminated with a non-timeout signal", taskId);
+            spdlog::error("{}: {}", taskId, message->getText());
         } else if (resultType == ResultType::EXIT) {
             reply = impl::parseJson(resultJsonText);
         }
 
         auto output = Json::writeString(Json::StreamWriterBuilder(), reply);
-        spdlog::debug("Task {}: Sending reply", taskId);
-        spdlog::debug("{}", output);
+        spdlog::debug("{}: Sending reply", taskId);
+        spdlog::debug("{}: {}", taskId, output);
 
         std::unique_ptr<cms::TextMessage> replyMessage(m_responseSession->createTextMessage(output));
         replyMessage->setLongProperty("TaskID", taskId);
         m_responseProducer->send(replyMessage.get());
 
         message->acknowledge();
-        spdlog::info("Task {}: Acknowledged", taskId);
+        spdlog::debug("{}: Reply sent", taskId);
+        spdlog::info("{}: Acknowledged", taskId);
     }
 }

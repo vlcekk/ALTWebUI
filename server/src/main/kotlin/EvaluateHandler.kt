@@ -31,10 +31,10 @@ class EvaluateHandler(brokerUrl: String) {
         msg.setLongProperty("TaskID", taskId)
         requestProducer.send(msg)
 
-        println("${timestamp()} Created evaluate task $taskId")
+        println("${timestamp()} $taskId created and sent")
 
         awaitClose {
-            println("${timestamp()} Received evaluate result $taskId")
+            println("${timestamp()} $taskId received response")
             callbackMap.remove(taskId)
         }
     }.first()
