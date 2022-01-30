@@ -17,7 +17,6 @@ dependencies {
     implementation("io.ktor:ktor-server-core:$ktor_version")
     implementation("io.ktor:ktor-server-netty:$ktor_version")
     implementation(group = "org.apache.activemq", name = "activemq-all", version = "5.15.2")
-    implementation("com.beust:klaxon:5.0.13")
 }
 
 tasks {

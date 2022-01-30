@@ -76,7 +76,7 @@ void Worker::listen()
             continue;
         }
 
-        int taskId = impl::parseJson(message->getText())["taskId"].asInt();
+        auto taskId = message->getLongProperty("TaskID");
 
         spdlog::info("Task {}: Decoded", taskId);
         spdlog::debug("{}", message->getText());
@@ -100,11 +100,13 @@ void Worker::listen()
             reply = impl::parseJson(resultJsonText);
         }
 
-        reply["taskId"] = taskId;
         auto output = Json::writeString(Json::StreamWriterBuilder(), reply);
         spdlog::debug("Task {}: Sending reply", taskId);
         spdlog::debug("{}", output);
-        m_responseProducer->send(m_responseSession->createTextMessage(output));
+
+        std::unique_ptr<cms::TextMessage> replyMessage(m_responseSession->createTextMessage(output));
+        replyMessage->setLongProperty("TaskID", taskId);
+        m_responseProducer->send(replyMessage.get());
 
         message->acknowledge();
         spdlog::info("Task {}: Acknowledged", taskId);

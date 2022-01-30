@@ -1,5 +1,3 @@
-import com.beust.klaxon.JsonObject
-import com.beust.klaxon.Parser
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.*
@@ -18,20 +16,21 @@ class EvaluateHandler(brokerUrl: String) {
     private val responseQueue = session.createQueue("response")
     private val requestProducer = session.createProducer(requestQueue)
     private val responseConsumer = session.createConsumer(responseQueue)
-    private val callbackMap = ConcurrentHashMap<Int, (String) -> Unit>()
+    private val callbackMap = ConcurrentHashMap<Long, (String) -> Unit>()
 
-    private var nextId: Int = 0
+    private var nextId: Long = 0
     private var listen: Boolean = true
 
     suspend fun evaluate(request: String): String = callbackFlow {
-        val taskId = generateId()
         val callback: (String) -> Unit = { offer(it) }
+        val taskId = generateId()
 
         callbackMap[taskId] = callback
 
-        val json = Parser.default().parse(StringBuilder(request)) as JsonObject
-        json["taskId"] = taskId
-        requestProducer.send(session.createTextMessage(json.toJsonString(prettyPrint = false)))
+        val msg = session.createTextMessage(request)
+        msg.setLongProperty("TaskID", taskId)
+        requestProducer.send(msg)
+
         println("${timestamp()} Created evaluate task $taskId")
 
         awaitClose {
@@ -46,9 +45,10 @@ class EvaluateHandler(brokerUrl: String) {
     }
 
     @Synchronized
-    private fun generateId(): Int {
-        if (nextId == Int.MAX_VALUE)
-            nextId = Int.MIN_VALUE
+    private fun generateId(): Long {
+        if (nextId == Long.MAX_VALUE) {
+            nextId = Long.MIN_VALUE
+        }
 
         return nextId++
     }
@@ -58,17 +58,12 @@ class EvaluateHandler(brokerUrl: String) {
     init {
         connection.start()
         GlobalScope.launch {
-            val parser = Parser.default()
-
             while (listen) {
-                val response = (responseConsumer.receive() as TextMessage).text ?: continue
-                val json = parser.parse(StringBuilder(response)) as JsonObject
-
-                val taskId = json["taskId"] as Int? ?: continue
-                json.remove("taskId")
+                val msg = responseConsumer.receive() as TextMessage
+                val taskId = msg.getLongProperty("TaskID")
 
                 val callback = callbackMap[taskId] ?: continue
-                callback(json.toJsonString(prettyPrint = false))
+                callback(msg.text)
             }
         }
     }
