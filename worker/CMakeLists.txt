@@ -76,6 +76,25 @@ target_link_libraries(alt-webui-worker-evaluator
 install(TARGETS alt-webui-worker-evaluator RUNTIME DESTINATION bin)
 
 # -------------------------------------------------------------
+# Worker-introspection as a static library
+
+add_library(alt-webui-worker-introspection_lib
+	src/worker/introspection/introspect.hpp
+	src/worker/introspection/introspect.cpp
+	)
+target_include_directories(alt-webui-worker-introspection_lib
+	PUBLIC
+		${CMAKE_CURRENT_SOURCE_DIR}/src/introspection
+        ${ALT_INCLUDE_DIR}
+        ${JSONCPP_INCLUDE_DIR}
+)
+target_link_libraries(alt-webui-worker-introspection_lib
+	PUBLIC
+		${ALT_LIBRARIES}
+		${JSONCPP_LIBRARIES}
+)
+
+# -------------------------------------------------------------
 # Worker as an executable
 
 add_executable(alt-webui-worker
@@ -91,6 +110,7 @@ target_link_libraries(alt-webui-worker
 		${ZMQ_LIBRARIES}
 		${ACTIVEMQ-CPP_LIBRARIES}
 		${JSONCPP_LIBRARIES}
+		alt-webui-worker-introspection_lib
 		spdlog::spdlog
 	)
 target_include_directories(alt-webui-worker

@@ -5,6 +5,8 @@
 #include <iostream>
 #include <json/json.h>
 #include <json/value.h>
+#include <thread>
+#include "introspection/introspect.hpp"
 #include "logger.hpp"
 #include "runner.hpp"
 #include "worker.hpp"
@@ -81,9 +83,8 @@ int main(int argc, char* argv[])
             const auto [resultType, resultJsonText] = evaluate(std::chrono::milliseconds(timeout), message, evaluatorPath);
             const auto parseJson = [](const std::string& jsonText) {
                 Json::Value json;
-                std::stringstream ss;
-                ss << jsonText;
-                ss >> json;
+                std::istringstream iss(jsonText);
+                iss >> json;
                 return json;
             };
 
@@ -106,6 +107,14 @@ int main(int argc, char* argv[])
 
             return Json::writeString(Json::StreamWriterBuilder(), reply);
         });
+
+        auto introspectCache = introspect();
+        auto algorithmListWorker = std::make_unique<Worker>(brokerURL, "WorkerDefinitions", "response", [&introspectCache](auto, auto, auto) {
+            return introspectCache;
+        });
+
+        std::thread t([&]() { algorithmListWorker->listen(); });
+
         evaluateGraphWorker->listen();
     } catch (std::exception& e) {
         spdlog::error("{}", e.what());

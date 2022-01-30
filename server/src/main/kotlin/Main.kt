@@ -1,6 +1,7 @@
 import io.ktor.application.call
 import io.ktor.request.receiveText
 import io.ktor.response.respond
+import io.ktor.routing.get
 import io.ktor.routing.post
 import io.ktor.routing.route
 import io.ktor.routing.routing
@@ -10,6 +11,7 @@ import org.apache.activemq.broker.BrokerService
 
 enum class TaskType {
     EvaluateGraph,
+    WorkerDefinitions,
 }
 
 fun main() {
@@ -24,6 +26,10 @@ fun main() {
         routing {
             post("/evaluate") {
                 val result = evaluateHandler.evaluate(call.receiveText(), TaskType.EvaluateGraph)
+                call.respond(result)
+            }
+            get("/definitions") {
+                val result = evaluateHandler.evaluate("", TaskType.WorkerDefinitions)
                 call.respond(result)
             }
         }
