@@ -12,16 +12,25 @@ import javax.jms.TextMessage
 class EvaluateHandler(brokerUrl: String) {
     private val connection = ActiveMQConnectionFactory(brokerUrl).createConnection()
     private val session = connection.createSession(false, ActiveMQSession.AUTO_ACKNOWLEDGE)
-    private val requestQueue = session.createQueue("request")
-    private val responseQueue = session.createQueue("response")
-    private val requestProducer = session.createProducer(requestQueue)
-    private val responseConsumer = session.createConsumer(responseQueue)
-    private val callbackMap = ConcurrentHashMap<Long, (String) -> Unit>()
 
+    private val callbackMap = ConcurrentHashMap<Long, (String) -> Unit>()
     private var nextId: Long = 0
     private var listen: Boolean = true
 
-    suspend fun evaluate(request: String): String = callbackFlow {
+    private val responseQueue = session.createQueue("response")
+    private val responseConsumer = session.createConsumer(responseQueue)
+
+    private val requestQueues = HashMap<TaskType, javax.jms.Queue>();
+    private val requestProducers = HashMap<TaskType, javax.jms.MessageProducer>();
+
+    init {
+        for (taskType in TaskType.values()) {
+            requestQueues[taskType] = session.createQueue(taskType.name)
+            requestProducers[taskType] = session.createProducer(requestQueues[taskType])
+        }
+    }
+
+    suspend fun evaluate(request: String, taskType: TaskType): String = callbackFlow {
         val callback: (String) -> Unit = { offer(it) }
         val taskId = generateId()
 
@@ -29,9 +38,9 @@ class EvaluateHandler(brokerUrl: String) {
 
         val msg = session.createTextMessage(request)
         msg.setLongProperty("TaskID", taskId)
-        requestProducer.send(msg)
+        requestProducers[taskType]?.send(msg)
 
-        println("${timestamp()} $taskId created and sent")
+        println("${timestamp()} Task:${taskType.name} $taskId created and sent to Queue:${requestQueues[taskType]?.getQueueName()}")
 
         awaitClose {
             println("${timestamp()} $taskId received response")

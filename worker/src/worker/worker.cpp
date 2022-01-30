@@ -32,7 +32,7 @@ Worker::Worker(std::string brokerURL, std::chrono::milliseconds timeout, std::fi
     , m_requestSession(m_connection->createSession(cms::Session::CLIENT_ACKNOWLEDGE))
     , m_responseSession(m_connection->createSession(cms::Session::AUTO_ACKNOWLEDGE))
     // prefetchSize=1 is need so the worker can only receive one unacknowledged message at a time
-    , m_requestQueue(m_requestSession->createQueue("request?consumer.prefetchSize=1"))
+    , m_requestQueue(m_requestSession->createQueue("EvaluateGraph?consumer.prefetchSize=1"))
     , m_responseQueue(m_responseSession->createQueue("response"))
     , m_requestConsumer(m_requestSession->createConsumer(m_requestQueue.get()))
     , m_responseProducer(m_requestSession->createProducer(m_responseQueue.get()))
@@ -69,7 +69,7 @@ void Worker::listen()
             message.reset(dynamic_cast<const cms::TextMessage*>(msg));
         }
 
-        spdlog::debug("Received message");
+        spdlog::debug("Received message at queue '{}'", m_requestQueue->getQueueName());
         if (message.get() == nullptr) {
             spdlog::warn("Not a cms::TextMessage");
             message->acknowledge();
@@ -78,7 +78,7 @@ void Worker::listen()
 
         auto taskId = message->getLongProperty("TaskID");
 
-        spdlog::info("{}: Decoded", taskId);
+        spdlog::info("{}: Decoded message '{}'", taskId, m_requestQueue->getQueueName());
         spdlog::debug("{}: {}", taskId, message->getText());
 
         auto [resultType, resultJsonText] = evaluate(m_timeout, message->getText(), m_evaluatorPath);

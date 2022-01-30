@@ -8,6 +8,9 @@ import io.ktor.server.engine.embeddedServer
 import io.ktor.server.netty.Netty
 import org.apache.activemq.broker.BrokerService
 
+enum class TaskType {
+    EvaluateGraph,
+}
 
 fun main() {
     val broker = BrokerService()
@@ -20,9 +23,9 @@ fun main() {
     embeddedServer(Netty, 3001) {
         routing {
             post("/evaluate") {
-                val result = evaluateHandler.evaluate(call.receiveText())
+                val result = evaluateHandler.evaluate(call.receiveText(), TaskType.EvaluateGraph)
                 call.respond(result)
-            }   
+            }
         }
     }.start()
 }
