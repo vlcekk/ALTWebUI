@@ -3,7 +3,10 @@
 #include <chrono>
 #include <filesystem>
 #include <iostream>
+#include <json/json.h>
+#include <json/value.h>
 #include "logger.hpp"
+#include "runner.hpp"
 #include "worker.hpp"
 
 /** @short Extract log level from a CLI option */
@@ -65,7 +68,7 @@ int main(int argc, char* argv[])
 
         std::string brokerURL = program.get<std::string>("brokerURL");
         std::filesystem::path evaluatorPath = program.get<std::string>("evaluator");
-        long unsigned int timeout = program.get<long unsigned int>("timeout");
+        auto timeout = program.get<long unsigned int>("timeout");
 
         spdlog::set_level(parseLogLevel(program.get<int>("--log-level")));
         validateEvaluator(evaluatorPath);
@@ -74,8 +77,36 @@ int main(int argc, char* argv[])
         spdlog::info("Timeout set to {} milliseconds", timeout);
         spdlog::info("Evaluator is: {}", std::string(evaluatorPath));
 
-        auto worker = std::make_unique<Worker>(brokerURL, std::chrono::milliseconds(timeout), evaluatorPath);
-        worker->listen();
+        auto evaluateGraphWorker = std::make_unique<Worker>(brokerURL, "EvaluateGraph", "response", [&timeout, &evaluatorPath](const long& id, const std::string& type, const std::string& message) {
+            const auto [resultType, resultJsonText] = evaluate(std::chrono::milliseconds(timeout), message, evaluatorPath);
+            const auto parseJson = [](const std::string& jsonText) {
+                Json::Value json;
+                std::stringstream ss;
+                ss << jsonText;
+                ss >> json;
+                return json;
+            };
+
+            Json::Value reply;
+            if (resultType == ResultType::TIMEOUT) {
+                reply = Json::objectValue;
+                reply["error"][0] = "Time limit exceeded.";
+
+                spdlog::warn("{}: Evaluator timeouted", id);
+                spdlog::warn("{}: {}", id, message);
+            } else if (resultType == ResultType::SIGNAL) {
+                reply = Json::objectValue;
+                reply["error"][0] = "Internal error. Something went bad on our side.";
+
+                spdlog::error("{}: Evaluator was terminated with a non-timeout signal", id);
+                spdlog::error("{}: {}", id, message);
+            } else if (resultType == ResultType::EXIT) {
+                reply = parseJson(resultJsonText);
+            }
+
+            return Json::writeString(Json::StreamWriterBuilder(), reply);
+        });
+        evaluateGraphWorker->listen();
     } catch (std::exception& e) {
         spdlog::error("{}", e.what());
         returnCode = EXIT_FAILURE;
