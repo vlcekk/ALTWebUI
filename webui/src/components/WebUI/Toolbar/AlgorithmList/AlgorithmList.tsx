@@ -2,7 +2,7 @@ import React, { useState, useCallback } from 'react'
 import { Tooltip, List, ListItem, TextField, IconButton, makeStyles } from '@material-ui/core'
 import { categorizeAlgorithms } from 'utils/alt/algorithmCategorization'
 import { AlgorithmCategoryList } from './AlgorithmCategoryList'
-import { AlgorithmCategory } from 'interfaces/AlgorithmCategory'
+import { AlgorithmCategory } from 'interfaces/Algorithms'
 import { algorithms as algorithmsJSON } from '../../../../static_jsons/algorithms.json'
 import { ClearOutlined } from '@material-ui/icons';
 

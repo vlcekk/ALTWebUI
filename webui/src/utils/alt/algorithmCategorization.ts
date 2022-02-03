@@ -1,6 +1,6 @@
 import { Map } from 'immutable'
 import { Algorithm } from 'interfaces/Algorithms'
-import { AlgorithmCategory } from 'interfaces/AlgorithmCategory'
+import { AlgorithmCategory } from 'interfaces/Algorithms'
 
 const createCategory = (
 	categories: string[],

@@ -1,3 +1,5 @@
+import { Map } from 'immutable'
+
 export type AlibType = string
 export type AlibTemplateType = string
 
@@ -16,4 +18,11 @@ export interface Algorithm {
   name: string
   templateParams: AlibTemplateType[]
   overloads: Overload[]
+}
+
+export interface AlgorithmCategory {
+	categoryName: string
+	subcategories: Map<string, AlgorithmCategory>
+	algorithms: Algorithm[]
+	tags: string[]
 }

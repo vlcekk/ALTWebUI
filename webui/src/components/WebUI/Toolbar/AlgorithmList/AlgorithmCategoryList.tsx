@@ -1,7 +1,7 @@
 import React, { useState, useCallback } from 'react'
 import { Collapse, List, ListItem, ListItemText } from '@material-ui/core'
 import ExpandMoreIcon from '@material-ui/icons/ExpandMore'
-import { AlgorithmCategory } from '../../../../interfaces/AlgorithmCategory'
+import { AlgorithmCategory } from 'interfaces/Algorithms'
 import { makeStyles } from '@material-ui/styles'
 import { WebUITheme } from '../../../../interfaces/Theme'
 import { AlgorithmListItem } from './OverloadsList'
