@@ -1,7 +1,8 @@
 import React, { useState, useCallback } from 'react'
 import { Tooltip, List, ListItem, TextField, IconButton, makeStyles } from '@material-ui/core'
-import { categorizeAlgorithms } from '../../../../interfaces/AlgorithmCategory'
+import { categorizeAlgorithms } from 'utils/alt/algorithmCategorization'
 import { AlgorithmCategoryList } from './AlgorithmCategoryList'
+import { AlgorithmCategory } from 'interfaces/AlgorithmCategory'
 import { algorithms as algorithmsJSON } from '../../../../static_jsons/algorithms.json'
 import { ClearOutlined } from '@material-ui/icons';
 
@@ -51,7 +52,7 @@ const AlgorithmList = () => {
 			</ListItem>
 			{algorithms
 				.valueSeq()
-				.map((category, index) => (
+				.map((category: AlgorithmCategory, index: number) => (
 					<AlgorithmCategoryList
 						key={index}
 						algorithmCategory={category}
