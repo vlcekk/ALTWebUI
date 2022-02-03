@@ -1,6 +1,6 @@
 import { AlibType, Overload } from '../interfaces/Algorithms'
 import { casts as castsJSON, algorithms } from '../static_jsons/algorithms.json'
-import { removeTemplate } from './removeTemplate'
+import { removeTemplate } from 'utils/alt/removeTemplate'
 
 const casts = Object.fromEntries(
 	Object.entries(castsJSON).map(([type, casts]) => [

@@ -20,7 +20,7 @@ import {
 	Filter9PlusOutlined,
 	ArrowRightAltOutlined,
 } from '@material-ui/icons';
-import { removeTemplate } from '../../../../utils/removeTemplate'
+import { removeTemplate } from 'utils/alt/removeTemplate'
 
 type ParamOrder = number | 'return'
 
