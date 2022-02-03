@@ -7,6 +7,8 @@ import {
 	IconButton,
 	Grid,
 } from '@material-ui/core'
+import useFetch from 'react-fetch-hook'
+import { useSnackbar } from 'notistack'
 import {
 	ArrowForwardIos as ArrowRightIcon,
 	ArrowBackIos as ArrowLeftIcon,
@@ -14,6 +16,7 @@ import {
 } from '@material-ui/icons'
 import AlgorithmCanvas from '../AlgorithmCanvas'
 import AlgorithmToolbar from './Toolbar/AlgorithmToolbar'
+import { WorkerDefinitionsResponse } from 'interfaces/WorkerDefinitionsResponse'
 import { useDispatch, useSelector } from 'react-redux'
 import { ReduxState } from 'reducers'
 import { algorithmUIActions } from 'reducers/algorithmUI'
@@ -22,9 +25,6 @@ import { WebUITheme } from '../../interfaces/Theme'
 import { useAlgorithmKeybinds } from '../../hooks/useAlgorithmKeybinds'
 import { QueryImporter } from './QueryImporter'
 import { WebUIAboutBox } from './WebUIAboutBox'
-
-import { algorithms as algorithmsJson, casts as castsJson } from 'static_jsons/algorithms.json'
-import { version as versionJson } from 'static_jsons/version.json'
 
 const { setAlgorithmToolbarOpen } = algorithmUIActions
 const { setData } = workerDefinitionsActions
@@ -59,21 +59,31 @@ const useStyles = makeStyles<WebUITheme>((theme) => ({
 }))
 
 export const WebUI = () => {
+	const classes = useStyles()
 	const dispatch = useDispatch()
 	const { toolbarOpen } = useSelector((state: ReduxState) => ({
 		toolbarOpen: state.algorithmUI.toolbarOpen
 	}))
-	const classes = useStyles()
+	const { enqueueSnackbar } = useSnackbar();
+	const { isLoading, error, data } = useFetch("api/definitions");
+
+	if (error) {
+		console.error(error);
+		enqueueSnackbar("Error fetching algorithm list", { variant: 'error' })
+	}
+
+	useEffect(() => {
+		if (data && !isLoading) {
+			let d = data as WorkerDefinitionsResponse
+			dispatch(setData(d.algorithms, d.casts, d.version))
+		}
+	}, [dispatch, data, isLoading])
 
 	const algorithmKeyEventsHandler = useAlgorithmKeybinds()
 
 	const handleToolbarButtonClick = useCallback(() => {
 		dispatch(setAlgorithmToolbarOpen(!toolbarOpen))
 	}, [dispatch, toolbarOpen])
-
-	useEffect(() => {
-		dispatch(setData(algorithmsJson, castsJson, versionJson.alt));
-	}, [dispatch])
 
 	/* version popover */
 	const [anchorEl, setAnchorEl] = React.useState<HTMLElement | null>(null);

@@ -53,20 +53,14 @@ build:webui:
   stage: build
   image: gitlab.fit.cvut.cz:5000/algorithms-library-toolkit/automata-library/cli:snapshot
   before_script:
-    - apk add --no-cache jsoncpp-dev build-base cmake nodejs npm
+    - apk add --no-cache nodejs npm git
   script:
-    - mkdir -p webui/json_generators/build && cd webui/json_generators/build
-    - cmake ..
-    - make -j$(grep -c processor /proc/cpuinfo)
-    - ./version-json "$CI_COMMIT_SHORT_SHA" > ../../src/static_jsons/version.json
-    - ./algorithms-json                     > ../../src/static_jsons/algorithms.json
-    - cd ../..
+    - cd webui
     - npm install
     - npm run build
   artifacts:
     paths:
       - webui/build
-      - webui/src/static_jsons
     expire_in: 1 hour
 
 build:server:
