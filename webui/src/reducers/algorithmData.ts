@@ -12,14 +12,15 @@ import { PartialProperties } from '../interfaces/types'
 import { AlgorithmGraph } from '../interfaces/AlgorithmGraph'
 import { detectCycles } from '../utils/detectCycle'
 import Position from '../interfaces/Position'
-import { isCastable } from '../utils/isCastable'
+import { Casts } from 'interfaces/Casts'
+import { isCastable } from 'utils/alt/casts'
 import { AlibType } from '../interfaces/Algorithms'
 
 export const algorithmDataActions = {
 	addNode: (data: PartialProperties<AlgorithmNode, 'id'>) =>
 		createAction('addNode', data),
 
-	addEdge: (data: Omit<AlgorithmEdge, 'id'>) => createAction('addEdge', data),
+	addEdge: (data: Omit<AlgorithmEdge, 'id'>, castData: Casts) => createAction('addEdge', { data, castData } ),
 
 	positionNode: (id: string, position: Position) =>
 		createAction('positionNode', { id, position }),
@@ -45,8 +46,8 @@ export const algorithmDataActions = {
 	deleteNode: (id: string) => createAction('deleteNode', id),
 	deleteEdge: (id: string) => createAction('deleteEdge', id),
 
-	importGraph: (data: Omit<AlgorithmGraph, 'outputValues'>) =>
-		createAction('importGraph', data),
+	importGraph: (data: Omit<AlgorithmGraph, 'outputValues'>, castData: Casts) =>
+		createAction('importGraph', { data, castData }),
 
 	clear: () => createAction('clear')
 }
@@ -132,31 +133,23 @@ export const algorithmReducer = (
 			}
 		}
 		case 'addEdge': {
+			const { data, castData } = action.payload
 			const id = uuid.v4()
 			const newEdge: AlgorithmEdge = {
-				...action.payload,
+				...data,
 				id
 			}
 			const newEdges = state.edges.set(id, newEdge)
 
 			const errors = []
 			const cycleEdges = detectCycles(newEdges.toSet())
-
 			if (!cycleEdges.isEmpty()) errors.push('Cycle detected')
 
-			const fromType = state.nodes.get(action.payload.startNodeId)
-				?.resultType
-			const toType = state.nodes.get(action.payload.endNodeId)?.params[
-				action.payload.endParamIndex
-			].type
-
+			const fromType = state.nodes.get(data.startNodeId)?.resultType
+			const toType = state.nodes.get(data.endNodeId)?.params[data.endParamIndex].type
 			let incompatibleEdges = state.incompatibleEdges
 
-			if (
-				fromType !== undefined &&
-				toType !== undefined &&
-				!isCastable(fromType, toType)
-			) {
+			if (fromType && toType && !isCastable(castData, fromType, toType)) {
 				incompatibleEdges = incompatibleEdges.add(newEdge)
 				errors.push(incompatibleTypeError(fromType, toType))
 			}
@@ -290,7 +283,8 @@ export const algorithmReducer = (
 			}
 		}
 		case 'importGraph': {
-			const { nodes, edges } = action.payload
+			const { data, castData } = action.payload
+			const { nodes, edges } = data
 			const errors: string[] = []
 
 			const cycleEdges = detectCycles(edges.toSet())
@@ -301,22 +295,15 @@ export const algorithmReducer = (
 				const startNode = nodes.get(edge.startNodeId)
 				const endNode = nodes.get(edge.endNodeId)
 
-				if (
-					!startNode ||
-					!endNode ||
-					!endNode.params[edge.endParamIndex]
-				) {
+				if (!startNode || !endNode || !endNode.params[edge.endParamIndex]) {
 					errors.push(`Import error: edge ${edge.id} is invalid`)
 					return false
 				}
 
 				const endType = endNode.params[edge.endParamIndex].type
-
-				if (!isCastable(startNode.resultType, endType)) {
+				if (!isCastable(castData, startNode.resultType, endType)) {
 					incompatibleEdges = incompatibleEdges.add(edge)
-					errors.push(
-						incompatibleTypeError(startNode.resultType, endType)
-					)
+					errors.push(incompatibleTypeError(startNode.resultType, endType))
 				}
 
 				return true

@@ -46,10 +46,11 @@ const ParamNodeContainer = (props: ParamNodeContainerProps) => {
 		}
 	)
 
+	const { castData } = useSelector((state : ReduxState) => { return { castData: state.workerDefinitions.casts }})
+
 	const handleMouseDown = useCallback(() => {
 		if (buildEdge || cursorMode === 'move') return
 
-		console.log(edges)
 		batch(() => {
 			dispatch(setBuildEdge(true))
 
@@ -92,11 +93,11 @@ const ParamNodeContainer = (props: ParamNodeContainerProps) => {
 						...ghostEdge,
 						endNodeId: nodeId,
 						endParamIndex: paramIndex!
-					})
+					}, castData)
 				)
 			})
 		},
-		[dispatch, ghostEdge, nodeId, edges, paramIndex]
+		[dispatch, ghostEdge, nodeId, edges, paramIndex, castData]
 	)
 
 	const handleOutputMouseUp = useCallback(
@@ -125,11 +126,11 @@ const ParamNodeContainer = (props: ParamNodeContainerProps) => {
 						...ghostEdge,
 						startNodeId: nodeId,
 						endParamIndex: ghostEdge.endParamIndex
-					})
+					}, castData)
 				)
 			})
 		},
-		[dispatch, ghostEdge, nodeId, edges]
+		[dispatch, ghostEdge, nodeId, edges, castData]
 	)
 
 	const handleMouseUp = useCallback(

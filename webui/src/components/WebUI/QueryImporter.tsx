@@ -1,5 +1,6 @@
 import { useLayoutEffect, memo } from 'react'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
+import { ReduxState } from 'reducers'
 import { algorithmGraphFromJSON } from '../../interfaces/AlgorithmGraph'
 import { algorithmDataActions } from '../../reducers/algorithmData'
 import { useSnackbar } from 'notistack'
@@ -10,9 +11,14 @@ const { importGraph } = algorithmDataActions
 export const QueryImporter = memo(() => {
 	const dispatch = useDispatch()
 	const { enqueueSnackbar } = useSnackbar()
+	const { castData } = useSelector((state: ReduxState) => { return { castData: state.workerDefinitions.casts }})
 
   // eslint-disable-next-line
 	useLayoutEffect(() => {
+		// don't load until castData is initialized
+		if (Object.entries(castData).length === 0)
+			return;
+
 		const urlParams = new URLSearchParams(window.location.search)
 		const importUrl = urlParams.get('importUrl')
 		const hash = window.location.hash.substr(1)
@@ -26,7 +32,7 @@ export const QueryImporter = memo(() => {
 			fetch(importUrl)
 			.then((res) => res.text())
 			.then((json) => algorithmGraphFromJSON(json))
-			.then((algorithmGraph) => dispatch(importGraph(algorithmGraph)))
+			.then((algorithmGraph) => dispatch(importGraph(algorithmGraph, castData)))
 			.catch((err) => {
 				console.error(err)
 				enqueueSnackbar('Error while importing project', { variant: 'error' })
@@ -37,7 +43,7 @@ export const QueryImporter = memo(() => {
 			try {
 				const decoded = Base64.decode(hash)
 				const graph = algorithmGraphFromJSON(decoded);
-				dispatch(importGraph(graph));
+				dispatch(importGraph(graph, castData));
 			} catch (err) {
 				console.log(err)
 				enqueueSnackbar('Error while importing project', { variant: 'error' })
@@ -45,7 +51,7 @@ export const QueryImporter = memo(() => {
 
 		}
       // eslint-disable-next-line
-	}, [])
+	}, [castData])
 
 	return null
 })

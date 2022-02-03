@@ -1,5 +1,6 @@
 import { useCallback } from 'react'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
+import { ReduxState } from 'reducers'
 import { useSnackbar } from 'notistack'
 import { algorithmDataActions } from '../reducers/algorithmData'
 import {
@@ -13,6 +14,7 @@ const { importGraph } = algorithmDataActions
 export const useAlgorithmImport = () => {
 	const dispatch = useDispatch()
 	const { enqueueSnackbar } = useSnackbar()
+	const { castData } = useSelector((state: ReduxState) => { return { castData: state.workerDefinitions.casts }})
 
 	return useCallback(async () => {
 		const { filename, content } = await upload()
@@ -31,6 +33,6 @@ export const useAlgorithmImport = () => {
 			variant: 'info'
 		})
 
-		dispatch(importGraph(algorithmData))
-	}, [dispatch, enqueueSnackbar])
+		dispatch(importGraph(algorithmData, castData))
+	}, [dispatch, enqueueSnackbar, castData])
 }

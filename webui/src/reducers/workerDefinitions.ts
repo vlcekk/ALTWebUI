@@ -1,6 +1,7 @@
 import { Map } from 'immutable'
 import { AlgorithmCategory } from 'interfaces/Algorithms'
 import { categorizeAlgorithms } from 'utils/alt/algorithmCategorization'
+import { processCasts } from 'utils/alt/casts'
 import { ActionsUnion, createAction } from 'utils/redux'
 
 export interface WorkerDefinitionsState {
@@ -32,7 +33,7 @@ export const workerDefinitionsReducer = (state: WorkerDefinitionsState = initial
 			return {
 				...state,
 				algorithms: categorizeAlgorithms(algorithms),
-				casts: casts,
+				casts: processCasts(algorithms, casts),
 				version: version,
 			}
 
