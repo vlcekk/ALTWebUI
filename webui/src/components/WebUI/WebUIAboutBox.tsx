@@ -1,4 +1,6 @@
 import React from 'react'
+import { useSelector } from 'react-redux'
+import { ReduxState } from 'reducers'
 import { WebUITheme } from '../../interfaces/Theme'
 import {
 	makeStyles,
@@ -17,15 +19,17 @@ const useStyles = makeStyles<WebUITheme>((theme) => ({
 
 export const WebUIAboutBox = () => {
 	const classes = useStyles();
-	return (
-	<Paper className={classes.root} elevation={2}>
-		<dl>
-			<dt>WebUI</dt>
-			<dd>{versionJSON.webui}</dd>
+	const { altVersion } = useSelector((state: ReduxState) => { return { altVersion: state.workerDefinitions.version } })
 
-			<dt>ALT</dt>
-			<dd>{versionJSON.alt}</dd>
-		</dl>
-	</Paper>
-		   )
+	return (
+		<Paper className={classes.root} elevation={2}>
+			<dl>
+				<dt>WebUI</dt>
+				<dd>{versionJSON.webui}</dd>
+
+				<dt>ALT</dt>
+				<dd>{altVersion}</dd>
+			</dl>
+		</Paper>
+		)
 }
