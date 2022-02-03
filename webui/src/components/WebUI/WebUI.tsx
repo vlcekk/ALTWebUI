@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react'
+import React, { useCallback, useEffect } from 'react'
 import {
 	makeStyles,
 	AppBar,
@@ -15,14 +15,19 @@ import {
 import AlgorithmCanvas from '../AlgorithmCanvas'
 import AlgorithmToolbar from './Toolbar/AlgorithmToolbar'
 import { useDispatch, useSelector } from 'react-redux'
-import { ReduxState } from '../../reducers'
-import { algorithmUIActions } from '../../reducers/algorithmUI'
+import { ReduxState } from 'reducers'
+import { algorithmUIActions } from 'reducers/algorithmUI'
+import { workerDefinitionsActions } from 'reducers/workerDefinitions'
 import { WebUITheme } from '../../interfaces/Theme'
 import { useAlgorithmKeybinds } from '../../hooks/useAlgorithmKeybinds'
 import { QueryImporter } from './QueryImporter'
 import { WebUIAboutBox } from './WebUIAboutBox'
 
+import { algorithms as algorithmsJson, casts as castsJson } from 'static_jsons/algorithms.json'
+import { version as versionJson } from 'static_jsons/version.json'
+
 const { setAlgorithmToolbarOpen } = algorithmUIActions
+const { setData } = workerDefinitionsActions
 
 // styles based on https://material-ui.com/components/drawers/#PersistentDrawerLeft.tsx
 const useStyles = makeStyles<WebUITheme>((theme) => ({
@@ -65,6 +70,10 @@ export const WebUI = () => {
 	const handleToolbarButtonClick = useCallback(() => {
 		dispatch(setAlgorithmToolbarOpen(!toolbarOpen))
 	}, [dispatch, toolbarOpen])
+
+	useEffect(() => {
+		dispatch(setData(algorithmsJson, castsJson, versionJson.alt));
+	}, [dispatch])
 
 	/* version popover */
 	const [anchorEl, setAnchorEl] = React.useState<HTMLElement | null>(null);

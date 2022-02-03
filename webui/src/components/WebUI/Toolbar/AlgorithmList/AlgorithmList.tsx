@@ -1,12 +1,10 @@
 import React, { useState, useCallback } from 'react'
+import { useSelector } from 'react-redux'
+import { ReduxState } from 'reducers'
 import { Tooltip, List, ListItem, TextField, IconButton, makeStyles } from '@material-ui/core'
-import { categorizeAlgorithms } from 'utils/alt/algorithmCategorization'
-import { AlgorithmCategoryList } from './AlgorithmCategoryList'
 import { AlgorithmCategory } from 'interfaces/Algorithms'
-import { algorithms as algorithmsJSON } from '../../../../static_jsons/algorithms.json'
+import { AlgorithmCategoryList } from './AlgorithmCategoryList'
 import { ClearOutlined } from '@material-ui/icons';
-
-const algorithms = categorizeAlgorithms(algorithmsJSON)
 
 const useStyles = makeStyles({
 	textField: {
@@ -22,6 +20,10 @@ const useStyles = makeStyles({
 const AlgorithmList = () => {
 	const classes = useStyles()
 	const [filter, setFilter] = useState<string>('')
+
+	const { algorithms } = useSelector((state: ReduxState) => ({
+		algorithms: state.workerDefinitions.algorithms
+	}))
 
 	const handleFilterChange = useCallback(
 		(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>

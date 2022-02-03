@@ -43,6 +43,12 @@ import {
 	algorithmUIReducer,
 	initialAlgorithmUIState
 } from './algorithmUI'
+import {
+	initialWorkerDefinitionsState,
+	WorkerDefinitionsState,
+	workerDefinitionsReducer,
+	workerDefinitionsActions,
+} from './workerDefinitions'
 
 export const undoStatemakerActionType = 'undoStatemaker'
 export const redoStatemakerActionType = 'redoStatemaker'
@@ -57,6 +63,7 @@ export const Actions = {
 	...serviceActions,
 	...algorithmDataActions,
 	...algorithmUIActions,
+	...workerDefinitionsActions,
 	undoStatemaker: () => createAction(undoStatemakerActionType),
 	redoStatemaker: () => createAction(redoStatemakerActionType),
 	undoAlgorithm: () => createAction(undoAlgorithmActionType),
@@ -73,6 +80,7 @@ export interface ReduxState {
 	stateUI: ToolbarState
 	service: ServiceState
 	algorithmUI: AlgorithmUIState
+	workerDefinitions: WorkerDefinitionsState
 }
 
 export const initialState: ReduxState = {
@@ -98,7 +106,8 @@ export const initialState: ReduxState = {
 	},
 	stateUI: initialToolbarState,
 	service: initialServiceState,
-	algorithmUI: initialAlgorithmUIState
+	algorithmUI: initialAlgorithmUIState,
+	workerDefinitions: initialWorkerDefinitionsState,
 }
 
 /** Main app reducer */
@@ -124,7 +133,8 @@ const reducer = combineReducers<ReduxState>({
 	}),
 	stateUI: stateUIReducer,
 	service: serviceReducer as any,
-	algorithmUI: algorithmUIReducer
+	algorithmUI: algorithmUIReducer,
+	workerDefinitions: workerDefinitionsReducer,
 })
 
 export default reducer
