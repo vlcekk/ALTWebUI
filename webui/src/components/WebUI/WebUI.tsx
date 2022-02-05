@@ -25,6 +25,7 @@ import { WebUITheme } from '../../interfaces/Theme'
 import { useAlgorithmKeybinds } from '../../hooks/useAlgorithmKeybinds'
 import { QueryImporter } from './QueryImporter'
 import { WebUIAboutBox } from './WebUIAboutBox'
+import { Loading } from 'components/Loading'
 
 const { setAlgorithmToolbarOpen } = algorithmUIActions
 const { setData } = workerDefinitionsActions
@@ -66,6 +67,7 @@ export const WebUI = () => {
 	}))
 	const { enqueueSnackbar } = useSnackbar();
 	const { isLoading, error, data } = useFetch("api/definitions");
+	const fetchDone = data !== undefined && !isLoading
 
 	if (error) {
 		console.error(error);
@@ -73,11 +75,11 @@ export const WebUI = () => {
 	}
 
 	useEffect(() => {
-		if (data && !isLoading) {
+		if (fetchDone) {
 			let d = data as WorkerDefinitionsResponse
 			dispatch(setData(d.algorithms, d.casts, d.version))
 		}
-	}, [dispatch, data, isLoading])
+	}, [dispatch, fetchDone, data])
 
 	const algorithmKeyEventsHandler = useAlgorithmKeybinds()
 
@@ -94,7 +96,6 @@ export const WebUI = () => {
 		setAnchorEl(null);
 	};
 	const open = Boolean(anchorEl);
-
 
 	return (
 		<div
@@ -139,6 +140,7 @@ export const WebUI = () => {
 			<AlgorithmToolbar />
 			<AlgorithmCanvas />
 			<QueryImporter />
+			<Loading open={!fetchDone} />
 		</div>
 	)
 }
