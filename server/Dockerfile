@@ -1,4 +1,4 @@
-FROM alpine:3.15 as alib_web_server
+FROM alpine:3.15 as builder
 
 ADD ./server /app
 WORKDIR /app
@@ -6,6 +6,12 @@ WORKDIR /app
 RUN apk add --no-cache openjdk16 && \
     ./gradlew build jar
 
-EXPOSE 3001 61616
+# ---------------------------------
+FROM alpine:3.15 as alib_web_server
 
-ENTRYPOINT [ "java", "-jar", "./build/libs/server-1.0-SNAPSHOT.jar" ]
+WORKDIR /app
+COPY --from=builder /app/build/libs/server-1.0-SNAPSHOT.jar /app
+RUN apk add --no-cache openjdk16-jre-headless
+
+EXPOSE 3001 61616
+ENTRYPOINT [ "java", "-jar", "/app/server-1.0-SNAPSHOT.jar" ]
