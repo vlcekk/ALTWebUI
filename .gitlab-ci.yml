@@ -143,6 +143,8 @@ docker-build:server:
 
 docker-build:client:
   extends: .docker-build
+  dependencies:
+    - build:webui
   variables:
     DOCKERFILE: "webui/Dockerfile"
     CONTEXT: "."
