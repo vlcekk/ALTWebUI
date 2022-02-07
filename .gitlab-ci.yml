@@ -6,6 +6,8 @@ stages:
   - docker-deploy
   - notify
 
+image: alpine:3.15
+
 .docker: &docker
   cache: {}  # disable
   services:
@@ -51,7 +53,6 @@ build:worker:
 
 build:webui:
   stage: build
-  image: gitlab.fit.cvut.cz:5000/algorithms-library-toolkit/automata-library/cli:snapshot
   before_script:
     - apk add --no-cache nodejs npm git
   script:
@@ -65,7 +66,6 @@ build:webui:
 
 build:server:
   stage: build
-  image: alpine:3.15
   before_script:
     - apk add --no-cache openjdk16
   script:
@@ -107,7 +107,6 @@ test:worker:clang-format:
 
 test:webui:
   stage: test
-  image: alpine:latest
   dependencies:
     - build:webui
   before_script:
