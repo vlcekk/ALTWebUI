@@ -53,6 +53,7 @@ build:worker:
 
 build:webui:
   stage: build
+  dependencies: []
   before_script:
     - apk add --no-cache nodejs npm git
   script:
@@ -66,6 +67,7 @@ build:webui:
 
 build:server:
   stage: build
+  dependencies: []
   before_script:
     - apk add --no-cache openjdk16
   script:
