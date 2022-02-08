@@ -6,12 +6,14 @@ list(APPEND CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/../cmake")
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -Wl,-no-as-needed")
 
+find_package(PkgConfig REQUIRED)
 find_package(Threads REQUIRED)
 find_package(ALT REQUIRED)
-find_package(JSONCPP REQUIRED)
-find_package(ACTIVEMQ-CPP REQUIRED)
 find_package(spdlog REQUIRED)
 find_package(argparse REQUIRED)
+
+pkg_check_modules(JSONCPP REQUIRED IMPORTED_TARGET jsoncpp>=1.9.4)
+pkg_check_modules(ACTIVEMQ-CPP REQUIRED IMPORTED_TARGET activemq-cpp>=3.9.5)
 
 # -------------------------------------------------------------
 # Evaluator as a static library - for tests
@@ -55,14 +57,13 @@ add_library(alt-webui-worker-evaluator_lib STATIC
 target_link_libraries(alt-webui-worker-evaluator_lib
 	PUBLIC
 		${ALT_LIBRARIES}
-		${JSONCPP_LIBRARIES}
+		PkgConfig::JSONCPP
 )
 
 target_include_directories(alt-webui-worker-evaluator_lib
 	PUBLIC
 		${CMAKE_CURRENT_SOURCE_DIR}/src/evaluator
         ${ALT_INCLUDE_DIR}
-        ${JSONCPP_INCLUDE_DIR}
 )
 
 # Evaluator as an executable
@@ -86,12 +87,11 @@ target_include_directories(alt-webui-worker-introspection_lib
 	PUBLIC
 		${CMAKE_CURRENT_SOURCE_DIR}/src/introspection
         ${ALT_INCLUDE_DIR}
-        ${JSONCPP_INCLUDE_DIR}
 )
 target_link_libraries(alt-webui-worker-introspection_lib
 	PUBLIC
 		${ALT_LIBRARIES}
-		${JSONCPP_LIBRARIES}
+		PkgConfig::JSONCPP
 )
 
 # -------------------------------------------------------------
@@ -109,7 +109,7 @@ target_link_libraries(alt-webui-worker
 	PUBLIC
 		${ZMQ_LIBRARIES}
 		${ACTIVEMQ-CPP_LIBRARIES}
-		${JSONCPP_LIBRARIES}
+		PkgConfig::JSONCPP
 		alt-webui-worker-introspection_lib
 		spdlog::spdlog
 	)
