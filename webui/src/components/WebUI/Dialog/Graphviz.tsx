@@ -29,8 +29,8 @@ export class Graphviz extends React.Component<IGraphvizProps> {
 
   private static defaultOptions: GraphvizOptions = {
     fit: true,
-    height: 500,
-    width: 500,
+    height: 650,
+    width: 750,
     zoom: false,
   };
 
