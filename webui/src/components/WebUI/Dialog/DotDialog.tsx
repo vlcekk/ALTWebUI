@@ -1,4 +1,4 @@
-import React, { useCallback, useRef, ErrorInfo, useState, memo } from 'react'
+import React, { useCallback, useRef, useState, memo } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import {
 	Dialog,
@@ -12,7 +12,7 @@ import {
 	Menu,
 	MenuItem
 } from '@material-ui/core'
-import { Graphviz } from 'graphviz-react'
+import { Graphviz } from 'components/WebUI/Dialog/Graphviz'
 import { makeStyles } from '@material-ui/styles'
 import { Close as CloseIcon } from '@material-ui/icons'
 import { useSnackbar } from 'notistack'
@@ -31,37 +31,9 @@ const useStyles = makeStyles({
 	}
 })
 
-class GraphvizErrorBoundary extends React.Component<{}, { hasError: boolean }> {
-	state = {
-		hasError: false
-	}
-
-	componentDidCatch(error: Error, errorInfo: ErrorInfo) {
-		console.error(error, errorInfo)
-		this.setState({
-			hasError: true
-		})
-	}
-
-	render() {
-		const { children } = this.props
-		const { hasError } = this.state
-
-		return hasError ? (
-			<Typography variant="subtitle1">
-				Couldn't render DOT output
-			</Typography>
-		) : (
-			children
-		)
-	}
-}
-
 const MemoizedDotDialogContent = memo(
-	({ dotContent }: { dotContent: string }) => (
-		<GraphvizErrorBoundary>
-			<Graphviz dot={dotContent} />
-		</GraphvizErrorBoundary>
+	({ dotContent, onError }: { dotContent: string, onError: any }) => (
+		<Graphviz dot={dotContent} onError={onError}/>
 	)
 )
 
@@ -116,6 +88,12 @@ export const DotDialog = () => {
 		handleMenuClose()
 	}, [contentRef, enqueueSnackbar, handleMenuClose])
 
+    const onGraphvizRenderError = (errorMsg: string) => {
+      console.error("Graphviz render error:", errorMsg)
+      enqueueSnackbar("Graphviz image could not be rendered.", { variant: 'error' })
+    }
+    const onGraphvizRenderErrorMemo = useCallback(onGraphvizRenderError, []); // https://stackoverflow.com/questions/54368822/react-memo-components-and-re-render-when-passing-function-as-props
+
 	return (
 		<Dialog
 			maxWidth="lg"
@@ -131,7 +109,7 @@ export const DotDialog = () => {
 			</DialogTitle>
 			<Divider />
 			<DialogContent ref={contentRef}>
-				<MemoizedDotDialogContent dotContent={dotContent} />
+				<MemoizedDotDialogContent dotContent={dotContent} onError={onGraphvizRenderErrorMemo} />
 			</DialogContent>
 			<Divider />
 			<DialogActions>
