@@ -1,4 +1,4 @@
-import React, { useCallback, useRef, useState, memo } from 'react'
+import React, { useCallback, useRef, memo } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import {
 	Dialog,
@@ -9,8 +9,7 @@ import {
 	Divider,
 	DialogActions,
 	Button,
-	Menu,
-	MenuItem
+	ButtonGroup
 } from '@material-ui/core'
 import { Graphviz } from 'components/WebUI/Dialog/Graphviz'
 import { makeStyles } from '@material-ui/styles'
@@ -47,19 +46,10 @@ export const DotDialog = () => {
 
 	const { enqueueSnackbar } = useSnackbar()
 	const contentRef = useRef<HTMLDivElement>(null)
-	const [menuAnchor, setMenuAnchor] = useState<Element>()
 
 	const handleDialogClose = useCallback(() => {
-		setMenuAnchor(undefined)
 		dispatch(setDotDialogOpen(false))
 	}, [dispatch])
-
-	const handleSaveClick = useCallback(
-		(e: React.MouseEvent) => setMenuAnchor(e.currentTarget),
-		[]
-	)
-
-	const handleMenuClose = useCallback(() => setMenuAnchor(undefined), [])
 
 	const handleDOTDownload = useCallback(() => {
 		const blob = new Blob([dotContent], {
@@ -67,8 +57,7 @@ export const DotDialog = () => {
 		})
 
 		saveAs(blob, 'output.gv')
-		handleMenuClose()
-	}, [dotContent, handleMenuClose])
+	}, [dotContent])
 
 	const handleSVGDownload = useCallback(() => {
 		const svgElement = (
@@ -85,8 +74,7 @@ export const DotDialog = () => {
 		})
 
 		saveAs(blob, 'output.svg')
-		handleMenuClose()
-	}, [contentRef, enqueueSnackbar, handleMenuClose])
+	}, [contentRef, enqueueSnackbar])
 
     const onGraphvizRenderError = (errorMsg: string) => {
       console.error("Graphviz render error:", errorMsg)
@@ -113,23 +101,10 @@ export const DotDialog = () => {
 			</DialogContent>
 			<Divider />
 			<DialogActions>
-				<Button
-					color="primary"
-					aria-controls="saveMenu"
-					aria-haspopup="true"
-					onClick={handleSaveClick}
-				>
-					Save as
-				</Button>
-				<Menu
-					id="saveMenu"
-					anchorEl={menuAnchor}
-					open={Boolean(menuAnchor)}
-					onClose={handleMenuClose}
-				>
-					<MenuItem onClick={handleDOTDownload}>DOT</MenuItem>
-					<MenuItem onClick={handleSVGDownload}>SVG</MenuItem>
-				</Menu>
+				<ButtonGroup variant="text" color="primary" aria-label="text primary button group">
+					<Button color="primary" aria-controls="saveMenu" aria-haspopup="true" onClick={handleDOTDownload}>Download DOT</Button>
+					<Button color="primary" aria-controls="saveMenu" aria-haspopup="true" onClick={handleSVGDownload}>Download SVG</Button>
+				</ButtonGroup>
 			</DialogActions>
 		</Dialog>
 	)
