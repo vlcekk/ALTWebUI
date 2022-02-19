@@ -1,4 +1,4 @@
-import uuid from 'uuid'
+import { v4 as uuidv4 } from 'uuid'
 
 import StateData, { StateMap, TransitionMap } from '../../interfaces/StateData'
 import { ImportFn } from '../../interfaces/Transformations'
@@ -21,7 +21,7 @@ const importData: ImportFn = (dataString: string) => {
 	// Create states
 	data.states = importData[0].reduce(
 		(acc, curr) => {
-			const id = uuid.v4()
+			const id = uuidv4()
 			return {
 				...acc,
 				[id]: {
@@ -61,7 +61,7 @@ const importData: ImportFn = (dataString: string) => {
 			const name = curr[1]
 			const endStateName = curr[2]
 
-			const id = uuid.v4()
+			const id = uuidv4()
 			const startState = Object.values(data.states).find(
 				s => s.name === startStateName
 			)

@@ -4,7 +4,7 @@ import AlgorithmEdge, { isAlgorithmEdge } from './AlgorithmEdge'
 import { isObject } from '../utils/typeGuards'
 import { emptyAutomaton } from './StateData'
 import exportData from '../utils/export/txt-fit'
-import uuid from 'uuid'
+import { v4 as uuidv4 } from 'uuid'
 
 export interface AlgorithmGraph {
 	nodes: Map<string, AlgorithmNode>
@@ -41,7 +41,7 @@ const createEdge = (
 	to: string,
 	edges: Map<string, AlgorithmEdge>
 ) => {
-	const edgeId = uuid.v4()
+	const edgeId = uuidv4()
 
 	return edges.set(edgeId, {
 		id: edgeId,
@@ -118,7 +118,7 @@ export const serialize = (graph: AlgorithmGraph) => {
 				templateParams: ['automaton::Automaton']
 			})
 
-			const inputId = uuid.v4()
+			const inputId = uuidv4()
 			inputs.strings = inputs.strings.set(inputId, {
 				value: exportData(
 					typeof node.value === 'object' ? node.value : emptyAutomaton
@@ -131,7 +131,7 @@ export const serialize = (graph: AlgorithmGraph) => {
 	nodesSeq
 		.filter((node) => node.nodeType === 'outputAutomaton')
 		.forEach((node) => {
-			const algorithmId = uuid.v4()
+			const algorithmId = uuidv4()
 			algorithmNodes = algorithmNodes.set(algorithmId, {
 				...node,
 				id: algorithmId,
@@ -146,7 +146,7 @@ export const serialize = (graph: AlgorithmGraph) => {
 	nodesSeq
 		.filter((node) => node.nodeType === 'outputDot')
 		.forEach((node) => {
-			const algorithmId = uuid.v4()
+			const algorithmId = uuidv4()
 			algorithmNodes = algorithmNodes.set(algorithmId, {
 				...node,
 				id: algorithmId,

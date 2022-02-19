@@ -1,4 +1,4 @@
-import uuid from 'uuid'
+import { v4 as uuidv4 } from 'uuid'
 
 import { getTextSize } from '../utils/textSize'
 import StateData from './StateData'
@@ -74,13 +74,13 @@ export const updateElement = <T>(data: Partial<T>) => (el: T): T => ({
 
 /** Base graph vertex */
 export const baseVertex = createElement<Vertex>({
-	id: uuid.v4(),
+	id: uuidv4(),
 	name: 'tempV',
 	position: { x: undefined, y: undefined } as any
 })({})
 /** Base graph edge */
 export const baseEdge = createElement<Edge>({
-	id: uuid.v4(),
+	id: uuidv4(),
 	name: 'tempE',
 	from: '',
 	to: ''

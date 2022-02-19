@@ -7,7 +7,7 @@ import useTextSize from '../../../hooks/useTextSize'
 import { Actions, ReduxState } from '../../../reducers'
 import Node from './Node'
 import { isOutputNode } from '../../../interfaces/AlgorithmNode'
-import uuid from 'uuid'
+import { v4 as uuidv4 } from 'uuid'
 
 const {
 	addNode,
@@ -50,7 +50,7 @@ function GhostNodeContainer(props: GhostNodeProps) {
 	// Create new node
 	const handleMouseUp = React.useCallback(() => {
 		batch(() => {
-			const id = uuid.v4()
+			const id = uuidv4()
 			dispatch(
 				addNode({
 					id,

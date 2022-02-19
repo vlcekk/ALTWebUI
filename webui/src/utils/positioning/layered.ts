@@ -1,4 +1,4 @@
-import uuid from 'uuid'
+import { v4 as uuidv4 } from 'uuid'
 
 import Map from '../../interfaces/Map'
 import TGraph, {
@@ -183,7 +183,7 @@ const removeSpanningEdges: GraphTransform = graph => {
 			let tempVertices: Vertex[] = [fromState, toState]
 			for (const i of Array.from(Array(layerDiff).keys())) {
 				if (i !== layerDiff - 1) {
-					const id = uuid.v4()
+					const id = uuidv4()
 					const layer = initLayer + i + 1
 					const newVertex = createVertex({
 						id,
@@ -202,7 +202,7 @@ const removeSpanningEdges: GraphTransform = graph => {
 				const fromTemp = tempVertices[i]
 				const toTemp = tempVertices[i + 1]
 
-				const id = uuid.v4()
+				const id = uuidv4()
 				tempEdges = [
 					...tempEdges,
 					createEdge({
