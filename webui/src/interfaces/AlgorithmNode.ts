@@ -54,7 +54,7 @@ export default interface AlgorithmNode {
 	value?: AlgorithmNodeValue
 }
 
-export const emptyNode = {
+export const emptyNode : AlgorithmNode = {
 	id: '',
 	nodeType: 'algorithm',
 	name: '',

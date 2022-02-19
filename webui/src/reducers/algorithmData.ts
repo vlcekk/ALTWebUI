@@ -1,7 +1,7 @@
 import * as uuid from 'uuid'
 import { Map, Set } from 'immutable'
 import { ActionsUnion, createAction } from '../utils/redux'
-import AlgorithmNode from '../interfaces/AlgorithmNode'
+import AlgorithmNode, { emptyNode } from '../interfaces/AlgorithmNode'
 import AlgorithmEdge from '../interfaces/AlgorithmEdge'
 import StateData from '../interfaces/StateData'
 import {
@@ -168,7 +168,7 @@ export const algorithmReducer = (
 
 			return {
 				...state,
-				nodes: state.nodes.update(id, (oldNode: AlgorithmNode) => ({
+				nodes: state.nodes.update(id, emptyNode, (oldNode: AlgorithmNode) => ({
 					...oldNode,
 					position
 				}))
@@ -179,7 +179,7 @@ export const algorithmReducer = (
 
 			return {
 				...state,
-				nodes: state.nodes.update(id, (oldNode: AlgorithmNode) => ({
+				nodes: state.nodes.update(id, emptyNode, (oldNode: AlgorithmNode) => ({
 					...oldNode,
 					width
 				}))
@@ -189,7 +189,7 @@ export const algorithmReducer = (
 			const { id, automaton } = action.payload
 			return {
 				...state,
-				nodes: state.nodes.update(id, (node) => ({
+				nodes: state.nodes.update(id, emptyNode, (node) => ({
 					...node,
 					resultType:
 						automanAlibTypeMap[classifyAutomaton(automaton)],
@@ -202,7 +202,7 @@ export const algorithmReducer = (
 			const { id, value } = action.payload
 			return {
 				...state,
-				nodes: state.nodes.update(id, (node) => ({
+				nodes: state.nodes.update(id, emptyNode, (node) => ({
 					...node,
 					name: 'string',
 					resultType:
@@ -222,7 +222,7 @@ export const algorithmReducer = (
 
 			return {
 				...state,
-				nodes: state.nodes.update(id, (node) => ({
+				nodes: state.nodes.update(id, emptyNode, (node) => ({
 					...node,
 					name: type,
 					resultType: type,
@@ -236,7 +236,7 @@ export const algorithmReducer = (
 			const { id, value } = action.payload
 			return {
 				...state,
-				nodes: state.nodes.update(id, (node) => ({
+				nodes: state.nodes.update(id, emptyNode, (node) => ({
 					...node,
 					name: 'bool',
 					resultType: 'bool',
