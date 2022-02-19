@@ -64,7 +64,7 @@ export const WebUI = () => {
 		toolbarOpen: state.algorithmUI.toolbarOpen
 	}))
 	const { enqueueSnackbar } = useSnackbar();
-	const { isLoading, error, data } = useFetch("api/definitions");
+	const { isLoading, error, data } = useFetch(process.env.REACT_APP_API_PREFIX + "/definitions");
 	const fetchDone = data !== undefined && !isLoading
 
 	if (error) {

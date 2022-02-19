@@ -13,7 +13,7 @@ class AlgorithmService implements IAlgorithmService {
 		let response: EvaluateResponse
 
 		try {
-			response = await fetch('api/evaluate', {
+			response = await fetch(process.env.REACT_APP_API_PREFIX + "/evaluate", {
 				method: 'POST',
 				headers: {
 					'Content-Type': 'application/json'
