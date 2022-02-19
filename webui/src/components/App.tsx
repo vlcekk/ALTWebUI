@@ -4,7 +4,7 @@ import { Close as CloseIcon } from '@material-ui/icons'
 import './App.css'
 import { WebUI } from './WebUI/WebUI'
 import { theme } from '../interfaces/Theme'
-import { SnackbarProvider, ProviderContext, SnackbarKey } from 'notistack'
+import { SnackbarProvider, SnackbarKey } from 'notistack'
 import { AlgorithmErrorNotifier } from './WebUI/AlgorithmErrorNotifier'
 import { makeStyles } from '@material-ui/styles'
 
@@ -22,7 +22,7 @@ const useSnackbarStyles = makeStyles({
  */
 const App = () => {
 	const snackbarClasses = useSnackbarStyles()
-	const snackbarProviderRef = useRef<ProviderContext>(null)
+	const snackbarProviderRef = useRef<SnackbarProvider>(null)
 
 	const snackbarAction = useCallback(
 		(key: SnackbarKey) => (
