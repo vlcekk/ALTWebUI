@@ -171,17 +171,22 @@ docker-build:worker:
     - SERVICE="$(echo $CI_JOB_NAME | cut -d':' -f2)"
     - OLDTAG="ci-${CI_COMMIT_SHORT_SHA}"
     - TAG="$(echo $CI_JOB_NAME | cut -d':' -f3)"
+    - RELEASE_TAG="$(echo $CI_COMMIT_TAG | sed 's/^v//')"
     - IMAGE="${CI_REGISTRY_IMAGE}/${SERVICE}"
     - docker load -i images.tar
     - docker tag "${IMAGE}:${OLDTAG}" "${IMAGE}:${TAG}"
     - docker push "${IMAGE}:${TAG}"
+    - docker tag "${IMAGE}:${OLDTAG}" "${IMAGE}:${RELEASE_TAG}"
+    - if [ ! -z "${CI_COMMIT_TAG}" ]; then docker push "${IMAGE}:${RELEASE_TAG}"; fi
 
 .docker-deploy:latest: &docker-deploy-latest
   only:
-    - master
+    - /^v(\d+)+(\.\d+)*$/
+
 .docker-deploy:staging: &docker-deploy-staging
   only:
-    - staging
+    refs:
+      - staging
 
 .docker-deploy:server:
   extends: .docker-deploy
@@ -242,5 +247,6 @@ notify:altvm:
     TOKEN: "$TOKEN_TRIGGER_ALTVM"
     PROJECT_ID: "22206"
   only:
-    - master
     - staging
+    - master
+    - /^v(\d+)+(\.\d+)*$/
