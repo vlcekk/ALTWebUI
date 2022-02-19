@@ -58,8 +58,11 @@ build:webui:
     - apk add --no-cache nodejs npm git
   script:
     - cd webui
-    - npm install
+    - npm ci
     - npm run build
+  cache:
+    paths:
+      - "$HOME/.npm"
   artifacts:
     paths:
       - webui/build
