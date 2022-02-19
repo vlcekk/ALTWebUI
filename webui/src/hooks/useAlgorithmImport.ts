@@ -22,7 +22,7 @@ export const useAlgorithmImport = () => {
 		let algorithmData: AlgorithmGraph
 		try {
 			algorithmData = algorithmGraphFromJSON(content)
-		} catch (e) {
+		} catch (e: any) {
 			enqueueSnackbar(e.message ?? "Couldn't parse JSON", {
 				variant: 'error'
 			})

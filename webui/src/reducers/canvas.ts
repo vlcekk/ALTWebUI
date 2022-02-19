@@ -101,37 +101,37 @@ export const canvasReducerFactory = (canvasId: string) => {
 			case actionType('setCursor'): {
 				return {
 					...state,
-					cursor: action.payload
+					cursor: action.payload as Position
 				}
 			}
 			case actionType('setOffset'): {
 				return {
 					...state,
-					offset: { ...action.payload }
+					offset: action.payload as Position
 				}
 			}
 			case actionType('setCursorMode'): {
 				return {
 					...state,
-					cursorMode: action.payload
+					cursorMode: action.payload as CursorMode
 				}
 			}
 			case actionType('setPositioningNode'): {
 				return {
 					...state,
-					positioningNode: action.payload
+					positioningNode: action.payload as string
 				}
 			}
 			case actionType('zoom'): {
-				const newScale = state.scale + action.payload.factor
+				const { factor, to } = action.payload as { factor: number, to: Position }
+				const newScale = state.scale + factor
 				if (newScale > 3 || newScale < 0.15) return state
-				const to = action.payload.to || { x: WIDTH / 2, y: HEIGHT / 2 }
 
 				const newOffset = zoom(
-					to,
+					to || { x: WIDTH / 2, y: HEIGHT / 2 },
 					state.offset,
 					state.scale,
-					action.payload.factor
+					factor
 				)
 
 				return {
@@ -150,7 +150,7 @@ export const canvasReducerFactory = (canvasId: string) => {
 			case actionType('selectNode'): {
 				return {
 					...state,
-					selectedNode: action.payload,
+					selectedNode: action.payload as string,
 					selectedEdge: ''
 				}
 			}
@@ -161,25 +161,25 @@ export const canvasReducerFactory = (canvasId: string) => {
 					selectedEdge:
 						state.selectedEdge === action.payload
 							? ''
-							: action.payload
+							: action.payload as string
 				}
 			}
 			case actionType('setBuildNode'): {
 				return {
 					...state,
-					buildNode: action.payload
+					buildNode: action.payload as boolean
 				}
 			}
 			case actionType('setBuildEdge'): {
 				return {
 					...state,
-					buildEdge: action.payload
+					buildEdge: action.payload as boolean
 				}
 			}
 			case actionType('setMouseDownOffset'): {
 				return {
 					...state,
-					mouseDownOffset: action.payload
+					mouseDownOffset: action.payload as Position
 				}
 			}
 			case actionType('toggleGrid'): {

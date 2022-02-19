@@ -33,7 +33,7 @@ export const useEvaluate = () => {
 
 		try {
 			result = await algorithmService.evaluate(algorithmData)
-		} catch (e) {
+		} catch (e: any) {
 			if (e instanceof EvaluateResponseError) {
 				enqueueSnackbar(createEvalErrorMessage(e), { variant: 'error' });
 			} else {
