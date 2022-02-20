@@ -1,10 +1,9 @@
 FROM alpine:3.15 as builder
 
+RUN apk add --no-cache openjdk16
 ADD ./server /app
 WORKDIR /app
-
-RUN apk add --no-cache openjdk16 && \
-    ./gradlew build jar
+RUN ./gradlew build jar
 
 # ---------------------------------
 FROM alpine:3.15 as alib_web_server
