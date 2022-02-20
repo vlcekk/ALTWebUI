@@ -3,7 +3,7 @@ plugins {
 }
 
 group = "org.example"
-version = "1.0-SNAPSHOT"
+version = if (System.getenv("DOCKER_ENVIRONMENT") != null) "" else "1.0-SNAPSHOT"
 
 repositories {
     mavenCentral()
