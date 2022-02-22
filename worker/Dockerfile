@@ -19,7 +19,7 @@ RUN \
     wget https://github.com/p-ranav/argparse/archive/v2.1.zip && \
     unzip v2.1.zip && \
     cd argparse-2.1 && \
-    cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -GNinja . && \
+    cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DBUILD_TESTING=OFF -GNinja . && \
     ninja && ninja install
 
 WORKDIR /build/worker
