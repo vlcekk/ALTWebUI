@@ -1,4 +1,8 @@
 import io.ktor.application.call
+import io.ktor.application.install
+import io.ktor.features.CORS
+import io.ktor.http.HttpHeaders
+import io.ktor.http.HttpMethod
 import io.ktor.request.receiveText
 import io.ktor.response.respond
 import io.ktor.routing.get
@@ -23,6 +27,12 @@ fun main() {
     val evaluateHandler = EvaluateHandler(brokerUrl = "vm://${broker.brokerName}")
 
     embeddedServer(Netty, 3001) {
+        install(CORS) {
+            header(HttpHeaders.ContentType)
+            header(HttpHeaders.AccessControlAllowOrigin)
+            host("localhost:3000", schemes = listOf("http"))
+        }
+
         routing {
             post("/evaluate") {
                 val result = evaluateHandler.evaluate(call.receiveText(), TaskType.EvaluateGraph)
