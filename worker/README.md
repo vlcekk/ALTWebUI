@@ -13,11 +13,11 @@ Worker consumes requests from the [ActiveMQ](https://activemq.apache.org/) broke
 - [catch2](https://github.com/catchorg/Catch2) for tests
 
 ## Compiling
-1. `cd <project_dir>/worker`
-2. `cmake .`
-3. `make`
-4. `ctest --output-on-failure`
+Standard CMake.
 
 ## Running
-To run the worker, pass the broker address as the first argument and the evaluation timeout in miliseconds as the second argument. For example `./alib_web_worker tcp://localhost:61616 30000`.
-To enable detailed debug logs set environment variable `WORKER_DEBUG=true`
+To run the worker, pass the broker address as the first argument, evaluator path as the second arg, and the evaluation timeout in miliseconds as the second argument. For example `./alt-webui-worker tcp://localhost:61616 ./alt-webui-worker-evaluator 30000`.
+See `./alt-webui-worker -h` for more flags.
+
+## Docker
+This subproject contains a `Dockerfile` for building a docker image (pass repository root as the context when building).
