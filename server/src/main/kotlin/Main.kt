@@ -33,8 +33,7 @@ fun main() {
     embeddedServer(Netty, 3001) {
         install(CORS) {
             header(HttpHeaders.ContentType)
-            header(HttpHeaders.AccessControlAllowOrigin)
-            host("localhost:3000", schemes = listOf("http"))
+            anyHost()
         }
 
         install(Compression) {
