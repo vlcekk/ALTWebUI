@@ -1,5 +1,6 @@
 #include <chrono>
 #include <csignal>
+#include <cstdlib>
 #include <cstring>
 #include <stdexcept>
 #include <sys/wait.h>
@@ -141,8 +142,15 @@ std::tuple<ResultType, std::string> _evaluate(const std::chrono::microseconds& t
         spdlog::error("Child process signalled with {}: {}", WTERMSIG(status), strsignal(WTERMSIG(status)));
         return std::make_tuple(ResultType::SIGNAL, childOutput);
     } else if (WIFEXITED(status)) {
-        spdlog::debug("Child process finished, code {}", WEXITSTATUS(status));
-        return std::make_tuple(ResultType::EXIT, childOutput);
+        auto code = WEXITSTATUS(status);
+
+        if (code == EXIT_SUCCESS) {
+            spdlog::debug("Child process finished, code {}", WEXITSTATUS(status));
+            return std::make_tuple(ResultType::EXIT_OK, childOutput);
+        } else {
+            spdlog::error("Child process finished, code {}", WEXITSTATUS(status));
+            return std::make_tuple(ResultType::EXIT_FAIL, childOutput);
+        }
     }
 
     __builtin_unreachable();

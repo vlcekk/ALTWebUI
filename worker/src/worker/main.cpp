@@ -101,8 +101,14 @@ int main(int argc, char* argv[])
 
                 spdlog::error("{}: Evaluator was terminated with a non-timeout signal", id);
                 spdlog::error("{}: {}", id, message);
-            } else if (resultType == ResultType::EXIT) {
+            } else if (resultType == ResultType::EXIT_OK) {
                 reply = parseJson(resultJsonText);
+            } else if (resultType == ResultType::EXIT_FAIL) {
+                reply = Json::objectValue;
+                reply["error"][0] = "Internal error. Something went bad on our side.";
+
+                spdlog::error("{}: Evaluator did not exited successfully", id);
+                spdlog::error("{}: {}", id, message);
             }
 
             return Json::writeString(Json::StreamWriterBuilder(), reply);

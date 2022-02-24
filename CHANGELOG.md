@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - server: Enable HTTP responses compression
 
+### Fixed
+- worker: Fix worker crash when processing empty request
+
 ## [0.2.0] - 2021-02-19
 ### Added
 - Reworked to dynamically load definitions from server. This decouples WebUI from [core].

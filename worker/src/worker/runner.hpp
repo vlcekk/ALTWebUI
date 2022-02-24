@@ -6,7 +6,8 @@
 enum class ResultType {
     TIMEOUT,
     SIGNAL,
-    EXIT,
+    EXIT_OK,
+    EXIT_FAIL,
 };
 
 std::tuple<ResultType, std::string> _evaluate(const std::chrono::microseconds& timeout, const std::string& text, const std::filesystem::path& evaluatorPath);
