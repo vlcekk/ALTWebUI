@@ -135,10 +135,10 @@ std::tuple<ResultType, std::string> _evaluate(const std::chrono::microseconds& t
     close(pipeFromChild[PIPE_RD]);
 
     if (WIFSIGNALED(status) && (WTERMSIG(status) == SIGTERM || WTERMSIG(status) == SIGKILL)) {
-        spdlog::debug("Child process signalled with {}: {} (timeout)", WTERMSIG(status), strsignal(WTERMSIG(status)));
+        spdlog::error("Child process signalled with {}: {} (timeout)", WTERMSIG(status), strsignal(WTERMSIG(status)));
         return std::make_tuple(ResultType::TIMEOUT, childOutput);
     } else if (WIFSIGNALED(status) && WTERMSIG(status) != SIGTERM && WTERMSIG(status) != SIGKILL) {
-        spdlog::debug("Child process signalled with {}: {}", WTERMSIG(status), strsignal(WTERMSIG(status)));
+        spdlog::error("Child process signalled with {}: {}", WTERMSIG(status), strsignal(WTERMSIG(status)));
         return std::make_tuple(ResultType::SIGNAL, childOutput);
     } else if (WIFEXITED(status)) {
         spdlog::debug("Child process finished, code {}", WEXITSTATUS(status));
