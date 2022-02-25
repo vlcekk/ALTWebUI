@@ -21,6 +21,7 @@ import {
 	ArrowRightAltOutlined,
 } from '@material-ui/icons';
 import { removeTemplate } from 'utils/alt/removeTemplate'
+import { isNumber } from 'utils/typeGuards'
 
 type ParamOrder = number | 'return'
 
@@ -96,7 +97,7 @@ export const Param = (props: ParamProps) => {
 
 	return (
 		<ListItem classes={{ root: classes.item }}>
-			<Tooltip title={name ? ("input #" + order) : "return value"} placement="bottom-start">
+			<Tooltip title={isNumber(order) ? ("input #" + order) : "return value"} placement="bottom-start">
 				<ListItemIcon>{paramOrderToIcon(order)}</ListItemIcon>
 			</Tooltip>
 			<div>
