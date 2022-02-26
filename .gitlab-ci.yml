@@ -20,28 +20,12 @@ image: alpine:3.15
     - docker login -u gitlab-ci-token -p $CI_JOB_TOKEN $CI_REGISTRY
     - docker info
 
-# -----------------------------------------------------------------------------
-# smoke builds
-
-prepare:activemqcpp:
-  stage: prepare
-  image: gitlab.fit.cvut.cz:5000/algorithms-library-toolkit/infrastructure/ci-docker-images/activemqcpp:latest
-  script:
-    - cp -R /usr/local usrlocal
-  artifacts:
-    paths:
-      - usrlocal
-    expire_in: 1 hour
-
 build:worker:
   stage: build
   image: gitlab.fit.cvut.cz:5000/algorithms-library-toolkit/automata-library/cli:snapshot
-  dependencies:
-    - prepare:activemqcpp
   before_script:
-    - cp -R usrlocal/* /usr/local
-    - apk add --no-cache build-base cmake jsoncpp-dev pkgconf apr-dev spdlog-dev catch2
-    - wget https://github.com/p-ranav/argparse/archive/v2.1.zip && unzip v2.1.zip && cd argparse-2.1 && cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr . && make && make install && cd ..
+    - apk add --no-cache curl && curl https://alt.fit.cvut.cz/repo/alpine/alt-dev-repo.sh | sh
+    - apk add --no-cache build-base cmake jsoncpp-dev pkgconf apr-dev spdlog-dev catch2 activemq-cpp-dev argparse
   script:
     - mkdir -p worker/build && cd worker/build
     - cmake ..
@@ -89,9 +73,7 @@ test:worker:
   image: gitlab.fit.cvut.cz:5000/algorithms-library-toolkit/automata-library/cli:snapshot
   dependencies:
     - build:worker
-    - prepare:activemqcpp
   before_script:
-    - cp -R usrlocal/* /usr/local
     - apk add --no-cache cmake jsoncpp apr libuuid spdlog
   script:
     - cd worker/build
