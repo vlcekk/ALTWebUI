@@ -53,6 +53,7 @@ int main(int argc, char* argv[])
         .implicit_value(true);
 
     int returnCode = EXIT_SUCCESS;
+    std::thread thrAlgorithmListWorker;
     activemq::library::ActiveMQCPP::initializeLibrary();
 
     try {
@@ -119,9 +120,9 @@ int main(int argc, char* argv[])
             return introspectCache;
         });
 
-        std::thread t([&]() { algorithmListWorker->listen(); });
-
+        thrAlgorithmListWorker = std::thread([&]() { algorithmListWorker->listen(); });
         evaluateGraphWorker->listen();
+        thrAlgorithmListWorker.join();
     } catch (std::exception& e) {
         spdlog::error("{}", e.what());
         returnCode = EXIT_FAILURE;
