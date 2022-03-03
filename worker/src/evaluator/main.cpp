@@ -4,6 +4,7 @@
 #include "graph/AlgorithmEvaluator.hpp"
 #include "graph/NodesFromJSONBuilderFactory.hpp"
 #include "util/utility.hpp"
+#include "utils/json.hpp"
 
 Json::Value parseJson(const std::string& jsonText)
 {
@@ -24,7 +25,8 @@ int main(int argc, char* argv[])
         auto evalWorker = std::make_unique<Worker>(evaluator, builder);
 
         auto result = evalWorker->eval(parseJson(jsonInput));
-        std::cout << Json::writeString(Json::StreamWriterBuilder(), result) << std::endl;
+
+        writeJson(result, std::cout);
     } catch (std::exception& exception) {
         return EXIT_FAILURE;
     }

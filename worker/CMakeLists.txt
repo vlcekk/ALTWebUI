@@ -15,6 +15,17 @@ find_package(argparse REQUIRED)
 pkg_check_modules(JSONCPP REQUIRED IMPORTED_TARGET jsoncpp>=1.9.4)
 pkg_check_modules(ACTIVEMQ-CPP REQUIRED IMPORTED_TARGET activemq-cpp>=3.9.5)
 
+include_directories(${CMAKE_CURRENT_SOURCE_DIR}/src)
+
+# -------------------------------------------------------------
+# utils
+
+add_library(alt-webui-worker-utils_lib STATIC
+	src/utils/json.cpp
+	src/utils/json.hpp
+)
+target_link_libraries(alt-webui-worker-utils_lib PRIVATE PkgConfig::JSONCPP)
+
 # -------------------------------------------------------------
 # Evaluator as a static library - for tests
 
@@ -57,6 +68,7 @@ add_library(alt-webui-worker-evaluator_lib STATIC
 target_link_libraries(alt-webui-worker-evaluator_lib
 	PUBLIC
 		${ALT_LIBRARIES}
+		alt-webui-worker-utils_lib
 		PkgConfig::JSONCPP
 )
 
@@ -92,6 +104,7 @@ target_link_libraries(alt-webui-worker-introspection_lib
 	PUBLIC
 		${ALT_LIBRARIES}
 		PkgConfig::JSONCPP
+		alt-webui-worker-utils_lib
 )
 
 # -------------------------------------------------------------
@@ -111,6 +124,7 @@ target_link_libraries(alt-webui-worker
 		${ACTIVEMQ-CPP_LIBRARIES}
 		PkgConfig::JSONCPP
 		alt-webui-worker-introspection_lib
+		alt-webui-worker-utils_lib
 		spdlog::spdlog
 	)
 target_include_directories(alt-webui-worker

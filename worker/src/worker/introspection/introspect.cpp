@@ -4,6 +4,7 @@
 #include <registry/Registry.h>
 #include <version.hpp>
 #include "introspect.hpp"
+#include "utils/json.hpp"
 
 Json::Value getAlgorithmOverloadJSON(const ext::tuple<abstraction::AlgorithmFullInfo, std::optional<std::string>>& overload)
 {
@@ -114,13 +115,5 @@ std::string introspect()
     root["casts"] = getCastsJSON();
     root["version"] = getVersion();
 
-    Json::StreamWriterBuilder builder;
-    builder["commentStyle"] = "None";
-    builder["indentation"] = "";
-
-    std::ostringstream oss;
-    const std::unique_ptr<Json::StreamWriter> writer(builder.newStreamWriter());
-    writer->write(root, &oss);
-
-    return oss.str();
+    return writeJson(root);
 }

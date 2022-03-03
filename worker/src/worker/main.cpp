@@ -9,6 +9,7 @@
 #include "introspection/introspect.hpp"
 #include "logger.hpp"
 #include "runner.hpp"
+#include "utils/json.hpp"
 #include "worker.hpp"
 
 /** @short Extract log level from a CLI option */
@@ -112,7 +113,7 @@ int main(int argc, char* argv[])
                 spdlog::error("{}: {}", id, message);
             }
 
-            return Json::writeString(Json::StreamWriterBuilder(), reply);
+            return writeJson(reply);
         });
 
         auto introspectCache = introspect();
