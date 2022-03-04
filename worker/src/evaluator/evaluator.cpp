@@ -4,8 +4,7 @@
 #include <memory>
 #include "evaluator.hpp"
 #include "graph/AlgorithmEvaluator.hpp"
-#include "graph/INodesFromJSONBuilder.hpp"
-#include "graph/INodesFromJSONBuilderFactory.hpp"
+#include "graph/NodesFromJSONBuilder.hpp"
 
 namespace impl {
 
@@ -37,9 +36,9 @@ Json::Value replyOutputs(const std::map<std::string, std::string>& outputMap)
 
 } /* namespace impl */
 
-Worker::Worker(std::shared_ptr<AlgorithmEvaluator> evaluator, std::shared_ptr<INodesFromJSONBuilderFactory> nodesFromJSONBuilderFactory)
+Worker::Worker(std::shared_ptr<AlgorithmEvaluator> evaluator, std::shared_ptr<NodesFromJSONBuilder> nodesFromJSONBuilder)
     : m_evaluator(std::move(evaluator))
-    , m_builderFactory(std::move(nodesFromJSONBuilderFactory))
+    , m_builder(std::move(nodesFromJSONBuilder))
 {
 }
 
@@ -48,8 +47,7 @@ Worker::~Worker() = default;
 Json::Value Worker::eval(const Json::Value& json) const
 {
     try {
-        auto builder = m_builderFactory->createBuilder();
-        auto nodes = builder->withRoot(json).get();
+        auto nodes = m_builder->withRoot(json).get();
         auto resultOutputMap = m_evaluator->evaluate(*nodes);
         return impl::replyOutputs(resultOutputMap);
     } catch (std::exception& exception) {

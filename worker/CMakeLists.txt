@@ -42,12 +42,8 @@ add_library(alt-webui-worker-evaluator_lib STATIC
 	src/evaluator/graph/AlgorithmEvaluator.cpp
 	src/evaluator/graph/Edge.cpp
 	src/evaluator/graph/Edge.hpp
-	src/evaluator/graph/INodesFromJSONBuilder.hpp
-	src/evaluator/graph/INodesFromJSONBuilderFactory.hpp
 	src/evaluator/graph/NodesFromJSONBuilder.cpp
 	src/evaluator/graph/NodesFromJSONBuilder.hpp
-	src/evaluator/graph/NodesFromJSONBuilderFactory.cpp
-	src/evaluator/graph/NodesFromJSONBuilderFactory.hpp
 	src/evaluator/graph/topSort.hpp
 	src/evaluator/graph/topSort.cpp
 	src/evaluator/graph/nodes/AbstractNode.cpp

@@ -2,7 +2,7 @@
 #include <json/json.h>
 #include "evaluator.hpp"
 #include "graph/AlgorithmEvaluator.hpp"
-#include "graph/NodesFromJSONBuilderFactory.hpp"
+#include "graph/NodesFromJSONBuilder.hpp"
 #include "utils/json.hpp"
 
 int main(int argc, char* argv[])
@@ -11,7 +11,7 @@ int main(int argc, char* argv[])
 
     try {
         auto evaluator = std::make_shared<AlgorithmEvaluator>();
-        auto builder = std::make_shared<NodesFromJSONBuilderFactory>();
+        auto builder = std::make_shared<NodesFromJSONBuilder>();
         auto evalWorker = std::make_unique<Worker>(evaluator, builder);
 
         auto result = evalWorker->eval(parseJson(jsonInput));

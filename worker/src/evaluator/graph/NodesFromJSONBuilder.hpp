@@ -5,7 +5,7 @@
 #include <stdexcept>
 #include <string>
 #include <utility>
-#include "graph/INodesFromJSONBuilder.hpp"
+#include "graph/nodes/AbstractNode.hpp"
 
 class NodesFromJSONBuilderException : public std::logic_error {
 public:
@@ -15,7 +15,7 @@ public:
 /**
  * Builder class which converts evaluation request JSON to a node graph
  */
-class NodesFromJSONBuilder : public INodesFromJSONBuilder {
+class NodesFromJSONBuilder {
 public:
     NodesFromJSONBuilder()
         : nodes(std::make_shared<std::map<std::string, std::shared_ptr<AbstractNode>>>())
@@ -27,27 +27,27 @@ public:
      * @param root root object of the request JSON
      * @return reference to this
      */
-    NodesFromJSONBuilder& withRoot(const Json::Value& root) override;
+    NodesFromJSONBuilder& withRoot(const Json::Value& root);
 
-    NodesFromJSONBuilder& withInts(const Json::Value& intNodesJson) override;
+    NodesFromJSONBuilder& withInts(const Json::Value& intNodesJson);
 
-    NodesFromJSONBuilder& withDoubles(const Json::Value& doubleNodesJson) override;
+    NodesFromJSONBuilder& withDoubles(const Json::Value& doubleNodesJson);
 
-    NodesFromJSONBuilder& withBools(const Json::Value& boolNodesJson) override;
+    NodesFromJSONBuilder& withBools(const Json::Value& boolNodesJson);
 
-    NodesFromJSONBuilder& withStrings(const Json::Value& stringNodesJson) override;
+    NodesFromJSONBuilder& withStrings(const Json::Value& stringNodesJson);
 
-    NodesFromJSONBuilder& withAlgorithmNodes(const Json::Value& algorithmNodesJson) override;
+    NodesFromJSONBuilder& withAlgorithmNodes(const Json::Value& algorithmNodesJson);
 
-    NodesFromJSONBuilder& withOutputs(const Json::Value& outputsJson) override;
+    NodesFromJSONBuilder& withOutputs(const Json::Value& outputsJson);
 
-    NodesFromJSONBuilder& withEdges(const Json::Value& edgesJson) override;
+    NodesFromJSONBuilder& withEdges(const Json::Value& edgesJson);
 
     /**
      * Retrieves the built graph
      * @return Map of all built nodes
      */
-    std::shared_ptr<std::map<std::string, std::shared_ptr<AbstractNode>>> get() override;
+    std::shared_ptr<std::map<std::string, std::shared_ptr<AbstractNode>>> get();
 
 private:
     std::shared_ptr<std::map<std::string, std::shared_ptr<AbstractNode>>> nodes;
