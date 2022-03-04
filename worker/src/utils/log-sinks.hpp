@@ -4,8 +4,6 @@
 #include <spdlog/sinks/stdout_sinks.h>
 #include <spdlog/spdlog.h>
 
-using Logger = std::shared_ptr<spdlog::logger>;
-
 /** @brief Distribution sink (mux). Stores a vector of sinks. It chooses the sink according to log message severity. */
 template <class Mutex>
 class loglevel_dist_sink : public spdlog::sinks::base_sink<Mutex> {

@@ -5,8 +5,8 @@
 #include <stdexcept>
 #include <sys/wait.h>
 #include <unistd.h>
-#include "logger.hpp"
 #include "runner.hpp"
+#include "utils/log.hpp"
 
 #define PIPE_RD 0
 #define PIPE_WR 1

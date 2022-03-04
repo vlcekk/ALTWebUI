@@ -25,8 +25,11 @@ add_library(alt-webui-worker-utils_lib STATIC
 	src/utils/alt.hpp
 	src/utils/json.cpp
 	src/utils/json.hpp
+	src/utils/log.cpp
+	src/utils/log.hpp
+	src/utils/log-sinks.hpp
 )
-target_link_libraries(alt-webui-worker-utils_lib PRIVATE PkgConfig::JSONCPP ${ALT_LIBRARIES})
+target_link_libraries(alt-webui-worker-utils_lib PRIVATE PkgConfig::JSONCPP ${ALT_LIBRARIES} PUBLIC spdlog::spdlog)
 target_include_directories(alt-webui-worker-utils_lib PRIVATE ${ALT_INCLUDE_DIR})
 
 # -------------------------------------------------------------
@@ -111,7 +114,6 @@ target_link_libraries(alt-webui-worker-introspection_lib
 
 add_executable(alt-webui-worker
 	src/worker/main.cpp
-	src/worker/logger.hpp
 	src/worker/runner.hpp
 	src/worker/runner.cpp
 	src/worker/worker.hpp
@@ -125,7 +127,6 @@ target_link_libraries(alt-webui-worker
 		PkgConfig::JSONCPP
 		alt-webui-worker-introspection_lib
 		alt-webui-worker-utils_lib
-		spdlog::spdlog
 	)
 target_include_directories(alt-webui-worker
 	PUBLIC

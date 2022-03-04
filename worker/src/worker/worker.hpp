@@ -3,7 +3,7 @@
 #include <cms/Connection.h>
 #include <filesystem>
 #include <json/value.h>
-#include "logger.hpp"
+#include "utils/log.hpp"
 
 using WorkerCallback = std::function<std::string(long, std::string, std::string)>;
 
