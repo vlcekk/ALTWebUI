@@ -5,15 +5,6 @@
 #include "graph/NodesFromJSONBuilderFactory.hpp"
 #include "utils/json.hpp"
 
-Json::Value parseJson(const std::string& jsonText)
-{
-    Json::Value json;
-    std::stringstream ss;
-    ss << jsonText;
-    ss >> json;
-    return json;
-}
-
 int main(int argc, char* argv[])
 {
     std::string jsonInput((std::istreambuf_iterator<char>(std::cin)), std::istreambuf_iterator<char>());

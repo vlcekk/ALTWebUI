@@ -1,5 +1,14 @@
 #include <json/json.h>
 
+Json::Value parseJson(const std::string& jsonText)
+{
+    Json::Value json;
+    std::stringstream ss;
+    ss << jsonText;
+    ss >> json;
+    return json;
+}
+
 void writeJson(const Json::Value& json, std::ostream& os)
 {
     Json::StreamWriterBuilder streamWriterBuilder;

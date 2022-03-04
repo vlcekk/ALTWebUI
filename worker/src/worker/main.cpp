@@ -73,12 +73,6 @@ int main(int argc, char* argv[])
 
         auto evaluateGraphWorker = std::make_unique<Worker>(brokerURL, "EvaluateGraph", "response", [&timeout, &evaluatorPath](const long& id, const std::string& type, const std::string& message) {
             const auto [resultType, resultJsonText] = evaluate(std::chrono::milliseconds(timeout), message, evaluatorPath);
-            const auto parseJson = [](const std::string& jsonText) {
-                Json::Value json;
-                std::istringstream iss(jsonText);
-                iss >> json;
-                return json;
-            };
 
             Json::Value reply;
             if (resultType == ResultType::TIMEOUT) {
