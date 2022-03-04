@@ -5,7 +5,7 @@
 #include <utility>
 #include "graph/nodes/AbstractNode.hpp"
 #include "graph/topSort.hpp"
-#include "util/utility.hpp"
+#include "utils/alt.hpp"
 
 std::string toString(int val)
 {

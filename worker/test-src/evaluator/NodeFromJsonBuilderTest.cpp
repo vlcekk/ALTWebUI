@@ -8,7 +8,7 @@
 #include "graph/nodes/IntNode.hpp"
 #include "graph/nodes/OutputNode.hpp"
 #include "graph/nodes/StringNode.hpp"
-#include "util/utility.hpp"
+#include "utils/alt.hpp"
 
 
 void checkParams(const std::map<int, std::shared_ptr<abstraction::Value>>& a, const std::map<int, std::shared_ptr<abstraction::Value>>& b)

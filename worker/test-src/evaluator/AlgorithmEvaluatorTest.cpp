@@ -6,7 +6,7 @@
 #include <utility>
 #include "graph/AlgorithmEvaluator.hpp"
 #include "graph/nodes/AbstractNode.hpp"
-#include "util/utility.hpp"
+#include "utils/alt.hpp"
 
 std::map<std::string, std::shared_ptr<AbstractNode>> nodesVecToMap(const std::vector<std::shared_ptr<AbstractNode>>& nodes)
 {

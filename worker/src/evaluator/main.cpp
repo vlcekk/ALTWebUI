@@ -3,7 +3,6 @@
 #include "evaluator.hpp"
 #include "graph/AlgorithmEvaluator.hpp"
 #include "graph/NodesFromJSONBuilderFactory.hpp"
-#include "util/utility.hpp"
 #include "utils/json.hpp"
 
 Json::Value parseJson(const std::string& jsonText)

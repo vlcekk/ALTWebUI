@@ -21,10 +21,13 @@ include_directories(${CMAKE_CURRENT_SOURCE_DIR}/src)
 # utils
 
 add_library(alt-webui-worker-utils_lib STATIC
+	src/utils/alt.cpp
+	src/utils/alt.hpp
 	src/utils/json.cpp
 	src/utils/json.hpp
 )
-target_link_libraries(alt-webui-worker-utils_lib PRIVATE PkgConfig::JSONCPP)
+target_link_libraries(alt-webui-worker-utils_lib PRIVATE PkgConfig::JSONCPP ${ALT_LIBRARIES})
+target_include_directories(alt-webui-worker-utils_lib PRIVATE ${ALT_INCLUDE_DIR})
 
 # -------------------------------------------------------------
 # Evaluator as a static library - for tests
@@ -59,8 +62,6 @@ add_library(alt-webui-worker-evaluator_lib STATIC
 	src/evaluator/graph/nodes/OutputNode.cpp
 	src/evaluator/graph/nodes/StringNode.cpp
 	src/evaluator/graph/nodes/StringNode.hpp
-	src/evaluator/util/utility.hpp
-	src/evaluator/util/utility.cpp
 )
 
 target_link_libraries(alt-webui-worker-evaluator_lib
@@ -120,6 +121,7 @@ target_link_libraries(alt-webui-worker
 	PUBLIC
 		${ZMQ_LIBRARIES}
 		${ACTIVEMQ-CPP_LIBRARIES}
+		${ALT_LIBRARIES} # TODO: explicitely linking alt-libraries, I don't know why but these don't propagate to -no-as-needed
 		PkgConfig::JSONCPP
 		alt-webui-worker-introspection_lib
 		alt-webui-worker-utils_lib

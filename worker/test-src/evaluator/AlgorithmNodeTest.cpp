@@ -6,7 +6,7 @@
 #include "graph/nodes/AlgorithmNode.hpp"
 #include "graph/nodes/BoolNode.hpp"
 #include "graph/nodes/IntNode.hpp"
-#include "util/utility.hpp"
+#include "utils/alt.hpp"
 
 class AlgorithmTestNodeMock : public AbstractNode {
 public:

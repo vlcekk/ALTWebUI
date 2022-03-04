@@ -3,7 +3,7 @@
 #include <ext/vector>
 #include <string>
 #include "graph/nodes/AbstractNode.hpp"
-#include "util/utility.hpp"
+#include "utils/alt.hpp"
 
 /**
  * class representing an output
