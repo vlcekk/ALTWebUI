@@ -7,7 +7,6 @@
 #include <stdexcept>
 #include <string>
 #include "graph/Edge.hpp"
-#include "util/exception.hpp"
 
 class NodeException : public std::logic_error {
 public:

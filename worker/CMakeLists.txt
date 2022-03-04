@@ -59,8 +59,6 @@ add_library(alt-webui-worker-evaluator_lib STATIC
 	src/evaluator/graph/nodes/OutputNode.cpp
 	src/evaluator/graph/nodes/StringNode.cpp
 	src/evaluator/graph/nodes/StringNode.hpp
-	src/evaluator/util/exception.cpp
-	src/evaluator/util/exception.hpp
 	src/evaluator/util/utility.hpp
 	src/evaluator/util/utility.cpp
 )
