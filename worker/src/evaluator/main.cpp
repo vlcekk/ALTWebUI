@@ -28,6 +28,7 @@ int main(int argc, char* argv[])
 
         writeJson(result, std::cout);
     } catch (std::exception& exception) {
+        std::cerr << exception.what() << std::endl;
         return EXIT_FAILURE;
     }
 
