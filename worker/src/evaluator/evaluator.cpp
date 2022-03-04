@@ -1,10 +1,8 @@
-#include <csignal>
 #include <ext/exception>
-#include <json/value.h>
-#include <memory>
 #include "evaluator.hpp"
 #include "graph/AlgorithmEvaluator.hpp"
 #include "graph/NodesFromJSONBuilder.hpp"
+#include "utils/json.hpp"
 
 namespace impl {
 
@@ -36,21 +34,18 @@ Json::Value replyOutputs(const std::map<std::string, std::string>& outputMap)
 
 } /* namespace impl */
 
-Worker::Worker(std::shared_ptr<AlgorithmEvaluator> evaluator, std::shared_ptr<NodesFromJSONBuilder> nodesFromJSONBuilder)
-    : m_evaluator(std::move(evaluator))
-    , m_builder(std::move(nodesFromJSONBuilder))
+std::string evaluate(const std::string& jsonString)
 {
-}
+    auto json = parseJson(jsonString);
 
-Worker::~Worker() = default;
+    NodesFromJSONBuilder builder;
+    auto nodes = builder.withRoot(json).get();
 
-Json::Value Worker::eval(const Json::Value& json) const
-{
     try {
-        auto nodes = m_builder->withRoot(json).get();
-        auto resultOutputMap = m_evaluator->evaluate(*nodes);
-        return impl::replyOutputs(resultOutputMap);
+        AlgorithmEvaluator evaluator;
+        auto resultOutputMap = evaluator.evaluate(*nodes);
+        return writeJson(impl::replyOutputs(resultOutputMap));
     } catch (std::exception& exception) {
-        return impl::replyError(exception);
+        return writeJson(impl::replyError(exception));
     }
 }

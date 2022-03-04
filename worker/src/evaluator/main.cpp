@@ -1,24 +1,14 @@
+#include <cstdlib>
 #include <iostream>
-#include <json/json.h>
 #include "evaluator.hpp"
-#include "graph/AlgorithmEvaluator.hpp"
-#include "graph/NodesFromJSONBuilder.hpp"
-#include "utils/json.hpp"
 
 int main(int argc, char* argv[])
 {
-    std::string jsonInput((std::istreambuf_iterator<char>(std::cin)), std::istreambuf_iterator<char>());
-
+    std::string jsonString((std::istreambuf_iterator<char>(std::cin)), std::istreambuf_iterator<char>());
     try {
-        auto evaluator = std::make_shared<AlgorithmEvaluator>();
-        auto builder = std::make_shared<NodesFromJSONBuilder>();
-        auto evalWorker = std::make_unique<Worker>(evaluator, builder);
-
-        auto result = evalWorker->eval(parseJson(jsonInput));
-
-        writeJson(result, std::cout);
-    } catch (std::exception& exception) {
-        std::cerr << exception.what() << std::endl;
+        std::cout << evaluate(jsonString) << std::endl;
+    } catch (const std::exception& e) {
+        std::cerr << e.what() << std::endl;
         return EXIT_FAILURE;
     }
 
