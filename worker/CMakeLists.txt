@@ -38,8 +38,8 @@ target_include_directories(alt-webui-worker-utils_lib PRIVATE ${ALT_INCLUDE_DIR}
 add_library(alt-webui-worker-evaluator_lib STATIC
 	src/evaluator/evaluator.cpp
 	src/evaluator/evaluator.hpp
-	src/evaluator/graph/AlgorithmEvaluator.hpp
-	src/evaluator/graph/AlgorithmEvaluator.cpp
+	src/evaluator/graph/AlgorithmGraph.cpp
+	src/evaluator/graph/AlgorithmGraph.hpp
 	src/evaluator/graph/Edge.cpp
 	src/evaluator/graph/Edge.hpp
 	src/evaluator/graph/NodesFromJSONBuilder.cpp
@@ -143,7 +143,7 @@ if(BUILD_TESTING)
 	add_executable(test_alt-webui-worker-evaluator
 		test-src/main.cpp
 		test-src/evaluator/topSortTest.cpp
-		test-src/evaluator/AlgorithmEvaluatorTest.cpp
+		test-src/evaluator/AlgorithmGraphTest.cpp
 		test-src/evaluator/AlgorithmNodeTest.cpp
 		test-src/evaluator/BoolNodeTest.cpp
 		test-src/evaluator/NodeFromJsonBuilderTest.cpp

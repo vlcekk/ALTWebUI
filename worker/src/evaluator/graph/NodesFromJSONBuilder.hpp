@@ -7,6 +7,8 @@
 #include <utility>
 #include "graph/nodes/AbstractNode.hpp"
 
+class AlgorithmGraph;
+
 class NodesFromJSONBuilderException : public std::logic_error {
 public:
     explicit NodesFromJSONBuilderException(const std::string& msg);
@@ -17,11 +19,6 @@ public:
  */
 class NodesFromJSONBuilder {
 public:
-    NodesFromJSONBuilder()
-        : nodes(std::make_shared<std::map<std::string, std::shared_ptr<AbstractNode>>>())
-    {
-    }
-
     /**
      * Converts the whole request JSON to a node graph
      * @param root root object of the request JSON
@@ -43,14 +40,11 @@ public:
 
     NodesFromJSONBuilder& withEdges(const Json::Value& edgesJson);
 
-    /**
-     * Retrieves the built graph
-     * @return Map of all built nodes
-     */
-    std::shared_ptr<std::map<std::string, std::shared_ptr<AbstractNode>>> get();
+    /** @brief Retrieves the built graph */
+    AlgorithmGraph build();
 
 private:
-    std::shared_ptr<std::map<std::string, std::shared_ptr<AbstractNode>>> nodes;
+    std::map<std::string, std::shared_ptr<AbstractNode>> nodes;
 
     template <class NodeType>
     void createNodes(const Json::Value& nodesJson);

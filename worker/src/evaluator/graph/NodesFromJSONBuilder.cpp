@@ -1,4 +1,5 @@
 #include "NodesFromJSONBuilder.hpp"
+#include "graph/AlgorithmGraph.hpp"
 #include "graph/nodes/AlgorithmNode.hpp"
 #include "graph/nodes/BoolNode.hpp"
 #include "graph/nodes/DoubleNode.hpp"
@@ -82,9 +83,9 @@ NodesFromJSONBuilder& NodesFromJSONBuilder::withEdges(const Json::Value& edgesJs
     return *this;
 }
 
-std::shared_ptr<std::map<std::string, std::shared_ptr<AbstractNode>>> NodesFromJSONBuilder::get()
+AlgorithmGraph NodesFromJSONBuilder::build()
 {
-    return nodes;
+    return AlgorithmGraph(nodes);
 }
 
 template <class NodeType>
@@ -97,7 +98,7 @@ void NodesFromJSONBuilder::createNodes(const Json::Value& nodesJson)
             if (!nodeObject.isObject())
                 throw NodesFromJSONBuilderException("Node " + nodeId + " is not a JSON object");
 
-            (*nodes)[nodeId] = std::make_shared<NodeType>(nodeId, nodeObject);
+            nodes[nodeId] = std::make_shared<NodeType>(nodeId, nodeObject);
         }
     } catch (Json::Exception::exception& e) {
         std::cerr << e.what() << std::endl;
@@ -117,7 +118,7 @@ void NodesFromJSONBuilder::createOutputNodes(const Json::Value& nodesJson)
                 throw NodesFromJSONBuilderException("Output node ID must be a string");
             const auto& nodeId = jsonValue.asString();
 
-            (*nodes)[nodeId] = std::make_shared<OutputNodeType>(nodeId);
+            nodes[nodeId] = std::make_shared<OutputNodeType>(nodeId);
         }
     } catch (Json::Exception::exception& e) {
         std::cerr << e.what() << std::endl;
@@ -135,12 +136,12 @@ void NodesFromJSONBuilder::linkNodes(const Json::Value& edgesJson)
             const auto& endNodeId = edgeJson["to"].asString();
             const auto& paramIndex = edgeJson["paramIndex"].asInt();
 
-            const auto& startNodeIterator = nodes->find(startNodeId);
-            const auto& endNodeIterator = nodes->find(endNodeId);
+            const auto& startNodeIterator = nodes.find(startNodeId);
+            const auto& endNodeIterator = nodes.find(endNodeId);
 
-            if (startNodeIterator == nodes->end())
+            if (startNodeIterator == nodes.end())
                 throw NodesFromJSONBuilderException("Node '" + startNodeId + "' doesn't exist");
-            if (endNodeIterator == nodes->end())
+            if (endNodeIterator == nodes.end())
                 throw NodesFromJSONBuilderException("Node '" + endNodeId + "' doesn't exist");
 
             startNodeIterator->second->createEdge(endNodeIterator->second, paramIndex);

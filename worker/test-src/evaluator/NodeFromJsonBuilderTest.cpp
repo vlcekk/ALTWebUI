@@ -1,5 +1,6 @@
 #include "testing.hpp"
 #include <json/json.h>
+#include "graph/AlgorithmGraph.hpp"
 #include "graph/Edge.hpp"
 #include "graph/NodesFromJSONBuilder.hpp"
 #include "graph/nodes/AlgorithmNode.hpp"
@@ -60,9 +61,10 @@ TEST_CASE("Empty graph get correctly constructed")
                        .withAlgorithmNodes(emptyJson)
                        .withOutputs(emptyArray)
                        .withEdges(emptyArray)
-                       .get();
+                       .build()
+                       .nodes();
 
-    REQUIRE(nodeMap->empty());
+    REQUIRE(nodeMap.empty());
 }
 
 TEST_CASE("Graph gets correctly constructed from JSON")
@@ -104,12 +106,13 @@ TEST_CASE("Graph gets correctly constructed from JSON")
     REQUIRE(!json.isNull());
     REQUIRE(json.isObject());
 
-    const auto nodeMap = NodesFromJSONBuilder()
-                             .withStrings(json["inputs"]["strings"])
-                             .withAlgorithmNodes(json["algorithmNodes"])
-                             .withOutputs(json["outputs"])
-                             .withEdges(json["edges"])
-                             .get();
+    auto nodeMap = NodesFromJSONBuilder()
+                       .withStrings(json["inputs"]["strings"])
+                       .withAlgorithmNodes(json["algorithmNodes"])
+                       .withOutputs(json["outputs"])
+                       .withEdges(json["edges"])
+                       .build()
+                       .nodes();
 
     auto node1 = std::make_shared<StringNode>("1", "ENFA\tTransition1\nState1\tState2\nState2\t-", ext::vector<std::string>());
     auto node2 = std::make_shared<AlgorithmNode>("2", "automaton::determinize::Determinize", ext::vector<std::string>());
@@ -118,9 +121,9 @@ TEST_CASE("Graph gets correctly constructed from JSON")
     node1->createEdge(node2, 0);
     node2->createEdge(node3, 0);
 
-    checkNodes(*((*nodeMap)["3"]), *node3);
-    checkNodes(*((*nodeMap)["2"]), *node2);
-    checkNodes(*((*nodeMap)["1"]), *node1);
+    checkNodes(*(nodeMap["3"]), *node3);
+    checkNodes(*(nodeMap["2"]), *node2);
+    checkNodes(*(nodeMap["1"]), *node1);
 }
 
 TEST_CASE("Algorithm graph with 2 inputs gets correctly constructed")
@@ -178,7 +181,8 @@ TEST_CASE("Algorithm graph with 2 inputs gets correctly constructed")
                        .withAlgorithmNodes(json["algorithmNodes"])
                        .withOutputs(json["outputs"])
                        .withEdges(json["edges"])
-                       .get();
+                       .build()
+                       .nodes();
 
     auto node1 = std::make_shared<StringNode>("1", "ENFA\tTransition1\nState1\tState2\nState2\t-", ext::vector<std::string>());
     auto node2 = std::make_shared<StringNode>("2", "foo", ext::vector<std::string>());
@@ -189,10 +193,10 @@ TEST_CASE("Algorithm graph with 2 inputs gets correctly constructed")
     node2->createEdge(node3, 1);
     node3->createEdge(node4, 0);
 
-    checkNodes(*((*nodeMap)["4"]), *node4);
-    checkNodes(*((*nodeMap)["3"]), *node3);
-    checkNodes(*((*nodeMap)["2"]), *node2);
-    checkNodes(*((*nodeMap)["1"]), *node1);
+    checkNodes(*(nodeMap["4"]), *node4);
+    checkNodes(*(nodeMap["3"]), *node3);
+    checkNodes(*(nodeMap["2"]), *node2);
+    checkNodes(*(nodeMap["1"]), *node1);
 }
 
 TEST_CASE("Graph with 2 components gets correctly constructed")
@@ -261,7 +265,8 @@ TEST_CASE("Graph with 2 components gets correctly constructed")
                        .withAlgorithmNodes(json["algorithmNodes"])
                        .withOutputs(json["outputs"])
                        .withEdges(json["edges"])
-                       .get();
+                       .build()
+                       .nodes();
 
     auto node1 = std::make_shared<StringNode>("1", "ENFA\tTransition1\nState1\tState2\nState2\t-", ext::vector<std::string>());
     auto node2 = std::make_shared<AlgorithmNode>("2", "automaton::determinize::Determinize", ext::vector<std::string>());
@@ -275,12 +280,12 @@ TEST_CASE("Graph with 2 components gets correctly constructed")
     node4->createEdge(node5, 0);
     node5->createEdge(node6, 0);
 
-    checkNodes(*((*nodeMap)["6"]), *node6);
-    checkNodes(*((*nodeMap)["5"]), *node5);
-    checkNodes(*((*nodeMap)["4"]), *node4);
-    checkNodes(*((*nodeMap)["3"]), *node3);
-    checkNodes(*((*nodeMap)["2"]), *node2);
-    checkNodes(*((*nodeMap)["1"]), *node1);
+    checkNodes(*(nodeMap["6"]), *node6);
+    checkNodes(*(nodeMap["5"]), *node5);
+    checkNodes(*(nodeMap["4"]), *node4);
+    checkNodes(*(nodeMap["3"]), *node3);
+    checkNodes(*(nodeMap["2"]), *node2);
+    checkNodes(*(nodeMap["1"]), *node1);
 }
 
 TEST_CASE("Graph with fork gets correctly constructed")
@@ -323,7 +328,8 @@ TEST_CASE("Graph with fork gets correctly constructed")
                        .withAlgorithmNodes(json["algorithmNodes"])
                        .withOutputs(json["outputs"])
                        .withEdges(json["edges"])
-                       .get();
+                       .build()
+                       .nodes();
 
     auto node1 = std::make_shared<StringNode>("1", "ENFA\tTransition1\nState1\tState2\nState2\t-", ext::vector<std::string>());
     auto node2 = std::make_shared<OutputNode>("2");
@@ -332,9 +338,9 @@ TEST_CASE("Graph with fork gets correctly constructed")
     node1->createEdge(node2, 0);
     node1->createEdge(node3, 0);
 
-    checkNodes(*((*nodeMap)["3"]), *node3);
-    checkNodes(*((*nodeMap)["2"]), *node2);
-    checkNodes(*((*nodeMap)["1"]), *node1);
+    checkNodes(*(nodeMap["3"]), *node3);
+    checkNodes(*(nodeMap["2"]), *node2);
+    checkNodes(*(nodeMap["1"]), *node1);
 }
 
 TEST_CASE("Graph with Automaton and Dot ouputs")
@@ -382,7 +388,8 @@ TEST_CASE("Graph with Automaton and Dot ouputs")
                        .withAlgorithmNodes(json["algorithmNodes"])
                        .withOutputs(json["outputs"])
                        .withEdges(json["edges"])
-                       .get();
+                       .build()
+                       .nodes();
 
     auto node1 = std::make_shared<StringNode>("1", "NFA	1\t0\n>0\t1|0\t0\n<1\t-\t-", ext::vector<std::string>());
     auto node2 = std::make_shared<AlgorithmNode>("2", "automaton::determinize::Determinize", ext::vector<std::string>());
@@ -393,7 +400,7 @@ TEST_CASE("Graph with Automaton and Dot ouputs")
     node2->createEdge(node3, 0);
     node2->createEdge(node4, 0);
 
-    checkNodes(*((*nodeMap)["3"]), *node3);
-    checkNodes(*((*nodeMap)["2"]), *node2);
-    checkNodes(*((*nodeMap)["1"]), *node1);
+    checkNodes(*(nodeMap["3"]), *node3);
+    checkNodes(*(nodeMap["2"]), *node2);
+    checkNodes(*(nodeMap["1"]), *node1);
 }

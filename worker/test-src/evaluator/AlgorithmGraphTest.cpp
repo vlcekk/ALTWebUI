@@ -4,7 +4,7 @@
 #include <memory>
 #include <string>
 #include <utility>
-#include "graph/AlgorithmEvaluator.hpp"
+#include "graph/AlgorithmGraph.hpp"
 #include "graph/nodes/AbstractNode.hpp"
 #include "utils/alt.hpp"
 
@@ -84,7 +84,7 @@ private:
 TEST_CASE("Evaluate empty graph")
 {
     auto nodes = std::map<std::string, std::shared_ptr<AbstractNode>>();
-    auto result = AlgorithmEvaluator().evaluate(nodes);
+    auto result = AlgorithmGraph(nodes).evaluate();
     REQUIRE(result.empty());
 }
 
@@ -97,8 +97,7 @@ TEST_CASE("Evaluate graph with 1 input and 1 output")
     nodesVec[0]->createEdge(nodesVec[1], 0);
 
     auto nodes = nodesVecToMap(nodesVec);
-
-    auto result = AlgorithmEvaluator().evaluate(nodes);
+    auto result = AlgorithmGraph(nodes).evaluate();
 
     REQUIRE(result.size() == 1);
     REQUIRE(result["1"] == "2");
@@ -116,7 +115,7 @@ TEST_CASE("Evaluate graph with multiple inputs")
     nodesVec[1]->createEdge(nodesVec[2], 1);
 
     auto nodes = nodesVecToMap(nodesVec);
-    auto result = AlgorithmEvaluator().evaluate(nodes);
+    auto result = AlgorithmGraph(nodes).evaluate();
 
     REQUIRE(result.size() == 1);
     REQUIRE(result["2"] == "3");
@@ -135,7 +134,7 @@ TEST_CASE("Evaluate graph with multiple outputs")
     nodesVec[0]->createEdge(nodesVec[2], 1);
 
     auto nodes = nodesVecToMap(nodesVec);
-    auto result = AlgorithmEvaluator().evaluate(nodes);
+    auto result = AlgorithmGraph(nodes).evaluate();
 
     REQUIRE(result.size() == 2);
     REQUIRE(result["1"] == "2");
@@ -153,12 +152,12 @@ TEST_CASE("Evaluate graph with multiple inputs and outputs")
         std::make_shared<DummyNode>("5", true, false)};
 
     /*
-	 * 0 ------> 1 -----> 3 ----> 4
-	 *   \       |                ^
-	 *    \      v                |
-	 *     \---> 2                |
-	 *                            |
-	 * 5 -------------------------/
+     * 0 ------> 1 -----> 3 ----> 4
+     *   \       |                ^
+     *    \      v                |
+     *     \---> 2                |
+     *                            |
+     * 5 -------------------------/
      */
     nodesVec[0]->createEdge(nodesVec[1], 0);
     nodesVec[0]->createEdge(nodesVec[2], 0);
@@ -170,13 +169,13 @@ TEST_CASE("Evaluate graph with multiple inputs and outputs")
 
     try {
         auto nodes = nodesVecToMap(nodesVec);
-        auto result = AlgorithmEvaluator().evaluate(nodes);
+        auto result = AlgorithmGraph(nodes).evaluate();
     } catch (std::exception& e) {
         std::cerr << e.what() << std::endl;
     }
 
     auto nodes = nodesVecToMap(nodesVec);
-    auto result = AlgorithmEvaluator().evaluate(nodes);
+    auto result = AlgorithmGraph(nodes).evaluate();
     REQUIRE(result.size() == 3);
     REQUIRE(result["2"] == "4");
     REQUIRE(result["3"] == "logging something\nmultilined\n");

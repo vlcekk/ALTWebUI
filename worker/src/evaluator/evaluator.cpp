@@ -1,6 +1,6 @@
 #include <ext/exception>
 #include "evaluator.hpp"
-#include "graph/AlgorithmEvaluator.hpp"
+#include "graph/AlgorithmGraph.hpp"
 #include "graph/NodesFromJSONBuilder.hpp"
 #include "utils/json.hpp"
 
@@ -39,11 +39,10 @@ std::string evaluate(const std::string& jsonString)
     auto json = parseJson(jsonString);
 
     NodesFromJSONBuilder builder;
-    auto nodes = builder.withRoot(json).get();
+    auto graph = builder.withRoot(json).build();
 
     try {
-        AlgorithmEvaluator evaluator;
-        auto resultOutputMap = evaluator.evaluate(*nodes);
+        auto resultOutputMap = graph.evaluate();
         return writeJson(impl::replyOutputs(resultOutputMap));
     } catch (std::exception& exception) {
         return writeJson(impl::replyError(exception));
