@@ -74,18 +74,9 @@ void swapIndexes(std::vector<T>& vec, int i, int j)
     vec[j] = tmp;
 }
 
-void checkList(std::forward_list<std::shared_ptr<AbstractNode>>& sortedNodes, const std::vector<std::shared_ptr<AbstractNode>>& nodes)
+bool operator==(const std::forward_list<std::shared_ptr<AbstractNode>>& sortedNodes, const std::vector<std::shared_ptr<AbstractNode>>& expected)
 {
-    for (const auto& node : nodes) {
-        auto& sortedNode = sortedNodes.front();
-
-        REQUIRE(sortedNode);
-        REQUIRE(sortedNode == node);
-
-        sortedNodes.pop_front();
-    }
-
-    REQUIRE(sortedNodes.empty());
+    return std::equal(sortedNodes.begin(), sortedNodes.end(), expected.begin());
 }
 
 TEST_CASE("Topsort path")
@@ -103,7 +94,7 @@ TEST_CASE("Topsort path")
     auto nodeMap = nodesToMap(nodes);
     auto sortedNodes = topSort(nodeMap);
 
-    checkList(sortedNodes, nodes);
+    REQUIRE(sortedNodes == nodes);
 }
 
 TEST_CASE("Topsort join")
@@ -126,7 +117,7 @@ TEST_CASE("Topsort join")
 
     auto sortedNodes = topSort(nodeMap);
 
-    checkList(sortedNodes, nodes);
+    REQUIRE(sortedNodes == nodes);
 }
 
 TEST_CASE("Topsort fork")
@@ -144,7 +135,7 @@ TEST_CASE("Topsort fork")
     auto nodeMap = nodesToMap(nodes);
     auto sortedNodes = topSort(nodeMap);
 
-    checkList(sortedNodes, nodes);
+    REQUIRE(sortedNodes == nodes);
 }
 
 TEST_CASE("Topsort multiple components")
@@ -170,7 +161,7 @@ TEST_CASE("Topsort multiple components")
     auto nodeMap = nodesToMap(nodes);
     auto sortedNodes = topSort(nodeMap);
 
-    checkList(sortedNodes, nodes);
+    REQUIRE(sortedNodes == nodes);
 }
 
 TEST_CASE("Filter component without input node")
@@ -188,7 +179,7 @@ TEST_CASE("Filter component without input node")
 
     auto sortedNodes = topSort(nodeMap);
 
-    checkList(sortedNodes, nodesVec);
+    REQUIRE(sortedNodes == nodesVec);
 }
 
 TEST_CASE("Filter component without output node")
@@ -206,7 +197,7 @@ TEST_CASE("Filter component without output node")
 
     auto sortedNodes = topSort(nodeMap);
 
-    checkList(sortedNodes, nodesVec);
+    REQUIRE(sortedNodes == nodesVec);
 }
 
 TEST_CASE("Filter component with non-terminated branch")
@@ -226,5 +217,5 @@ TEST_CASE("Filter component with non-terminated branch")
 
     auto sortedNodes = topSort(nodeMap);
 
-    checkList(sortedNodes, nodesVec);
+    REQUIRE(sortedNodes == nodesVec);
 }
