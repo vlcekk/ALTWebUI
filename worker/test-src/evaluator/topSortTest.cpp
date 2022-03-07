@@ -55,19 +55,7 @@ public:
 
     void evaluate(abstraction::TemporariesHolder& environment) override
     {
-        int res = 1;
-
-        for (const auto& param : params)
-            res += abstractValueToInt(param.second);
-
-        std::string strResult = toString(res);
-        passResultToChilds(std::make_shared<abstraction::ValueHolder<std::string>>(std::string(strResult), true));
-        result = strResult;
-    }
-
-    std::optional<std::string> getResult() override
-    {
-        return result;
+        throw std::runtime_error("Not implemented");
     }
 
 private:
@@ -79,11 +67,6 @@ private:
         std::stringstream ss;
         ss << nextId++;
         return ss.str();
-    }
-
-    static int abstractValueToInt(const std::shared_ptr<abstraction::Value>& val)
-    {
-        return stoi(abstractValueToString(val));
     }
 };
 
