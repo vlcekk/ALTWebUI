@@ -7,13 +7,6 @@
 #include "graph/topSort.hpp"
 #include "utils/alt.hpp"
 
-std::string toString(int val)
-{
-    std::stringstream ss;
-    ss << val;
-    return ss.str();
-}
-
 std::map<std::string, std::shared_ptr<AbstractNode>> nodesToMap(const std::vector<std::shared_ptr<AbstractNode>>& nodes)
 {
     std::map<std::string, std::shared_ptr<AbstractNode>> nodeMap;
@@ -58,15 +51,18 @@ public:
         throw std::runtime_error("Not implemented");
     }
 
+    std::optional<std::string> getResult() override
+    {
+        return result;
+    }
+
 private:
     bool input, output;
     std::string result;
 
     static std::string generateId()
     {
-        std::stringstream ss;
-        ss << nextId++;
-        return ss.str();
+        return std::to_string(nextId++);
     }
 };
 
