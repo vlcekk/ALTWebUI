@@ -50,18 +50,18 @@ bool traverseNodes(
     return res;
 }
 
-std::shared_ptr<std::forward_list<std::shared_ptr<AbstractNode>>> topSort(const std::map<std::string, std::shared_ptr<AbstractNode>>& nodes)
+std::forward_list<std::shared_ptr<AbstractNode>> topSort(const std::map<std::string, std::shared_ptr<AbstractNode>>& nodes)
 {
     std::set<std::shared_ptr<AbstractNode>> validNodes;
     std::set<std::shared_ptr<AbstractNode>> visitedEdges;
-    auto topSortedNodes = std::make_shared<std::forward_list<std::shared_ptr<AbstractNode>>>();
+    std::forward_list<std::shared_ptr<AbstractNode>> topSortedNodes;
 
     for (const auto& nodeIt : nodes) {
         auto node = nodeIt.second;
         if (!node->isInput())
             continue;
 
-        traverseNodes(node, visitedEdges, validNodes, *topSortedNodes);
+        traverseNodes(node, visitedEdges, validNodes, topSortedNodes);
     }
 
     return topSortedNodes;

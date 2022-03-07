@@ -95,18 +95,18 @@ void swapIndexes(std::vector<T>& vec, int i, int j)
     vec[j] = tmp;
 }
 
-void checkList(std::shared_ptr<std::forward_list<std::shared_ptr<AbstractNode>>>& sortedNodes, const std::vector<std::shared_ptr<AbstractNode>>& nodes)
+void checkList(std::forward_list<std::shared_ptr<AbstractNode>>& sortedNodes, const std::vector<std::shared_ptr<AbstractNode>>& nodes)
 {
     for (const auto& node : nodes) {
-        auto& sortedNode = sortedNodes->front();
+        auto& sortedNode = sortedNodes.front();
 
         REQUIRE(sortedNode);
         REQUIRE(sortedNode == node);
 
-        sortedNodes->pop_front();
+        sortedNodes.pop_front();
     }
 
-    REQUIRE(sortedNodes->empty());
+    REQUIRE(sortedNodes.empty());
 }
 
 TEST_CASE("Topsort path")

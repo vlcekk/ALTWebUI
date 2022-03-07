@@ -20,15 +20,15 @@ std::map<std::string, std::string> AlgorithmGraph::evaluate()
     std::map<std::string, std::string> result;
     cli::Environment environment;
 
-    while (!sortedNodes->empty()) {
-        auto node = sortedNodes->front();
+    while (!sortedNodes.empty()) {
+        auto node = sortedNodes.front();
 
         node->evaluate(environment);
         if (auto nodeRes = node->getResult(); nodeRes.has_value()) {
             result[node->getId()] = nodeRes.value();
         }
 
-        sortedNodes->pop_front();
+        sortedNodes.pop_front();
     }
 
     return result;

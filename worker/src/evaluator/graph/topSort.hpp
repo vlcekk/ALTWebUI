@@ -32,4 +32,4 @@ bool traverseNodes(
  * @param nodes Map of nodes to sort
  * @return Topologically sorted nodes
  */
-std::shared_ptr<std::forward_list<std::shared_ptr<AbstractNode>>> topSort(const std::map<std::string, std::shared_ptr<AbstractNode>>& nodes);
+std::forward_list<std::shared_ptr<AbstractNode>> topSort(const std::map<std::string, std::shared_ptr<AbstractNode>>& nodes);
