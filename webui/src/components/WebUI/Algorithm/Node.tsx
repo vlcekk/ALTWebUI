@@ -10,6 +10,7 @@ import {
 	outputParamNodePosition
 } from '../../../utils/positioning'
 import { SVGButton } from '../SVGButton'
+import { removeTemplate } from 'utils/alt/removeTemplate'
 
 interface Props {
 	/** State element data */
@@ -119,7 +120,24 @@ function Node(props: Props, textRef: React.Ref<SVGTextElement>) {
 	const x = data.position.x - data.width / 2
 	const y = data.position.y - data.height / 2
 
-	const [name] = data.name.split('::').reverse()
+	const name = data.name.split('::').reverse()[0]
+	const templateParams = data.templateParams.map((param) =>
+		removeTemplate(param).split('::').reverse()[0])
+	const text = [name, ...templateParams]
+
+	const textYPosition = React.useCallback(
+		(i: number) => i * 20 - ((text.length - 1) * 20) / 2 + 6,
+		[text]
+	)
+
+	const textLines = React.useCallback(
+		(line: string, i: number) => (
+			<tspan key={i} x={0} y={textYPosition(i) + 'px'}>
+				{line}
+			</tspan>
+		),
+		[textYPosition]
+	)
 
 	return (
 		<g id={id} className={classes.root} data-ghost={isGhost}>
@@ -145,9 +163,7 @@ function Node(props: Props, textRef: React.Ref<SVGTextElement>) {
 				textAnchor="middle"
 				transform={`translate(${data.position.x},${data.position.y})`}
 			>
-				<tspan x={0} y={6}>
-					{name}
-				</tspan>
+				{text.map(textLines)}
 			</text>
 			{showEditButton && (
 				<SVGButton
