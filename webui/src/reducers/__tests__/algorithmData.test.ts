@@ -71,12 +71,13 @@ describe('algorithm data reducer', () => {
 		expect(state.nodes.get(node.id)?.position).toBe(position)
 	})
 
-	it('resizes nodes width', () => {
+	it('resizes node', () => {
 		const state = algorithmReducer(
 			stateWithData,
-			algorithmDataActions.resizeNodeWidth(node.id, 1)
+			algorithmDataActions.resizeNode(node.id, 1, 1)
 		)
 		expect(state.nodes.get(node.id)?.width).toBe(1)
+		expect(state.nodes.get(node.id)?.height).toBe(1)
 	})
 
 	it('sets input automaton', () => {

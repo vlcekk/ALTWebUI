@@ -1,4 +1,6 @@
 import { getSizeFromRef } from './size'
+import { AlibTemplateType } from 'interfaces/Algorithms'
+import { removeTemplate } from 'utils/alt/removeTemplate'
 
 /**
  * Creates temp element with text and gets its size
@@ -47,8 +49,30 @@ export function getTextSize(text: string): number {
 	document.body.appendChild(root)
 
 	const size = getSizeFromRef(textEl) / 2
-	
+
 	document.body.removeChild(root)
 
 	return size
+}
+
+/**
+ * Compose array of name and template parameters
+ * @param name
+ * @param templateParams
+ */
+export function getNodeLabel(name: string, templateParams: AlibTemplateType[]): string[] {
+	const shortName = name.split('::').reverse()[0]
+	const params = templateParams.map((param) =>
+		removeTemplate(param).split('::').reverse()[0])
+	return [shortName, ...params]
+}
+
+/**
+ * Compose string from name and template parameters separated by newline
+ * @param name
+ * @param templateParams
+ */
+export function getNodeLabelText(name: string, templateParams: AlibTemplateType[]): string {
+	const textArr = getNodeLabel(name, templateParams)
+	return textArr.join('\n')
 }

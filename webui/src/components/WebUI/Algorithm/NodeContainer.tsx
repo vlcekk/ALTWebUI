@@ -1,10 +1,7 @@
 import * as React from 'react'
 import { batch, useDispatch, useSelector } from 'react-redux'
-
 import useDrag from '../../../hooks/useDrag'
 import useAlgorithmPosition from '../../../hooks/useAlgorithmPosition'
-import useTextSize from '../../../hooks/useTextSize'
-
 import { Actions, ReduxState } from '../../../reducers'
 import Node from './Node'
 import { add, subtract, normalize } from '../../../interfaces/Position'
@@ -15,6 +12,8 @@ import AlgorithmNode, {
 } from '../../../interfaces/AlgorithmNode'
 import StateData from '../../../interfaces/StateData'
 import importData from '../../../utils/import/txt-fit'
+import useNodeTextSize from 'hooks/useNodeTextSize'
+import { getNodeLabelText } from 'utils/textSize'
 
 const {
 	positionNode,
@@ -28,7 +27,7 @@ const {
 	position: positionAutomaton,
 	openStringDialog,
 	openInputDialog,
-	resizeNodeWidth
+	resizeNode
 } = Actions
 
 interface Props {
@@ -96,7 +95,7 @@ const NodeContainer = (props: Props) => {
 
 	// Binds thi state to update action
 	const handleUpdate = React.useCallback(
-		(size: number) => dispatch(resizeNodeWidth(id, size)),
+		(width: number, height: number) => dispatch(resizeNode(id, width, height)),
 		[dispatch, id]
 	)
 	const {
@@ -117,8 +116,10 @@ const NodeContainer = (props: Props) => {
 	const isDraggingAndMoving = isDragging && isMoving
 	const position = useAlgorithmPosition(canvasRef, isDraggingAndMoving)
 
+	const text = getNodeLabelText(data.name, data.templateParams)
+
 	// Ref to state name
-	const textRef = useTextSize(data?.name ?? '', handleUpdate, false)
+	const textRef = useNodeTextSize(text, handleUpdate, false)
 
 	// Dragging state
 	const handleMouseMove = React.useCallback(

@@ -18,3 +18,19 @@ export const getSizeFromRef = (el: SVGTextElement): number => {
 	
 		return Math.max(MIN_STATE_SIZE, size)
 }
+
+/**
+ * Get height of node considering middle alignment of the text in the box and padding
+ * @param el
+ * @param lines
+ */
+export const getHeightFromRef = (el: SVGTextElement, lines: number): number => {
+	if (!el) return MIN_STATE_SIZE
+
+	const bounds = el.getBBox()
+	const size = lines == 1
+		? 3 * bounds.height //height and padding for oneliner
+		: 2 * bounds.height //height and padding for multiline text with parameters situated in the second half of the box
+
+	return Math.max(MIN_STATE_SIZE, size)
+}

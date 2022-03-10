@@ -25,8 +25,8 @@ export const algorithmDataActions = {
 	positionNode: (id: string, position: Position) =>
 		createAction('positionNode', { id, position }),
 
-	resizeNodeWidth: (id: string, width: number) =>
-		createAction('resizeNodeWidth', { id, width }),
+	resizeNode: (id: string, width: number, height: number) =>
+		createAction('resizeNode', { id, width, height }),
 
 	setInputAutomaton: (id: string, automaton: StateData) =>
 		createAction('setInputAutomaton', { id, automaton }),
@@ -174,14 +174,15 @@ export const algorithmReducer = (
 				}))
 			}
 		}
-		case 'resizeNodeWidth': {
-			const { id, width } = action.payload
+		case 'resizeNode': {
+			const { id, width, height } = action.payload
 
 			return {
 				...state,
 				nodes: state.nodes.update(id, emptyNode, (oldNode: AlgorithmNode) => ({
 					...oldNode,
-					width
+					width,
+					height
 				}))
 			}
 		}

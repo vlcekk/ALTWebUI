@@ -2,12 +2,13 @@ import * as React from 'react'
 import { batch, useDispatch, useSelector } from 'react-redux'
 
 import useAlgorithmPosition from '../../../hooks/useAlgorithmPosition'
-import useTextSize from '../../../hooks/useTextSize'
 
 import { Actions, ReduxState } from '../../../reducers'
 import Node from './Node'
 import { isOutputNode } from '../../../interfaces/AlgorithmNode'
 import { v4 as uuidv4 } from 'uuid'
+import useNodeTextSize from 'hooks/useNodeTextSize'
+import { getNodeLabelText } from 'utils/textSize'
 
 const {
 	addNode,
@@ -41,11 +42,13 @@ function GhostNodeContainer(props: GhostNodeProps) {
 	const position = useAlgorithmPosition(canvasRef, show)
 
 	const handleTextChange = React.useCallback(
-		(size: number) => dispatch(updateGhostNode({ width: size })),
+		(width: number, height: number) => dispatch(updateGhostNode({ width: width, height: height })),
 		[dispatch]
 	)
 
-	const textRef = useTextSize(data.name, handleTextChange)
+	const text = getNodeLabelText(data.name, data.templateParams)
+
+	const textRef = useNodeTextSize(text, handleTextChange)
 
 	// Create new node
 	const handleMouseUp = React.useCallback(() => {

@@ -10,6 +10,7 @@ import State from '../interfaces/State'
 import AlgorithmNode from '../interfaces/AlgorithmNode'
 import { paramNodeRadius } from '../components/WebUI/Algorithm/ParamNode'
 
+const FONT_SIZE = 20
 const MIN_STATE_SIZE = 20
 const BORDER_OFFSET = 4
 
@@ -203,4 +204,14 @@ export const outputParamNodePointsCursor = (
 		fromPoint,
 		toPoint: round(cursor)
 	}
+}
+
+/**
+ * Calculates y position of line from multiline text
+ * @param row
+ */
+export const lineOffset = (
+	row: number,
+): number => {
+	return row * FONT_SIZE
 }
