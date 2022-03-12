@@ -70,37 +70,39 @@ TEST_CASE("Empty graph get correctly constructed")
 TEST_CASE("Graph gets correctly constructed from JSON")
 {
     Json::Value json;
-    std::istringstream iss("{"
-                           "  \"algorithmNodes\": {"
-                           "    \"2\": {"
-                           "      \"name\": \"automaton::determinize::Determinize\","
-                           "      \"degree\": 1"
-                           "    }"
-                           "  },"
-                           "  \"inputs\": {"
-                           "    \"strings\": {"
-                           "      \"1\": {"
-                           "        \"value\": \"ENFA\\tTransition1\\nState1\\tState2\\nState2\\t-\","
-                           "        \"degree\": 0"
-                           "      }"
-                           "    }"
-                           "  },"
-                           "  \"outputs\": ["
-                           "    \"3\""
-                           "  ],"
-                           "  \"edges\": ["
-                           "    {"
-                           "      \"from\": \"1\","
-                           "      \"to\": \"2\","
-                           "      \"paramIndex\": 0"
-                           "    },"
-                           "    {"
-                           "      \"from\": \"2\","
-                           "      \"to\": \"3\","
-                           "      \"paramIndex\": 0"
-                           "    }"
-                           "  ]"
-                           "}");
+    std::istringstream iss(R"EOF(
+{
+  "algorithmNodes": {
+    "2": {
+      "name": "automaton::determinize::Determinize",
+      "degree": 1
+    }
+  },
+  "inputs": {
+    "strings": {
+      "1": {
+        "value": "ENFA\tTransition1\nState1\tState2\nState2\t-",
+        "degree": 0
+      }
+    }
+  },
+  "outputs": [
+    "3"
+  ],
+  "edges": [
+    {
+      "from": "1",
+      "to": "2",
+      "paramIndex": 0
+    },
+    {
+      "from": "2",
+      "to": "3",
+      "paramIndex": 0
+    }
+  ]
+}
+)EOF");
     std::string errs;
     REQUIRE(Json::parseFromStream(Json::CharReaderBuilder(), iss, &json, &errs));
     REQUIRE(!json.isNull());
@@ -129,48 +131,50 @@ TEST_CASE("Graph gets correctly constructed from JSON")
 TEST_CASE("Algorithm graph with 2 inputs gets correctly constructed")
 {
     Json::Value json;
-    std::istringstream iss("{"
-                           "  \"algorithmNodes\": {"
-                           "    \"3\": {"
-                           "      \"name\": \"compare::AutomatonCompare\","
-                           "      \"degree\": 2"
-                           "    }"
-                           "  },"
-                           "  \"inputs\": {"
-                           "    \"automatons\": {"
-                           "    },"
-                           "    \"strings\": {"
-                           "      \"1\": {"
-                           "        \"value\": \"ENFA\\tTransition1\\nState1\\tState2\\nState2\\t-\","
-                           "        \"degree\": 0"
-                           "      },"
-                           "      \"2\": {"
-                           "        \"degree\": 0,"
-                           "        \"value\": \"foo\""
-                           "      }"
-                           "    }"
-                           "  },"
-                           "  \"outputs\": ["
-                           "    \"4\""
-                           "  ],"
-                           "  \"edges\": ["
-                           "    {"
-                           "      \"from\": \"1\","
-                           "      \"to\": \"3\","
-                           "      \"paramIndex\": 0"
-                           "    },"
-                           "    {"
-                           "      \"from\": \"2\","
-                           "      \"to\": \"3\","
-                           "      \"paramIndex\": 1"
-                           "    },"
-                           "    {"
-                           "      \"from\": \"3\","
-                           "      \"to\": \"4\","
-                           "      \"paramIndex\": 0"
-                           "    }"
-                           "  ]"
-                           "}");
+    std::istringstream iss(R"EOF(
+{
+  "algorithmNodes": {
+    "3": {
+      "name": "compare::AutomatonCompare",
+      "degree": 2
+    }
+  },
+  "inputs": {
+    "automatons": {
+    },
+    "strings": {
+      "1": {
+        "value": "ENFA\tTransition1\nState1\tState2\nState2\t-",
+        "degree": 0
+      },
+      "2": {
+        "degree": 0,
+        "value": "foo"
+      }
+    }
+  },
+  "outputs": [
+    "4"
+  ],
+  "edges": [
+    {
+      "from": "1",
+      "to": "3",
+      "paramIndex": 0
+    },
+    {
+      "from": "2",
+      "to": "3",
+      "paramIndex": 1
+    },
+    {
+      "from": "3",
+      "to": "4",
+      "paramIndex": 0
+    }
+  ]
+}
+)EOF");
     std::string errs;
     REQUIRE(Json::parseFromStream(Json::CharReaderBuilder(), iss, &json, &errs));
     REQUIRE(!json.isNull());
@@ -202,59 +206,61 @@ TEST_CASE("Algorithm graph with 2 inputs gets correctly constructed")
 TEST_CASE("Graph with 2 components gets correctly constructed")
 {
     Json::Value json;
-    std::istringstream iss("{"
-                           "  \"algorithmNodes\": {"
-                           "    \"2\": {"
-                           "      \"name\": \"automaton::determinize::Determinize\","
-                           "      \"degree\": 1"
-                           "    },"
-                           "    \"5\": {"
-                           "      \"name\": \"string::Parse\","
-                           "      \"degree\": 1"
-                           "    }"
-                           "  },"
-                           "  \"inputs\": {"
-                           "    \"automatons\": {"
+    std::istringstream iss(R"EOF(
+{
+  "algorithmNodes": {
+    "2": {
+      "name": "automaton::determinize::Determinize",
+      "degree": 1
+    },
+    "5": {
+      "name": "string::Parse",
+      "degree": 1
+    }
+  },
+  "inputs": {
+    "automatons": {
 
-                           "    },"
-                           "    \"strings\": {"
-                           "      \"1\": {"
-                           "        \"value\": \"ENFA\\tTransition1\\nState1\\tState2\\nState2\\t-\","
-                           "        \"degree\": 0"
-                           "      },"
-                           "      \"4\": {"
-                           "        \"degree\": 0,"
-                           "        \"value\": \"foo\""
-                           "      }"
-                           "    }"
-                           "  },"
-                           "  \"outputs\": ["
-                           "    \"3\","
-                           "    \"6\""
-                           "  ],"
-                           "  \"edges\": ["
-                           "    {"
-                           "      \"from\": \"1\","
-                           "      \"to\": \"2\","
-                           "      \"paramIndex\": 0"
-                           "    },"
-                           "    {"
-                           "      \"from\": \"2\","
-                           "      \"to\": \"3\","
-                           "      \"paramIndex\": 0"
-                           "    },"
-                           "    {"
-                           "      \"from\": \"4\","
-                           "      \"to\": \"5\","
-                           "      \"paramIndex\": 0"
-                           "    },"
-                           "    {"
-                           "      \"from\": \"5\","
-                           "      \"to\": \"6\","
-                           "      \"paramIndex\": 0"
-                           "    }"
-                           "  ]"
-                           "}");
+    },
+    "strings": {
+      "1": {
+        "value": "ENFA\tTransition1\nState1\tState2\nState2\t-",
+        "degree": 0
+      },
+      "4": {
+        "degree": 0,
+        "value": "foo"
+      }
+    }
+  },
+  "outputs": [
+    "3",
+    "6"
+  ],
+  "edges": [
+    {
+      "from": "1",
+      "to": "2",
+      "paramIndex": 0
+    },
+    {
+      "from": "2",
+      "to": "3",
+      "paramIndex": 0
+    },
+    {
+      "from": "4",
+      "to": "5",
+      "paramIndex": 0
+    },
+    {
+      "from": "5",
+      "to": "6",
+      "paramIndex": 0
+    }
+  ]
+}
+)EOF");
     std::string errs;
     REQUIRE(Json::parseFromStream(Json::CharReaderBuilder(), iss, &json, &errs));
     REQUIRE(!json.isNull());
@@ -291,33 +297,35 @@ TEST_CASE("Graph with 2 components gets correctly constructed")
 TEST_CASE("Graph with fork gets correctly constructed")
 {
     Json::Value json;
-    std::istringstream iss("{"
-                           "  \"algorithmNodes\": {},"
-                           "  \"inputs\": {"
-                           "    \"strings\": {"
-                           "      \"1\": {"
-                           "        \"value\": \"ENFA\\tTransition1\\nState1\\tState2\\nState2\\t-\","
-                           "        \"degree\": 0"
-                           "      }"
-                           "    }"
-                           "  },"
-                           "  \"outputs\": ["
-                           "    \"2\","
-                           "    \"3\""
-                           "  ],"
-                           "  \"edges\": ["
-                           "    {"
-                           "      \"from\": \"1\","
-                           "      \"to\": \"2\","
-                           "      \"paramIndex\": 0"
-                           "    },"
-                           "    {"
-                           "      \"from\": \"1\","
-                           "      \"to\": \"3\","
-                           "      \"paramIndex\": 0"
-                           "    }"
-                           "  ]"
-                           "}");
+    std::istringstream iss(R"EOF(
+{
+  "algorithmNodes": {},
+  "inputs": {
+    "strings": {
+      "1": {
+        "value": "ENFA\tTransition1\nState1\tState2\nState2\t-",
+        "degree": 0
+      }
+    }
+  },
+  "outputs": [
+    "2",
+    "3"
+  ],
+  "edges": [
+    {
+      "from": "1",
+      "to": "2",
+      "paramIndex": 0
+    },
+    {
+      "from": "1",
+      "to": "3",
+      "paramIndex": 0
+    }
+  ]
+}
+)EOF");
     std::string errs;
     REQUIRE(Json::parseFromStream(Json::CharReaderBuilder(), iss, &json, &errs));
     REQUIRE(!json.isNull());
@@ -346,38 +354,40 @@ TEST_CASE("Graph with fork gets correctly constructed")
 TEST_CASE("Graph with Automaton and Dot ouputs")
 {
     Json::Value json;
-    std::istringstream iss("{\n"
-                           "  \"algorithmNodes\": {\n"
-                           "    \"2\": {\n"
-                           "      \"name\": \"automaton::determinize::Determinize\",\n"
-                           "      \"degree\": 1\n"
-                           "    }\n"
-                           "  },\n"
-                           "  \"stringInputs\": {\n"
-                           "    \"1\": {\n"
-                           "      \"value\": \"NFA\\t1\\t0\\n>0\\t1|0\\t0\\n<1\\t-\\t-\",\n"
-                           "      \"degree\": 0\n"
-                           "    }\n"
-                           "  },\n"
-                           "  \"outputs\": [\"4\", \"3\"],\n"
-                           "  \"edges\": [\n"
-                           "    {\n"
-                           "      \"from\": \"1\",\n"
-                           "      \"to\": \"2\",\n"
-                           "      \"paramIndex\": 0\n"
-                           "    },\n"
-                           "    {\n"
-                           "      \"from\": \"2\",\n"
-                           "      \"to\": \"4\",\n"
-                           "      \"paramIndex\": 0\n"
-                           "    },\n"
-                           "    {\n"
-                           "      \"from\": \"2\",\n"
-                           "      \"to\": \"3\",\n"
-                           "      \"paramIndex\": 0\n"
-                           "    }\n"
-                           "  ]\n"
-                           "}");
+    std::istringstream iss(R"EOF(
+{
+  "algorithmNodes": {
+    "2": {
+      "name": "automaton::determinize::Determinize",
+      "degree": 1
+    }
+  },
+  "stringInputs": {
+    "1": {
+      "value": "NFA\t1\t0\n>0\t1|0\t0\n<1\t-\t-",
+      "degree": 0
+    }
+  },
+  "outputs": ["4", "3"],
+  "edges": [
+    {
+      "from": "1",
+      "to": "2",
+      "paramIndex": 0
+    },
+    {
+      "from": "2",
+      "to": "4",
+      "paramIndex": 0
+    },
+    {
+      "from": "2",
+      "to": "3",
+      "paramIndex": 0
+    }
+  ]
+}
+)EOF");
     std::string errs;
     REQUIRE(Json::parseFromStream(Json::CharReaderBuilder(), iss, &json, &errs));
     REQUIRE(!json.isNull());
