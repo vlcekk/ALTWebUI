@@ -7,6 +7,8 @@
 #include "graph/nodes/OutputNode.hpp"
 #include "graph/nodes/StringNode.hpp"
 
+using namespace std::string_literals;
+
 NodesFromJSONBuilder& NodesFromJSONBuilder::withRoot(const Json::Value& root)
 {
     const auto& inputs = root["inputs"];
@@ -101,8 +103,7 @@ void NodesFromJSONBuilder::createNodes(const Json::Value& nodesJson)
             nodes[nodeId] = std::make_shared<NodeType>(nodeId, nodeObject);
         }
     } catch (Json::Exception::exception& e) {
-        std::cerr << e.what() << std::endl;
-        throw NodesFromJSONBuilderException("JSON error");
+        throw NodesFromJSONBuilderException("JSON error when creating nodes: "s + e.what());
     }
 }
 
@@ -121,8 +122,7 @@ void NodesFromJSONBuilder::createOutputNodes(const Json::Value& nodesJson)
             nodes[nodeId] = std::make_shared<OutputNodeType>(nodeId);
         }
     } catch (Json::Exception::exception& e) {
-        std::cerr << e.what() << std::endl;
-        throw NodesFromJSONBuilderException("Invalid output nodes JSON");
+        throw NodesFromJSONBuilderException("JSON error when creating output nodes: "s + e.what());
     }
 }
 
@@ -146,11 +146,8 @@ void NodesFromJSONBuilder::linkNodes(const Json::Value& edgesJson)
 
             startNodeIterator->second->createEdge(endNodeIterator->second, paramIndex);
         }
-    }
-
-    catch (const Json::Exception::exception& e) {
-        std::cerr << e.what() << std::endl;
-        throw NodesFromJSONBuilderException("Invalid pipes JSON");
+    } catch (Json::Exception::exception& e) {
+        throw NodesFromJSONBuilderException("JSON error when creating edges: "s + e.what());
     }
 }
 
