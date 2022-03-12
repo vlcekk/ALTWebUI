@@ -185,6 +185,36 @@ TEST_CASE("TopSort")
         filtered = {2};
     }
 
+    SECTION("Empty graph")
+    {
+    }
+
+    SECTION("Single node")
+    {
+        SECTION("Single node")
+        {
+            nodes = {NODE(0, NONE)};
+            filtered = {0};
+        }
+
+        SECTION("Single input node")
+        {
+            nodes = {NODE(0, INPUT)};
+            filtered = {0};
+        }
+
+        SECTION("Single output node")
+        {
+            nodes = {NODE(0, OUTPUT)};
+            filtered = {0};
+        }
+
+        SECTION("Single input/output node")
+        {
+            nodes = {NODE(0, INPUT_OUTPUT)};
+        }
+    }
+
     auto sorted = topSort(nodesToMap(nodes));
     auto order = orderById(sorted);
 
