@@ -145,10 +145,8 @@ if(BUILD_TESTING)
 		test-src/evaluator/topSortTest.cpp
 		test-src/evaluator/AlgorithmGraphTest.cpp
 		test-src/evaluator/AlgorithmNodeTest.cpp
-		test-src/evaluator/BoolNodeTest.cpp
+		test-src/evaluator/InputNodeTest.cpp
 		test-src/evaluator/NodeFromJsonBuilderTest.cpp
-		test-src/evaluator/OutputNodeTest.cpp
-		test-src/evaluator/StringNodeTest.cpp
 		)
 
 	target_link_libraries(test_alt-webui-worker-evaluator
