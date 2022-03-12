@@ -349,13 +349,7 @@ TEST_CASE("Build graph from JSON")
     REQUIRE(!json.isNull());
     REQUIRE(json.isObject());
 
-    auto nodeMap = NodesFromJSONBuilder()
-                       .withStrings(json["inputs"]["strings"])
-                       .withAlgorithmNodes(json["algorithms"])
-                       .withOutputs(json["outputs"])
-                       .withEdges(json["pipes"])
-                       .build()
-                       .nodes();
+    auto nodeMap = NodesFromJSONBuilder().withRoot(json).build().nodes();
 
     REQUIRE(nodeMap.size() == expectedMap.size());
     for (auto itA = nodeMap.begin(), itB = expectedMap.begin(); itA != nodeMap.end(); ++itA, ++itB) {
