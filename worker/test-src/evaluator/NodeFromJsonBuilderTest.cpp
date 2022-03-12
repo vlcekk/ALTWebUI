@@ -72,7 +72,7 @@ TEST_CASE("Graph gets correctly constructed from JSON")
     Json::Value json;
     std::istringstream iss(R"EOF(
 {
-  "algorithmNodes": {
+  "algorithms": {
     "2": {
       "name": "automaton::determinize::Determinize",
       "degree": 1
@@ -89,7 +89,7 @@ TEST_CASE("Graph gets correctly constructed from JSON")
   "outputs": [
     "3"
   ],
-  "edges": [
+  "pipes": [
     {
       "from": "1",
       "to": "2",
@@ -110,9 +110,9 @@ TEST_CASE("Graph gets correctly constructed from JSON")
 
     auto nodeMap = NodesFromJSONBuilder()
                        .withStrings(json["inputs"]["strings"])
-                       .withAlgorithmNodes(json["algorithmNodes"])
+                       .withAlgorithmNodes(json["algorithms"])
                        .withOutputs(json["outputs"])
-                       .withEdges(json["edges"])
+                       .withEdges(json["pipes"])
                        .build()
                        .nodes();
 
@@ -133,7 +133,7 @@ TEST_CASE("Algorithm graph with 2 inputs gets correctly constructed")
     Json::Value json;
     std::istringstream iss(R"EOF(
 {
-  "algorithmNodes": {
+  "algorithms": {
     "3": {
       "name": "compare::AutomatonCompare",
       "degree": 2
@@ -156,7 +156,7 @@ TEST_CASE("Algorithm graph with 2 inputs gets correctly constructed")
   "outputs": [
     "4"
   ],
-  "edges": [
+  "pipes": [
     {
       "from": "1",
       "to": "3",
@@ -182,9 +182,9 @@ TEST_CASE("Algorithm graph with 2 inputs gets correctly constructed")
 
     auto nodeMap = NodesFromJSONBuilder()
                        .withStrings(json["inputs"]["strings"])
-                       .withAlgorithmNodes(json["algorithmNodes"])
+                       .withAlgorithmNodes(json["algorithms"])
                        .withOutputs(json["outputs"])
-                       .withEdges(json["edges"])
+                       .withEdges(json["pipes"])
                        .build()
                        .nodes();
 
@@ -208,7 +208,7 @@ TEST_CASE("Graph with 2 components gets correctly constructed")
     Json::Value json;
     std::istringstream iss(R"EOF(
 {
-  "algorithmNodes": {
+  "algorithms": {
     "2": {
       "name": "automaton::determinize::Determinize",
       "degree": 1
@@ -237,7 +237,7 @@ TEST_CASE("Graph with 2 components gets correctly constructed")
     "3",
     "6"
   ],
-  "edges": [
+  "pipes": [
     {
       "from": "1",
       "to": "2",
@@ -268,9 +268,9 @@ TEST_CASE("Graph with 2 components gets correctly constructed")
 
     auto nodeMap = NodesFromJSONBuilder()
                        .withStrings(json["inputs"]["strings"])
-                       .withAlgorithmNodes(json["algorithmNodes"])
+                       .withAlgorithmNodes(json["algorithms"])
                        .withOutputs(json["outputs"])
-                       .withEdges(json["edges"])
+                       .withEdges(json["pipes"])
                        .build()
                        .nodes();
 
@@ -299,7 +299,7 @@ TEST_CASE("Graph with fork gets correctly constructed")
     Json::Value json;
     std::istringstream iss(R"EOF(
 {
-  "algorithmNodes": {},
+  "algorithms": {},
   "inputs": {
     "strings": {
       "1": {
@@ -312,7 +312,7 @@ TEST_CASE("Graph with fork gets correctly constructed")
     "2",
     "3"
   ],
-  "edges": [
+  "pipes": [
     {
       "from": "1",
       "to": "2",
@@ -333,9 +333,9 @@ TEST_CASE("Graph with fork gets correctly constructed")
 
     auto nodeMap = NodesFromJSONBuilder()
                        .withStrings(json["inputs"]["strings"])
-                       .withAlgorithmNodes(json["algorithmNodes"])
+                       .withAlgorithmNodes(json["algorithms"])
                        .withOutputs(json["outputs"])
-                       .withEdges(json["edges"])
+                       .withEdges(json["pipes"])
                        .build()
                        .nodes();
 
@@ -356,7 +356,7 @@ TEST_CASE("Graph with Automaton and Dot ouputs")
     Json::Value json;
     std::istringstream iss(R"EOF(
 {
-  "algorithmNodes": {
+  "algorithms": {
     "2": {
       "name": "automaton::determinize::Determinize",
       "degree": 1
@@ -369,7 +369,7 @@ TEST_CASE("Graph with Automaton and Dot ouputs")
     }
   },
   "outputs": ["4", "3"],
-  "edges": [
+  "pipes": [
     {
       "from": "1",
       "to": "2",
@@ -395,9 +395,9 @@ TEST_CASE("Graph with Automaton and Dot ouputs")
 
     auto nodeMap = NodesFromJSONBuilder()
                        .withStrings(json["stringInputs"])
-                       .withAlgorithmNodes(json["algorithmNodes"])
+                       .withAlgorithmNodes(json["algorithms"])
                        .withOutputs(json["outputs"])
-                       .withEdges(json["edges"])
+                       .withEdges(json["pipes"])
                        .build()
                        .nodes();
 
