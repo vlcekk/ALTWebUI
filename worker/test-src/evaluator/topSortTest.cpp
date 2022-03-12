@@ -15,6 +15,9 @@
 #define NODE(ID, SPECIFIERS) std::make_shared<TopSortDummyNode>(ID, SPECIFIERS)
 #define EDGE(FROM, TO, TO_SLOT) nodes[FROM]->createEdge(nodes[TO], TO_SLOT);
 
+#define BEFORE(I, J) order[std::to_string(I)] < order[std::to_string(J)]
+#define FILTERED(I) order.find(std::to_string(I)) == order.end()
+
 std::map<std::string, std::shared_ptr<AbstractNode>> nodesToMap(const std::vector<std::shared_ptr<AbstractNode>>& nodes)
 {
     std::map<std::string, std::shared_ptr<AbstractNode>> nodeMap;
@@ -23,6 +26,18 @@ std::map<std::string, std::shared_ptr<AbstractNode>> nodesToMap(const std::vecto
         nodeMap[node->getId()] = node;
 
     return nodeMap;
+}
+
+std::map<std::string, size_t> orderById(const std::forward_list<std::shared_ptr<AbstractNode>>& sorted)
+{
+    std::map<std::string, size_t> res;
+    size_t idx = 0;
+
+    for (const auto& node : sorted) {
+        res[node->getId()] = ++idx;
+    }
+
+    return res;
 }
 
 class TopSortDummyNode : public AbstractNode {
@@ -59,19 +74,6 @@ private:
     std::string result;
 };
 
-template <typename T>
-void swapIndexes(std::vector<T>& vec, int i, int j)
-{
-    auto tmp = vec[i];
-    vec[i] = vec[j];
-    vec[j] = tmp;
-}
-
-bool operator==(const std::forward_list<std::shared_ptr<AbstractNode>>& sortedNodes, const std::vector<std::shared_ptr<AbstractNode>>& expected)
-{
-    return std::equal(sortedNodes.begin(), sortedNodes.end(), expected.begin());
-}
-
 TEST_CASE("TopSort path")
 {
     std::vector<std::shared_ptr<AbstractNode>> nodes {
@@ -83,10 +85,12 @@ TEST_CASE("TopSort path")
     EDGE(0, 1, 0);
     EDGE(1, 2, 0);
 
-    auto nodeMap = nodesToMap(nodes);
-    auto sortedNodes = topSort(nodeMap);
+    auto sorted = topSort(nodesToMap(nodes));
+    auto order = orderById(sorted);
 
-    REQUIRE(sortedNodes == nodes);
+    REQUIRE(BEFORE(0, 1));
+    REQUIRE(BEFORE(1, 2));
+    REQUIRE(BEFORE(0, 2));
 }
 
 TEST_CASE("Topsort join")
@@ -100,14 +104,11 @@ TEST_CASE("Topsort join")
     EDGE(0, 1, 0);
     EDGE(2, 1, 0);
 
-    auto nodeMap = nodesToMap(nodes);
+    auto sorted = topSort(nodesToMap(nodes));
+    auto order = orderById(sorted);
 
-    swapIndexes(nodes, 0, 2);
-    swapIndexes(nodes, 1, 2);
-
-    auto sortedNodes = topSort(nodeMap);
-
-    REQUIRE(sortedNodes == nodes);
+    REQUIRE(BEFORE(0, 1));
+    REQUIRE(BEFORE(2, 1));
 }
 
 TEST_CASE("Topsort fork")
@@ -121,10 +122,11 @@ TEST_CASE("Topsort fork")
     EDGE(0, 2, 0);
     EDGE(0, 1, 1);
 
-    auto nodeMap = nodesToMap(nodes);
-    auto sortedNodes = topSort(nodeMap);
+    auto sorted = topSort(nodesToMap(nodes));
+    auto order = orderById(sorted);
 
-    REQUIRE(sortedNodes == nodes);
+    REQUIRE(BEFORE(0, 1));
+    REQUIRE(BEFORE(0, 2));
 }
 
 TEST_CASE("Topsort multiple components")
@@ -144,14 +146,13 @@ TEST_CASE("Topsort multiple components")
     EDGE(3, 4, 0);
     EDGE(4, 5, 0);
 
-    swapIndexes(nodes, 0, 3);
-    swapIndexes(nodes, 1, 4);
-    swapIndexes(nodes, 2, 5);
+    auto sorted = topSort(nodesToMap(nodes));
+    auto order = orderById(sorted);
 
-    auto nodeMap = nodesToMap(nodes);
-    auto sortedNodes = topSort(nodeMap);
-
-    REQUIRE(sortedNodes == nodes);
+    REQUIRE(BEFORE(0, 1));
+    REQUIRE(BEFORE(1, 2));
+    REQUIRE(BEFORE(3, 4));
+    REQUIRE(BEFORE(4, 5));
 }
 
 TEST_CASE("Filter component without input node")
@@ -159,18 +160,16 @@ TEST_CASE("Filter component without input node")
     std::vector<std::shared_ptr<AbstractNode>> nodes {
         NODE(0, INPUT),
         NODE(1, OUTPUT),
+        NODE(2, OUTPUT),
     };
 
-    nodes[0]->createEdge(nodes[1], 0);
+    EDGE(0, 1, 0);
 
-    auto nodeMap = nodesToMap(nodes);
+    auto sorted = topSort(nodesToMap(nodes));
+    auto order = orderById(sorted);
 
-    auto spareNode = NODE(2, OUTPUT);
-    nodeMap[spareNode->getId()] = spareNode;
-
-    auto sortedNodes = topSort(nodeMap);
-
-    REQUIRE(sortedNodes == nodes);
+    REQUIRE(BEFORE(0, 1));
+    REQUIRE(FILTERED(2));
 }
 
 TEST_CASE("Filter component without output node")
@@ -178,18 +177,16 @@ TEST_CASE("Filter component without output node")
     std::vector<std::shared_ptr<AbstractNode>> nodes {
         NODE(0, INPUT),
         NODE(1, OUTPUT),
+        NODE(2, INPUT),
     };
 
     EDGE(0, 1, 0);
 
-    auto nodeMap = nodesToMap(nodes);
+    auto sorted = topSort(nodesToMap(nodes));
+    auto order = orderById(sorted);
 
-    auto spareNode = NODE(2, INPUT);
-    nodeMap[spareNode->getId()] = spareNode;
-
-    auto sortedNodes = topSort(nodeMap);
-
-    REQUIRE(sortedNodes == nodes);
+    REQUIRE(BEFORE(0, 1));
+    REQUIRE(FILTERED(2));
 }
 
 TEST_CASE("Filter component with non-terminated branch")
@@ -197,18 +194,15 @@ TEST_CASE("Filter component with non-terminated branch")
     std::vector<std::shared_ptr<AbstractNode>> nodes {
         NODE(0, INPUT),
         NODE(1, OUTPUT),
+        NODE(2, NONE),
     };
 
     EDGE(0, 1, 0);
+    EDGE(0, 2, 0);
 
-    auto nodeMap = nodesToMap(nodes);
+    auto sorted = topSort(nodesToMap(nodes));
+    auto order = orderById(sorted);
 
-    auto spareNode = NODE(2, NONE);
-    nodeMap[spareNode->getId()] = spareNode;
-
-    nodes[0]->createEdge(spareNode, 0);
-
-    auto sortedNodes = topSort(nodeMap);
-
-    REQUIRE(sortedNodes == nodes);
+    REQUIRE(BEFORE(0, 1));
+    REQUIRE(FILTERED(2));
 }
