@@ -74,135 +74,124 @@ private:
     std::string result;
 };
 
-TEST_CASE("TopSort path")
+TEST_CASE("TopSort")
 {
-    std::vector<std::shared_ptr<AbstractNode>> nodes {
-        NODE(0, INPUT),
-        NODE(1, NONE),
-        NODE(2, OUTPUT),
-    };
+    std::vector<std::shared_ptr<AbstractNode>> nodes;
+    std::vector<std::pair<size_t, size_t>> expectations;
+    std::vector<size_t> filtered;
 
-    EDGE(0, 1, 0);
-    EDGE(1, 2, 0);
+    SECTION("Graph is a path")
+    {
+        nodes = {
+            NODE(0, INPUT),
+            NODE(1, NONE),
+            NODE(2, OUTPUT),
+        };
+
+        EDGE(0, 1, 0);
+        EDGE(1, 2, 0);
+
+        expectations = {{0, 1}, {1, 2}, {0, 2}};
+    }
+
+    SECTION("Graph contains a join node")
+    {
+        nodes = {
+            NODE(0, INPUT),
+            NODE(1, OUTPUT),
+            NODE(2, INPUT),
+        };
+
+        EDGE(0, 1, 0);
+        EDGE(2, 1, 0);
+
+        expectations = {{0, 1}, {2, 1}};
+    }
+
+    SECTION("Graph contains a fork node")
+    {
+        nodes = {
+            NODE(0, INPUT),
+            NODE(1, OUTPUT),
+            NODE(2, OUTPUT),
+        };
+
+        EDGE(0, 2, 0);
+        EDGE(0, 1, 1);
+
+        expectations = {{0, 1}, {0, 2}};
+    }
+
+    SECTION("Graph contains multiple components")
+    {
+        nodes = {
+            NODE(0, INPUT),
+            NODE(1, NONE),
+            NODE(2, OUTPUT),
+
+            NODE(3, INPUT),
+            NODE(4, NONE),
+            NODE(5, OUTPUT),
+        };
+
+        EDGE(0, 1, 0);
+        EDGE(1, 2, 0);
+        EDGE(3, 4, 0);
+        EDGE(4, 5, 0);
+
+        expectations = {{0, 1}, {1, 2}, {3, 4}, {4, 5}};
+    }
+
+    SECTION("Component without an input node is removed")
+    {
+        nodes = {
+            NODE(0, INPUT),
+            NODE(1, OUTPUT),
+            NODE(2, OUTPUT),
+        };
+
+        EDGE(0, 1, 0);
+
+        expectations = {{0, 1}};
+        filtered = {2};
+    }
+
+    SECTION("Component without an output node is removed")
+    {
+        nodes = {
+            NODE(0, INPUT),
+            NODE(1, OUTPUT),
+            NODE(2, INPUT),
+        };
+
+        EDGE(0, 1, 0);
+
+        expectations = {{0, 1}};
+        filtered = {2};
+    }
+
+    SECTION("Component with non-terminated branch is removed")
+    {
+        nodes = {
+            NODE(0, INPUT),
+            NODE(1, OUTPUT),
+            NODE(2, NONE),
+        };
+
+        EDGE(0, 1, 0);
+        EDGE(0, 2, 0);
+
+        expectations = {{0, 1}};
+        filtered = {2};
+    }
 
     auto sorted = topSort(nodesToMap(nodes));
     auto order = orderById(sorted);
 
-    REQUIRE(BEFORE(0, 1));
-    REQUIRE(BEFORE(1, 2));
-    REQUIRE(BEFORE(0, 2));
-}
+    REQUIRE(order.size() == nodes.size() - filtered.size());
 
-TEST_CASE("Topsort join")
-{
-    std::vector<std::shared_ptr<AbstractNode>> nodes {
-        NODE(0, INPUT),
-        NODE(1, OUTPUT),
-        NODE(2, INPUT),
-    };
-
-    EDGE(0, 1, 0);
-    EDGE(2, 1, 0);
-
-    auto sorted = topSort(nodesToMap(nodes));
-    auto order = orderById(sorted);
-
-    REQUIRE(BEFORE(0, 1));
-    REQUIRE(BEFORE(2, 1));
-}
-
-TEST_CASE("Topsort fork")
-{
-    std::vector<std::shared_ptr<AbstractNode>> nodes {
-        NODE(0, INPUT),
-        NODE(1, OUTPUT),
-        NODE(2, OUTPUT),
-    };
-
-    EDGE(0, 2, 0);
-    EDGE(0, 1, 1);
-
-    auto sorted = topSort(nodesToMap(nodes));
-    auto order = orderById(sorted);
-
-    REQUIRE(BEFORE(0, 1));
-    REQUIRE(BEFORE(0, 2));
-}
-
-TEST_CASE("Topsort multiple components")
-{
-    std::vector<std::shared_ptr<AbstractNode>> nodes {
-        NODE(0, INPUT),
-        NODE(1, NONE),
-        NODE(2, OUTPUT),
-
-        NODE(3, INPUT),
-        NODE(4, NONE),
-        NODE(5, OUTPUT),
-    };
-
-    EDGE(0, 1, 0);
-    EDGE(1, 2, 0);
-    EDGE(3, 4, 0);
-    EDGE(4, 5, 0);
-
-    auto sorted = topSort(nodesToMap(nodes));
-    auto order = orderById(sorted);
-
-    REQUIRE(BEFORE(0, 1));
-    REQUIRE(BEFORE(1, 2));
-    REQUIRE(BEFORE(3, 4));
-    REQUIRE(BEFORE(4, 5));
-}
-
-TEST_CASE("Filter component without input node")
-{
-    std::vector<std::shared_ptr<AbstractNode>> nodes {
-        NODE(0, INPUT),
-        NODE(1, OUTPUT),
-        NODE(2, OUTPUT),
-    };
-
-    EDGE(0, 1, 0);
-
-    auto sorted = topSort(nodesToMap(nodes));
-    auto order = orderById(sorted);
-
-    REQUIRE(BEFORE(0, 1));
-    REQUIRE(FILTERED(2));
-}
-
-TEST_CASE("Filter component without output node")
-{
-    std::vector<std::shared_ptr<AbstractNode>> nodes {
-        NODE(0, INPUT),
-        NODE(1, OUTPUT),
-        NODE(2, INPUT),
-    };
-
-    EDGE(0, 1, 0);
-
-    auto sorted = topSort(nodesToMap(nodes));
-    auto order = orderById(sorted);
-
-    REQUIRE(BEFORE(0, 1));
-    REQUIRE(FILTERED(2));
-}
-
-TEST_CASE("Filter component with non-terminated branch")
-{
-    std::vector<std::shared_ptr<AbstractNode>> nodes {
-        NODE(0, INPUT),
-        NODE(1, OUTPUT),
-        NODE(2, NONE),
-    };
-
-    EDGE(0, 1, 0);
-    EDGE(0, 2, 0);
-
-    auto sorted = topSort(nodesToMap(nodes));
-    auto order = orderById(sorted);
-
-    REQUIRE(BEFORE(0, 1));
-    REQUIRE(FILTERED(2));
+    for (const auto& [source, sink] : expectations) {
+        CAPTURE(source, sink);
+        REQUIRE(BEFORE(source, sink));
+    }
 }
