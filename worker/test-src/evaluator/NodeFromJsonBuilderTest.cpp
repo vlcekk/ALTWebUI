@@ -11,6 +11,7 @@
 #include "graph/nodes/StringNode.hpp"
 #include "utils/alt.hpp"
 
+#define EDGE(FROM, TO, TO_PARAMINDEX) expectedMap[std::to_string(FROM)]->createEdge(expectedMap[std::to_string(TO)], TO_PARAMINDEX);
 
 void checkParams(const std::map<int, std::shared_ptr<abstraction::Value>>& a, const std::map<int, std::shared_ptr<abstraction::Value>>& b)
 {
@@ -50,8 +51,7 @@ void checkNodes(AbstractNode& a, AbstractNode& b)
     checkEdges(a.getEdges(), b.getEdges());
 }
 
-
-TEST_CASE("Empty graph get correctly constructed")
+TEST_CASE("Build empty graph")
 {
     Json::Value emptyJson(Json::objectValue);
     Json::Value emptyArray(Json::arrayValue);
@@ -67,10 +67,15 @@ TEST_CASE("Empty graph get correctly constructed")
     REQUIRE(nodeMap.empty());
 }
 
-TEST_CASE("Graph gets correctly constructed from JSON")
+TEST_CASE("Build graph from JSON")
 {
     Json::Value json;
-    std::istringstream iss(R"EOF(
+    std::string jsonString;
+    std::map<std::string, std::shared_ptr<AbstractNode>> expectedMap;
+
+    SECTION("Example graph")
+    {
+        jsonString = R"EOF(
 {
   "algorithms": {
     "2": {
@@ -102,36 +107,21 @@ TEST_CASE("Graph gets correctly constructed from JSON")
     }
   ]
 }
-)EOF");
-    std::string errs;
-    REQUIRE(Json::parseFromStream(Json::CharReaderBuilder(), iss, &json, &errs));
-    REQUIRE(!json.isNull());
-    REQUIRE(json.isObject());
+)EOF";
 
-    auto nodeMap = NodesFromJSONBuilder()
-                       .withStrings(json["inputs"]["strings"])
-                       .withAlgorithmNodes(json["algorithms"])
-                       .withOutputs(json["outputs"])
-                       .withEdges(json["pipes"])
-                       .build()
-                       .nodes();
+        expectedMap = {
+            {"1", std::make_shared<StringNode>("1", "ENFA\tTransition1\nState1\tState2\nState2\t-", ext::vector<std::string>())},
+            {"2", std::make_shared<AlgorithmNode>("2", "automaton::determinize::Determinize", ext::vector<std::string>())},
+            {"3", std::make_shared<OutputNode>("3")},
+        };
 
-    auto node1 = std::make_shared<StringNode>("1", "ENFA\tTransition1\nState1\tState2\nState2\t-", ext::vector<std::string>());
-    auto node2 = std::make_shared<AlgorithmNode>("2", "automaton::determinize::Determinize", ext::vector<std::string>());
-    auto node3 = std::make_shared<OutputNode>("3");
+        EDGE(1, 2, 0);
+        EDGE(2, 3, 0);
+    }
 
-    node1->createEdge(node2, 0);
-    node2->createEdge(node3, 0);
-
-    checkNodes(*(nodeMap["3"]), *node3);
-    checkNodes(*(nodeMap["2"]), *node2);
-    checkNodes(*(nodeMap["1"]), *node1);
-}
-
-TEST_CASE("Algorithm graph with 2 inputs gets correctly constructed")
-{
-    Json::Value json;
-    std::istringstream iss(R"EOF(
+    SECTION("Algorithm graph with 2 inputs")
+    {
+        jsonString = R"EOF(
 {
   "algorithms": {
     "3": {
@@ -174,39 +164,23 @@ TEST_CASE("Algorithm graph with 2 inputs gets correctly constructed")
     }
   ]
 }
-)EOF");
-    std::string errs;
-    REQUIRE(Json::parseFromStream(Json::CharReaderBuilder(), iss, &json, &errs));
-    REQUIRE(!json.isNull());
-    REQUIRE(json.isObject());
+)EOF";
 
-    auto nodeMap = NodesFromJSONBuilder()
-                       .withStrings(json["inputs"]["strings"])
-                       .withAlgorithmNodes(json["algorithms"])
-                       .withOutputs(json["outputs"])
-                       .withEdges(json["pipes"])
-                       .build()
-                       .nodes();
+        expectedMap = {
+            {"1", std::make_shared<StringNode>("1", "ENFA\tTransition1\nState1\tState2\nState2\t-", ext::vector<std::string>())},
+            {"2", std::make_shared<StringNode>("2", "foo", ext::vector<std::string>())},
+            {"3", std::make_shared<AlgorithmNode>("3", "compare::AutomatonCompare", ext::vector<std::string>())},
+            {"4", std::make_shared<OutputNode>("4")},
+        };
 
-    auto node1 = std::make_shared<StringNode>("1", "ENFA\tTransition1\nState1\tState2\nState2\t-", ext::vector<std::string>());
-    auto node2 = std::make_shared<StringNode>("2", "foo", ext::vector<std::string>());
-    auto node3 = std::make_shared<AlgorithmNode>("3", "compare::AutomatonCompare", ext::vector<std::string>());
-    auto node4 = std::make_shared<OutputNode>("4");
+        EDGE(1, 3, 0);
+        EDGE(2, 3, 1);
+        EDGE(3, 4, 0);
+    }
 
-    node1->createEdge(node3, 0);
-    node2->createEdge(node3, 1);
-    node3->createEdge(node4, 0);
-
-    checkNodes(*(nodeMap["4"]), *node4);
-    checkNodes(*(nodeMap["3"]), *node3);
-    checkNodes(*(nodeMap["2"]), *node2);
-    checkNodes(*(nodeMap["1"]), *node1);
-}
-
-TEST_CASE("Graph with 2 components gets correctly constructed")
-{
-    Json::Value json;
-    std::istringstream iss(R"EOF(
+    SECTION("Two components")
+    {
+        jsonString = R"EOF(
 {
   "algorithms": {
     "2": {
@@ -260,44 +234,26 @@ TEST_CASE("Graph with 2 components gets correctly constructed")
     }
   ]
 }
-)EOF");
-    std::string errs;
-    REQUIRE(Json::parseFromStream(Json::CharReaderBuilder(), iss, &json, &errs));
-    REQUIRE(!json.isNull());
-    REQUIRE(json.isObject());
+)EOF";
 
-    auto nodeMap = NodesFromJSONBuilder()
-                       .withStrings(json["inputs"]["strings"])
-                       .withAlgorithmNodes(json["algorithms"])
-                       .withOutputs(json["outputs"])
-                       .withEdges(json["pipes"])
-                       .build()
-                       .nodes();
+        expectedMap = {
+            {"1", std::make_shared<StringNode>("1", "ENFA\tTransition1\nState1\tState2\nState2\t-", ext::vector<std::string>())},
+            {"2", std::make_shared<AlgorithmNode>("2", "automaton::determinize::Determinize", ext::vector<std::string>())},
+            {"3", std::make_shared<OutputNode>("3")},
+            {"4", std::make_shared<StringNode>("4", "foo", ext::vector<std::string>())},
+            {"5", std::make_shared<AlgorithmNode>("5", "string::Parse", ext::vector<std::string>())},
+            {"6", std::make_shared<OutputNode>("6")},
+        };
 
-    auto node1 = std::make_shared<StringNode>("1", "ENFA\tTransition1\nState1\tState2\nState2\t-", ext::vector<std::string>());
-    auto node2 = std::make_shared<AlgorithmNode>("2", "automaton::determinize::Determinize", ext::vector<std::string>());
-    auto node3 = std::make_shared<OutputNode>("3");
-    auto node4 = std::make_shared<StringNode>("4", "foo", ext::vector<std::string>());
-    auto node5 = std::make_shared<AlgorithmNode>("5", "string::Parse", ext::vector<std::string>());
-    auto node6 = std::make_shared<OutputNode>("6");
+        EDGE(1, 2, 0);
+        EDGE(2, 3, 0);
+        EDGE(4, 5, 0);
+        EDGE(5, 6, 0);
+    }
 
-    node1->createEdge(node2, 0);
-    node2->createEdge(node3, 0);
-    node4->createEdge(node5, 0);
-    node5->createEdge(node6, 0);
-
-    checkNodes(*(nodeMap["6"]), *node6);
-    checkNodes(*(nodeMap["5"]), *node5);
-    checkNodes(*(nodeMap["4"]), *node4);
-    checkNodes(*(nodeMap["3"]), *node3);
-    checkNodes(*(nodeMap["2"]), *node2);
-    checkNodes(*(nodeMap["1"]), *node1);
-}
-
-TEST_CASE("Graph with fork gets correctly constructed")
-{
-    Json::Value json;
-    std::istringstream iss(R"EOF(
+    SECTION("Graph with a fork node")
+    {
+        jsonString = R"EOF(
 {
   "algorithms": {},
   "inputs": {
@@ -325,36 +281,20 @@ TEST_CASE("Graph with fork gets correctly constructed")
     }
   ]
 }
-)EOF");
-    std::string errs;
-    REQUIRE(Json::parseFromStream(Json::CharReaderBuilder(), iss, &json, &errs));
-    REQUIRE(!json.isNull());
-    REQUIRE(json.isObject());
+)EOF";
+        expectedMap = {
+            {"1", std::make_shared<StringNode>("1", "ENFA\tTransition1\nState1\tState2\nState2\t-", ext::vector<std::string>())},
+            {"2", std::make_shared<OutputNode>("2")},
+            {"3", std::make_shared<OutputNode>("3")},
+        };
 
-    auto nodeMap = NodesFromJSONBuilder()
-                       .withStrings(json["inputs"]["strings"])
-                       .withAlgorithmNodes(json["algorithms"])
-                       .withOutputs(json["outputs"])
-                       .withEdges(json["pipes"])
-                       .build()
-                       .nodes();
+        EDGE(1, 2, 0);
+        EDGE(1, 3, 0);
+    }
 
-    auto node1 = std::make_shared<StringNode>("1", "ENFA\tTransition1\nState1\tState2\nState2\t-", ext::vector<std::string>());
-    auto node2 = std::make_shared<OutputNode>("2");
-    auto node3 = std::make_shared<OutputNode>("3");
-
-    node1->createEdge(node2, 0);
-    node1->createEdge(node3, 0);
-
-    checkNodes(*(nodeMap["3"]), *node3);
-    checkNodes(*(nodeMap["2"]), *node2);
-    checkNodes(*(nodeMap["1"]), *node1);
-}
-
-TEST_CASE("Graph with Automaton and Dot ouputs")
-{
-    Json::Value json;
-    std::istringstream iss(R"EOF(
+    SECTION("Two outputs")
+    {
+        jsonString = R"EOF(
 {
   "algorithms": {
     "2": {
@@ -362,10 +302,12 @@ TEST_CASE("Graph with Automaton and Dot ouputs")
       "degree": 1
     }
   },
-  "stringInputs": {
-    "1": {
-      "value": "NFA\t1\t0\n>0\t1|0\t0\n<1\t-\t-",
-      "degree": 0
+  "inputs": {
+    "strings": {
+      "1": {
+        "value": "NFA\t1\t0\n>0\t1|0\t0\n<1\t-\t-",
+        "degree": 0
+      }
     }
   },
   "outputs": ["4", "3"],
@@ -387,30 +329,37 @@ TEST_CASE("Graph with Automaton and Dot ouputs")
     }
   ]
 }
-)EOF");
+)EOF";
+
+        expectedMap = {
+            {"1", std::make_shared<StringNode>("1", "NFA	1\t0\n>0\t1|0\t0\n<1\t-\t-", ext::vector<std::string>())},
+            {"2", std::make_shared<AlgorithmNode>("2", "automaton::determinize::Determinize", ext::vector<std::string>())},
+            {"3", std::make_shared<OutputNode>("3")},
+            {"4", std::make_shared<OutputNode>("4")},
+        };
+
+        EDGE(1, 2, 0);
+        EDGE(2, 3, 0);
+        EDGE(2, 4, 0);
+    }
+
     std::string errs;
+    std::istringstream iss(jsonString);
     REQUIRE(Json::parseFromStream(Json::CharReaderBuilder(), iss, &json, &errs));
     REQUIRE(!json.isNull());
     REQUIRE(json.isObject());
 
     auto nodeMap = NodesFromJSONBuilder()
-                       .withStrings(json["stringInputs"])
+                       .withStrings(json["inputs"]["strings"])
                        .withAlgorithmNodes(json["algorithms"])
                        .withOutputs(json["outputs"])
                        .withEdges(json["pipes"])
                        .build()
                        .nodes();
 
-    auto node1 = std::make_shared<StringNode>("1", "NFA	1\t0\n>0\t1|0\t0\n<1\t-\t-", ext::vector<std::string>());
-    auto node2 = std::make_shared<AlgorithmNode>("2", "automaton::determinize::Determinize", ext::vector<std::string>());
-    auto node3 = std::make_shared<OutputNode>("3");
-    auto node4 = std::make_shared<OutputNode>("4");
-
-    node1->createEdge(node2, 0);
-    node2->createEdge(node3, 0);
-    node2->createEdge(node4, 0);
-
-    checkNodes(*(nodeMap["3"]), *node3);
-    checkNodes(*(nodeMap["2"]), *node2);
-    checkNodes(*(nodeMap["1"]), *node1);
+    REQUIRE(nodeMap.size() == expectedMap.size());
+    for (auto itA = nodeMap.begin(), itB = expectedMap.begin(); itA != nodeMap.end(); ++itA, ++itB) {
+        REQUIRE(itA->first == itB->first);
+        checkNodes(*itA->second, *itB->second);
+    }
 }
