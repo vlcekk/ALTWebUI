@@ -3,9 +3,8 @@
 Json::Value parseJson(const std::string& jsonText)
 {
     Json::Value json;
-    std::stringstream ss;
-    ss << jsonText;
-    ss >> json;
+    std::istringstream iss(jsonText);
+    iss >> json;
     return json;
 }
 
