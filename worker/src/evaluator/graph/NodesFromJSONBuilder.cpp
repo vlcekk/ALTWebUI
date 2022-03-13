@@ -100,7 +100,7 @@ void NodesFromJSONBuilder::createNodes(const Json::Value& nodesJson)
             if (!nodeObject.isObject())
                 throw NodesFromJSONBuilderException("Node " + nodeId + " is not a JSON object");
 
-            nodes[nodeId] = std::make_shared<NodeType>(nodeId, nodeObject);
+            nodes.insert_or_assign(nodeId, std::make_shared<NodeType>(nodeId, nodeObject));
         }
     } catch (Json::Exception::exception& e) {
         throw NodesFromJSONBuilderException("JSON error when creating nodes: "s + e.what());
@@ -119,7 +119,7 @@ void NodesFromJSONBuilder::createOutputNodes(const Json::Value& nodesJson)
                 throw NodesFromJSONBuilderException("Output node ID must be a string");
             const auto& nodeId = jsonValue.asString();
 
-            nodes[nodeId] = std::make_shared<OutputNodeType>(nodeId);
+            nodes.insert_or_assign(nodeId, std::make_shared<OutputNodeType>(nodeId));
         }
     } catch (Json::Exception::exception& e) {
         throw NodesFromJSONBuilderException("JSON error when creating output nodes: "s + e.what());
