@@ -21,14 +21,13 @@ std::map<std::string, std::string> AlgorithmGraph::evaluate()
     cli::Environment environment;
 
     while (!sortedNodes.empty()) {
-        auto node = sortedNodes.front();
+        auto node = std::move(sortedNodes.front());
+        sortedNodes.pop_front();
 
         node->evaluate(environment);
         if (auto nodeRes = node->getResult(); nodeRes.has_value()) {
             result[node->getId()] = nodeRes.value();
         }
-
-        sortedNodes.pop_front();
     }
 
     return result;
