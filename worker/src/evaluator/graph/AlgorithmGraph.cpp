@@ -25,8 +25,8 @@ std::map<std::string, std::string> AlgorithmGraph::evaluate()
         sortedNodes.pop_front();
 
         node->evaluate(environment);
-        if (auto nodeRes = node->getResult(); nodeRes.has_value()) {
-            result[node->getId()] = nodeRes.value();
+        if (auto nodeRes = node->getResult()) {
+            result[node->getId()] = std::move(*nodeRes);
         }
     }
 
