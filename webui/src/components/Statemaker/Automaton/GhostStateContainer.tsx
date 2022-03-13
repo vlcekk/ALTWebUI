@@ -44,7 +44,7 @@ function GhostStateContainer(props: GhostStateProps) {
 		[dispatch]
 	)
 
-	const textRef = useTextSize(data.name, handleTextChange)
+	const textRef = useTextSize(data.name, handleTextChange, false)
 
 	// Create new state on cursor and increase name auto generator counter
 	const handleMouseUp = React.useCallback(() => {

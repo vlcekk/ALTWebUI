@@ -7,8 +7,8 @@ import { Actions, ReduxState } from '../../../reducers'
 import Node from './Node'
 import { isOutputNode } from '../../../interfaces/AlgorithmNode'
 import { v4 as uuidv4 } from 'uuid'
-import useNodeTextSize from 'hooks/useNodeTextSize'
 import { getNodeLabelText } from 'utils/textSize'
+import useTextSize from 'hooks/useTextSize'
 
 const {
 	addNode,
@@ -48,7 +48,7 @@ function GhostNodeContainer(props: GhostNodeProps) {
 
 	const text = getNodeLabelText(data.name, data.templateParams)
 
-	const textRef = useNodeTextSize(text, handleTextChange)
+	const textRef = useTextSize(text, handleTextChange, true)
 
 	// Create new node
 	const handleMouseUp = React.useCallback(() => {
