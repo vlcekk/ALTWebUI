@@ -52,6 +52,7 @@ export default interface AlgorithmNode {
 	templateParams: AlibTemplateType[]
 	resultType: AlibType
 	value?: AlgorithmNodeValue
+	docs?: string
 }
 
 export const emptyNode : AlgorithmNode = {

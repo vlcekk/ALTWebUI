@@ -40,7 +40,7 @@ const useStyles = makeStyles({
 	},
 })
 
-function createParam(param: any, idx: number) {
+export function createParam(param: any, idx: number) {
 	// Let's consider param names that are named 'arg<i>' as unnamed, i.e., remove 'name' key
 	const ARG_REGEXP = /^arg\d+$/g
 	if (param.name.match(ARG_REGEXP)) {

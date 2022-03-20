@@ -12,6 +12,7 @@ import {
 } from 'utils/positioning'
 import { SVGButton } from '../SVGButton'
 import { getNodeLabel } from 'utils/textSize'
+import { DocsPopover } from 'components/WebUI/DocsPopover'
 
 interface Props {
 	/** State element data */
@@ -162,6 +163,13 @@ function Node(props: Props, textRef: React.Ref<SVGTextElement>) {
 			>
 				{text.map(textLines)}
 			</text>
+			{data.nodeType === 'algorithm' && (
+				<DocsPopover
+					data={data}
+					x={x + width}
+					y={y + height}
+				/>
+			)}
 			{showEditButton && (
 				<SVGButton
 					x={data.position.x}
