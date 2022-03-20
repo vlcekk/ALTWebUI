@@ -13,6 +13,7 @@ import { paramNodeRadius } from '../components/WebUI/Algorithm/ParamNode'
 const FONT_SIZE = 20
 const MIN_STATE_SIZE = 20
 const BORDER_OFFSET = 4
+const OFFSET = 6
 
 /**
  * Get angle between points (start.x, start.y) and (end.x, end.y)
@@ -207,11 +208,14 @@ export const outputParamNodePointsCursor = (
 }
 
 /**
- * Calculates y position of line from multiline text
+ * Calculates y position of line from multiline text depending on the number lines of the text
+ * - using half of the height as offset to center the text in the middle of the object
  * @param row
+ * @param linesLength
  */
 export const lineOffset = (
 	row: number,
+	linesLength: number
 ): number => {
-	return row * FONT_SIZE
+	return row * FONT_SIZE - ((linesLength - 1) * FONT_SIZE) / 2 + OFFSET
 }

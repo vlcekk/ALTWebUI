@@ -129,7 +129,7 @@ function Node(props: Props, textRef: React.Ref<SVGTextElement>) {
 			<tspan
 				key={row}
 				x={0}
-				y={lineOffset(row)}>
+				y={lineOffset(row, data.templateParams.length + 1)}>
 				{line}
 			</tspan>
 		),
@@ -157,7 +157,6 @@ function Node(props: Props, textRef: React.Ref<SVGTextElement>) {
 				className={classes.text}
 				ref={textRef}
 				alignmentBaseline="middle"
-				dominantBaseline="middle"
 				textAnchor="middle"
 				transform={`translate(${data.position.x},${data.position.y})`}
 			>

@@ -1,19 +1,17 @@
 import * as React from 'react'
 
-import { getHeightFromRef, getSizeFromRef } from 'utils/size'
+import { getSizeFromRef } from 'utils/size'
 
 /**
  * Updates component's size to fit current text content
  * - updates width and height for node
  * @param text
  * @param onUpdate
- * @param isNode
  * @param runOnInit
  */
 const useTextSize = (
 	text: string,
-	onUpdate: (size: number, ...dimensions: number[]) => void,
-	isNode: boolean,
+	onUpdate: (size: number) => void,
 	runOnInit = true
 ): React.RefObject<SVGTextElement> => {
 	const { current: ref } = React.useRef(React.createRef<SVGTextElement>())
@@ -33,16 +31,10 @@ const useTextSize = (
 			return
 
 		setPrevText(text)
-		const width = getSizeFromRef(refContent)
+		const size = getSizeFromRef(refContent)
 
-		if (isNode) {
-			const textArr = text.split('\n')
-			const height = getHeightFromRef(refContent, textArr.length)
-			onUpdate(width, height)
-		} else {
-			onUpdate(width)
-		}
-	}, [runOnInit, refContent, text, prevText, onUpdate, isNode])
+		onUpdate(size)
+	}, [runOnInit, refContent, text, prevText, onUpdate])
 
 	return ref
 }

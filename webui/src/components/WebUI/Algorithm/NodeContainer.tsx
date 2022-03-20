@@ -13,7 +13,7 @@ import AlgorithmNode, {
 import StateData from '../../../interfaces/StateData'
 import importData from '../../../utils/import/txt-fit'
 import { getNodeLabelText } from 'utils/textSize'
-import useTextSize from 'hooks/useTextSize'
+import useNodeSize from 'hooks/useNodeSize'
 
 const {
 	positionNode,
@@ -119,7 +119,7 @@ const NodeContainer = (props: Props) => {
 	const text = getNodeLabelText(data.name, data.templateParams)
 
 	// Ref to state name
-	const textRef = useTextSize(text, handleUpdate, true, false)
+	const textRef = useNodeSize(text, handleUpdate, data.params.length, false)
 
 	// Dragging state
 	const handleMouseMove = React.useCallback(

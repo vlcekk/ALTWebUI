@@ -37,7 +37,6 @@ export const AlgorithmListItem = (props: AlgorithmListItemProps) => {
 					updateGhostNode({
 						name: algorithm.name,
 						templateParams: algorithm.templateParams,
-						height: Math.max(overload.params.length * 25, 75),
 						nodeType: 'algorithm',
 						...overload,
 					})

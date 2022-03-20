@@ -101,7 +101,7 @@ function StateContainer(props: Props) {
 	const useLocalMove = isDragging && isMoving
 	const position = useStatePosition(canvasRef, useLocalMove)
 	// Ref to state name
-	const textRef = useTextSize(data.name, handleUpdate, false, false)
+	const textRef = useTextSize(data.name, handleUpdate, false)
 
 	// Disallow click on elements behind
 	const handleClick = React.useCallback(
