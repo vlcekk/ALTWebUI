@@ -7,6 +7,7 @@ import IState from '../../../interfaces/State'
 import FinalState from './FinalState'
 import InitialState from './InitialState'
 import StateOverlay from './StateOverlay'
+import { lineOffset } from 'utils/positioning'
 
 interface Props {
 	/** State element data */
@@ -116,19 +117,15 @@ function State(props: Props, textRef: React.Ref<SVGTextElement>) {
 
 	// Split name to array of lines
 	const lines = data.name.split('\n')
-	// Calculates the y position of each line, so the lines are not showing over each other
-	const textYPosition = React.useCallback(
-		(i: number) => i * 20 - ((lines.length - 1) * 20) / 2 + 6,
-		[lines]
-	)
+
 	// Put each line in separate tspan element
 	const mapLine = React.useCallback(
 		(line: string, i: number) => (
-			<tspan key={i} x={0} y={textYPosition(i) + 'px'}>
+			<tspan key={i} x={0} y={lineOffset(i, lines.length) + 'px'}>
 				{line}
 			</tspan>
 		),
-		[textYPosition]
+		[lines]
 	)
 
 	return (

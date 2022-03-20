@@ -5,23 +5,12 @@ import { lineOffset } from 'utils/positioning'
 import { paramNodeRadius } from 'components/WebUI/Algorithm/ParamNode'
 
 /**
- * Creates temp element with text and gets its size
- *
- * @export
- * @param {string} text
- * @returns {number}
+ * Set text attributes to svg text element
+ * @param lines
+ * @param textEl
+ * @param root
  */
-export function getTextSize(text: string): number {
-	const root = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
-
-	const textEl = document.createElementNS(
-		'http://www.w3.org/2000/svg',
-		'text'
-	)
-
-	// Split name to array of lines
-	const lines = text.split('\n')
-
+function setTextAttributes(lines: string[], textEl: SVGTextElement, root: SVGSVGElement): SVGTextElement {
 	lines.forEach((line, i) => {
 		const lineEl = document.createElementNS(
 			'http://www.w3.org/2000/svg',
@@ -45,6 +34,27 @@ export function getTextSize(text: string): number {
 	textEl.setAttributeNS(null, 'font-size', '20')
 	textEl.setAttributeNS(null, 'visibility', 'none')
 
+	return textEl
+}
+
+/**
+ * Creates temp element with text and gets its size
+ *
+ * @export
+ * @param {string} text
+ * @returns {number}
+ */
+export function getTextSize(text: string): number {
+	const root = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+
+	const textEl = document.createElementNS(
+		'http://www.w3.org/2000/svg',
+		'text'
+	)
+
+	// Split name to array of lines
+	const lines = text.split('\n')
+	setTextAttributes(lines, textEl, root)
 	document.body.appendChild(root)
 	const size = getSizeFromRef(textEl) / 2
 	document.body.removeChild(root)
@@ -66,29 +76,7 @@ export function getNodeWidth(text: string): number {
 
 	const lines = text.split('\n')
 
-	lines.forEach((line, i) => {
-		const lineEl = document.createElementNS(
-			'http://www.w3.org/2000/svg',
-			'tspan'
-		)
-		lineEl.innerHTML = line
-		lineEl.setAttributeNS(null, 'alignment-baseline', 'middle')
-		lineEl.setAttributeNS(null, 'text-anchor', 'middle')
-		lineEl.setAttributeNS(null, 'font-family', 'Roboto')
-		lineEl.setAttributeNS(null, 'font-size', '20')
-		lineEl.setAttributeNS(null, 'visibility', 'none')
-		lineEl.setAttributeNS(null, 'x', '0')
-		lineEl.setAttributeNS(null, 'y', lineOffset(i, lines.length) + 'px')
-		textEl.appendChild(lineEl)
-	})
-
-	root.appendChild(textEl)
-	textEl.setAttributeNS(null, 'alignment-baseline', 'middle')
-	textEl.setAttributeNS(null, 'text-anchor', 'middle')
-	textEl.setAttributeNS(null, 'font-family', 'Roboto')
-	textEl.setAttributeNS(null, 'font-size', '20')
-	textEl.setAttributeNS(null, 'visibility', 'none')
-
+	setTextAttributes(lines, textEl, root)
 	document.body.appendChild(root)
 	const width = getWidthFromRef(textEl)
 	document.body.removeChild(root)
@@ -99,6 +87,7 @@ export function getNodeWidth(text: string): number {
 /**
  * Create temp svg text element from string and get its height with padding from text height and number of input parameters
  * @param text
+ * @param paramsCount
  */
 export function getNodeHeight(text: string, paramsCount: number): number {
 	const root = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
@@ -110,29 +99,7 @@ export function getNodeHeight(text: string, paramsCount: number): number {
 
 	const lines = text.split('\n')
 
-	lines.forEach((line, i) => {
-		const lineEl = document.createElementNS(
-			'http://www.w3.org/2000/svg',
-			'tspan'
-		)
-		lineEl.innerHTML = line
-		lineEl.setAttributeNS(null, 'alignment-baseline', 'middle')
-		lineEl.setAttributeNS(null, 'text-anchor', 'middle')
-		lineEl.setAttributeNS(null, 'font-family', 'Roboto')
-		lineEl.setAttributeNS(null, 'font-size', '20')
-		lineEl.setAttributeNS(null, 'visibility', 'none')
-		lineEl.setAttributeNS(null, 'x', '0')
-		lineEl.setAttributeNS(null, 'y', lineOffset(i, lines.length) + 'px')
-		textEl.appendChild(lineEl)
-	})
-
-	root.appendChild(textEl)
-	textEl.setAttributeNS(null, 'alignment-baseline', 'middle')
-	textEl.setAttributeNS(null, 'text-anchor', 'middle')
-	textEl.setAttributeNS(null, 'font-family', 'Roboto')
-	textEl.setAttributeNS(null, 'font-size', '20')
-	textEl.setAttributeNS(null, 'visibility', 'none')
-
+	setTextAttributes(lines, textEl, root)
 	document.body.appendChild(root)
 	const size = getHeightFromRef(textEl)
 	document.body.removeChild(root)
