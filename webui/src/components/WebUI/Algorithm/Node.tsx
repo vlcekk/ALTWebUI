@@ -35,6 +35,7 @@ interface Props {
 
 const noneString: 'none' = 'none'
 const highlightColor = '#0e0'
+const verboseHighlightColor = '#118811'
 const useStyles = makeStyles((theme: Theme) => ({
 	root: {
 		cursor: 'pointer',
@@ -65,6 +66,9 @@ const useStyles = makeStyles((theme: Theme) => ({
 		},
 		'&[data-highlight="true"]': {
 			stroke: highlightColor
+		},
+		'&[data-verbose="true"]': {
+			stroke: verboseHighlightColor
 		}
 	},
 	text: {
@@ -152,6 +156,7 @@ function Node(props: Props, textRef: React.Ref<SVGTextElement>) {
 				data-selected={isSelected}
 				data-transition-selected={hasTransitionSelected}
 				data-highlight={hasValue}
+				data-verbose={hasValue && data.nodeType === 'algorithm'}
 			/>
 			<text
 				className={classes.text}
