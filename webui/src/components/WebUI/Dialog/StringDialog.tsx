@@ -16,6 +16,9 @@ import { algorithmUIActions } from '../../../reducers/algorithmUI'
 
 const { setStringDialogOpen } = algorithmUIActions
 
+export const OUTPUT_HEADER = 'Output'
+export const VERBOSE_HEADER = 'Algorithm verbose output'
+
 const useStyles = makeStyles({
 	dialogPaper: {
 		width: '100%',
@@ -59,6 +62,10 @@ export const StringDialog = () => {
 		[]
 	)
 
+	const outputFont = header === VERBOSE_HEADER
+		? { style: { fontFamily: 'Roboto Mono' } }
+		: { }
+
 	return (
 		<Dialog
 			classes={dialogClasses}
@@ -79,6 +86,7 @@ export const StringDialog = () => {
 			<DialogContent>
 				<TextField
 					className={classes.textField}
+					InputProps={outputFont}
 					variant="filled"
 					multiline
 					value={content}

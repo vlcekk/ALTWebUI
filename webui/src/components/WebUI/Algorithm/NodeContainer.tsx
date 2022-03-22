@@ -14,6 +14,7 @@ import StateData from '../../../interfaces/StateData'
 import importData from '../../../utils/import/txt-fit'
 import { getNodeLabelText } from 'utils/textSize'
 import useNodeSize from 'hooks/useNodeSize'
+import { OUTPUT_HEADER, VERBOSE_HEADER } from "../Dialog/StringDialog";
 
 const {
 	positionNode,
@@ -264,11 +265,11 @@ const NodeContainer = (props: Props) => {
 				break
 			case 'output':
 				if (outputValue !== undefined)
-					dispatch(openStringDialog('Output', outputValue))
+					dispatch(openStringDialog(OUTPUT_HEADER, outputValue))
 				break
 			case 'algorithm':
 				if (outputValue !== undefined)
-					dispatch(openStringDialog('Algorithm verbose output', outputValue))
+					dispatch(openStringDialog(VERBOSE_HEADER, outputValue))
 				break
 		}
 	}, [dispatch, data.nodeType, outputValue])
