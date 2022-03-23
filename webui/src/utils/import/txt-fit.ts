@@ -42,7 +42,7 @@ const closingSymbolMap: { [key: string]: string } = {
  * @param stateString String to parse from
  */
 const parseParenStateName = (stateString: string): ParseResult => {
-	const endIndex = stateString.search(closingSymbolMap[stateString[0]])
+	const endIndex = stateString.indexOf(closingSymbolMap[stateString[0]])
 	return parseToIndex(stateString, endIndex)
 }
 
