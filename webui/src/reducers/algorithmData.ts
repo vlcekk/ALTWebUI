@@ -1,7 +1,11 @@
 import * as uuid from 'uuid'
 import { Map, Set } from 'immutable'
 import { ActionsUnion, createAction } from '../utils/redux'
-import AlgorithmNode, { emptyNode } from '../interfaces/AlgorithmNode'
+import AlgorithmNode, {
+	emptyNode,
+	InputNodeTypesToParse,
+	parsedInputType
+} from 'interfaces/AlgorithmNode'
 import AlgorithmEdge from '../interfaces/AlgorithmEdge'
 import StateData from '../interfaces/StateData'
 import {
@@ -40,11 +44,8 @@ export const algorithmDataActions = {
 	setInputBoolean: (id: string, value: boolean) =>
 		createAction('setInputBoolean', { id, value }),
 
-	setInputStringAutomaton: (id: string, value: string) =>
-		createAction('setInputStringAutomaton', { id, value }),
-
-	setInputStringGrammar: (id: string, value: string) =>
-		createAction('setInputStringGrammar', { id, value }),
+	setInputStringToParse: (id: string, value: string, nodeType: InputNodeTypesToParse) =>
+		createAction('setInputStringToParse', { id, value, nodeType }),
 
 	setOutputValues: (values: Map<string, string>) =>
 		createAction('setOutputValues', values),
@@ -252,31 +253,15 @@ export const algorithmReducer = (
 				outputValues: Map()
 			}
 		}
-		case 'setInputStringAutomaton': {
-			const { id, value } = action.payload
+		case 'setInputStringToParse': {
+			const { id, value, nodeType } = action.payload
 			return {
 				...state,
 				nodes: state.nodes.update(id, emptyNode, (node) => ({
 					...node,
-					name: 'automaton',
-					resultType:
-						'abstraction::UnspecifiedType',
-					nodeType: 'inputStringAutomaton',
-					value: value
-				})),
-				outputValues: Map()
-			}
-		}
-		case 'setInputStringGrammar': {
-			const { id, value } = action.payload
-			return {
-				...state,
-				nodes: state.nodes.update(id, emptyNode, (node) => ({
-					...node,
-					name: 'grammar',
-					resultType:
-						'abstraction::UnspecifiedType',
-					nodeType: 'inputStringGrammar',
+					name: parsedInputType[nodeType].name,
+					resultType: parsedInputType[nodeType].resultType,
+					nodeType: nodeType,
 					value: value
 				})),
 				outputValues: Map()

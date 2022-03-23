@@ -29,8 +29,7 @@ const {
 	setInputString,
 	setInputNumber: setInputInt,
 	setInputBoolean,
-	setInputStringAutomaton,
-	setInputStringGrammar
+	setInputStringToParse
 } = algorithmDataActions
 
 const useStyles = makeStyles({
@@ -146,10 +145,10 @@ const InputDialog = () => {
 						dispatch(setInputBoolean(editedNode.id, boolValue))
 						break
 					case 'automaton':
-						dispatch(setInputStringAutomaton(editedNode.id, stringValue))
+						dispatch(setInputStringToParse(editedNode.id, stringValue, 'inputStringAutomaton'))
 						break
 					case 'grammar':
-						dispatch(setInputStringGrammar(editedNode.id, stringValue))
+						dispatch(setInputStringToParse(editedNode.id, stringValue, 'inputStringGrammar'))
 						break
 				}
 			}),

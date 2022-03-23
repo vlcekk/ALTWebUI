@@ -3,17 +3,33 @@ import Position from './Position'
 import StateData from './StateData'
 import { isString, isNumber } from '../utils/typeGuards'
 
+interface ParsedInputParameters {
+	name: string
+	resultType: string
+}
+
+export const parsedInputType: Record<InputNodeTypesToParse, ParsedInputParameters> = {
+	inputStringAutomaton: { name: 'automaton', resultType: 'abstraction::UnspecifiedType' },
+	inputStringGrammar: { name: 'grammar', resultType: 'abstraction::UnspecifiedType' }
+} as const
+
+export const inputNodeTypesToParse = [
+	'inputStringAutomaton',
+	'inputStringGrammar'
+] as const
+
 export const inputNodeTypes = [
 	'inputString',
 	'inputAutomaton',
 	'inputInt',
 	'inputBoolean',
 	'inputDouble',
-	'inputStringAutomaton',
-	'inputStringGrammar'
+	...inputNodeTypesToParse
 ] as const
 
 export type InputNodeType = typeof inputNodeTypes[number]
+
+export type InputNodeTypesToParse = typeof inputNodeTypesToParse[number]
 
 export const outputNodeTypes = [
 	'output',
