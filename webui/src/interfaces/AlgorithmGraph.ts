@@ -146,6 +146,23 @@ export const serialize = (graph: AlgorithmGraph) => {
 		})
 
 	nodesSeq
+		.filter((node) => node.nodeType === 'inputStringGrammar')
+		.forEach((node) => {
+			algorithmNodes = algorithmNodes.set(node.id, {
+				...node,
+				name: 'string::Parse',
+				templateParams: ['grammar::Grammar']
+			})
+
+			const inputId = uuidv4()
+			inputs.strings = inputs.strings.set(inputId, {
+				value: node.value
+			})
+
+			edges = createEdge(inputId, node.id, edges)
+		})
+
+	nodesSeq
 		.filter((node) => node.nodeType === 'outputAutomaton')
 		.forEach((node) => {
 			const algorithmId = uuidv4()

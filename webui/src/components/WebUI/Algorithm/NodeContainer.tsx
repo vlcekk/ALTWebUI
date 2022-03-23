@@ -239,6 +239,7 @@ const NodeContainer = (props: Props) => {
 					case 'inputDouble':
 					case 'inputBoolean':
 					case 'inputStringAutomaton':
+					case 'inputStringGrammar':
 						dispatch(openInputDialog(id, data.nodeType, data.value))
 						break
 				}

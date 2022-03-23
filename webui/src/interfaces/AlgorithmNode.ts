@@ -9,7 +9,8 @@ export const inputNodeTypes = [
 	'inputInt',
 	'inputBoolean',
 	'inputDouble',
-	'inputStringAutomaton'
+	'inputStringAutomaton',
+	'inputStringGrammar'
 ] as const
 
 export type InputNodeType = typeof inputNodeTypes[number]

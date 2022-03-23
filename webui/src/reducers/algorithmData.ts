@@ -43,6 +43,9 @@ export const algorithmDataActions = {
 	setInputStringAutomaton: (id: string, value: string) =>
 		createAction('setInputStringAutomaton', { id, value }),
 
+	setInputStringGrammar: (id: string, value: string) =>
+		createAction('setInputStringGrammar', { id, value }),
+
 	setOutputValues: (values: Map<string, string>) =>
 		createAction('setOutputValues', values),
 
@@ -259,6 +262,21 @@ export const algorithmReducer = (
 					resultType:
 						'abstraction::UnspecifiedType',
 					nodeType: 'inputStringAutomaton',
+					value: value
+				})),
+				outputValues: Map()
+			}
+		}
+		case 'setInputStringGrammar': {
+			const { id, value } = action.payload
+			return {
+				...state,
+				nodes: state.nodes.update(id, emptyNode, (node) => ({
+					...node,
+					name: 'grammar',
+					resultType:
+						'abstraction::UnspecifiedType',
+					nodeType: 'inputStringGrammar',
 					value: value
 				})),
 				outputValues: Map()
