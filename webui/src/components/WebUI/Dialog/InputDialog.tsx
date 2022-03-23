@@ -28,7 +28,8 @@ const { closeInputDialog } = algorithmUIActions
 const {
 	setInputString,
 	setInputNumber: setInputInt,
-	setInputBoolean
+	setInputBoolean,
+	setInputStringAutomaton
 } = algorithmDataActions
 
 const useStyles = makeStyles({
@@ -61,7 +62,10 @@ const useStyles = makeStyles({
 	}
 })
 
+type InputType = 'string' | 'number' | 'boolean' |'automaton'
+
 const InputDialog = () => {
+	const inputTypes = ['string', 'number', 'boolean', 'automaton']
 	const dispatch = useDispatch()
 	const classes = useStyles()
 	const dialogClasses = useMemo(
@@ -74,11 +78,12 @@ const InputDialog = () => {
 	const [stringValue, setStringValue] = useState<string>('')
 	const [numberValue, setNumberValue] = useState<string>('')
 	const [boolValue, setBoolValue] = useState<boolean>(false)
-	const [type, setType] = useState<'string' | 'number' | 'boolean'>('string')
+	const [type, setType] = useState<InputType>('string')
 
-	const { open, initialValue, editedNode } = useSelector(
+	const { open, dataType, initialValue, editedNode } = useSelector(
 		(state: ReduxState) => ({
 			open: state.algorithmUI.inputDialog.open,
+			dataType: state.algorithmUI.inputDialog.dataType,
 			initialValue: state.algorithmUI.inputDialog.initialValue,
 			editedNode: state.algorithmData.present.nodes.get(
 				state.algorithmUI.inputDialog.editedNodeId
@@ -89,24 +94,26 @@ const InputDialog = () => {
 	useLayoutEffect(() => {
 		if (!open) return
 
-		const valueType = typeof initialValue
-
-		switch (valueType) {
-			case 'string':
+		switch (dataType) {
+			case 'inputString':
+				setType('string')
 				setStringValue(initialValue)
 				break
-			case 'number':
+			case 'inputBoolean':
+				setType('boolean')
+				setBoolValue(initialValue)
+				break //todo set all types
+			case 'inputStringAutomaton':
+				setType('automaton')
+				setStringValue(initialValue)
+				break
+			case 'inputInt':
+			case 'inputDouble':
+				setType('number')
 				setNumberValue(initialValue.toString())
 				break
-			case 'boolean':
-				setBoolValue(initialValue)
-				break
-			default:
-				return
 		}
-
-		setType(valueType as any)
-	}, [open, initialValue])
+	}, [open, initialValue, dataType])
 
 	const handleClose = useCallback(() => {
 		dispatch(closeInputDialog())
@@ -122,18 +129,19 @@ const InputDialog = () => {
 				handleClose()
 
 				if (!editedNode) return
-
+				//todo set all types
 				switch (type) {
 					case 'string':
 						dispatch(setInputString(editedNode.id, stringValue))
 						break
 					case 'number':
-						dispatch(
-							setInputInt(editedNode.id, parseFloat(numberValue))
-						)
+						dispatch(setInputInt(editedNode.id, parseFloat(numberValue)))
 						break
 					case 'boolean':
 						dispatch(setInputBoolean(editedNode.id, boolValue))
+						break
+					case 'automaton':
+						dispatch(setInputStringAutomaton(editedNode.id, stringValue))
 						break
 				}
 			}),
@@ -213,14 +221,16 @@ const InputDialog = () => {
 							value={type}
 							onChange={handleTypeChange}
 						>
-							<MenuItem value="string">String</MenuItem>
-							<MenuItem value="number">Number</MenuItem>
-							<MenuItem value="boolean">Bool</MenuItem>
+							{inputTypes.map((name) => (
+								<MenuItem key={name} value={name}>
+									{name}
+								</MenuItem>
+							))}
 						</Select>
 					</FormControl>
 				</Grid>
 				<Grid item xs={6}>
-					{type === "string" && (
+					{type !== 'number' && type !== 'boolean' && (
 						<Link component="button" variant="body2" target="_blank" href="https://alt.fit.cvut.cz/docs/parse/" onClick={()=> window.open("https://alt.fit.cvut.cz/docs/parse/", "_blank")}>
 							<IconButton disabled={true}><HelpIcon /></IconButton>
 							String format documentation
@@ -228,16 +238,6 @@ const InputDialog = () => {
 						)}
 				</Grid>
 			</Grid>
-
-				{type === 'string' && (
-					<TextField
-						className={classes.textField}
-						variant="filled"
-						multiline
-						value={stringValue}
-						onChange={handleTextFieldChange}
-					/>
-				)}
 				{type === 'number' && (
 					<TextField
 						className={classes.numberTextField}
@@ -258,6 +258,16 @@ const InputDialog = () => {
 							<MenuItem value="true">True</MenuItem>
 						</Select>
 					</FormControl>
+				)}
+				{type !== 'number' && type !== 'boolean'
+					&& (
+					<TextField
+						className={classes.textField}
+						variant="filled"
+						multiline
+						value={stringValue}
+						onChange={handleTextFieldChange}
+					/>
 				)}
 			</DialogContent>
 			<DialogActions>

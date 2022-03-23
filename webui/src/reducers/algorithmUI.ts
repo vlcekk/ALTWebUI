@@ -23,6 +23,7 @@ export interface AlgorithmUIState {
 	toolbarOpen: boolean
 	inputDialog: {
 		open: boolean
+		dataType: string
 		initialValue: any
 		editedNodeId: string
 	}
@@ -58,6 +59,7 @@ export const initialAlgorithmUIState: AlgorithmUIState = {
 	toolbarOpen: true,
 	inputDialog: {
 		open: false,
+		dataType: '',
 		initialValue: '',
 		editedNodeId: ''
 	},
@@ -94,8 +96,8 @@ export const algorithmUIActions = {
 	openStringDialog: (header: string, content: string) =>
 		createAction('openStringDialog', { header, content }),
 
-	openInputDialog: (editedNodeId: string, initialValue: any = '') =>
-		createAction('openInputDialog', { editedNodeId, initialValue }),
+	openInputDialog: (editedNodeId: string, dataType: string, initialValue: any = '') =>
+		createAction('openInputDialog', { editedNodeId, dataType, initialValue }),
 
 	closeInputDialog: () => createAction('closeInputDialog'),
 
@@ -176,11 +178,12 @@ export const algorithmUIReducer = (
 			}
 		}
 		case 'openInputDialog': {
-			const { editedNodeId, initialValue } = action.payload
+			const { editedNodeId, dataType, initialValue } = action.payload
 			return {
 				...state,
 				inputDialog: {
 					open: true,
+					dataType,
 					editedNodeId,
 					initialValue
 				}

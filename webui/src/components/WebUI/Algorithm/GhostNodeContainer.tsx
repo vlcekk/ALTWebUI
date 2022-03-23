@@ -84,7 +84,7 @@ function GhostNodeContainer(props: GhostNodeProps) {
 					dispatch(setStatemakerOpen(true, true))
 					break
 				case 'inputString':
-					dispatch(openInputDialog(id))
+					dispatch(openInputDialog(id, 'string'))
 					break
 			}
 		})

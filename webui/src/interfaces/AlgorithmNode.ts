@@ -8,7 +8,8 @@ export const inputNodeTypes = [
 	'inputAutomaton',
 	'inputInt',
 	'inputBoolean',
-	'inputDouble'
+	'inputDouble',
+	'inputStringAutomaton'
 ] as const
 
 export type InputNodeType = typeof inputNodeTypes[number]

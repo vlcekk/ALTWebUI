@@ -40,6 +40,9 @@ export const algorithmDataActions = {
 	setInputBoolean: (id: string, value: boolean) =>
 		createAction('setInputBoolean', { id, value }),
 
+	setInputStringAutomaton: (id: string, value: string) =>
+		createAction('setInputStringAutomaton', { id, value }),
+
 	setOutputValues: (values: Map<string, string>) =>
 		createAction('setOutputValues', values),
 
@@ -242,6 +245,21 @@ export const algorithmReducer = (
 					resultType: 'bool',
 					nodeType: 'inputBoolean',
 					value
+				})),
+				outputValues: Map()
+			}
+		}
+		case 'setInputStringAutomaton': {
+			const { id, value } = action.payload
+			return {
+				...state,
+				nodes: state.nodes.update(id, emptyNode, (node) => ({
+					...node,
+					name: 'automaton',
+					resultType:
+						'abstraction::UnspecifiedType',
+					nodeType: 'inputStringAutomaton',
+					value: value
 				})),
 				outputValues: Map()
 			}
