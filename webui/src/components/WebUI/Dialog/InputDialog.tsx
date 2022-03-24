@@ -62,10 +62,12 @@ const useStyles = makeStyles({
 	}
 })
 
-type InputType = 'string' | 'number' | 'boolean' | 'automaton' | 'grammar'
+type InputType = 'string' | 'number' | 'boolean' | 'automaton' | 'grammar' |
+	'object'
 
 const InputDialog = () => {
-	const inputTypes = ['string', 'number', 'boolean', 'automaton', 'grammar']
+	const inputTypes = ['string', 'number', 'boolean', 'automaton', 'grammar',
+	'object']
 	const dispatch = useDispatch()
 	const classes = useStyles()
 	const dialogClasses = useMemo(
@@ -111,6 +113,10 @@ const InputDialog = () => {
 				setType('grammar')
 				setStringValue(initialValue)
 				break
+			case 'inputStringObject':
+				setType('object')
+				setStringValue(initialValue)
+				break
 			case 'inputInt':
 			case 'inputDouble':
 				setType('number')
@@ -149,6 +155,9 @@ const InputDialog = () => {
 						break
 					case 'grammar':
 						dispatch(setInputStringToParse(editedNode.id, stringValue, 'inputStringGrammar'))
+						break
+					case 'object':
+						dispatch(setInputStringToParse(editedNode.id, stringValue, 'inputStringObject'))
 						break
 				}
 			}),

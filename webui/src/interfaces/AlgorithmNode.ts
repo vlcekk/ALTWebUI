@@ -10,12 +10,14 @@ interface ParsedInputParameters {
 
 export const parsedInputType: Record<InputNodeTypesToParse, ParsedInputParameters> = {
 	inputStringAutomaton: { name: 'automaton', resultType: 'abstraction::UnspecifiedType' },
-	inputStringGrammar: { name: 'grammar', resultType: 'abstraction::UnspecifiedType' }
+	inputStringGrammar: { name: 'grammar', resultType: 'abstraction::UnspecifiedType' },
+	inputStringObject: { name: 'object', resultType: 'abstraction::UnspecifiedType' }
 } as const
 
 export const inputNodeTypesToParse = [
 	'inputStringAutomaton',
-	'inputStringGrammar'
+	'inputStringGrammar',
+	'inputStringObject'
 ] as const
 
 export const inputNodeTypes = [
