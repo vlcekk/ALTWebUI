@@ -104,7 +104,7 @@ const InputDialog = () => {
 			case 'inputBoolean':
 				setType('boolean')
 				setBoolValue(initialValue)
-				break //todo set all types
+				break
 			case 'inputStringAutomaton':
 				setType('automaton')
 				setStringValue(initialValue)
@@ -155,7 +155,7 @@ const InputDialog = () => {
 				handleClose()
 
 				if (!editedNode) return
-				//todo set all types
+
 				switch (type) {
 					case 'string':
 						dispatch(setInputString(editedNode.id, stringValue))

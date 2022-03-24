@@ -1,5 +1,10 @@
 import { Map } from 'immutable'
-import AlgorithmNode, { isAlgorithmNode } from './AlgorithmNode'
+import AlgorithmNode, {
+	InputNodeTypesToParse,
+	inputNodeTypesToParse,
+	isAlgorithmNode,
+	parsedInputType
+} from './AlgorithmNode'
 import AlgorithmEdge, { isAlgorithmEdge } from './AlgorithmEdge'
 import { isObject } from '../utils/typeGuards'
 import { emptyAutomaton } from './StateData'
@@ -129,119 +134,17 @@ export const serialize = (graph: AlgorithmGraph) => {
 		})
 
 	nodesSeq
-		.filter((node) => node.nodeType === 'inputStringAutomaton')
+		.filter((node) => inputNodeTypesToParse.includes(node.nodeType as InputNodeTypesToParse))
 		.forEach((node) => {
 			algorithmNodes = algorithmNodes.set(node.id, {
 				...node,
 				name: 'string::Parse',
-				templateParams: ['automaton::Automaton']
+				templateParams: parsedInputType[node.nodeType as InputNodeTypesToParse].templateParams
 			})
 
 			const inputId = uuidv4()
 			inputs.strings = inputs.strings.set(inputId, {
 					value: node.value
-			})
-
-			edges = createEdge(inputId, node.id, edges)
-		})
-
-	nodesSeq
-		.filter((node) => node.nodeType === 'inputStringGrammar')
-		.forEach((node) => {
-			algorithmNodes = algorithmNodes.set(node.id, {
-				...node,
-				name: 'string::Parse',
-				templateParams: ['grammar::Grammar']
-			})
-
-			const inputId = uuidv4()
-			inputs.strings = inputs.strings.set(inputId, {
-				value: node.value
-			})
-
-			edges = createEdge(inputId, node.id, edges)
-		})
-
-	nodesSeq
-		.filter((node) => node.nodeType === 'inputStringObject')
-		.forEach((node) => {
-			algorithmNodes = algorithmNodes.set(node.id, {
-				...node,
-				name: 'string::Parse',
-				templateParams: ['object::Object']
-			})
-
-			const inputId = uuidv4()
-			inputs.strings = inputs.strings.set(inputId, {
-				value: node.value
-			})
-
-			edges = createEdge(inputId, node.id, edges)
-		})
-
-	nodesSeq
-		.filter((node) => node.nodeType === 'inputStringRegexp')
-		.forEach((node) => {
-			algorithmNodes = algorithmNodes.set(node.id, {
-				...node,
-				name: 'string::Parse',
-				templateParams: ['regexp::RegExp']
-			})
-
-			const inputId = uuidv4()
-			inputs.strings = inputs.strings.set(inputId, {
-				value: node.value
-			})
-
-			edges = createEdge(inputId, node.id, edges)
-		})
-
-	nodesSeq
-		.filter((node) => node.nodeType === 'inputStringRte')
-		.forEach((node) => {
-			algorithmNodes = algorithmNodes.set(node.id, {
-				...node,
-				name: 'string::Parse',
-				templateParams: ['rte::RTE']
-			})
-
-			const inputId = uuidv4()
-			inputs.strings = inputs.strings.set(inputId, {
-				value: node.value
-			})
-
-			edges = createEdge(inputId, node.id, edges)
-		})
-
-	nodesSeq
-		.filter((node) => node.nodeType === 'inputStringString')
-		.forEach((node) => {
-			algorithmNodes = algorithmNodes.set(node.id, {
-				...node,
-				name: 'string::Parse',
-				templateParams: ['string::String']
-			})
-
-			const inputId = uuidv4()
-			inputs.strings = inputs.strings.set(inputId, {
-				value: node.value
-			})
-
-			edges = createEdge(inputId, node.id, edges)
-		})
-
-	nodesSeq
-		.filter((node) => node.nodeType === 'inputStringTree')
-		.forEach((node) => {
-			algorithmNodes = algorithmNodes.set(node.id, {
-				...node,
-				name: 'string::Parse',
-				templateParams: ['tree::Tree']
-			})
-
-			const inputId = uuidv4()
-			inputs.strings = inputs.strings.set(inputId, {
-				value: node.value
 			})
 
 			edges = createEdge(inputId, node.id, edges)

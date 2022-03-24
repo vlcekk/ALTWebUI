@@ -260,7 +260,7 @@ export const algorithmReducer = (
 				nodes: state.nodes.update(id, emptyNode, (node) => ({
 					...node,
 					name: parsedInputType[nodeType].name,
-					resultType: parsedInputType[nodeType].resultType,
+					resultType: 'abstraction::UnspecifiedType',
 					nodeType: nodeType,
 					value: value
 				})),

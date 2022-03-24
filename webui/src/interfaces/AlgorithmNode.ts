@@ -5,18 +5,18 @@ import { isString, isNumber } from '../utils/typeGuards'
 
 interface ParsedInputParameters {
 	name: string
-	resultType: string
+	templateParams: string[]
 }
 
 export const parsedInputType: Record<InputNodeTypesToParse, ParsedInputParameters> = {
-	inputStringAutomaton: { name: 'automaton', resultType: 'abstraction::UnspecifiedType' },
-	inputStringGrammar: { name: 'grammar', resultType: 'abstraction::UnspecifiedType' },
-	inputStringObject: { name: 'object', resultType: 'abstraction::UnspecifiedType' },
-	inputStringRegexp: { name: 'regExp', resultType: 'abstraction::UnspecifiedType' },
-	inputStringRte: { name: 'rte', resultType: 'abstraction::UnspecifiedType' },
-	inputStringString: { name: 'string', resultType: 'abstraction::UnspecifiedType' },
-	inputStringTree: { name: 'tree', resultType: 'abstraction::UnspecifiedType' }
-} as const
+	inputStringAutomaton: { name: 'automaton', templateParams: ['automaton::Automaton'] },
+	inputStringGrammar: { name: 'grammar', templateParams: ['grammar::Grammar'] },
+	inputStringObject: { name: 'object', templateParams: ['object::Object'] },
+	inputStringRegexp: { name: 'regExp', templateParams: ['regexp::RegExp'] },
+	inputStringRte: { name: 'rte', templateParams: ['rte::RTE'] },
+	inputStringString: { name: 'string', templateParams: ['string::String'] },
+	inputStringTree: { name: 'tree', templateParams: ['tree::Tree'] }
+}
 
 export const inputNodeTypesToParse = [
 	'inputStringAutomaton',
