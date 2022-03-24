@@ -13,7 +13,8 @@ export const parsedInputType: Record<InputNodeTypesToParse, ParsedInputParameter
 	inputStringGrammar: { name: 'grammar', resultType: 'abstraction::UnspecifiedType' },
 	inputStringObject: { name: 'object', resultType: 'abstraction::UnspecifiedType' },
 	inputStringRegexp: { name: 'regExp', resultType: 'abstraction::UnspecifiedType' },
-	inputStringRte: { name: 'rte', resultType: 'abstraction::UnspecifiedType' }
+	inputStringRte: { name: 'rte', resultType: 'abstraction::UnspecifiedType' },
+	inputStringString: { name: 'string', resultType: 'abstraction::UnspecifiedType' }
 } as const
 
 export const inputNodeTypesToParse = [
@@ -21,7 +22,8 @@ export const inputNodeTypesToParse = [
 	'inputStringGrammar',
 	'inputStringObject',
 	'inputStringRegexp',
-	'inputStringRte'
+	'inputStringRte',
+	'inputStringString'
 ] as const
 
 export const inputNodeTypes = [

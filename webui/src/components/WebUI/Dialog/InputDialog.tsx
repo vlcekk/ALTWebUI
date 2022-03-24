@@ -63,11 +63,11 @@ const useStyles = makeStyles({
 })
 
 type InputType = 'string' | 'number' | 'boolean' | 'automaton' | 'grammar' |
-	'object' | 'regExp' | 'rte'
+	'object' | 'regExp' | 'rte' | 'stringToParse'
 
 const InputDialog = () => {
 	const inputTypes = ['string', 'number', 'boolean', 'automaton', 'grammar',
-	'object', 'regExp', 'rte']
+	'object', 'regExp', 'rte', 'stringToParse']
 	const dispatch = useDispatch()
 	const classes = useStyles()
 	const dialogClasses = useMemo(
@@ -125,6 +125,10 @@ const InputDialog = () => {
 				setType('rte')
 				setStringValue(initialValue)
 				break
+			case 'inputStringString':
+				setType('stringToParse')
+				setStringValue(initialValue)
+				break
 			case 'inputInt':
 			case 'inputDouble':
 				setType('number')
@@ -172,6 +176,9 @@ const InputDialog = () => {
 						break
 					case 'rte':
 						dispatch(setInputStringToParse(editedNode.id, stringValue, 'inputStringRte'))
+						break
+					case 'stringToParse':
+						dispatch(setInputStringToParse(editedNode.id, stringValue, 'inputStringString'))
 						break
 				}
 			}),
