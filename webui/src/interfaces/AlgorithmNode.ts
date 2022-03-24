@@ -12,14 +12,16 @@ export const parsedInputType: Record<InputNodeTypesToParse, ParsedInputParameter
 	inputStringAutomaton: { name: 'automaton', resultType: 'abstraction::UnspecifiedType' },
 	inputStringGrammar: { name: 'grammar', resultType: 'abstraction::UnspecifiedType' },
 	inputStringObject: { name: 'object', resultType: 'abstraction::UnspecifiedType' },
-	inputStringRegexp: { name: 'regExp', resultType: 'abstraction::UnspecifiedType' }
+	inputStringRegexp: { name: 'regExp', resultType: 'abstraction::UnspecifiedType' },
+	inputStringRte: { name: 'rte', resultType: 'abstraction::UnspecifiedType' }
 } as const
 
 export const inputNodeTypesToParse = [
 	'inputStringAutomaton',
 	'inputStringGrammar',
 	'inputStringObject',
-	'inputStringRegexp'
+	'inputStringRegexp',
+	'inputStringRte'
 ] as const
 
 export const inputNodeTypes = [

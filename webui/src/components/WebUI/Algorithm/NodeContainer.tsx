@@ -242,6 +242,7 @@ const NodeContainer = (props: Props) => {
 					case 'inputStringGrammar':
 					case 'inputStringObject':
 					case 'inputStringRegexp':
+					case 'inputStringRte':
 						dispatch(openInputDialog(id, data.nodeType, data.value))
 						break
 				}
