@@ -14,7 +14,8 @@ export const parsedInputType: Record<InputNodeTypesToParse, ParsedInputParameter
 	inputStringObject: { name: 'object', resultType: 'abstraction::UnspecifiedType' },
 	inputStringRegexp: { name: 'regExp', resultType: 'abstraction::UnspecifiedType' },
 	inputStringRte: { name: 'rte', resultType: 'abstraction::UnspecifiedType' },
-	inputStringString: { name: 'string', resultType: 'abstraction::UnspecifiedType' }
+	inputStringString: { name: 'string', resultType: 'abstraction::UnspecifiedType' },
+	inputStringTree: { name: 'tree', resultType: 'abstraction::UnspecifiedType' }
 } as const
 
 export const inputNodeTypesToParse = [
@@ -23,7 +24,8 @@ export const inputNodeTypesToParse = [
 	'inputStringObject',
 	'inputStringRegexp',
 	'inputStringRte',
-	'inputStringString'
+	'inputStringString',
+	'inputStringTree'
 ] as const
 
 export const inputNodeTypes = [
