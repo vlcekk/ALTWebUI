@@ -155,6 +155,63 @@ const DFASetFile = `DFA 0 1
 >{a} {a} {a, b}
 <{a, b} {a} {a, b}\n\n`
 
+
+const GluskovNFA: StateData = {
+	states: stateMapFactory(
+		{ id: '1', name: '((InitialStateLabel), 0)' },
+		{ id: '2', name: '(a, 1)' },
+		{ id: '3', name: '(b, 2)' },
+		{ id: '4', name: '(c, 3)' },
+		{ id: '5', name: '(b, 4)' },
+	),
+	transitions: {
+		6: {
+			id: '6',
+			name: 'a',
+			startState: '1',
+			endState: '2'
+		},
+		7: {
+			id: '7',
+			name: 'b',
+			startState: '1',
+			endState: '3'
+		},
+		8: {
+			id: '8',
+			name: 'c',
+			startState: '1',
+			endState: '4'
+		},
+		9: {
+			id: '9',
+			name: 'b',
+			startState: '2',
+			endState: '3'
+		},
+		10: {
+			id: '10',
+			name: 'b',
+			startState: '2',
+			endState: '5'
+		},
+		11: {
+			id: '11',
+			name: 'c',
+			startState: '4',
+			endState: '4'
+		},
+	},
+	initialStates: ['1'],
+	finalStates: ['3', '4', '5']
+}
+const GlushkovNFAFile = `NFA a b c
+>((InitialStateLabel), 0) (a, 1) (b, 2) (c, 3)
+(a, 1) - (b, 2)|(b, 4) -
+<(b, 2) - - -
+<(c, 3) - - (c, 3)
+<(b, 4) - - -`
+
 describe('import txt-fit', () => {
 	beforeEach(() => (uuid as any).reset())
 
@@ -168,6 +225,10 @@ describe('import txt-fit', () => {
 
 	it('converts DFA with set syntax', () => {
 		expect(importData(DFASetFile)).toEqual(setDFA)
+	})
+
+	it('converts GlushkovNFA', () => {
+		expect(importData(GlushkovNFAFile)).toEqual(GluskovNFA)
 	})
 
 	afterAll(() => jest.resetModules())
