@@ -76,7 +76,7 @@ export const AlgorithmDrawer = () => {
 			handleButtonClick(
 				'inputString',
 				'string',
-				'std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >',
+				'std::string',
 				[],
 				''
 			),

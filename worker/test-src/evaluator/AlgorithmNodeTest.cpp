@@ -57,21 +57,32 @@ TEST_CASE("AlgorithmNode evaluate")
 
 TEST_CASE("AlgorithmNode multiple params evaluate")
 {
-    auto inputInt = std::make_shared<IntNode>("", 4, ext::vector<std::string>());
-    auto inputBool = std::make_shared<BoolNode>("", false, ext::vector<std::string>());
-    auto node = std::make_shared<AlgorithmNode>("", "string::generate::RandomStringFactory", ext::vector<std::string>());
+    auto alphabetSize = std::make_shared<IntNode>("", 4, ext::vector<std::string>());
+    auto randomizeAlphabet = std::make_shared<BoolNode>("", true, ext::vector<std::string>());
+    auto lowerCase = std::make_shared<BoolNode>("", false, ext::vector<std::string>());
+    auto randomAlphabet = std::make_shared<AlgorithmNode>("", "alphabet::generate::GenerateAlphabet", ext::vector<std::string>());
+
+    alphabetSize->createEdge(randomAlphabet, 0);
+    randomizeAlphabet->createEdge(randomAlphabet, 1);
+    lowerCase->createEdge(randomAlphabet, 2);
+
+    auto stringSize = std::make_shared<IntNode>("", 10, ext::vector<std::string>());
+    auto randomString = std::make_shared<AlgorithmNode>("", "string::generate::RandomStringFactory", ext::vector<std::string>());
     auto mockOutputNode = std::make_shared<AlgorithmTestNodeMock>();
 
-    inputInt->createEdge(node, 0);
-    inputInt->createEdge(node, 1);
-    inputBool->createEdge(node, 2);
-    inputBool->createEdge(node, 3);
+    stringSize->createEdge(randomString, 0);
+    randomAlphabet->createEdge(randomString, 1);
+    randomString->createEdge(mockOutputNode, 0);
 
     cli::Environment environment;
-    inputInt->evaluate(environment);
-    inputBool->evaluate(environment);
-    node->evaluate(environment);
+    alphabetSize->evaluate(environment);
+    randomizeAlphabet->evaluate(environment);
+    lowerCase->evaluate(environment);
+    randomAlphabet->evaluate(environment);
+    stringSize->evaluate(environment);
+    randomString->evaluate(environment);
     mockOutputNode->evaluate(environment);
 
     REQUIRE(mockOutputNode->getParams().size() == 1);
+    REQUIRE(abstractValueToString(mockOutputNode->getParams().at(0)).starts_with("(LinearString content"));
 }

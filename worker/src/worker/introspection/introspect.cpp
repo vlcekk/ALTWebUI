@@ -20,10 +20,9 @@ Json::Value getAlgorithmOverloadJSON(const ext::tuple<abstraction::AlgorithmFull
 
     while (paramsIterator != params.cend() || paramsNamesIterator != paramsNames.cend()) {
         Json::Value paramJSON(Json::objectValue);
-        ;
 
         paramJSON["name"] = *paramsNamesIterator;
-        paramJSON["type"] = std::get<0>(*paramsIterator);
+        paramJSON["type"] = ext::to_string(std::get<0>(*paramsIterator));
 
         paramsJSON.append(paramJSON);
 
@@ -31,7 +30,7 @@ Json::Value getAlgorithmOverloadJSON(const ext::tuple<abstraction::AlgorithmFull
         ++paramsNamesIterator;
     }
 
-    overloadJSON["resultType"] = info.getResult().first;
+    overloadJSON["resultType"] = ext::to_string(info.getResult().first);
     overloadJSON["params"] = paramsJSON;
     if (auto docs = std::get<1>(overload)) {
         overloadJSON["docs"] = *docs;
@@ -85,13 +84,12 @@ Json::Value getCastsJSON()
 {
     Json::Value castsJSON(Json::objectValue);
 
-    for (const ext::tuple<std::string, std::string, bool>& castPair : abstraction::Registry::listCasts()) {
-        const auto& isExplicit = std::get<2>(castPair);
+    for (const auto& [toType, fromType, isExplicit] : abstraction::Registry::listCasts()) {
         if (isExplicit)
             continue;
 
-        const auto& from = std::get<1>(castPair);
-        const auto& to = std::get<0>(castPair);
+        auto from = ext::to_string(fromType);
+        auto to = ext::to_string(toType);
 
         if (castsJSON[from].isNull())
             castsJSON[from] = Json::Value(Json::arrayValue);
