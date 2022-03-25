@@ -5,7 +5,7 @@
 
 std::string abstractValueToString(const std::shared_ptr<abstraction::Value>& val)
 {
-    std::shared_ptr<abstraction::OperationAbstraction> op = abstraction::Registry::getValuePrinterAbstraction(val->getType());
+    std::shared_ptr<abstraction::OperationAbstraction> op = abstraction::Registry::getValuePrinterAbstraction(val->getDeclaredType());
 
     ext::ostringstream oss;
     op->attachInput(val, 0);
