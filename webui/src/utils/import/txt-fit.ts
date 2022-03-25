@@ -22,7 +22,7 @@ interface ParseResult {
 }
 
 /** Parses string to index
- * 
+ *
  * @param str String to parse
  * @param index index to parse to
  */
@@ -34,21 +34,43 @@ const parseToIndex = (str: string, index: number): ParseResult => ({
 const closingSymbolMap: { [key: string]: string } = {
 	'(': ')',
 	'[': ']',
-	'{': '}'
+	'{': '}',
+	'<': '>'
 }
 
 /** Parses state name that is enclosed in parentheses, for example when the state name is a set
- * 
- * @param stateString String to parse from
+ *
+ * @param row String to parse from
  */
-const parseParenStateName = (stateString: string): ParseResult => {
-	const endIndex = stateString.indexOf(closingSymbolMap[stateString[0]])
-	return parseToIndex(stateString, endIndex)
+const parseComposedName = (row: string): ParseResult => {
+	let stack: string[] = []
+	let i = 0;
+
+	while(i < row.length) {
+		if (Object.keys(closingSymbolMap).includes(row[i])) {
+			stack.push(row[i])
+		} else if(Object.values(closingSymbolMap).includes(row[i])) {
+			if (stack.length > 0 && closingSymbolMap[stack[stack.length - 1]] === row[i]) {
+				stack.pop()
+
+				if (stack.length === 0) {
+					return parseToIndex(row, i);
+				}
+			} else {
+				throw Error("Unpaired parentheses in name")
+			}
+		}
+
+		i += 1;
+	}
+
+	throw Error("Invalid parentheses name")
 }
 
 const parseStateName = (stateString: string) => {
-	if (['(', '[', '{'].includes(stateString[0]))
-		return parseParenStateName(stateString)
+	if (Object.keys(closingSymbolMap).includes(stateString[0])) {
+		return parseComposedName(stateString)
+	}
 
 	// closing symbol of the state name
 	const closingSymbol = stateString.match(/^[^\s]+\|/) ? '|' : /\s/
@@ -125,25 +147,23 @@ const importData: ImportFn = (dataString: string) => {
 
 	//              t1  t2                  t3
 	// [>][<]state 	- 	tostate1 | tostat2 	-
-	const states: ImportState[] = importData.slice(1).map(stateString => {
+	const states: ImportState[] = importData.slice(1).map(row => {
 		const id = uuidv4()
 		let initial: boolean = false
 		let final: boolean = false
 
-		// Initial id > is first char
-		if (stateString[0] === '>') {
-			initial = true
-			stateString = stateString.slice(1)
-		}
-		// Final id < is next first char
-		if (stateString[0] === '<') {
-			final = true
-			stateString = stateString.slice(1)
+		while(row[0] === ">" || row[0] === "<") {
+			if (row[0] === '>') {
+				initial = true
+			} else if (row[0] === '<') {
+				final = true
+			}
+			row = row.slice(1)
 		}
 
-		const { parsed: name, remaining } = parseStateName(stateString)
+		row = row.trim()
 
-		// Get transitions
+		const { parsed: name, remaining } = parseStateName(row)
 		const transitions = parseTransitions(remaining, transitionNames)
 
 		return {
