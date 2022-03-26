@@ -17,9 +17,10 @@ import {
 	FormControl,
 	Link,
 	Grid,
+	ListSubheader
 } from '@material-ui/core'
 import CloseIcon from '@material-ui/icons/Close'
-import HelpIcon from '@material-ui/icons/Help';
+import HelpIcon from '@material-ui/icons/Help'
 import { ReduxState } from '../../../reducers'
 import { algorithmUIActions } from '../../../reducers/algorithmUI'
 import { algorithmDataActions } from '../../../reducers/algorithmData'
@@ -62,12 +63,13 @@ const useStyles = makeStyles({
 	}
 })
 
-type InputType = 'string' | 'number' | 'boolean' | 'automaton' | 'grammar' |
-	'object' | 'regExp' | 'rte' | 'stringToParse' | 'tree'
-
 const InputDialog = () => {
-	const inputTypes = ['string', 'number', 'boolean', 'automaton', 'grammar',
-	'object', 'regExp', 'rte', 'stringToParse', 'tree']
+	const primitiveInputTypes = ['string', 'number', 'boolean']
+	const parsedInputTypes = ['Automaton', 'Grammar', 'Object', 'RegExp', 'RTE', 'String', 'Tree']
+	const inputTypes = [...primitiveInputTypes, parsedInputTypes]
+
+	type InputType = typeof inputTypes[number]
+
 	const dispatch = useDispatch()
 	const classes = useStyles()
 	const dialogClasses = useMemo(
@@ -106,31 +108,31 @@ const InputDialog = () => {
 				setBoolValue(initialValue)
 				break
 			case 'inputStringAutomaton':
-				setType('automaton')
+				setType('Automaton')
 				setStringValue(initialValue)
 				break
 			case 'inputStringGrammar':
-				setType('grammar')
+				setType('Grammar')
 				setStringValue(initialValue)
 				break
 			case 'inputStringRegexp':
-				setType('regExp')
+				setType('RegExp')
 				setStringValue(initialValue)
 				break
 			case 'inputStringObject':
-				setType('object')
+				setType('Object')
 				setStringValue(initialValue)
 				break
 			case 'inputStringRte':
-				setType('rte')
+				setType('RTE')
 				setStringValue(initialValue)
 				break
 			case 'inputStringString':
-				setType('stringToParse')
+				setType('String')
 				setStringValue(initialValue)
 				break
 			case 'inputStringTree':
-				setType('tree')
+				setType('Tree')
 				setStringValue(initialValue)
 				break
 			case 'inputInt':
@@ -166,25 +168,25 @@ const InputDialog = () => {
 					case 'boolean':
 						dispatch(setInputBoolean(editedNode.id, boolValue))
 						break
-					case 'automaton':
+					case 'Automaton':
 						dispatch(setInputStringToParse(editedNode.id, stringValue, 'inputStringAutomaton'))
 						break
-					case 'grammar':
+					case 'Grammar':
 						dispatch(setInputStringToParse(editedNode.id, stringValue, 'inputStringGrammar'))
 						break
-					case 'object':
+					case 'Object':
 						dispatch(setInputStringToParse(editedNode.id, stringValue, 'inputStringObject'))
 						break
-					case 'regExp':
+					case 'RegExp':
 						dispatch(setInputStringToParse(editedNode.id, stringValue, 'inputStringRegexp'))
 						break
-					case 'rte':
+					case 'RTE':
 						dispatch(setInputStringToParse(editedNode.id, stringValue, 'inputStringRte'))
 						break
-					case 'stringToParse':
+					case 'String':
 						dispatch(setInputStringToParse(editedNode.id, stringValue, 'inputStringString'))
 						break
-					case 'tree':
+					case 'Tree':
 						dispatch(setInputStringToParse(editedNode.id, stringValue, 'inputStringTree'))
 						break
 				}
@@ -265,11 +267,14 @@ const InputDialog = () => {
 							value={type}
 							onChange={handleTypeChange}
 						>
-							{inputTypes.map((name) => (
-								<MenuItem key={name} value={name}>
-									{name}
-								</MenuItem>
-							))}
+							<ListSubheader>Primitive types</ListSubheader>
+								{primitiveInputTypes.map((name) => (
+									<MenuItem value={name}>{name}</MenuItem>
+								))}
+							<ListSubheader>Parsed types</ListSubheader>
+								{parsedInputTypes.map((name) => (
+									<MenuItem value={name}>{name}</MenuItem>
+								))}
 						</Select>
 					</FormControl>
 				</Grid>

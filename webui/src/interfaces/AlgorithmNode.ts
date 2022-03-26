@@ -9,13 +9,13 @@ interface ParsedInputParameters {
 }
 
 export const parsedInputType: Record<InputNodeTypesToParse, ParsedInputParameters> = {
-	inputStringAutomaton: { name: 'automaton', templateParams: ['automaton::Automaton'] },
-	inputStringGrammar: { name: 'grammar', templateParams: ['grammar::Grammar'] },
-	inputStringObject: { name: 'object', templateParams: ['object::Object'] },
-	inputStringRegexp: { name: 'regExp', templateParams: ['regexp::RegExp'] },
-	inputStringRte: { name: 'rte', templateParams: ['rte::RTE'] },
-	inputStringString: { name: 'string', templateParams: ['string::String'] },
-	inputStringTree: { name: 'tree', templateParams: ['tree::Tree'] }
+	inputStringAutomaton: { name: 'Automaton', templateParams: ['automaton::Automaton'] },
+	inputStringGrammar: { name: 'Grammar', templateParams: ['grammar::Grammar'] },
+	inputStringObject: { name: 'Object', templateParams: ['object::Object'] },
+	inputStringRegexp: { name: 'RegExp', templateParams: ['regexp::RegExp'] },
+	inputStringRte: { name: 'RTE', templateParams: ['rte::RTE'] },
+	inputStringString: { name: 'String', templateParams: ['string::String'] },
+	inputStringTree: { name: 'Tree', templateParams: ['tree::Tree'] }
 }
 
 export const inputNodeTypesToParse = [
