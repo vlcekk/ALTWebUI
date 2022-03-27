@@ -36,5 +36,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 [core]: https://gitlab.fit.cvut.cz/algorithms-library-toolkit/automata-library
 [Unreleased]: https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/compare/v0.2.0...master
+[0.2.1]: https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/compare/v0.2.0...v0.2.1
 [0.2.0]: https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/compare/v0.1.0...v0.2.0
 [0.1.0]: https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/tags/v0.1.0
