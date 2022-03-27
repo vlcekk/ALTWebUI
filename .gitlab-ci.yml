@@ -100,8 +100,11 @@ test:webui:
     - apk add --no-cache nodejs npm
   script:
     - cd webui
-    - npm install
+    - npm ci
     - CI=true npm test
+  cache:
+    paths:
+      - "$HOME/.npm"
 
 # -----------------------------------------------------------------------------
 # build docker images
