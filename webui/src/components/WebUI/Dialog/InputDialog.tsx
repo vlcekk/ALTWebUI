@@ -279,10 +279,10 @@ const InputDialog = () => {
 					</FormControl>
 				</Grid>
 				<Grid item xs={6}>
-					{type !== 'number' && type !== 'boolean' && (
+					{parsedInputTypes.includes(type as string) && (
 						<Link component="button" variant="body2" target="_blank" href="https://alt.fit.cvut.cz/docs/parse/" onClick={()=> window.open("https://alt.fit.cvut.cz/docs/parse/", "_blank")}>
 							<IconButton disabled={true}><HelpIcon /></IconButton>
-							String format documentation
+							Input format documentation
 						</Link>
 						)}
 				</Grid>
