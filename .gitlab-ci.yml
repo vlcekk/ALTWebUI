@@ -33,7 +33,7 @@ build:worker:
   artifacts:
     paths:
       - worker/build
-    expire_in: 1 hour
+    expire_in: 1 week
 
 build:webui:
   stage: build
@@ -50,7 +50,7 @@ build:webui:
   artifacts:
     paths:
       - webui/build
-    expire_in: 1 hour
+    expire_in: 1 week
 
 build:server:
   stage: build
@@ -63,7 +63,7 @@ build:server:
   artifacts:
     paths:
       - server/build/libs
-    expire_in: 1 hour
+    expire_in: 1 week
 
 # -----------------------------------------------------------------------------
 # test
@@ -121,7 +121,7 @@ test:webui:
   artifacts:
     paths:
       - images.tar
-    expire_in: 1 hour
+    expire_in: 1 week
 
 docker-build:server:
   extends: .docker-build
