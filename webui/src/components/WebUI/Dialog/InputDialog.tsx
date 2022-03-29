@@ -95,6 +95,8 @@ const InputDialog = () => {
 		})
 	)
 
+	const { castData } = useSelector((state : ReduxState) => { return { castData: state.workerDefinitions.casts }})
+
 	useLayoutEffect(() => {
 		if (!open) return
 
@@ -160,34 +162,34 @@ const InputDialog = () => {
 
 				switch (type) {
 					case 'string':
-						dispatch(setInputString(editedNode.id, stringValue))
+						dispatch(setInputString(editedNode.id, stringValue, castData))
 						break
 					case 'number':
-						dispatch(setInputInt(editedNode.id, parseFloat(numberValue)))
+						dispatch(setInputInt(editedNode.id, parseFloat(numberValue), castData))
 						break
 					case 'boolean':
-						dispatch(setInputBoolean(editedNode.id, boolValue))
+						dispatch(setInputBoolean(editedNode.id, boolValue, castData))
 						break
 					case 'Automaton':
-						dispatch(setInputStringToParse(editedNode.id, stringValue, 'inputStringAutomaton'))
+						dispatch(setInputStringToParse(editedNode.id, stringValue, 'inputStringAutomaton', castData))
 						break
 					case 'Grammar':
-						dispatch(setInputStringToParse(editedNode.id, stringValue, 'inputStringGrammar'))
+						dispatch(setInputStringToParse(editedNode.id, stringValue, 'inputStringGrammar', castData))
 						break
 					case 'Object':
-						dispatch(setInputStringToParse(editedNode.id, stringValue, 'inputStringObject'))
+						dispatch(setInputStringToParse(editedNode.id, stringValue, 'inputStringObject', castData))
 						break
 					case 'RegExp':
-						dispatch(setInputStringToParse(editedNode.id, stringValue, 'inputStringRegexp'))
+						dispatch(setInputStringToParse(editedNode.id, stringValue, 'inputStringRegexp', castData))
 						break
 					case 'RTE':
-						dispatch(setInputStringToParse(editedNode.id, stringValue, 'inputStringRte'))
+						dispatch(setInputStringToParse(editedNode.id, stringValue, 'inputStringRte', castData))
 						break
 					case 'String':
-						dispatch(setInputStringToParse(editedNode.id, stringValue, 'inputStringString'))
+						dispatch(setInputStringToParse(editedNode.id, stringValue, 'inputStringString', castData))
 						break
 					case 'Tree':
-						dispatch(setInputStringToParse(editedNode.id, stringValue, 'inputStringTree'))
+						dispatch(setInputStringToParse(editedNode.id, stringValue, 'inputStringTree', castData))
 						break
 				}
 			}),

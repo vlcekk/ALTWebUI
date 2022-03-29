@@ -2,6 +2,12 @@ import IState from '../interfaces/State'
 import ITransition from '../interfaces/Transition'
 import StateData from '../interfaces/StateData'
 import { StateCanvasState as Canvas } from '../reducers/stateCanvas'
+import AlgorithmEdge from 'interfaces/AlgorithmEdge'
+import { Map, Set } from 'immutable'
+import AlgorithmNode from 'interfaces/AlgorithmNode'
+import { Casts } from 'interfaces/Casts'
+import { isCastable } from 'utils/alt/casts'
+import { incompatibleTypeError } from 'reducers/algorithmData'
 
 interface DataMap<T> {
 	[key: string]: T
@@ -178,4 +184,31 @@ export function getErrors(state: StateData, canvas: Canvas): string[] {
 	]
 
 	return errors
+}
+
+/**
+ * Check type compatibility of existing edges of the start node and update data about incompatible edges
+ * @param edges
+ * @param nodes
+ * @param nodeResultType
+ * @param castData
+ * @param incompatibleEdges
+ */
+export function updateIncompatibleEdges(edges: AlgorithmEdge[], nodes: Map<string, AlgorithmNode>, nodeResultType: string,
+										castData: Casts, incompatibleEdges: Set<AlgorithmEdge>) {
+	const errors: string[] = []
+
+	edges.forEach((edge) => {
+		//get type of end node
+		let toType = nodes.get(edge.endNodeId)?.params[edge.endParamIndex].type
+
+		if (nodeResultType && toType && !isCastable(castData, nodeResultType, toType)) {
+			incompatibleEdges = incompatibleEdges.add(edge)
+			errors.push(incompatibleTypeError(nodeResultType, toType))
+		} else {
+			incompatibleEdges = incompatibleEdges.delete(edge)
+		}
+	})
+
+	return { errors, incompatibleEdges }
 }

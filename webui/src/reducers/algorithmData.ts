@@ -19,6 +19,7 @@ import Position from '../interfaces/Position'
 import { Casts } from 'interfaces/Casts'
 import { isCastable } from 'utils/alt/casts'
 import { AlibType } from '../interfaces/Algorithms'
+import { updateIncompatibleEdges } from 'utils/errors'
 
 export const algorithmDataActions = {
 	addNode: (data: PartialProperties<AlgorithmNode, 'id'>) =>
@@ -35,17 +36,17 @@ export const algorithmDataActions = {
 	setInputAutomaton: (id: string, automaton: StateData) =>
 		createAction('setInputAutomaton', { id, automaton }),
 
-	setInputString: (id: string, value: string) =>
-		createAction('setInputString', { id, value }),
+	setInputString: (id: string, value: string, castData: Casts) =>
+		createAction('setInputString', { id, value, castData }),
 
-	setInputNumber: (id: string, value: number) =>
-		createAction('setInputNumber', { id, value }),
+	setInputNumber: (id: string, value: number, castData: Casts) =>
+		createAction('setInputNumber', { id, value, castData }),
 
-	setInputBoolean: (id: string, value: boolean) =>
-		createAction('setInputBoolean', { id, value }),
+	setInputBoolean: (id: string, value: boolean, castData: Casts) =>
+		createAction('setInputBoolean', { id, value, castData }),
 
-	setInputStringToParse: (id: string, value: string, nodeType: InputNodeTypesToParse) =>
-		createAction('setInputStringToParse', { id, value, nodeType }),
+	setInputStringToParse: (id: string, value: string, nodeType: InputNodeTypesToParse, castData: Casts) =>
+		createAction('setInputStringToParse', { id, value, nodeType, castData }),
 
 	setOutputValues: (values: Map<string, string>) =>
 		createAction('setOutputValues', values),
@@ -76,7 +77,7 @@ export const initialAlgorithmState: AlgorithmGraphState = {
 	errors: []
 }
 
-const incompatibleTypeError = (from: AlibType, to: AlibType) =>
+export const incompatibleTypeError = (from: AlibType, to: AlibType) =>
 	`Type ${from} is not castable to type ${to}`
 
 const localStorageKey = 'webui_graph'
@@ -207,64 +208,107 @@ export const algorithmReducer = (
 			}
 		}
 		case 'setInputString': {
-			const { id, value } = action.payload
+			const { id, value, castData } = action.payload
+			const nodeResultType = 'std::string'
+			//find all edges where this node is start node
+			const edges = Array.from(state.edges.values()).filter((edge) => edge.startNodeId === id)
+			const nodes = state.nodes
+			let errorEdges = state.incompatibleEdges
+
+			//check all node's edges after setting node state
+			const { errors, incompatibleEdges } = updateIncompatibleEdges(edges, nodes, nodeResultType, castData, errorEdges)
+
 			return {
 				...state,
 				nodes: state.nodes.update(id, emptyNode, (node) => ({
 					...node,
 					name: 'string',
-					resultType: 'std::string',
+					resultType: nodeResultType,
 					nodeType: 'inputString',
 					value
 				})),
-				outputValues: Map()
+				outputValues: Map(),
+				errors: errors,
+				incompatibleEdges: incompatibleEdges
 			}
 		}
 		case 'setInputNumber': {
-			const { id, value } = action.payload
+			const { id, value, castData } = action.payload
 
 			const isInt = Number.isInteger(value)
 			const nodeType = isInt ? 'inputInt' : 'inputDouble'
-			const type = isInt ? 'int' : 'double'
+			const nodeResultType = isInt ? 'int' : 'double'
+
+			//find all edges where this node is start node
+			const edges = Array.from(state.edges.values()).filter((edge) => edge.startNodeId === id)
+			const nodes = state.nodes
+			let errorEdges = state.incompatibleEdges
+
+			//check all node's edges after setting node state
+			const { errors, incompatibleEdges } = updateIncompatibleEdges(edges, nodes, nodeResultType, castData, errorEdges)
 
 			return {
 				...state,
 				nodes: state.nodes.update(id, emptyNode, (node) => ({
 					...node,
-					name: type,
-					resultType: type,
+					name: nodeResultType,
+					resultType: nodeResultType,
 					nodeType,
 					value
 				})),
-				outputValues: Map()
+				outputValues: Map(),
+				errors,
+				incompatibleEdges
 			}
 		}
 		case 'setInputBoolean': {
-			const { id, value } = action.payload
+			const { id, value, castData } = action.payload
+			const nodeResultType = 'bool'
+			//find all edges where this node is starnode
+			const edges = Array.from(state.edges.values()).filter((edge) => edge.startNodeId === id)
+			const nodes = state.nodes
+			let errorEdges = state.incompatibleEdges
+
+			//check all node's edges after setting node state
+			const { errors, incompatibleEdges } = updateIncompatibleEdges(edges, nodes, nodeResultType, castData, errorEdges)
+
 			return {
 				...state,
 				nodes: state.nodes.update(id, emptyNode, (node) => ({
 					...node,
-					name: 'bool',
-					resultType: 'bool',
+					name: nodeResultType,
+					resultType: nodeResultType,
 					nodeType: 'inputBoolean',
 					value
 				})),
-				outputValues: Map()
+				outputValues: Map(),
+				errors,
+				incompatibleEdges
 			}
 		}
 		case 'setInputStringToParse': {
-			const { id, value, nodeType } = action.payload
+			const { id, value, nodeType, castData } = action.payload
+			const nodeResultType = 'abstraction::UnspecifiedType'
+			//find all edges where this node is start node
+			const edges = Array.from(state.edges.values()).filter((edge) => edge.startNodeId === id)
+			const nodes = state.nodes
+			let errorEdges = state.incompatibleEdges
+
+			//check all node's edges after setting node state
+			const { errors, incompatibleEdges } = updateIncompatibleEdges(edges, nodes, nodeResultType, castData, errorEdges)
+
 			return {
 				...state,
 				nodes: state.nodes.update(id, emptyNode, (node) => ({
 					...node,
 					name: parsedInputType[nodeType].name,
-					resultType: 'abstraction::UnspecifiedType',
+					resultType: nodeResultType,
 					nodeType: nodeType,
 					value: value
 				})),
-				outputValues: Map()
+				outputValues: Map(),
+				errors,
+				incompatibleEdges
 			}
 		}
 		case 'setOutputValues': {
