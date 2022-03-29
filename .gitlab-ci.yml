@@ -29,7 +29,7 @@ build:worker:
   script:
     - mkdir -p worker/build && cd worker/build
     - cmake ..
-    - make -j$(grep -c processor /proc/cpuinfo)
+    - make -j$(nproc)
   artifacts:
     paths:
       - worker/build
@@ -77,7 +77,7 @@ test:worker:
     - apk add --no-cache cmake jsoncpp apr libuuid spdlog
   script:
     - cd worker/build
-    - ctest --output-on-failure . -j$(grep -c processor /proc/cpuinfo)
+    - ctest --output-on-failure . -j$(nproc)
 
 test:worker:clang-format:
   stage: test
