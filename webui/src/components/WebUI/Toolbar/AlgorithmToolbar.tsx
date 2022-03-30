@@ -1,5 +1,5 @@
 import React from 'react'
-import InputDialog from '../Dialog/InputDialog'
+import InputDialog from 'components/WebUI/Dialog/InputDialog/InputDialog'
 import StatemakerDialog from '../../Statemaker/StatemakerDialog'
 import { DotDialog } from '../Dialog/DotDialog'
 import { EvaluatingDialog } from '../Dialog/EvaluatingDialog'

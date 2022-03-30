@@ -20,11 +20,11 @@ import {
 	ListSubheader
 } from '@material-ui/core'
 import CloseIcon from '@material-ui/icons/Close'
-import { ReduxState } from '../../../reducers'
-import { algorithmUIActions } from '../../../reducers/algorithmUI'
-import { algorithmDataActions } from '../../../reducers/algorithmData'
-import InputGrammarField from 'components/WebUI/Dialog/InputGrammarField'
-import InputFormatLink from 'components/WebUI/Dialog//InputFormatLink'
+import { ReduxState } from 'reducers'
+import { algorithmUIActions } from 'reducers/algorithmUI'
+import { algorithmDataActions } from 'reducers/algorithmData'
+import InputGrammarField from 'components/WebUI/Dialog/InputDialog/InputGrammarField'
+import InputFormatLink from 'components/WebUI/Dialog/InputDialog/InputFormatLink'
 
 const { closeInputDialog } = algorithmUIActions
 const {
