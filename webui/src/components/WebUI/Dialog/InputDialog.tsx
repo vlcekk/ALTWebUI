@@ -24,6 +24,7 @@ import HelpIcon from '@material-ui/icons/Help'
 import { ReduxState } from '../../../reducers'
 import { algorithmUIActions } from '../../../reducers/algorithmUI'
 import { algorithmDataActions } from '../../../reducers/algorithmData'
+import InputGrammarField from 'components/WebUI/Dialog/InputGrammarField'
 
 const { closeInputDialog } = algorithmUIActions
 const {
@@ -64,11 +65,19 @@ const useStyles = makeStyles({
 })
 
 const InputDialog = () => {
+	//dropdown menu types
 	const primitiveInputTypes = ['string', 'number', 'boolean']
 	const parsedInputTypes = ['Automaton', 'Grammar', 'Object', 'RegExp', 'RTE', 'String', 'Tree']
 	const inputTypes = [...primitiveInputTypes, parsedInputTypes]
-
 	type InputType = typeof inputTypes[number]
+
+	//text field values
+	const [stringValue, setStringValue] = useState<string>('')
+	const [numberValue, setNumberValue] = useState<string>('')
+	const [boolValue, setBoolValue] = useState<boolean>(true)
+
+	//type of input
+	const [type, setType] = useState<InputType>('string')
 
 	const dispatch = useDispatch()
 	const classes = useStyles()
@@ -78,11 +87,6 @@ const InputDialog = () => {
 		}),
 		[classes.dialogPaper]
 	)
-
-	const [stringValue, setStringValue] = useState<string>('')
-	const [numberValue, setNumberValue] = useState<string>('')
-	const [boolValue, setBoolValue] = useState<boolean>(false)
-	const [type, setType] = useState<InputType>('string')
 
 	const { open, dataType, initialValue, editedNode } = useSelector(
 		(state: ReduxState) => ({
@@ -94,7 +98,6 @@ const InputDialog = () => {
 			)
 		})
 	)
-
 	const { castData } = useSelector((state : ReduxState) => { return { castData: state.workerDefinitions.casts }})
 
 	useLayoutEffect(() => {
@@ -310,8 +313,13 @@ const InputDialog = () => {
 						</Select>
 					</FormControl>
 				)}
-				{type !== 'number' && type !== 'boolean'
-					&& (
+				{type === 'Grammar' && (
+					<InputGrammarField
+						onTextFieldChange={handleTextFieldChange}
+					/>
+				)}
+				{type !== 'number' && type !== 'boolean' && type !== 'Grammar'
+				&& (
 					<TextField
 						className={classes.textField}
 						variant="filled"
