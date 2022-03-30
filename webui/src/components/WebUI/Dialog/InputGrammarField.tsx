@@ -81,11 +81,13 @@ const useStyles = makeStyles((theme: Theme) => ({
 
 interface InputParseGrammarFieldProps {
 	onTextFieldChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void
+	onTabChange: (value: boolean) => void
 }
 
 const InputGrammarField = (props: InputParseGrammarFieldProps) => {
 	const {
-		onTextFieldChange
+		onTextFieldChange,
+		onTabChange
 	} = props
 	const classes = useStyles()
 	const [tabValue, setTabValue] = React.useState(1)
@@ -94,6 +96,7 @@ const InputGrammarField = (props: InputParseGrammarFieldProps) => {
 	const [initialSymbol, setInitialSymbol] = React.useState<string>('')
 
 	const handleTabChange = React.useCallback((event: React.ChangeEvent<{}>, newValue: number) => {
+			onTabChange(newValue === 1)
 			setTabValue(newValue)
 		}, []
 	)

@@ -20,11 +20,11 @@ import {
 	ListSubheader
 } from '@material-ui/core'
 import CloseIcon from '@material-ui/icons/Close'
-import HelpIcon from '@material-ui/icons/Help'
 import { ReduxState } from '../../../reducers'
 import { algorithmUIActions } from '../../../reducers/algorithmUI'
 import { algorithmDataActions } from '../../../reducers/algorithmData'
 import InputGrammarField from 'components/WebUI/Dialog/InputGrammarField'
+import InputFormatLink from 'components/WebUI/Dialog//InputFormatLink'
 
 const { closeInputDialog } = algorithmUIActions
 const {
@@ -78,6 +78,9 @@ const InputDialog = () => {
 
 	//type of input
 	const [type, setType] = useState<InputType>('string')
+
+	//check form or string tab
+	const [isForm, setIsForm] = useState<boolean>(true)
 
 	const dispatch = useDispatch()
 	const classes = useStyles()
@@ -237,9 +240,15 @@ const InputDialog = () => {
 		[]
 	)
 
+	const handleIsForm = useCallback((value: boolean) =>
+		setIsForm(value), [])
+
 	const handleTypeChange = useCallback(
-		(e: React.ChangeEvent<{ value: unknown }>) =>
-			setType(e.target.value as typeof type),
+		(e: React.ChangeEvent<{ value: unknown }>) => {
+			setType(e.target.value as typeof type)
+			if (type !== 'Grammar')
+				setIsForm(false) //todo change after reopening of the node and tab is done
+		},
 		[type]
 	)
 
@@ -285,11 +294,10 @@ const InputDialog = () => {
 				</Grid>
 				<Grid item xs={6}>
 					{parsedInputTypes.includes(type as string) && (
-						<Link component="button" variant="body2" target="_blank" href="https://alt.fit.cvut.cz/docs/parse/" onClick={()=> window.open("https://alt.fit.cvut.cz/docs/parse/", "_blank")}>
-							<IconButton disabled={true}><HelpIcon /></IconButton>
-							Input format documentation
-						</Link>
-						)}
+						<InputFormatLink
+							showTooltip={type === 'Grammar' && isForm}
+						/>
+					)}
 				</Grid>
 			</Grid>
 				{type === 'number' && (
@@ -316,6 +324,7 @@ const InputDialog = () => {
 				{type === 'Grammar' && (
 					<InputGrammarField
 						onTextFieldChange={handleTextFieldChange}
+						onTabChange={handleIsForm}
 					/>
 				)}
 				{type !== 'number' && type !== 'boolean' && type !== 'Grammar'
