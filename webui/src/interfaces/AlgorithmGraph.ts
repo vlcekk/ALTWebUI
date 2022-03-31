@@ -7,7 +7,7 @@ import AlgorithmNode, {
 } from './AlgorithmNode'
 import AlgorithmEdge, { isAlgorithmEdge } from './AlgorithmEdge'
 import { isObject } from '../utils/typeGuards'
-import { emptyAutomaton } from './StateData'
+import Data, { emptyAutomaton } from 'interfaces/StateData'
 import exportData from '../utils/export/txt-fit'
 import { v4 as uuidv4 } from 'uuid'
 
@@ -126,7 +126,7 @@ export const serialize = (graph: AlgorithmGraph) => {
 			const inputId = uuidv4()
 			inputs.strings = inputs.strings.set(inputId, {
 				value: exportData(
-					typeof node.value === 'object' ? node.value : emptyAutomaton
+					typeof node.value === 'object' ? node.value as Data : emptyAutomaton
 				)
 			})
 

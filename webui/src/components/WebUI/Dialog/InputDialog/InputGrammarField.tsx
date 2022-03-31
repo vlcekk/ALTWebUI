@@ -11,7 +11,7 @@ import AddIcon from '@material-ui/icons/Add'
 import {
 	ArrowRightAlt
 } from '@material-ui/icons'
-import { grammarTypes } from 'interfaces/GrammarTypes'
+import { GrammarType, grammarTypes, Rule } from 'interfaces/GrammarData'
 
 interface TabPanelProps {
 	children?: React.ReactNode;
@@ -78,63 +78,72 @@ const useStyles = makeStyles((theme: Theme) => ({
 	}
 }))
 
-
 interface InputParseGrammarFieldProps {
+	stringValue: string
 	onTextFieldChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void
-	onTabChange: (value: boolean) => void
+	type: GrammarType
+	onTypeChange: (event: React.ChangeEvent<{ value: unknown }>) => void
+	fields: Rule[]
+	onLeftTextFieldChange: (index: number) => (e: React.ChangeEvent<HTMLInputElement>) => void
+	onRightTextFieldChange: (index: number) => (e: React.ChangeEvent<HTMLInputElement>) => void
+	initialSymbol: string
+	onInitSymbolChange: (event: React.ChangeEvent<HTMLInputElement>) => void
+	onAdd: () => void
+	onDelete: (index: number) => () => void
+	tabValue: number
+	onTabChange: (newValue: number) => void
 }
 
 const InputGrammarField = (props: InputParseGrammarFieldProps) => {
 	const {
+		stringValue,
 		onTextFieldChange,
+		type,
+		onTypeChange,
+		fields,
+		onLeftTextFieldChange,
+		onRightTextFieldChange,
+		initialSymbol,
+		onInitSymbolChange,
+		onAdd,
+		onDelete,
+		tabValue,
 		onTabChange
 	} = props
 	const classes = useStyles()
-	const [tabValue, setTabValue] = React.useState(1)
 
-	const [fields, setFields] = React.useState([{ left: '', right: '' }])
-	const [initialSymbol, setInitialSymbol] = React.useState<string>('')
+	const handleTypeChange = React.useCallback((event: React.ChangeEvent<{ value: unknown }>) => {
+		onTypeChange(event)
+	}, [])
 
 	const handleTabChange = React.useCallback((event: React.ChangeEvent<{}>, newValue: number) => {
-			onTabChange(newValue === 1)
-			setTabValue(newValue)
-		}, []
-	)
-
-	const handleSubmit = () => {
-		//todo props
-	}
+		onTabChange(newValue)
+	}, [])
 
 	const handleAdd = React.useCallback(() => {
-			setFields([...fields, { left: '', right: '' }])
+			onAdd()
 		}, [fields]
 	)
 
+	const handleInitSymbolTextField = React.useCallback((event: React.ChangeEvent<HTMLInputElement>) => {
+			onInitSymbolChange(event)
+		}, [initialSymbol]
+	)
+
 	const handleDelete = React.useCallback((index: number) => () => {
-			const values = [...fields]
-			values.splice(index, 1)
-			setFields(values)
+			onDelete(index)()
 		}, [fields]
 	)
 
 	const handleLeftInput = React.useCallback((index: number) =>
 		(event: React.ChangeEvent<HTMLInputElement>) => {
-			const values = [...fields]
-			values[index].left = event.currentTarget.value
-			setFields(values)
+			onLeftTextFieldChange(index)(event)
 		}, [fields]
 	)
 
 	const handleRightInput = React.useCallback((index: number) =>
 		(event: React.ChangeEvent<HTMLInputElement>) => {
-			const values = [...fields]
-			values[index].right = event.currentTarget.value
-			setFields(values)
-		}, [fields]
-	)
-
-	const handleInitSymbolTextField = React.useCallback((event: React.ChangeEvent<HTMLInputElement>) => {
-			setInitialSymbol(event.currentTarget.value)
+			onRightTextFieldChange(index)(event)
 		}, [fields]
 	)
 
@@ -156,20 +165,20 @@ const InputGrammarField = (props: InputParseGrammarFieldProps) => {
 					className={classes.textField}
 					variant='filled'
 					multiline
-					//value={value}
+					value={stringValue}
 					onChange={onTextFieldChange}
 				/>
 			</TabPanel>
 			<TabPanel value={tabValue} index={1}>
-				<form autoComplete='off' onSubmit={handleSubmit}>
+				<form autoComplete='off'>
 					<Grid container direction={'row'}>
 						<Grid item xs={6}>
 							<InputLabel id='typeGrammarSelectLabel'>Type of grammar</InputLabel>
 							<FormControl>
 								<Select
 									labelId='typeGrammarSelectLabel'
-									//		value={}
-									//		onChange={handleTypeChange}
+									value={type}
+									onChange={handleTypeChange}
 								>
 									{grammarTypes.map((name) => (
 										<MenuItem value={name}>{name}</MenuItem>

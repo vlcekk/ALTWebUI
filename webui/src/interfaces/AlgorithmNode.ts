@@ -2,6 +2,7 @@ import { AlgorithmParam, AlibType, AlibTemplateType } from './Algorithms'
 import Position from './Position'
 import StateData from './StateData'
 import { isString, isNumber } from '../utils/typeGuards'
+import GrammarData from 'interfaces/GrammarData'
 
 interface ParsedInputParameters {
 	name: string
@@ -67,7 +68,7 @@ export const isOutputNode = (
 ): nodeType is OutputNodeType =>
 	outputNodeTypes.includes(nodeType as OutputNodeType)
 
-export type AlgorithmNodeValue = string | number | boolean | StateData
+export type AlgorithmNodeValue = string | number | boolean | StateData | GrammarData
 
 export default interface AlgorithmNode {
 	id: string
