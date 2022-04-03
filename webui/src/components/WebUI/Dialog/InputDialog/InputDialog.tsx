@@ -256,7 +256,7 @@ const InputDialog = () => {
 							dispatch(setInputStringToParse(editedNode.id, stringValue, 'inputStringGrammar', castData))
 						}
 						else {
-							dispatch(setInputGrammar(editedNode.id, dataToGrammar(initialSymbol(), grammarType(), ruleFields()))) //todo type check
+							dispatch(setInputGrammar(editedNode.id, dataToGrammar(initialSymbol(), grammarType(), ruleFields()), castData))
 						}
 						break
 					case 'Object':

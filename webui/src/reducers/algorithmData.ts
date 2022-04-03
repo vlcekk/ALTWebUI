@@ -37,8 +37,8 @@ export const algorithmDataActions = {
 	setInputAutomaton: (id: string, automaton: StateData) =>
 		createAction('setInputAutomaton', { id, automaton }),
 
-	setInputGrammar: (id: string, grammar: GrammarData) =>
-		createAction('setInputGrammar', { id, grammar }),
+	setInputGrammar: (id: string, grammar: GrammarData, castData: Casts) =>
+		createAction('setInputGrammar', { id, grammar, castData }),
 
 	setInputString: (id: string, value: string, castData: Casts) =>
 		createAction('setInputString', { id, value, castData }),
@@ -212,17 +212,27 @@ export const algorithmReducer = (
 			}
 		}
 		case 'setInputGrammar': {
-			const { id, grammar } = action.payload
+			const { id, grammar, castData } = action.payload
+			const nodeResultType = grammarTypeMap[grammar.type]
+			//find all edges where this node is start node
+			const edges = Array.from(state.edges.values()).filter((edge) => edge.startNodeId === id)
+			const nodes = state.nodes
+			let errorEdges = state.incompatibleEdges
+
+			//check all node's edges after setting node state
+			const { errors, incompatibleEdges } = updateIncompatibleEdges(edges, nodes, nodeResultType, castData, errorEdges)
 			return {
 				...state,
 				nodes: state.nodes.update(id, emptyNode, (node) => ({
 					...node,
 					name: 'Grammar',
-					resultType: grammarTypeMap[grammar.type],
+					resultType: nodeResultType,
 					nodeType: 'inputGrammar',
 					value: grammar
 				})),
-				outputValues: Map()
+				outputValues: Map(),
+				errors: errors,
+				incompatibleEdges: incompatibleEdges
 			}
 		}
 		case 'setInputString': {
