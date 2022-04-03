@@ -32,6 +32,7 @@ export const inputNodeTypesToParse = [
 export const inputNodeTypes = [
 	'inputString',
 	'inputAutomaton',
+	'inputGrammar',
 	'inputInt',
 	'inputBoolean',
 	'inputDouble',

@@ -82,14 +82,14 @@ interface InputParseGrammarFieldProps {
 	stringValue: string
 	onTextFieldChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void
 	type: GrammarType
-	onTypeChange: (event: React.ChangeEvent<{ value: unknown }>) => void
+	onTypeChange: (newValue: GrammarType) => void
 	fields: Rule[]
-	onLeftTextFieldChange: (index: number) => (e: React.ChangeEvent<HTMLInputElement>) => void
-	onRightTextFieldChange: (index: number) => (e: React.ChangeEvent<HTMLInputElement>) => void
+	onLeftTextFieldChange: (index: number, value: string) => void
+	onRightTextFieldChange: (index: number, value: string) => void
 	initialSymbol: string
-	onInitSymbolChange: (event: React.ChangeEvent<HTMLInputElement>) => void
+	onInitSymbolChange: (text: string) => void
 	onAdd: () => void
-	onDelete: (index: number) => () => void
+	onDelete: (index: number) => void
 	tabValue: number
 	onTabChange: (newValue: number) => void
 }
@@ -113,7 +113,7 @@ const InputGrammarField = (props: InputParseGrammarFieldProps) => {
 	const classes = useStyles()
 
 	const handleTypeChange = React.useCallback((event: React.ChangeEvent<{ value: unknown }>) => {
-		onTypeChange(event)
+		onTypeChange(event.target.value as GrammarType)
 	}, [])
 
 	const handleTabChange = React.useCallback((event: React.ChangeEvent<{}>, newValue: number) => {
@@ -122,29 +122,29 @@ const InputGrammarField = (props: InputParseGrammarFieldProps) => {
 
 	const handleAdd = React.useCallback(() => {
 			onAdd()
-		}, [fields]
+		}, []
 	)
 
 	const handleInitSymbolTextField = React.useCallback((event: React.ChangeEvent<HTMLInputElement>) => {
-			onInitSymbolChange(event)
-		}, [initialSymbol]
+			onInitSymbolChange(event.currentTarget.value)
+		}, []
 	)
 
 	const handleDelete = React.useCallback((index: number) => () => {
-			onDelete(index)()
-		}, [fields]
+			onDelete(index)
+		}, []
 	)
 
 	const handleLeftInput = React.useCallback((index: number) =>
 		(event: React.ChangeEvent<HTMLInputElement>) => {
-			onLeftTextFieldChange(index)(event)
-		}, [fields]
+			onLeftTextFieldChange(index, event.currentTarget.value)
+		}, []
 	)
 
 	const handleRightInput = React.useCallback((index: number) =>
 		(event: React.ChangeEvent<HTMLInputElement>) => {
-			onRightTextFieldChange(index)(event)
-		}, [fields]
+			onRightTextFieldChange(index, event.currentTarget.value)
+		}, []
 	)
 
 	return (

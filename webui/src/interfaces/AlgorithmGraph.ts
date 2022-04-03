@@ -10,6 +10,7 @@ import { isObject } from '../utils/typeGuards'
 import Data, { emptyAutomaton } from 'interfaces/StateData'
 import exportData from '../utils/export/txt-fit'
 import { v4 as uuidv4 } from 'uuid'
+import GrammarData, { grammarToString } from 'interfaces/GrammarData'
 
 export interface AlgorithmGraph {
 	nodes: Map<string, AlgorithmNode>
@@ -128,6 +129,23 @@ export const serialize = (graph: AlgorithmGraph) => {
 				value: exportData(
 					typeof node.value === 'object' ? node.value as Data : emptyAutomaton
 				)
+			})
+
+			edges = createEdge(inputId, node.id, edges)
+		})
+
+	nodesSeq
+		.filter((node) => node.nodeType === 'inputGrammar')
+		.forEach((node) => {
+			algorithmNodes = algorithmNodes.set(node.id, {
+				...node,
+				name: 'string::Parse',
+				templateParams: ['grammar::Grammar']
+			})
+
+			const inputId = uuidv4()
+			inputs.strings = inputs.strings.set(inputId, {
+				value: grammarToString(node.value as GrammarData)
 			})
 
 			edges = createEdge(inputId, node.id, edges)

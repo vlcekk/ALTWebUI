@@ -235,6 +235,7 @@ const NodeContainer = (props: Props) => {
 						dispatch(setStatemakerOpen(true, true))
 						break
 					case 'inputString':
+					case 'inputGrammar':
 					case 'inputInt':
 					case 'inputDouble':
 					case 'inputBoolean':

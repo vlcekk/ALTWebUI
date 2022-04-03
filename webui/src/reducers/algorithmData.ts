@@ -20,6 +20,7 @@ import { Casts } from 'interfaces/Casts'
 import { isCastable } from 'utils/alt/casts'
 import { AlibType } from '../interfaces/Algorithms'
 import { updateIncompatibleEdges } from 'utils/errors'
+import GrammarData, { grammarTypeMap } from 'interfaces/GrammarData'
 
 export const algorithmDataActions = {
 	addNode: (data: PartialProperties<AlgorithmNode, 'id'>) =>
@@ -35,6 +36,9 @@ export const algorithmDataActions = {
 
 	setInputAutomaton: (id: string, automaton: StateData) =>
 		createAction('setInputAutomaton', { id, automaton }),
+
+	setInputGrammar: (id: string, grammar: GrammarData) =>
+		createAction('setInputGrammar', { id, grammar }),
 
 	setInputString: (id: string, value: string, castData: Casts) =>
 		createAction('setInputString', { id, value, castData }),
@@ -203,6 +207,20 @@ export const algorithmReducer = (
 					resultType:
 						automanAlibTypeMap[classifyAutomaton(automaton)],
 					value: automaton
+				})),
+				outputValues: Map()
+			}
+		}
+		case 'setInputGrammar': {
+			const { id, grammar } = action.payload
+			return {
+				...state,
+				nodes: state.nodes.update(id, emptyNode, (node) => ({
+					...node,
+					name: 'Grammar',
+					resultType: grammarTypeMap[grammar.type],
+					nodeType: 'inputGrammar',
+					value: grammar
 				})),
 				outputValues: Map()
 			}

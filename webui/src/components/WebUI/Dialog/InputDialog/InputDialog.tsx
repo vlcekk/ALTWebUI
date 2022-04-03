@@ -15,7 +15,6 @@ import {
 	MenuItem,
 	InputLabel,
 	FormControl,
-	Link,
 	Grid,
 	ListSubheader
 } from '@material-ui/core'
@@ -25,10 +24,12 @@ import { algorithmUIActions } from 'reducers/algorithmUI'
 import { algorithmDataActions } from 'reducers/algorithmData'
 import InputGrammarField from 'components/WebUI/Dialog/InputDialog/InputGrammarField'
 import InputFormatLink from 'components/WebUI/Dialog/InputDialog/InputFormatLink'
-import { GrammarType, Rule } from 'interfaces/GrammarData'
+import { dataToGrammar, GrammarType, Rule } from 'interfaces/GrammarData'
+import { useSyncState } from 'hooks/useSyncState'
 
 const { closeInputDialog } = algorithmUIActions
 const {
+	setInputGrammar,
 	setInputString,
 	setInputNumber: setInputInt,
 	setInputBoolean,
@@ -80,10 +81,10 @@ const InputDialog = () => {
 	const [boolValue, setBoolValue] = useState<boolean>(true)
 
 	//grammar form data
-	const [initialSymbol, setInitialSymbol] = React.useState<string>('')
-	const [ruleFields, setRuleFields] = React.useState<Rule[]>([{ left: '', right: '' }])
-	const [grammarTabValue, setGrammarTabValue] = React.useState(1)
-	const [grammarType, setGrammarType] = React.useState<GrammarType>('RIGHT_RG')
+	const [initialSymbol, setInitialSymbol] = useSyncState<string>('')
+	const [ruleFields, setRuleFields] = useSyncState<Rule[]>([{ left: '', right: '' }])
+	const [grammarTabValue, setGrammarTabValue] = useSyncState<number>(0)
+	const [grammarType, setGrammarType] = useSyncState<GrammarType>('RIGHT_RG')
 
 	const dispatch = useDispatch()
 	const classes = useStyles()
@@ -124,8 +125,15 @@ const InputDialog = () => {
 				break
 			case 'inputStringGrammar':
 				setType('Grammar')
-				setGrammarTabValue(1) //todo will be dynamic
+				setGrammarTabValue(0)
 				setStringValue(initialValue)
+				break
+			case 'inputGrammar':
+				setType('Grammar')
+				setGrammarTabValue(1)
+				setGrammarType(initialValue.type)
+				setInitialSymbol(initialValue.initialSymbol)
+				setRuleFields(initialValue.rules)
 				break
 			case 'inputStringRegexp':
 				setType('RegExp')
@@ -156,47 +164,39 @@ const InputDialog = () => {
 	}, [open, initialValue, dataType])
 
 	//grammar form events
-	const handleGrammarTypeChange = (event: React.ChangeEvent<{ value: unknown }>) => {
-		setGrammarType(event.target.value as GrammarType)
+	const handleGrammarTypeChange = (newValue: GrammarType) => {
+		setGrammarType(newValue)
 	}
 
-	const handleTabChange = React.useCallback((newValue: number) => {
-			setGrammarTabValue(newValue)
-		}, []
-	)
+	const handleTabChange = (newValue: number) => {
+		setGrammarTabValue(newValue)
+	}
 
-	const handleAdd = React.useCallback(() => {
-			setRuleFields([...ruleFields, { left: '', right: '' }])
-		}, [ruleFields]
-	)
+	const handleAdd = () => {
+		setRuleFields([...ruleFields(), { left: '', right: '' }])
+	}
 
-	const handleInitSymbolTextField = React.useCallback((event: React.ChangeEvent<HTMLInputElement>) => {
-			setInitialSymbol(event.currentTarget.value)
-		}, []
-	)
+	const handleInitSymbolTextField = (text: string) => {
+		setInitialSymbol(text)
+	}
 
-	const handleLeftInput = React.useCallback((index: number) =>
-		(event: React.ChangeEvent<HTMLInputElement>) => {
-			const values = [...ruleFields]
-			values[index].left = event.currentTarget.value
-			setRuleFields(values)
-		}, [ruleFields]
-	)
+	const handleLeftInput = (index: number, value: string) => {
+		const values = [...ruleFields()]
+		values[index].left = value
+		setRuleFields(values)
+	}
 
-	const handleRightInput = React.useCallback((index: number) =>
-		(event: React.ChangeEvent<HTMLInputElement>) => {
-			const values = [...ruleFields]
-			values[index].right = event.currentTarget.value
-			setRuleFields(values)
-		}, [ruleFields]
-	)
+	const handleRightInput = (index: number, value: string) => {
+		const values = [...ruleFields()]
+		values[index].right = value
+		setRuleFields(values)
+	}
 
-	const handleDelete = React.useCallback((index: number) => () => {
-			const values = [...ruleFields]
-			values.splice(index, 1)
-			setRuleFields(values)
-		}, [ruleFields]
-	)
+	const handleDelete =(index: number) => {
+		const values = [...ruleFields()]
+		values.splice(index, 1)
+		setRuleFields(values)
+	}
 
 	//input dialog events
 	const handleClose = useCallback(() => {
@@ -205,6 +205,9 @@ const InputDialog = () => {
 		setNumberValue('')
 		setBoolValue(false)
 		setType('string')
+		setGrammarType('RIGHT_RG')
+		setInitialSymbol('')
+		setRuleFields([{ left: '', right: '' }])
 	}, [dispatch])
 
 	const handleApply = useCallback(
@@ -228,8 +231,12 @@ const InputDialog = () => {
 						dispatch(setInputStringToParse(editedNode.id, stringValue, 'inputStringAutomaton', castData))
 						break
 					case 'Grammar':
-						if (grammarTabValue === 0)
+						if (grammarTabValue() === 0) {
 							dispatch(setInputStringToParse(editedNode.id, stringValue, 'inputStringGrammar', castData))
+						}
+						else {
+							dispatch(setInputGrammar(editedNode.id, dataToGrammar(initialSymbol(), grammarType(), ruleFields()))) //todo type check
+						}
 						break
 					case 'Object':
 						dispatch(setInputStringToParse(editedNode.id, stringValue, 'inputStringObject', castData))
@@ -339,7 +346,7 @@ const InputDialog = () => {
 				<Grid item xs={6}>
 					{parsedInputTypes.includes(type as string) && (
 						<InputFormatLink
-							showTooltip={type === 'Grammar' && grammarTabValue === 1}
+							showTooltip={type === 'Grammar' && grammarTabValue() === 1}
 						/>
 					)}
 				</Grid>
@@ -370,15 +377,15 @@ const InputDialog = () => {
 						onAdd={handleAdd}
 						onDelete={handleDelete}
 						stringValue={stringValue}
-						fields={ruleFields}
-						type={grammarType}
+						fields={ruleFields()}
+						type={grammarType()}
 						onTypeChange={handleGrammarTypeChange}
 						onLeftTextFieldChange={handleLeftInput}
 						onRightTextFieldChange={handleRightInput}
 						onTextFieldChange={handleTextFieldChange}
-						initialSymbol={initialSymbol}
+						initialSymbol={initialSymbol()}
 						onInitSymbolChange={handleInitSymbolTextField}
-						tabValue={grammarTabValue}
+						tabValue={grammarTabValue()}
 						onTabChange={handleTabChange}
 					/>
 				)}
