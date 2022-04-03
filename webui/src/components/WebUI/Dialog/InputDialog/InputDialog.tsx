@@ -26,6 +26,7 @@ import InputGrammarField from 'components/WebUI/Dialog/InputDialog/InputGrammarF
 import InputFormatLink from 'components/WebUI/Dialog/InputDialog/InputFormatLink'
 import { dataToGrammar, GrammarType, Rule } from 'interfaces/GrammarData'
 import { useSyncState } from 'hooks/useSyncState'
+import { useSnackbar } from 'notistack'
 
 const { closeInputDialog } = algorithmUIActions
 const {
@@ -106,6 +107,8 @@ const InputDialog = () => {
 		})
 	)
 	const { castData } = useSelector((state : ReduxState) => { return { castData: state.workerDefinitions.casts }})
+
+	const { enqueueSnackbar } = useSnackbar()
 
 	useLayoutEffect(() => {
 		if (!open) return
@@ -210,9 +213,27 @@ const InputDialog = () => {
 		setRuleFields([{ left: '', right: '' }])
 	}, [dispatch])
 
+	const validateInitialSymbol = () => {
+		if (type === 'Grammar' && grammarTabValue() === 1) {
+			if (initialSymbol() === '') {
+				enqueueSnackbar('Please fill in initial symbol', { variant: 'error' })
+				return false
+			} else if (/[^A-Z]/.test(initialSymbol())) {
+				enqueueSnackbar('Initial symbol must be nonterminal', { variant: 'error' })
+				return false
+			}
+			return true
+		}
+		return true
+	}
+
 	const handleApply = useCallback(
 		() =>
 			batch(() => {
+				if (!validateInitialSymbol()) {
+					return
+				}
+
 				handleClose()
 
 				if (!editedNode) return
