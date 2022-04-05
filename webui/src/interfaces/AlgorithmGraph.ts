@@ -101,6 +101,22 @@ const reassignEdgeEnds = (
 		edge.endNodeId === from ? { ...edge, endNodeId: to } : edge
 	)
 
+/**
+ * Return type of content in the output node
+ * @param edges
+ * @param nodes
+ * @param outputNodeId
+ */
+const getContentType = (edges: Map<string, AlgorithmEdge>, nodes: Map<string, AlgorithmNode>, outputNodeId: string) => {
+	//find output nodes's edge
+	const outputEdge = edges.find((edge) => edge.endNodeId === outputNodeId)
+	//find result type of connected node
+	const startNodeId = outputEdge?.startNodeId
+	const startNode = nodes.find((node) => node.id === startNodeId)
+
+	return startNode?.resultType
+}
+
 export const serialize = (graph: AlgorithmGraph) => {
 	let edges = graph.edges
 
@@ -109,11 +125,7 @@ export const serialize = (graph: AlgorithmGraph) => {
 	let nodes = graph.nodes
 	const inputs = inputMaps(graph.nodes)
 	let algorithmNodes = nodes.filter((node) => node.nodeType === 'algorithm')
-	const outputs: string[] = nodes
-		.valueSeq()
-		.filter((node) => node.nodeType === 'output')
-		.map((node) => node.id)
-		.toArray()
+	const outputs: string[] = []
 
 	nodesSeq
 		.filter((node) => node.nodeType === 'inputAutomaton')
@@ -166,6 +178,27 @@ export const serialize = (graph: AlgorithmGraph) => {
 			})
 
 			edges = createEdge(inputId, node.id, edges)
+		})
+
+	nodesSeq
+		.filter((node) => node.nodeType === 'output')
+		.forEach((node) => {
+			const contentType = getContentType(edges, nodes, node.id)
+
+			if (contentType && contentType !== 'std::string' && contentType !== 'double' && contentType !== 'int') {
+				const algorithmId = uuidv4()
+				algorithmNodes = algorithmNodes.set(algorithmId, {
+					...node,
+					id: algorithmId,
+					name: 'string::Compose'
+				})
+
+				outputs.push(node.id)
+				edges = reassignEdgeEnds(edges, node.id, algorithmId)
+				edges = createEdge(algorithmId, node.id, edges)
+			} else {
+				outputs.push(node.id)
+			}
 		})
 
 	nodesSeq
