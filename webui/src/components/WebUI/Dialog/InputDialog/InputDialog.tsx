@@ -227,6 +227,11 @@ const InputDialog = () => {
 		return true
 	}
 
+	const clearEmptyRules = () => {
+		const values = ruleFields().filter((rule) => rule.left !== '' && rule.right !== '')
+		setRuleFields(values)
+	}
+
 	const handleApply = useCallback(
 		() =>
 			batch(() => {
@@ -256,6 +261,7 @@ const InputDialog = () => {
 							dispatch(setInputStringToParse(editedNode.id, stringValue, 'inputStringGrammar', castData))
 						}
 						else {
+							clearEmptyRules()
 							dispatch(setInputGrammar(editedNode.id, dataToGrammar(initialSymbol(), grammarType(), ruleFields()), castData))
 						}
 						break
