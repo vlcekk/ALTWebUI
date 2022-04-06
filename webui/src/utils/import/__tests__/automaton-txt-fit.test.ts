@@ -4,7 +4,7 @@ jest.mock('uuid', () => {
 })
 
 import uuid from 'uuid'
-import importData from '../txt-fit'
+import importData from 'utils/import/automaton-txt-fit'
 
 import StateData from '../../../interfaces/StateData'
 import Map from '../../../interfaces/Map'

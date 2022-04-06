@@ -4,7 +4,7 @@ import { ImportFn } from '../../interfaces/Transformations'
 import JSONBASIC from './json'
 import JSONXSTATE from './json-xstate'
 import TXT from './txt'
-import TXTFIT from './txt-fit'
+import TXTFIT from 'utils/import/automaton-txt-fit'
 
 import validateData from '../validation/data'
 import validateJSONBASIC from '../validation/json'

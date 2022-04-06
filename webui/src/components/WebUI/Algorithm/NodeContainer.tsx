@@ -11,7 +11,7 @@ import AlgorithmNode, {
 	isInputNode
 } from '../../../interfaces/AlgorithmNode'
 import StateData from '../../../interfaces/StateData'
-import importData from '../../../utils/import/txt-fit'
+import importData from 'utils/import/automaton-txt-fit'
 import { getNodeLabelText } from 'utils/textSize'
 import useNodeSize from 'hooks/useNodeSize'
 import { OUTPUT_HEADER, VERBOSE_HEADER } from 'components/WebUI/Dialog/OutputDialog'
