@@ -228,7 +228,7 @@ const InputDialog = () => {
 	}
 
 	const clearEmptyRules = () => {
-		const values = ruleFields().filter((rule) => rule.left !== '' && rule.right !== '')
+		const values = ruleFields().filter((rule) => rule.left !== '')
 		setRuleFields(values)
 	}
 
