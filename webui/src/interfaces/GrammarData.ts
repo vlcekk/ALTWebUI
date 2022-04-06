@@ -122,3 +122,7 @@ export function grammarToString(data: GrammarData) {
 		+ rulesToString(data.rules) + ','
 		+ data.initialSymbol + ')'
 }
+
+export function isGrammar(type: string) {
+	return Object.values(grammarTypeMap).some((grammarType) => type.includes(grammarType))
+}

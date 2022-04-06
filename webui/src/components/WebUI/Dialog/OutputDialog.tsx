@@ -46,10 +46,11 @@ export const OutputDialog = () => {
 		[classes.dialogPaper]
 	)
 
-	const { open, content, header } = useSelector((state: ReduxState) => ({
+	const { open, content, header, type } = useSelector((state: ReduxState) => ({
 		open: state.algorithmUI.outputDialogOpen,
 		content: state.algorithmUI.outputDialogContent,
 		header: state.algorithmUI.outputDialogHeader,
+		type: state.algorithmUI.outputDialogType
 	}))
 
 	const handleClose = useCallback(

@@ -1,5 +1,5 @@
 import { createAction, ActionsUnion } from '../utils/redux'
-import AlgorithmNode from '../interfaces/AlgorithmNode'
+import AlgorithmNode, { OutputNodeType } from 'interfaces/AlgorithmNode'
 import AlgorithmEdge from '../interfaces/AlgorithmEdge'
 import { AlgorithmDataActions } from './algorithmData'
 
@@ -12,6 +12,7 @@ export interface AlgorithmUIState {
 	outputDialogOpen: boolean
 	outputDialogHeader: string
 	outputDialogContent: string
+	outputDialogType: OutputNodeType
 	/** Open/close Dot dialog */
 	dotDialogOpen: boolean
 	/** Dot content of the Dot dialog */
@@ -36,6 +37,7 @@ export const initialAlgorithmUIState: AlgorithmUIState = {
 	outputDialogContent: '',
 	outputDialogHeader: '',
 	outputDialogOpen: false,
+	outputDialogType: 'output',
 	dotDialogOpen: false,
 	dotDialogContent: '',
 	evaluatingDialogOpen: false,
@@ -93,8 +95,8 @@ export const algorithmUIActions = {
 	setAlgorithmToolbarOpen: (value: boolean) =>
 		createAction('setAlgorithmToolbarOpen', value),
 
-	openOutputDialog: (header: string, content: string) =>
-		createAction('openOutputDialog', { header, content }),
+	openOutputDialog: (header: string, content: string, type: OutputNodeType) =>
+		createAction('openOutputDialog', { header, content, type }),
 
 	openInputDialog: (editedNodeId: string, dataType: string, initialValue: any = '') =>
 		createAction('openInputDialog', { editedNodeId, dataType, initialValue }),
@@ -169,12 +171,13 @@ export const algorithmUIReducer = (
 			}
 		}
 		case 'openOutputDialog': {
-			const { header, content } = action.payload
+			const { header, content, type } = action.payload
 			return {
 				...state,
 				outputDialogOpen: true,
 				outputDialogHeader: header,
 				outputDialogContent: content,
+				outputDialogType: type
 			}
 		}
 		case 'openInputDialog': {

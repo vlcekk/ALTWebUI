@@ -43,8 +43,13 @@ export type InputNodeType = typeof inputNodeTypes[number]
 
 export type InputNodeTypesToParse = typeof inputNodeTypesToParse[number]
 
-export const outputNodeTypes = [
+export const outputNodeTextTypes = [
 	'output',
+	'outputComposeGrammar'
+] as const
+
+export const outputNodeTypes = [
+	...outputNodeTextTypes,
 	'outputDot',
 	'outputAutomaton'
 ] as const
@@ -57,6 +62,8 @@ export const algorithmNodeTypes = [
 
 export type OutputNodeType = typeof outputNodeTypes[number]
 
+export type OutputNodeTextType = typeof outputNodeTextTypes[number]
+
 export type AlgorithmNodeType = typeof algorithmNodeTypes[number]
 
 export const isInputNode = (
@@ -68,6 +75,11 @@ export const isOutputNode = (
 	nodeType: AlgorithmNodeType
 ): nodeType is OutputNodeType =>
 	outputNodeTypes.includes(nodeType as OutputNodeType)
+
+export const isOutputNodeTextType = (
+	nodeType: AlgorithmNodeType
+): nodeType is OutputNodeType =>
+	outputNodeTextTypes.includes(nodeType as OutputNodeTextType)
 
 export type AlgorithmNodeValue = string | number | boolean | StateData | GrammarData
 

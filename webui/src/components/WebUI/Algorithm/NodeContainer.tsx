@@ -272,12 +272,13 @@ const NodeContainer = (props: Props) => {
 				})
 				break
 			case 'output':
+			case 'outputComposeGrammar':
 				if (outputValue !== undefined)
-					dispatch(openOutputDialog(OUTPUT_HEADER, outputValue))
+					dispatch(openOutputDialog(OUTPUT_HEADER, outputValue, data.nodeType))
 				break
 			case 'algorithm':
 				if (outputValue !== undefined)
-					dispatch(openOutputDialog(VERBOSE_HEADER, outputValue))
+					dispatch(openOutputDialog(VERBOSE_HEADER, outputValue, 'output'))
 				break
 		}
 	}, [dispatch, data.nodeType, outputValue])

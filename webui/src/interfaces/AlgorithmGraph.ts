@@ -3,8 +3,9 @@ import AlgorithmNode, {
 	InputNodeTypesToParse,
 	inputNodeTypesToParse,
 	isAlgorithmNode,
+	isOutputNodeTextType,
 	parsedInputType
-} from './AlgorithmNode'
+} from 'interfaces/AlgorithmNode'
 import AlgorithmEdge, { isAlgorithmEdge } from './AlgorithmEdge'
 import { isObject } from '../utils/typeGuards'
 import Data, { emptyAutomaton } from 'interfaces/StateData'
@@ -181,11 +182,9 @@ export const serialize = (graph: AlgorithmGraph) => {
 		})
 
 	nodesSeq
-		.filter((node) => node.nodeType === 'output')
+		.filter((node) => isOutputNodeTextType(node.nodeType))
 		.forEach((node) => {
-			const contentType = getContentType(edges, nodes, node.id)
-
-			if (contentType && contentType !== 'std::string' && contentType !== 'double' && contentType !== 'int') {
+			if (node.resultType !== 'std::string' && node.resultType !== 'double' && node.resultType !== 'int') {
 				const algorithmId = uuidv4()
 				algorithmNodes = algorithmNodes.set(algorithmId, {
 					...node,
