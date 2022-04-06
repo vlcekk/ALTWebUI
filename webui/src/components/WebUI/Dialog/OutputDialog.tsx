@@ -14,7 +14,7 @@ import CloseIcon from '@material-ui/icons/Close'
 import { ReduxState } from '../../../reducers'
 import { algorithmUIActions } from '../../../reducers/algorithmUI'
 
-const { setStringDialogOpen } = algorithmUIActions
+const { setOutputDialogOpen } = algorithmUIActions
 
 export const OUTPUT_HEADER = 'Output'
 export const VERBOSE_HEADER = 'Algorithm verbose output'
@@ -36,7 +36,7 @@ const useStyles = makeStyles({
 	},
 })
 
-export const StringDialog = () => {
+export const OutputDialog = () => {
 	const dispatch = useDispatch()
 	const classes = useStyles()
 	const dialogClasses = useMemo(
@@ -47,13 +47,13 @@ export const StringDialog = () => {
 	)
 
 	const { open, content, header } = useSelector((state: ReduxState) => ({
-		open: state.algorithmUI.stringDialogOpen,
-		content: state.algorithmUI.stringDialogContent,
-		header: state.algorithmUI.stringDialogHeader,
+		open: state.algorithmUI.outputDialogOpen,
+		content: state.algorithmUI.outputDialogContent,
+		header: state.algorithmUI.outputDialogHeader,
 	}))
 
 	const handleClose = useCallback(
-		() => dispatch(setStringDialogOpen(false)),
+		() => dispatch(setOutputDialogOpen(false)),
 		[dispatch]
 	)
 

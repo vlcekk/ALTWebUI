@@ -14,7 +14,7 @@ import StateData from '../../../interfaces/StateData'
 import importData from '../../../utils/import/txt-fit'
 import { getNodeLabelText } from 'utils/textSize'
 import useNodeSize from 'hooks/useNodeSize'
-import { OUTPUT_HEADER, VERBOSE_HEADER } from "../Dialog/StringDialog";
+import { OUTPUT_HEADER, VERBOSE_HEADER } from 'components/WebUI/Dialog/OutputDialog'
 
 const {
 	positionNode,
@@ -26,7 +26,7 @@ const {
 	setDotDialogOpen,
 	setDotDialogContent,
 	position: positionAutomaton,
-	openStringDialog,
+	openOutputDialog,
 	openInputDialog,
 	resizeNode
 } = Actions
@@ -273,11 +273,11 @@ const NodeContainer = (props: Props) => {
 				break
 			case 'output':
 				if (outputValue !== undefined)
-					dispatch(openStringDialog(OUTPUT_HEADER, outputValue))
+					dispatch(openOutputDialog(OUTPUT_HEADER, outputValue))
 				break
 			case 'algorithm':
 				if (outputValue !== undefined)
-					dispatch(openStringDialog(VERBOSE_HEADER, outputValue))
+					dispatch(openOutputDialog(VERBOSE_HEADER, outputValue))
 				break
 		}
 	}, [dispatch, data.nodeType, outputValue])
