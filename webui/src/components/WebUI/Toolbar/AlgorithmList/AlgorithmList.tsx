@@ -1,10 +1,22 @@
 import React, { useState, useCallback } from 'react'
 import { useSelector } from 'react-redux'
 import { ReduxState } from 'reducers'
-import { Tooltip, List, ListItem, TextField, IconButton, makeStyles } from '@material-ui/core'
+import {
+	Tooltip,
+	List,
+	ListItem,
+	TextField,
+	IconButton,
+	makeStyles,
+	FormLabel,
+	FormGroup,
+	FormControlLabel,
+	Checkbox
+} from '@material-ui/core'
 import { AlgorithmCategory } from 'interfaces/Algorithms'
-import { AlgorithmCategoryList } from './AlgorithmCategoryList'
+import { AlgorithmCategoryList } from 'components/WebUI/Toolbar/AlgorithmList/AlgorithmCategoryList'
 import { ClearOutlined } from '@material-ui/icons';
+import { theme } from 'interfaces/Theme'
 
 const useStyles = makeStyles({
 	textField: {
@@ -14,12 +26,28 @@ const useStyles = makeStyles({
 		'& > div': {
 			border: 'unset'
 		}
+	},
+	formControl: {
+		margin: theme.spacing(1)
 	}
 })
 
 const AlgorithmList = () => {
 	const classes = useStyles()
-	const [filter, setFilter] = useState<string>('')
+	const [filter, setFilter] = React.useState({
+		name: false,
+		parameter: false,
+		returnValue: false,
+		docs: false,
+	})
+	const [value, setValue] = useState<string>('')
+
+	const handleChange = useCallback(
+		(e: React.ChangeEvent<HTMLInputElement>) => {
+			setFilter({...filter, [e.target.name]: e.target.checked})
+		},
+		[filter]
+	)
 
 	const { algorithms } = useSelector((state: ReduxState) => ({
 		algorithms: state.workerDefinitions.algorithms
@@ -27,7 +55,7 @@ const AlgorithmList = () => {
 
 	const handleFilterChange = useCallback(
 		(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
-			setFilter(e.target.value),
+			setValue(e.target.value),
 		[]
 	)
 
@@ -42,15 +70,66 @@ const AlgorithmList = () => {
 				<TextField
 					className={classes.textField}
 					label="Filter algorithms"
-					value={filter}
+					value={value}
 					onChange={handleFilterChange}
 					onKeyDown={handleKeyDown}
 				/>
 				<Tooltip title="Clear filter" aria-label="delete" placement="left">
-					<IconButton aria-label="delete" color="primary" onClick={() => setFilter('') }>
-						<ClearOutlined />
+					<IconButton aria-label="delete" color="primary" onClick={() => {setValue('')}}>
+						<ClearOutlined/>
 					</IconButton>
 				</Tooltip>
+			</ListItem>
+			<ListItem>
+				<FormLabel component="legend">Filter by</FormLabel>
+			</ListItem>
+			<ListItem>
+				<FormGroup row>
+					<FormControlLabel
+						control={
+							<Checkbox
+								checked={filter.name}
+								onChange={handleChange}
+								name="name"
+								color="primary"
+							/>
+						}
+						label="name"
+					/>
+					<FormControlLabel
+						control={
+							<Checkbox
+								checked={filter.parameter}
+								onChange={handleChange}
+								name="parameter"
+								color="primary"
+							/>
+						}
+						label="parameter"
+					/>
+					<FormControlLabel
+						control={
+							<Checkbox
+								checked={filter.returnValue}
+								onChange={handleChange}
+								name="returnValue"
+								color="primary"
+							/>
+						}
+						label="return value"
+					/>
+					<FormControlLabel
+						control={
+							<Checkbox
+								checked={filter.docs}
+								onChange={handleChange}
+								name="docs"
+								color="primary"
+							/>
+						}
+						label="docs"
+					/>
+				</FormGroup>
 			</ListItem>
 			{algorithms
 				.valueSeq()
@@ -58,7 +137,7 @@ const AlgorithmList = () => {
 					<AlgorithmCategoryList
 						key={index}
 						algorithmCategory={category}
-						filter={filter}
+						filter={value}
 					/>
 				))
 				.toArray()}
