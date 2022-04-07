@@ -12,6 +12,7 @@ import {
 	ArrowRightAlt
 } from '@material-ui/icons'
 import { GrammarType, grammarTypes, Rule } from 'interfaces/GrammarData'
+import GrammarFormHint from 'components/WebUI/Dialog/InputDialog/GrammarFormHint'
 
 interface TabPanelProps {
 	children?: React.ReactNode;
@@ -186,7 +187,7 @@ const InputGrammarField = (props: InputParseGrammarFieldProps) => {
 								</Select>
 							</FormControl>
 						</Grid>
-						<Grid item xs={6}>
+						<Grid item xs={5}>
 							<InputLabel id='initialSymbolLabel'>Initial symbol</InputLabel>
 							<TextField
 								className={classes.textField}
@@ -197,6 +198,9 @@ const InputGrammarField = (props: InputParseGrammarFieldProps) => {
 								value={initialSymbol}
 								onChange={handleInitSymbolTextField}
 							/>
+						</Grid>
+						<Grid item xs={1}>
+							<GrammarFormHint/>
 						</Grid>
 					</Grid>
 					{
