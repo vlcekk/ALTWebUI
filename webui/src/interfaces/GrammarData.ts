@@ -77,10 +77,9 @@ const markContext = (left: string) => {
 export function dataToGrammar(initialSymbol: string, type: GrammarType, rules: Rule[]) {
 	//split symbols to string array by space and pipe delimiter
 	let tokens = rules.reduce((acc, current) => {
-		const left = current.left.split(/[ |]+/)
-		const right = current.right.split(/[ |]+/)
-		acc = acc.concat(left).concat(right)
-		return acc
+		const left = current.left.split(/[ \t]+/)
+		const right = current.right.split(/[ |\t]+/)
+		return acc.concat(left).concat(right)
 	}, Set<string>())
 
 	//delete epsilon
