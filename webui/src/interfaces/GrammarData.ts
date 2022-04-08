@@ -4,12 +4,17 @@ import { Set } from 'immutable'
 export const grammarTypes = [
 	'RIGHT_RG',
 	'LEFT_RG',
-	'CFG',
-	'GNF',
-	'CNF',
 	'RIGHT_LG',
 	'LEFT_LG',
-	'EpsilonFreeCFG'
+	'LG',
+	'CFG',
+	'EPSILON_FREE_CFG',
+	'GNF',
+	'CNF',
+	'CSG',
+	'NON_CONTRACTING_GRAMMAR',
+	'CONTEXT_PRESERVING_UNRESTRICTED_GRAMMAR',
+	'UNRESTRICTED_GRAMMAR'
 ] as const
 
 export type GrammarType = typeof grammarTypes[number]
@@ -21,12 +26,17 @@ type GrammarAlibTypeMap = {
 export const grammarTypeMap: GrammarAlibTypeMap = {
 	RIGHT_RG: 'grammar::RightRG',
 	LEFT_RG: 'grammar::LeftRG',
-	CFG: 'grammar::CFG',
-	GNF: 'grammar::GNF',
-	CNF: 'grammar::CNF',
 	RIGHT_LG: 'grammar::RightLG',
 	LEFT_LG: 'grammar::LeftLG',
-	EpsilonFreeCFG: 'grammar::EpsilonFreeCFG'
+	LG: 'grammar::LG',
+	CFG: 'grammar::CFG',
+	EPSILON_FREE_CFG: 'grammar::EpsilonFreeCFG',
+	GNF: 'grammar::GNF',
+	CNF: 'grammar::CNF',
+	CSG: 'grammar::CSG',
+	NON_CONTRACTING_GRAMMAR: 'grammar::NonContractingGrammar',
+	CONTEXT_PRESERVING_UNRESTRICTED_GRAMMAR: 'grammar::ContextPreservingUnrestrictedGrammar',
+	UNRESTRICTED_GRAMMAR: 'grammar::UnrestrictedGrammar'
 } as const
 
 export interface Rule {
@@ -48,6 +58,14 @@ export const emptyGrammar: GrammarData = {
 	terminals: Set(),
 	nonterminals: Set(),
 	rules: []
+}
+
+const hasContext = (type: GrammarType) => {
+	return type === 'CSG' || type === 'CONTEXT_PRESERVING_UNRESTRICTED_GRAMMAR'
+}
+
+const markContext = (left: string) => {
+	return left.replace(/[A-Z]/g, '| $& |')
 }
 
 /**
@@ -84,9 +102,16 @@ function setOfSymbolsToString(data: Set<string>) {
 	return '{' + data.join(',') + '}'
 }
 
-function rulesToString(data: Rule[]) {
+/**
+ * Return rules as string, for context grammars add pipes for context on the left side
+ * e.g. S -> a T b will be | S | -> a T b
+ * @param data
+ * @param isContext
+ */
+function rulesToString(data: Rule[], isContext: boolean) {
 	let stringRules = data.reduce((acc, current) => {
-		acc = acc.concat(current.left.concat(' -> ').concat(current.right)).concat(',')
+		const left = isContext ? markContext(current.left) : current.left
+		acc = acc.concat(left.concat(' -> ').concat(current.right)).concat(',')
 		return acc
 	}, '')
 
@@ -103,6 +128,6 @@ export function grammarToString(data: GrammarData) {
 	return data.type + '('
 		+ setOfSymbolsToString(data.nonterminals) + ','
 		+ setOfSymbolsToString(data.terminals) + ','
-		+ rulesToString(data.rules) + ','
+		+ rulesToString(data.rules, hasContext(data.type)) + ','
 		+ data.initialSymbol + ')'
 }
