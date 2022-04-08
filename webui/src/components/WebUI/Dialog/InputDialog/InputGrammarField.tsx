@@ -172,22 +172,27 @@ const InputGrammarField = (props: InputParseGrammarFieldProps) => {
 			</TabPanel>
 			<TabPanel value={tabValue} index={1}>
 				<form autoComplete='off'>
-					<Grid container direction={'row'}>
-						<Grid item xs={6}>
-							<InputLabel id='typeGrammarSelectLabel'>Type of grammar</InputLabel>
-							<FormControl>
-								<Select
-									labelId='typeGrammarSelectLabel'
-									value={type}
-									onChange={handleTypeChange}
-								>
-									{grammarTypes.map((name) => (
-										<MenuItem value={name}>{name}</MenuItem>
-									))}
-								</Select>
-							</FormControl>
+					<Grid container direction={'column'} spacing={2}>
+						<Grid item container direction={'row'} justifyContent='space-between'>
+							<Grid item xs={6}>
+								<InputLabel id='typeGrammarSelectLabel'>Type of grammar</InputLabel>
+								<FormControl>
+									<Select
+										labelId='typeGrammarSelectLabel'
+										value={type}
+										onChange={handleTypeChange}
+									>
+										{grammarTypes.map((name) => (
+											<MenuItem value={name}>{name}</MenuItem>
+										))}
+									</Select>
+								</FormControl>
+							</Grid>
+							<Grid item xs={1}>
+								<GrammarFormHint/>
+							</Grid>
 						</Grid>
-						<Grid item xs={5}>
+						<Grid item container xs={6}>
 							<InputLabel id='initialSymbolLabel'>Initial symbol</InputLabel>
 							<TextField
 								className={classes.textField}
@@ -198,9 +203,6 @@ const InputGrammarField = (props: InputParseGrammarFieldProps) => {
 								value={initialSymbol}
 								onChange={handleInitSymbolTextField}
 							/>
-						</Grid>
-						<Grid item xs={1}>
-							<GrammarFormHint/>
 						</Grid>
 					</Grid>
 					{
