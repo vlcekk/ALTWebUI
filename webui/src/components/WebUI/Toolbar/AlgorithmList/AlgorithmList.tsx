@@ -17,6 +17,14 @@ import { AlgorithmCategory } from 'interfaces/Algorithms'
 import { AlgorithmCategoryList } from 'components/WebUI/Toolbar/AlgorithmList/AlgorithmCategoryList'
 import { ClearOutlined } from '@material-ui/icons';
 import { theme } from 'interfaces/Theme'
+import { useSyncState } from 'hooks/useSyncState'
+import {
+	DocsFilter,
+	Filter,
+	NameFilter,
+	ParamFilter,
+	ReturnValueFilter
+} from 'interfaces/Filter'
 
 const useStyles = makeStyles({
 	textField: {
@@ -34,19 +42,37 @@ const useStyles = makeStyles({
 
 const AlgorithmList = () => {
 	const classes = useStyles()
-	const [filter, setFilter] = React.useState({
+	const [filterParams, setFilterParams] = useSyncState({
 		name: false,
-		parameter: false,
+		params: false,
 		returnValue: false,
-		docs: false,
+		docs: false
 	})
 	const [value, setValue] = useState<string>('')
+	const [filter, setFilter] = useSyncState<Filter[]>([new NameFilter(), new ParamFilter(),
+		new ReturnValueFilter(), new DocsFilter()])
 
 	const handleChange = useCallback(
 		(e: React.ChangeEvent<HTMLInputElement>) => {
-			setFilter({...filter, [e.target.name]: e.target.checked})
+			setFilterParams({...filterParams(), [e.target.name]: e.target.checked})
+
+			const filters: Filter[] = []
+
+			if (filterParams().name)
+				filters.push(new NameFilter())
+			if (filterParams().params)
+				filters.push(new ParamFilter())
+			if (filterParams().returnValue)
+				filters.push(new ReturnValueFilter())
+			if (filterParams().docs)
+				filters.push(new DocsFilter())
+
+			if (filters.length === 0)
+				filters.push(new NameFilter(), new ParamFilter(), new ReturnValueFilter(), new DocsFilter())
+
+			setFilter(filters)
 		},
-		[filter]
+		[filterParams]
 	)
 
 	const { algorithms } = useSelector((state: ReduxState) => ({
@@ -88,7 +114,7 @@ const AlgorithmList = () => {
 					<FormControlLabel
 						control={
 							<Checkbox
-								checked={filter.name}
+								checked={filterParams().name}
 								onChange={handleChange}
 								name="name"
 								color="primary"
@@ -99,9 +125,9 @@ const AlgorithmList = () => {
 					<FormControlLabel
 						control={
 							<Checkbox
-								checked={filter.parameter}
+								checked={filterParams().params}
 								onChange={handleChange}
-								name="parameter"
+								name="params"
 								color="primary"
 							/>
 						}
@@ -110,7 +136,7 @@ const AlgorithmList = () => {
 					<FormControlLabel
 						control={
 							<Checkbox
-								checked={filter.returnValue}
+								checked={filterParams().returnValue}
 								onChange={handleChange}
 								name="returnValue"
 								color="primary"
@@ -121,7 +147,7 @@ const AlgorithmList = () => {
 					<FormControlLabel
 						control={
 							<Checkbox
-								checked={filter.docs}
+								checked={filterParams().docs}
 								onChange={handleChange}
 								name="docs"
 								color="primary"
@@ -137,7 +163,8 @@ const AlgorithmList = () => {
 					<AlgorithmCategoryList
 						key={index}
 						algorithmCategory={category}
-						filter={value}
+						filters={filter()}
+						filterValue={value}
 					/>
 				))
 				.toArray()}

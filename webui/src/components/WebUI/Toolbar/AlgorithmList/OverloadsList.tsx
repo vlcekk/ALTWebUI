@@ -5,9 +5,13 @@ import { Actions } from '../../../../reducers'
 import { useDispatch, batch } from 'react-redux'
 import { makeStyles, List } from '@material-ui/core'
 import { WebUITheme } from '../../../../interfaces/Theme'
+import { filterAll } from 'utils/filtering'
+import { Filter } from 'interfaces/Filter'
 
 interface AlgorithmListItemProps {
 	algorithm: Algorithm
+	filters: Filter[]
+	filterValue: string
 }
 const { setBuildNode, updateGhostNode, setAlgorithmToolbarOpen } = Actions
 
@@ -25,7 +29,7 @@ const useStyles = makeStyles<WebUITheme>((theme) => ({
 }))
 
 export const AlgorithmListItem = (props: AlgorithmListItemProps) => {
-	const { algorithm } = props
+	const { algorithm, filters, filterValue } = props
 	const dispatch = useDispatch()
 	const classes = useStyles()
 
@@ -49,6 +53,7 @@ export const AlgorithmListItem = (props: AlgorithmListItemProps) => {
 	return (
 		<List className={classes.root} dense>
 			{algorithm.overloads.map((overload, index) => (
+				filterAll(overload, filters, filterValue) &&
 				<OverloadListItem
 					key={index}
 					overload={overload}

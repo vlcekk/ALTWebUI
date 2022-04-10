@@ -5,10 +5,13 @@ import { AlgorithmCategory } from 'interfaces/Algorithms'
 import { makeStyles } from '@material-ui/styles'
 import { WebUITheme } from '../../../../interfaces/Theme'
 import { AlgorithmListItem } from './OverloadsList'
+import { nextFilterValue } from 'utils/filtering'
+import { Filter } from 'interfaces/Filter'
 
 interface AlgorithmCategoryListProps {
 	algorithmCategory: AlgorithmCategory
-	filter: string
+	filters: Filter[]
+	filterValue: string
 }
 
 const useStyles = makeStyles<WebUITheme>((theme) => ({
@@ -30,32 +33,17 @@ const useStyles = makeStyles<WebUITheme>((theme) => ({
 	}
 }))
 
-const filterCategory = (category: string, filter: string) =>
-	category.toLocaleUpperCase().includes(filter.toLocaleUpperCase())
-
-const filterSubcategories = (
-	algorithmCategory: AlgorithmCategory,
-	filter: string
-): boolean =>
-	algorithmCategory.subcategories.some(
-		(algorithmSubcategory) =>
-			filterCategory(algorithmSubcategory.categoryName, filter) ||
-			filterSubcategories(algorithmSubcategory, filter)
-	)
-
 export const AlgorithmCategoryList = (props: AlgorithmCategoryListProps) => {
-	const { algorithmCategory, filter } = props
+	const { algorithmCategory, filters, filterValue } = props
 	const classes = useStyles()
 	const [open, setOpen] = useState<boolean>(false)
 
 	const handleExpand = useCallback(() => setOpen(!open), [open])
 
-	const include = filterCategory(algorithmCategory.categoryName, filter)
-	const includeSubcategories = filterSubcategories(algorithmCategory, filter)
+	const subcategoryFilter: string | null = nextFilterValue(filterValue, algorithmCategory, filters)
 
-	if (!(include || includeSubcategories)) return null
-
-	const subcategoryFilter = !include && includeSubcategories ? filter : ''
+	if (subcategoryFilter === null)
+		return null
 
 	return (
 		<div className={classes.indent}>
@@ -74,7 +62,8 @@ export const AlgorithmCategoryList = (props: AlgorithmCategoryListProps) => {
 							<AlgorithmCategoryList
 								key={index}
 								algorithmCategory={subcategory}
-								filter={subcategoryFilter}
+								filters={filters}
+								filterValue={subcategoryFilter}
 							/>
 						))
 						.toArray()}
@@ -82,6 +71,8 @@ export const AlgorithmCategoryList = (props: AlgorithmCategoryListProps) => {
 						<AlgorithmListItem
 							key={`a${index}`}
 							algorithm={algorithm}
+							filters={filters}
+							filterValue={filterValue}
 						/>
 					))}
 				</List>
