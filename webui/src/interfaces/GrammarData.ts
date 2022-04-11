@@ -1,5 +1,6 @@
 import { AlibType } from 'interfaces/Algorithms'
 import { Set } from 'immutable'
+import { isFirstUpper } from 'utils/validation'
 
 export const grammarTypes = [
 	'RIGHT_RG',
@@ -85,8 +86,8 @@ export function dataToGrammar(initialSymbol: string, type: GrammarType, rules: R
 	//delete epsilon
 	tokens = tokens.delete('')
 
-	const terminals = tokens.filter(token => token === token.toLowerCase())
-	const nonterminals = tokens.filter(token => token === token.toUpperCase())
+	const terminals = tokens.filter(token => !isFirstUpper(token))
+	const nonterminals = tokens.filter(token => isFirstUpper(token))
 
 	return {
 		initialSymbol: initialSymbol,

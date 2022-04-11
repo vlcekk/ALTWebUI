@@ -6,8 +6,10 @@ const GrammarFormHint = () => {
 
     const content = <>
         <Typography color='inherit'>Input is case sensitive</Typography>
-        <Typography color='inherit'>- lower case letters represent terminal symbols</Typography>
-        <Typography color='inherit'>- upper case letters represent nonterminal symbols</Typography>
+        <Typography color='inherit'>- symbol starting with [A-Z] is considered to be nonterminal</Typography>
+        <Typography color='inherit'>- symbol starting with anything else is terminal</Typography>
+        <Typography color='inherit'>- do not use a pipe | character in the symbol</Typography>
+        <Typography color='inherit'>If your input doesn't conform to this format, please use the string input</Typography>
         <Typography color='inherit'>You can specify multiple right hand sides in one row by
             delimiting them with a pipe symbol | or write each rule on a new row</Typography>
         <Typography color='inherit' align='right'>A -&gt; a | b | C</Typography>

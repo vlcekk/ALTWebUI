@@ -35,6 +35,40 @@ const stringGrammarRG = 'RIGHT_RG(' +
 	'},' +
 	'S)'
 
+//TEST DATA FOR RIGHT_RG
+const initialSymbolRG2: string = 'S\''
+
+const typeRG2: GrammarType = 'RIGHT_RG'
+
+const rulesRG2: Rule[] = [
+	{ left: 'S\'', right: 'a Abcde | bb B\' |' },
+	{ left: 'Abcde', right: 'a Abcde | bb B\'' },
+	{ left: 'B\'', right: 'bb C' },
+	{ left: 'C', right: '[c Abcde | a' }
+]
+
+const expectedNonterminalsRG2: Set<string> = Set.of('S\'', 'Abcde', 'B\'', 'C' )
+const expectedTerminalsRG2: Set<string> = Set.of( 'a', 'bb', '[c')
+
+const grammarRG2: GrammarData = {
+	initialSymbol: initialSymbolRG2,
+	type: typeRG2,
+	rules: rulesRG2,
+	nonterminals: expectedNonterminalsRG2,
+	terminals: expectedTerminalsRG2
+}
+
+const stringGrammarRG2 = 'RIGHT_RG(' +
+	'{S\',Abcde,B\',C},' +
+	'{a,bb,[c},' +
+	'{' +
+	'S\' -> a Abcde | bb B\' |,' +
+	'Abcde -> a Abcde | bb B\',' +
+	'B\' -> bb C,' +
+	'C -> [c Abcde | a' +
+	'},' +
+	'S\')'
+
 //TEST DATA FOR CSG
 const initialSymbolCSG: string = 'S'
 
@@ -81,4 +115,12 @@ test('RIGHT_RG GrammarData to ALT string format', () => {
 
 test('CSG GrammarData to ALT string format', () => {
 	expect(grammarToString(grammarCSG)).toEqual(stringGrammarCSG)
+})
+
+test('Create GrammarData from initial symbol, rules and data with various characters', () => {
+	expect(dataToGrammar(initialSymbolRG2, typeRG2, rulesRG2)).toEqual(grammarRG2)
+})
+
+test('RIGHT_RG GrammarData with various characters', () => {
+	expect(grammarToString(grammarRG2)).toEqual(stringGrammarRG2)
 })

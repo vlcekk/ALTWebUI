@@ -1,3 +1,5 @@
+import { Set } from 'immutable'
+
 /**
  * Checks if object has p property
  *
@@ -130,3 +132,20 @@ export const hasEmptyString = (arr: string[], err: string) =>
 			curr === '' ? [...acc, err + " can't be empty string"] : acc,
 		[]
 	)
+
+
+export function isFirstUpper(word: string) {
+	return /^[A-Z]/.test( word)
+}
+
+/**
+ * Validates allowed symbols in symbols
+ * @param symbols
+ */
+export const validateSymbols = (symbols: Set<string>) => {
+	if (symbols.some((symbol) => /^\d/.test(symbol)))
+		throw new Error('Do not use digit at the beginning of a symbol')
+	else if (symbols.some((symbol) => /(\(|\)|^\d|{|}|-)/.test(symbol)))
+		throw new Error('Symbol contains forbidden character')
+	return
+}

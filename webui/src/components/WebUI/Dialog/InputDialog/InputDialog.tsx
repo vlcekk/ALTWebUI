@@ -27,6 +27,7 @@ import InputFormatLink from 'components/WebUI/Dialog/InputDialog/InputFormatLink
 import { dataToGrammar, GrammarType, Rule } from 'interfaces/GrammarData'
 import { useSyncState } from 'hooks/useSyncState'
 import { useSnackbar } from 'notistack'
+import { isFirstUpper, validateSymbols } from 'utils/validation'
 
 const { closeInputDialog } = algorithmUIActions
 const {
@@ -218,7 +219,7 @@ const InputDialog = () => {
 			if (initialSymbol() === '') {
 				enqueueSnackbar('Please fill in initial symbol', { variant: 'error' })
 				return false
-			} else if (/[^A-Z]/.test(initialSymbol())) {
+			} else if (!isFirstUpper(initialSymbol())) {
 				enqueueSnackbar('Initial symbol must be nonterminal', { variant: 'error' })
 				return false
 			}
@@ -262,7 +263,15 @@ const InputDialog = () => {
 						}
 						else {
 							clearEmptyRules()
-							dispatch(setInputGrammar(editedNode.id, dataToGrammar(initialSymbol(), grammarType(), ruleFields()), castData))
+							let content = dataToGrammar(initialSymbol(), grammarType(), ruleFields())
+							 try {
+								 validateSymbols(content.terminals)
+								 validateSymbols(content.nonterminals)
+							 } catch(e: any) {
+								enqueueSnackbar(e.message, { variant: 'error' })
+							 }
+
+							dispatch(setInputGrammar(editedNode.id, content, castData))
 						}
 						break
 					case 'Object':
