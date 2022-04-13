@@ -114,6 +114,11 @@ const InputDialog = () => {
 	useLayoutEffect(() => {
 		if (!open) return
 
+		setGrammarType('RIGHT_RG')
+		setInitialSymbol('')
+		setRuleFields([{ left: '', right: '' }])
+		setGrammarTabValue(0)
+
 		switch (dataType) {
 			case 'inputString':
 				setType('string')
