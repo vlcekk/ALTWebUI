@@ -23,6 +23,9 @@ const GrammarFormHint = () => {
             empty sequence delimited by a pipe symbol |</Typography>
         <Typography color='inherit' align='right'>A -&gt; a |</Typography>
         <Typography color='inherit' align='right'>A -&gt; | a</Typography>
+        <Typography color='inherit'>Context on the left hand side in CSG or CONTEXT_PRESERVING_UNRESTRICTED_GRAMMAR
+            types must be separated by pipe symbol |</Typography>
+        <Typography color='inherit' align='right'>a | B | c -&gt; a C C c</Typography>
     </>
 
     return (

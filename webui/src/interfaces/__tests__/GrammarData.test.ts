@@ -95,15 +95,14 @@ const initialSymbolCSG: string = 'S'
 const typeCSG: GrammarType = 'CSG'
 
 const rulesCSG: Rule[] = [
-	{ left: 'S', right: 'a b c | a A b c' },
-	{ left: 'A b', right: 'b A' },
-	{ left: 'A c', right: 'B b c c' },
-	{ left: 'b B', right: 'B b' },
-	{ left: 'a B', right: 'a a | a a A' }
+	{ left: '| S |', right: 'a S B C | a B C' },
+	{ left: '|B| C', right: 'a a C' },
+	{ left: 'a |B| c', right: 'a C C c' },
+	{ left: '|C|', right: 'c' }
 ]
 
 const expectedNonterminalsCSG: Set<string> = Set.of('S', 'A', 'B' )
-const expectedTerminalsCSG: Set<string> = Set.of( 'a', 'b', 'c')
+const expectedTerminalsCSG: Set<string> = Set.of( 'a', 'c')
 
 const grammarCSG: GrammarData = {
 	initialSymbol: initialSymbolCSG,
@@ -115,13 +114,12 @@ const grammarCSG: GrammarData = {
 
 const stringGrammarCSG = 'CSG(' +
 	'{S,A,B},' +
-	'{a,b,c},' +
+	'{a,c},' +
 	'{' +
-	'| S | -> a b c | a A b c,' +
-	'| A | b -> b A,' +
-	'| A | c -> B b c c,' +
-	'b | B | -> B b,' +
-	'a | B | -> a a | a a A' +
+	'| S | -> a S B C | a B C,' +
+	'|B| C -> a a C,' +
+	'a |B| c -> a C C c,' +
+	'|C| -> c' +
 	'},' +
 	'S)'
 

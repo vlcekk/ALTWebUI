@@ -61,14 +61,6 @@ export const emptyGrammar: GrammarData = {
 	rules: []
 }
 
-const hasContext = (type: GrammarType) => {
-	return type === 'CSG' || type === 'CONTEXT_PRESERVING_UNRESTRICTED_GRAMMAR'
-}
-
-const markContext = (left: string) => {
-	return left.replace(/[A-Z]/g, '| $& |')
-}
-
 /**
  * Create GrammarData object from initial symbol, grammar type and rules
  * @param initialSymbol
@@ -78,7 +70,7 @@ const markContext = (left: string) => {
 export function dataToGrammar(initialSymbol: string, type: GrammarType, rules: Rule[]) {
 	//split symbols to string array by space and pipe delimiter
 	let tokens = rules.reduce((acc, current) => {
-		const left = current.left.split(/[ \t]+/)
+		const left = current.left.split(/[ |\t]+/)
 		const right = current.right.split(/[ |\t]+/)
 		return acc.concat(left).concat(right)
 	}, Set<string>())
@@ -108,13 +100,10 @@ function setOfSymbolsToString(data: Set<string>) {
  * Return rules as string, for context grammars add pipes for context on the left side
  * e.g. S -> a T b will be | S | -> a T b
  * @param data
- * @param isContext
  */
-function rulesToString(data: Rule[], isContext: boolean) {
+function rulesToString(data: Rule[]) {
 	let stringRules = data.reduce((acc, current) => {
-		const left = isContext ? markContext(current.left) : current.left
-		acc = acc.concat(left.concat(' -> ').concat(current.right)).concat(',')
-		return acc
+		return acc.concat(current.left.concat(' -> ').concat(current.right)).concat(',')
 	}, '')
 
 	stringRules = stringRules.slice(0, -1)
@@ -130,6 +119,6 @@ export function grammarToString(data: GrammarData) {
 	return data.type + '('
 		+ setOfSymbolsToString(data.nonterminals) + ','
 		+ setOfSymbolsToString(data.terminals) + ','
-		+ rulesToString(data.rules, hasContext(data.type)) + ','
+		+ rulesToString(data.rules) + ','
 		+ data.initialSymbol + ')'
 }
