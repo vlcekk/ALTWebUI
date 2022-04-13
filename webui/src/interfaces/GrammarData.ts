@@ -83,6 +83,8 @@ export function dataToGrammar(initialSymbol: string, type: GrammarType, rules: R
 		return acc.concat(left).concat(right)
 	}, Set<string>())
 
+	tokens = tokens.add(initialSymbol)
+
 	//delete epsilon
 	tokens = tokens.delete('')
 

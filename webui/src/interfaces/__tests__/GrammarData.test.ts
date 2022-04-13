@@ -69,6 +69,26 @@ const stringGrammarRG2 = 'RIGHT_RG(' +
 	'},' +
 	'S\')'
 
+//TEST DATA FOR RIGHT_RG
+const initialSymbolRG3: string = 'S'
+
+const typeRG3: GrammarType = 'RIGHT_RG'
+
+const rulesRG3: Rule[] = [
+	{ left: 'A', right: 'b' }
+]
+
+const expectedNonterminalsRG3: Set<string> = Set.of('S', 'A')
+const expectedTerminalsRG3: Set<string> = Set.of('b')
+
+const grammarRG3: GrammarData = {
+	initialSymbol: initialSymbolRG3,
+	type: typeRG3,
+	rules: rulesRG3,
+	nonterminals: expectedNonterminalsRG3,
+	terminals: expectedTerminalsRG3
+}
+
 //TEST DATA FOR CSG
 const initialSymbolCSG: string = 'S'
 
@@ -123,4 +143,8 @@ test('Create GrammarData from initial symbol, rules and data with various charac
 
 test('RIGHT_RG GrammarData with various characters', () => {
 	expect(grammarToString(grammarRG2)).toEqual(stringGrammarRG2)
+})
+
+test('Initial symbol is not in the rules', () => {
+	expect(dataToGrammar(initialSymbolRG3, typeRG3, rulesRG3)).toEqual(grammarRG3)
 })
