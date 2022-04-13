@@ -245,7 +245,7 @@ const InputDialog = () => {
 					return
 				}
 
-				handleClose()
+				let isError = false
 
 				if (!editedNode) return
 
@@ -274,6 +274,7 @@ const InputDialog = () => {
 								 validateSymbols(content.nonterminals)
 							 } catch(e: any) {
 								enqueueSnackbar(e.message, { variant: 'error' })
+								 isError = true
 							 }
 
 							dispatch(setInputGrammar(editedNode.id, content, castData))
@@ -295,6 +296,9 @@ const InputDialog = () => {
 						dispatch(setInputStringToParse(editedNode.id, stringValue, 'inputStringTree', castData))
 						break
 				}
+
+				if (!isError)
+					handleClose()
 			}),
 		[
 			dispatch,
