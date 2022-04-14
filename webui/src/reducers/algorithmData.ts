@@ -12,8 +12,9 @@ import AlgorithmEdge from '../interfaces/AlgorithmEdge'
 import StateData from '../interfaces/StateData'
 import {
 	automanAlibTypeMap,
-	classifyAutomaton
-} from '../interfaces/AutomatonTypes'
+	classifyAutomaton,
+	isAutomaton
+} from 'interfaces/AutomatonTypes'
 import { PartialProperties } from '../interfaces/types'
 import { AlgorithmGraph } from '../interfaces/AlgorithmGraph'
 import { detectCycles } from '../utils/detectCycle'
@@ -173,6 +174,8 @@ export const algorithmReducer = (
 			if (isOutputNodeTextType(endNodeType as AlgorithmNodeType)) {
 				if (isGrammar(fromType as AlibType)) {
 					endNodeType = 'outputComposeGrammar'
+				} else if (isAutomaton(fromType as AlibType)) {
+					endNodeType = 'outputComposeAutomaton'
 				} else {
 					endNodeType = 'output'
 				}

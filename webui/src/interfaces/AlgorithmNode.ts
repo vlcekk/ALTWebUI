@@ -45,7 +45,8 @@ export type InputNodeTypesToParse = typeof inputNodeTypesToParse[number]
 
 export const outputNodeTextTypes = [
 	'output',
-	'outputComposeGrammar'
+	'outputComposeGrammar',
+	'outputComposeAutomaton'
 ] as const
 
 export const outputNodeTypes = [

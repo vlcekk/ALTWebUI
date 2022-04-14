@@ -62,3 +62,7 @@ export const classifyAutomaton = (data: StateData): AutomatonType => {
 
 	return 'DFA'
 }
+
+export function isAutomaton(type: string) {
+	return Object.values(automanAlibTypeMap).some((automatonType) => type.includes(automatonType))
+}
