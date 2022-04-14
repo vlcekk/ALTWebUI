@@ -13,6 +13,7 @@ import {
 import CloseIcon from '@material-ui/icons/Close'
 import { ReduxState } from '../../../reducers'
 import { algorithmUIActions } from '../../../reducers/algorithmUI'
+import OutputTable from 'components/WebUI/Dialog/OutputTable'
 
 const { setOutputDialogOpen } = algorithmUIActions
 
@@ -85,13 +86,18 @@ export const OutputDialog = () => {
 			</DialogTitle>
 			<Divider />
 			<DialogContent>
-				<TextField
-					className={classes.textField}
-					InputProps={outputFont}
-					variant="filled"
-					multiline
-					value={content}
-				/>
+				{type !== 'outputComposeAutomaton' &&
+					<TextField
+						className={classes.textField}
+						InputProps={outputFont}
+						variant="filled"
+						multiline
+						value={content}
+					/>
+				}
+				{type === 'outputComposeAutomaton' &&
+					<OutputTable content={content} />
+				}
 			</DialogContent>
 		</Dialog>
 	)

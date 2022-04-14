@@ -1,0 +1,80 @@
+import Data, { StateMap, TransitionMap } from 'interfaces/StateData'
+import ITransition from 'interfaces/Transition'
+import { Set } from 'immutable'
+
+/**
+ * Automaton table row
+ */
+export interface Row {
+    initial: boolean
+    final: boolean
+    name: string
+    transitions: string[]
+}
+
+function findStateNameById(id: string, states: StateMap) {
+    let value = Object.values(states).find((state) => state.id === id)
+    if (value === undefined)
+        return ''
+    return value.name
+}
+
+/**
+ * Returns array of end states for row on the basis of alphabet symbol's order in the header
+ * @param state
+ * @param states all automaton's states
+ * @param transitions all automatons's states
+ * @param alphabet symbols in the order of table's header
+ */
+function getTransitions(state: string, states: StateMap, transitions: TransitionMap, alphabet: string[]) {
+    let resultTransitions: string[] = []
+    let stateTransitions: ITransition[] = []
+    let endStatesNames: string[] = []
+
+    //get end states by symbol
+    alphabet.forEach((symbol) => {
+        //find all transitions for the state and the symbol
+        stateTransitions = Object.values(transitions).filter((transition) =>
+            transition.startState === state && transition.name === symbol)
+        //get end states from found transitions
+        endStatesNames = stateTransitions.map((endState) => {
+            return findStateNameById(endState.endState, states)
+        })
+        if (endStatesNames.length === 0)
+            endStatesNames.push('-')
+        resultTransitions.push(endStatesNames.join(','))
+    })
+
+    return resultTransitions
+}
+
+/**
+ * Create rows from automaton object
+ * @param automaton
+ * @param alphabet
+ */
+export function createTableRows(automaton: Data, alphabet: string[]) {
+    let rows: Row[] = []
+    Object.values(automaton.states).map((state) => {
+            rows.push(
+                {
+                    initial: automaton.initialStates.some((initial) => initial === state.id),
+                    final: automaton.finalStates.some((final) => final === state.id),
+                    name: state.name,
+                    transitions : getTransitions(state.id, automaton.states, automaton.transitions, alphabet)
+                }
+            )
+        }
+    )
+
+    return rows
+}
+
+/**
+ * Get alphabet from transitions
+ * @param transitions
+ */
+export const getAlphabet = (transitions: TransitionMap) => {
+    const alphabet = Object.values(transitions).map((value: ITransition) => value.name)
+    return Set(alphabet)
+}

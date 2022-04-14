@@ -64,5 +64,6 @@ export const classifyAutomaton = (data: StateData): AutomatonType => {
 }
 
 export function isAutomaton(type: string) {
-	return Object.values(automanAlibTypeMap).some((automatonType) => type.includes(automatonType))
+	return Object.values(automanAlibTypeMap).some((automatonType) =>
+		type.includes(automatonType) || type.includes("automaton"))
 }
