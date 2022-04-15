@@ -11,11 +11,11 @@ import {
 	Divider
 } from '@material-ui/core'
 import CloseIcon from '@material-ui/icons/Close'
-import { ReduxState } from '../../../reducers'
-import { algorithmUIActions } from '../../../reducers/algorithmUI'
-import OutputTable from 'components/WebUI/Dialog/OutputTable'
-import OutputGrammarContent from 'components/WebUI/Dialog/OutputGrammarContent'
-import OutputTabs from 'components/WebUI/Dialog/OutputTabs'
+import { ReduxState } from 'reducers'
+import { algorithmUIActions } from 'reducers/algorithmUI'
+import OutputTable from 'components/WebUI/Dialog/OutputDialog/OutputTable'
+import OutputGrammar from 'components/WebUI/Dialog/OutputDialog/OutputGrammar'
+import OutputTabs from 'components/WebUI/Dialog/OutputDialog/OutputTabs'
 
 const { setOutputDialogOpen } = algorithmUIActions
 
@@ -113,7 +113,7 @@ export const OutputDialog = () => {
 				{type === 'outputComposeGrammar' &&
 					<OutputTabs
 						label='GRAMMAR'
-						firstComponent={<OutputGrammarContent value={content}/>}
+						firstComponent={<OutputGrammar value={content}/>}
 						secondComponent={
 							<TextField
 								className={classes.textField}

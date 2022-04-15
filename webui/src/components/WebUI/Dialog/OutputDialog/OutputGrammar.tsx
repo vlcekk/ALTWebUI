@@ -9,7 +9,7 @@ import {
 import { ArrowRightAlt } from '@material-ui/icons'
 import GrammarData from 'interfaces/GrammarData'
 import { parseGrammar } from 'utils/import/grammar'
-import { EPSILON } from 'components/WebUI/Dialog/OutputTable'
+import { EPSILON } from 'components/WebUI/Dialog/OutputDialog/OutputTable'
 
 interface OutputGrammarContentProps {
     value: string
@@ -24,7 +24,7 @@ const useStyles = makeStyles({
     }
 });
 
-export const OutputGrammarContent = (props: OutputGrammarContentProps) => {
+export const OutputGrammar = (props: OutputGrammarContentProps) => {
     const { value } = props
     const classes = useStyles()
 
@@ -57,4 +57,4 @@ export const OutputGrammarContent = (props: OutputGrammarContentProps) => {
     )
 }
 
-export default OutputGrammarContent
+export default OutputGrammar

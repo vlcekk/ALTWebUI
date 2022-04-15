@@ -1,7 +1,7 @@
 import Data, { StateMap, TransitionMap } from 'interfaces/StateData'
 import ITransition from 'interfaces/Transition'
 import { Set } from 'immutable'
-import { EPSILON_CHAR } from 'components/WebUI/Dialog/OutputTable'
+import { EPSILON_CHAR } from 'components/WebUI/Dialog/OutputDialog/OutputTable'
 
 /**
  * Automaton table row
