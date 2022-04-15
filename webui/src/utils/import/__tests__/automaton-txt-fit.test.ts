@@ -212,6 +212,37 @@ const GlushkovNFAFile = `NFA a b c
 <(c, 3) - - (c, 3)
 <(b, 4) - - -`
 
+const MultipleDigitStates: StateData = {
+	states: stateMapFactory(
+		{ id: '1', name: '111' },
+		{ id: '2', name: '777' },
+		{ id: '3', name: '3' },
+		{ id: '4', name: '3150' },
+	),
+	transitions: {
+		5: { id: '5', name: 'a', startState: '1', endState: '2' },
+		6: { id: '6', name: 'a', startState: '1', endState: '3' },
+		7: { id: '7', name: 'c', startState: '1', endState: '4' },
+		8: { id: '8', name: 'c', startState: '1', endState: '3' },
+
+		9: { id: '9', name: 'c', startState: '2', endState: '3' },
+
+		10: { id: '10', name: 'a', startState: '4', endState: '2' },
+		11: { id: '11', name: 'a', startState: '4', endState: '4' },
+		12: { id: '12', name: 'b', startState: '4', endState: '2' },
+		13: { id: '13', name: 'b', startState: '4', endState: '4' },
+		14: { id: '14', name: 'c', startState: '4', endState: '3' },
+	},
+	initialStates: ['1', '2'],
+	finalStates: ['4'],
+}
+
+const MultipleDigitStatesFile = `MISNFA a b c
+>111 777|3 - 3150|3
+>777 - - 3
+3 - - -
+<3150 777|3150 777|3150 3`
+
 describe('import txt-fit', () => {
 	beforeEach(() => (uuid as any).reset())
 
@@ -229,6 +260,10 @@ describe('import txt-fit', () => {
 
 	it('converts GlushkovNFA', () => {
 		expect(importData(GlushkovNFAFile)).toEqual(GluskovNFA)
+	})
+
+	it('converts an NFA with states identified by a sequence of numbers', () => {
+		expect(importData(MultipleDigitStatesFile)).toEqual(MultipleDigitStates)
 	})
 
 	afterAll(() => jest.resetModules())

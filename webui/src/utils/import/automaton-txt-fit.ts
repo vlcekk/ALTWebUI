@@ -27,14 +27,12 @@ const parseStateName = (stateString: string) => {
 		}
 	}
 
-	// closing symbol of the state name
-	const closingSymbol = stateString.match(/^[^\s]+\|/) ? '|' : /\s/
-	const endIndex = stateString.search(closingSymbol)
+	let i = 0
+	while(i < stateString.length && !["|", ",", " ", "\n", "\t"].includes(stateString[i])) {
+		i++
+	}
 
-	const parseResult = parseToIndex(
-		stateString,
-		endIndex !== -1 ? endIndex : stateString.length - 1
-	)
+	const parseResult = parseToIndex(stateString, i - 1)
 
 	// trim whitespace
 	parseResult.parsed = parseResult.parsed.trim()
