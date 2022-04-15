@@ -23,7 +23,7 @@ import importData from 'utils/import/automaton-txt-fit'
 import { createTableRows, getAlphabet, sortAlphabet } from 'interfaces/TableRow'
 
 const DELTA = '\u03B4'
-const EPSILON = '\u03B5'
+export const EPSILON = '\u03B5'
 export const EPSILON_CHAR = '#E'
 
 interface OutputTableProps {
