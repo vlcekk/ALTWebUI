@@ -15,6 +15,7 @@ import { ReduxState } from '../../../reducers'
 import { algorithmUIActions } from '../../../reducers/algorithmUI'
 import OutputTable from 'components/WebUI/Dialog/OutputTable'
 import OutputGrammarContent from 'components/WebUI/Dialog/OutputGrammarContent'
+import OutputTabs from 'components/WebUI/Dialog/OutputTabs'
 
 const { setOutputDialogOpen } = algorithmUIActions
 
@@ -96,10 +97,32 @@ export const OutputDialog = () => {
 					/>
 				}
 				{type === 'outputComposeAutomaton' &&
-					<OutputTable content={content} />
+					<OutputTabs
+						label='TABLE'
+						firstComponent={<OutputTable content={content}/>}
+						secondComponent={
+							<TextField
+								className={classes.textField}
+								variant="filled"
+								multiline
+								value={content}
+							/>
+						}
+					/>
 				}
 				{type === 'outputComposeGrammar' &&
-					<OutputGrammarContent value={content}/>
+					<OutputTabs
+						label='GRAMMAR'
+						firstComponent={<OutputGrammarContent value={content}/>}
+						secondComponent={
+							<TextField
+								className={classes.textField}
+								variant="filled"
+								multiline
+								value={content}
+							/>
+						}
+					/>
 				}
 			</DialogContent>
 		</Dialog>
