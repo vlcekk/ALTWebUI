@@ -7,11 +7,7 @@ import {
 	ListItem,
 	TextField,
 	IconButton,
-	makeStyles,
-	FormLabel,
-	FormGroup,
-	FormControlLabel,
-	Checkbox
+	makeStyles
 } from '@material-ui/core'
 import { AlgorithmCategory } from 'interfaces/Algorithms'
 import { AlgorithmCategoryList } from 'components/WebUI/Toolbar/AlgorithmList/AlgorithmCategoryList'
@@ -25,6 +21,7 @@ import {
 	ParamFilter,
 	ReturnValueFilter
 } from 'interfaces/Filter'
+import { FilterMenu } from 'components/WebUI/Toolbar/AlgorithmList/FilterMenu'
 
 const useStyles = makeStyles({
 	textField: {
@@ -35,8 +32,9 @@ const useStyles = makeStyles({
 			border: 'unset'
 		}
 	},
-	formControl: {
-		margin: theme.spacing(1)
+	filterItem: {
+		paddingTop: theme.spacing(0),
+		paddingBottom: theme.spacing(0)
 	}
 })
 
@@ -52,32 +50,44 @@ const AlgorithmList = () => {
 	const [filter, setFilter] = useSyncState<Filter[]>([new NameFilter(), new ParamFilter(),
 		new ReturnValueFilter(), new DocsFilter()])
 
-	const handleChange = useCallback(
-		(e: React.ChangeEvent<HTMLInputElement>) => {
-			setFilterParams({...filterParams(), [e.target.name]: e.target.checked})
-
-			const filters: Filter[] = []
-
-			if (filterParams().name)
-				filters.push(new NameFilter())
-			if (filterParams().params)
-				filters.push(new ParamFilter())
-			if (filterParams().returnValue)
-				filters.push(new ReturnValueFilter())
-			if (filterParams().docs)
-				filters.push(new DocsFilter())
-
-			if (filters.length === 0)
-				filters.push(new NameFilter(), new ParamFilter(), new ReturnValueFilter(), new DocsFilter())
-
-			setFilter(filters)
-		},
-		[filterParams]
-	)
-
 	const { algorithms } = useSelector((state: ReduxState) => ({
 		algorithms: state.workerDefinitions.algorithms
 	}))
+
+	const getFilters = (): Filter[] => {
+		const filters: Filter[] = []
+
+		if (filterParams().name)
+			filters.push(new NameFilter())
+		if (filterParams().params)
+			filters.push(new ParamFilter())
+		if (filterParams().returnValue)
+			filters.push(new ReturnValueFilter())
+		if (filterParams().docs)
+			filters.push(new DocsFilter())
+
+		if (filters.length === 0)
+			filters.push(new NameFilter(), new ParamFilter(), new ReturnValueFilter(), new DocsFilter())
+
+		return filters
+	}
+
+	const enableFilter = () => {
+		setFilter(getFilters())
+	}
+
+	const disableFilter = () => {
+		const filters: Filter[] = [new NameFilter(), new ParamFilter(), new ReturnValueFilter(), new DocsFilter()]
+		setFilter(filters)
+	}
+
+	const handleChange = useCallback(
+		(e: React.ChangeEvent<HTMLInputElement>) => {
+			setFilterParams({...filterParams(), [e.target.name]: e.target.checked})
+			setFilter(getFilters())
+		},
+		[filterParams]
+	)
 
 	const handleFilterChange = useCallback(
 		(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
@@ -106,56 +116,13 @@ const AlgorithmList = () => {
 					</IconButton>
 				</Tooltip>
 			</ListItem>
-			<ListItem>
-				<FormLabel component="legend">Filter by</FormLabel>
-			</ListItem>
-			<ListItem>
-				<FormGroup row>
-					<FormControlLabel
-						control={
-							<Checkbox
-								checked={filterParams().name}
-								onChange={handleChange}
-								name="name"
-								color="primary"
-							/>
-						}
-						label="name"
-					/>
-					<FormControlLabel
-						control={
-							<Checkbox
-								checked={filterParams().params}
-								onChange={handleChange}
-								name="params"
-								color="primary"
-							/>
-						}
-						label="parameter"
-					/>
-					<FormControlLabel
-						control={
-							<Checkbox
-								checked={filterParams().returnValue}
-								onChange={handleChange}
-								name="returnValue"
-								color="primary"
-							/>
-						}
-						label="return value"
-					/>
-					<FormControlLabel
-						control={
-							<Checkbox
-								checked={filterParams().docs}
-								onChange={handleChange}
-								name="docs"
-								color="primary"
-							/>
-						}
-						label="docs"
-					/>
-				</FormGroup>
+			<ListItem className={classes.filterItem}>
+				<FilterMenu
+					values={filterParams}
+					enable={enableFilter}
+					disable={disableFilter}
+					onChange={handleChange}
+				/>
 			</ListItem>
 			{algorithms
 				.valueSeq()
