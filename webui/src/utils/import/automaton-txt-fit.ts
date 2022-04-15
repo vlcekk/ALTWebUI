@@ -2,6 +2,7 @@ import { v4 as uuidv4 } from 'uuid'
 
 import StateData from '../../interfaces/StateData'
 import { ImportFn } from '../../interfaces/Transformations'
+import { parseToIndex, parseComposedName } from 'utils/import/alt-common'
 
 interface ImportTransition {
 	endState: string
@@ -16,60 +17,14 @@ interface ImportState {
 	transitions: ImportTransition[]
 }
 
-interface ParseResult {
-	parsed: string
-	remaining: string
-}
-
-/** Parses string to index
- *
- * @param str String to parse
- * @param index index to parse to
- */
-const parseToIndex = (str: string, index: number): ParseResult => ({
-	parsed: str.substring(0, index + 1),
-	remaining: str.substring(index + 1)
-})
-
-const closingSymbolMap: { [key: string]: string } = {
-	'(': ')',
-	'[': ']',
-	'{': '}',
-	'<': '>'
-}
-
-/** Parses state name that is enclosed in parentheses, for example when the state name is a set
- *
- * @param row String to parse from
- */
-const parseComposedName = (row: string): ParseResult => {
-	let stack: string[] = []
-	let i = 0;
-
-	while(i < row.length) {
-		if (Object.keys(closingSymbolMap).includes(row[i])) {
-			stack.push(row[i])
-		} else if(Object.values(closingSymbolMap).includes(row[i])) {
-			if (stack.length > 0 && closingSymbolMap[stack[stack.length - 1]] === row[i]) {
-				stack.pop()
-
-				if (stack.length === 0) {
-					return parseToIndex(row, i);
-				}
-			} else {
-				throw Error("Unpaired parentheses in name")
-			}
-		}
-
-		i += 1;
-	}
-
-	throw Error("Invalid parentheses name")
-}
-
 const parseStateName = (stateString: string) => {
-	if (Object.keys(closingSymbolMap).includes(stateString[0])) {
+	try {
 		return parseComposedName(stateString)
+	} catch (e : any) {
+		if (e.message !== "Not a composed name") {
+			console.error(e)
+			throw Error("Invalid state name")
+		}
 	}
 
 	// closing symbol of the state name
