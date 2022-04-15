@@ -1,6 +1,7 @@
 import Data, { StateMap, TransitionMap } from 'interfaces/StateData'
 import ITransition from 'interfaces/Transition'
 import { Set } from 'immutable'
+import { EPSILON_CHAR } from 'components/WebUI/Dialog/OutputTable'
 
 /**
  * Automaton table row
@@ -77,4 +78,18 @@ export function createTableRows(automaton: Data, alphabet: string[]) {
 export const getAlphabet = (transitions: TransitionMap) => {
     const alphabet = Object.values(transitions).map((value: ITransition) => value.name)
     return Set(alphabet)
+}
+
+/**
+ * Sorts alphabet with espilon in the last position
+ * @param a
+ * @param b
+ */
+export const sortAlphabet = (a: string, b: string) => {
+    if (a === EPSILON_CHAR) //check epsilon first
+        return 1
+    else if (b === EPSILON_CHAR)
+        return -1
+    else
+        return a.localeCompare(b)
 }

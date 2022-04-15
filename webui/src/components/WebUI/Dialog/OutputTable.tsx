@@ -20,10 +20,11 @@ import {
 } from '@material-ui/icons'
 import { useState } from 'react'
 import importData from 'utils/import/automaton-txt-fit'
-import { createTableRows, getAlphabet } from 'interfaces/TableRow'
+import { createTableRows, getAlphabet, sortAlphabet } from 'interfaces/TableRow'
 
 const DELTA = '\u03B4'
 const EPSILON = '\u03B5'
+export const EPSILON_CHAR = '#E'
 
 interface OutputTableProps {
     content: string
@@ -66,6 +67,7 @@ export const OutputTable = (props: OutputTableProps) => {
 
     const automaton = importData(content)
     const alphabet = Array.from(getAlphabet(automaton.transitions).values())
+        .sort((a, b) => sortAlphabet(a, b))
     const rows = createTableRows(automaton, alphabet)
 
     return (
@@ -80,7 +82,7 @@ export const OutputTable = (props: OutputTableProps) => {
                             </TableCell>
                             {alphabet.map((symbol) => (
                                 <TableCell align="center">
-                                    <Typography variant="h6">{symbol !== '#E' ? symbol : EPSILON}</Typography>
+                                    <Typography variant="h6">{symbol !== EPSILON_CHAR ? symbol : EPSILON}</Typography>
                                 </TableCell>
                             ))}
                         </TableRow>
