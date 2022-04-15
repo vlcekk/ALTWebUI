@@ -22,7 +22,6 @@ export const VERBOSE_HEADER = 'Algorithm verbose output'
 
 const useStyles = makeStyles({
 	dialogPaper: {
-		width: '100%',
 		overflow: 'visible'
 	},
 	dialogTitle: {
@@ -32,6 +31,7 @@ const useStyles = makeStyles({
 		padding: '4px 4px 0px 24px',
 	},
 	textField: {
+		minWidth: '500px',
 		width: '100%',
 		height: '100%',
 	},
@@ -71,12 +71,11 @@ export const OutputDialog = () => {
 	return (
 		<Dialog
 			classes={dialogClasses}
-			fullWidth
 			scroll="body"
 			open={open}
 			onClose={handleClose}
 			onKeyDown={handleKeyDown}
-			maxWidth="sm"
+			maxWidth="lg"
 		>
 			<DialogTitle disableTypography className={classes.dialogTitle}>
 				<Typography variant="h6">{header}</Typography>
