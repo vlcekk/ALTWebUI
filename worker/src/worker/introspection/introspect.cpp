@@ -68,6 +68,10 @@ Json::Value getAlgorithmJSON(const ext::pair<std::string, ext::vector<std::strin
     algorithmJSON["templateParams"] = getTypeParamsJSON(algorithm.second);
     algorithmJSON["overloads"] = getAlgorithmOverloadsJSON(algorithm);
 
+    if (auto docs = abstraction::Registry::getDocumentation(algorithm.first, algorithm.second)) {
+        algorithmJSON["docs"] = docs.value();
+    }
+
     return algorithmJSON;
 }
 

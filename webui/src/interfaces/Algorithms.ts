@@ -16,6 +16,7 @@ export interface Overload {
 
 export interface Algorithm {
   name: string
+  docs?: string
   templateParams: AlibTemplateType[]
   overloads: Overload[]
 }
