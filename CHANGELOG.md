@@ -10,6 +10,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - webui: Nodes with verbose output from core are now visualized in another color than output boxes and their content is now printed in monospace font
 - webui: Added documentation button to algorithm boxes on canvas
 - webui: string::Parse<T> algorithms now show the T type on its box on canvas
+- webui: Add unified input dialog that can be used instead of (raw) Input connected to string::Parse<T> algorithm
+- webui: Add input form for grammars
+- webui: Add advanced filters for the algorithm list
 
 ## [0.2.1] - 2021-02-25
 ### Added
