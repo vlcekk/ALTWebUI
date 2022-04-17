@@ -6,7 +6,7 @@ stages:
   - docker-deploy
   - notify
 
-image: alpine:3.15
+image: gitlab.fit.cvut.cz:5000/algorithms-library-toolkit/infrastructure/ci-docker-images/alpine:3.15
 
 .docker: &docker
   cache: {}  # disable
