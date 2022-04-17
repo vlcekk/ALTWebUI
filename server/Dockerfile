@@ -1,4 +1,4 @@
-FROM alpine:3.15 as builder
+FROM gitlab.fit.cvut.cz:5000/algorithms-library-toolkit/infrastructure/ci-docker-images/alpine:3.15 as builder
 
 ENV DOCKER_ENVIRONMENT=true
 RUN apk add --no-cache openjdk16
@@ -7,7 +7,7 @@ WORKDIR /app
 RUN ./gradlew build jar
 
 # ---------------------------------
-FROM alpine:3.15 as alib_web_server
+FROM gitlab.fit.cvut.cz:5000/algorithms-library-toolkit/infrastructure/ci-docker-images/alpine:3.15 as alib_web_server
 
 WORKDIR /app
 COPY --from=builder /app/build/libs/alt-webui-server.jar /app
