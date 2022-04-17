@@ -4,15 +4,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
-- Bump [core] version to ref [6fa14a8d87b625cf90204a79a415e85c87acc465](https://gitlab.fit.cvut.cz/algorithms-library-toolkit/automata-library/commit/6fa14a8d87b625cf90204a79a415e85c87acc465)
-- webui: Fixed a bug where AutomatonOutput failed to open [#48](https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/issues/48)
-- webui: Nodes with verbose output from core are now visualized in another color than output boxes and their content is now printed in monospace font
-- webui: Added documentation button to algorithm boxes on canvas
-- webui: string::Parse<T> algorithms now show the T type on its box on canvas
+## [0.3.0] - 2021-04-17
+### Added
 - webui: Add unified input dialog that can be used instead of (raw) Input connected to string::Parse<T> algorithm
 - webui: Add input form for grammars
 - webui: Add advanced filters for the algorithm list
+- webui: Added documentation button to algorithm boxes on canvas
+- webui: string::Parse<T> algorithms now show the T type on its box on canvas
+
+### Changed
+- Bump [core] version to ref [6fa14a8d87b625cf90204a79a415e85c87acc465](https://gitlab.fit.cvut.cz/algorithms-library-toolkit/automata-library/commit/6fa14a8d87b625cf90204a79a415e85c87acc465)
+- webui: Nodes with verbose output from core are now visualized in another color than output boxes and their content is now printed in monospace font
+
+### Fixed
+- webui: Fixed a bug where AutomatonOutput failed to open [#48](https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/issues/48)
 
 ## [0.2.1] - 2021-02-25
 ### Added
@@ -39,7 +44,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Bump supported [core] version to ref [9808385fd97d465959275fe007acce3c9b11e29d](https://gitlab.fit.cvut.cz/algorithms-library-toolkit/automata-library/commit/9808385fd97d465959275fe007acce3c9b11e29d)
 
 [core]: https://gitlab.fit.cvut.cz/algorithms-library-toolkit/automata-library
-[Unreleased]: https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/compare/v0.2.0...master
+[Unreleased]: https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/compare/v0.3.0...master
+[0.3.0]: https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/compare/v0.2.1...v0.3.0
 [0.2.1]: https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/compare/v0.2.0...v0.2.1
 [0.2.0]: https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/compare/v0.1.0...v0.2.0
 [0.1.0]: https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/tags/v0.1.0
