@@ -1,7 +1,6 @@
 stages:
   - prepare
   - build
-  - test
   - docker-build
   - docker-deploy
   - notify
@@ -31,6 +30,7 @@ build:worker:
     - mkdir -p worker/build && cd worker/build
     - cmake ..
     - make -j$(nproc)
+    - ctest --output-on-failure . -j$(nproc)
   artifacts:
     paths:
       - worker/build
@@ -45,6 +45,7 @@ build:webui:
     - cd webui
     - npm ci
     - npm run build
+    - CI=true npm test
   cache:
     paths:
       - "$HOME/.npm"
@@ -66,22 +67,8 @@ build:server:
       - server/build/libs
     expire_in: 1 week
 
-# -----------------------------------------------------------------------------
-# test
-
-test:worker:
-  stage: test
-  image: gitlab.fit.cvut.cz:5000/algorithms-library-toolkit/webui-client/core-snapshot:0.0.0.r1468.g6fa14a8d8
-  dependencies:
-    - build:worker
-  before_script:
-    - apk add --no-cache cmake jsoncpp apr spdlog
-  script:
-    - cd worker/build
-    - ctest --output-on-failure . -j$(nproc)
-
 test:worker:clang-format:
-  stage: test
+  stage: build
   image: gitlab.fit.cvut.cz:5000/algorithms-library-toolkit/infrastructure/ci-docker-images/alt-builder:latest
   script:
     - ANCESTOR=$(git merge-base origin/master HEAD) # find nearest common ancestor between HEAD and master
@@ -92,20 +79,6 @@ test:worker:clang-format:
     paths:
       - orig.patch
       - clang-format.patch
-
-test:webui:
-  stage: test
-  dependencies:
-    - build:webui
-  before_script:
-    - apk add --no-cache nodejs npm
-  script:
-    - cd webui
-    - npm ci
-    - CI=true npm test
-  cache:
-    paths:
-      - "$HOME/.npm"
 
 # -----------------------------------------------------------------------------
 # build docker images
