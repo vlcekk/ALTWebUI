@@ -93,3 +93,13 @@ export const sortAlphabet = (a: string, b: string) => {
     else
         return a.localeCompare(b)
 }
+
+export const stateTypes = ['', 'in', 'out', 'both'] as const
+export type StateType = typeof stateTypes[number]
+
+export interface InputRow { //todo resolve after output dialog merge
+    id: string
+    type: StateType
+    stateName: string
+    transitions: string[]
+}

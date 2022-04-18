@@ -28,6 +28,7 @@ import { dataToGrammar, GrammarType, Rule } from 'interfaces/GrammarData'
 import { useSyncState } from 'hooks/useSyncState'
 import { useSnackbar } from 'notistack'
 import { isFirstUpper, validateSymbols } from 'utils/validation'
+import InputAutomatonField from 'components/WebUI/Dialog/InputDialog/InputAutomatonField'
 
 const { closeInputDialog } = algorithmUIActions
 const {
@@ -434,7 +435,10 @@ const InputDialog = () => {
 						onTabChange={handleTabChange}
 					/>
 				)}
-				{type !== 'number' && type !== 'boolean' && type !== 'Grammar'
+				{type === 'Automaton' &&
+					<InputAutomatonField/>
+				}
+				{type !== 'number' && type !== 'boolean' && type !== 'Grammar' && type !== 'Automaton'
 				&& (
 					<TextField
 						className={classes.textField}
