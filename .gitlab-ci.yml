@@ -144,7 +144,7 @@ docker-build:worker:
 .docker-deploy:staging: &docker-deploy-staging
   only:
     refs:
-      - staging
+      - master
 
 .docker-deploy:server:
   extends: .docker-deploy
@@ -205,6 +205,5 @@ notify:altvm:
     TOKEN: "$TOKEN_TRIGGER_ALTVM"
     PROJECT_ID: "22206"
   only:
-    - staging
     - master
     - /^v(\d+)+(\.\d+)*$/
