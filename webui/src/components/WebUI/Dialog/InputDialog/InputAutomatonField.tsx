@@ -18,11 +18,12 @@ import {
     SyncAlt,
     ArrowRightAlt,
 } from '@material-ui/icons'
-import { useCallback } from 'react'
+import { useCallback, useEffect, useRef } from 'react'
 import { useSyncState } from 'hooks/useSyncState'
 import { v4 as uuidv4 } from 'uuid'
 import RemoveIcon from '@material-ui/icons/HighlightOff'
 import { InputRow, StateType, stateTypes } from 'interfaces/TableRow'
+import { get1DIndex } from 'utils/automatonTable'
 
 const DELTA = '\u03B4'
 
@@ -61,6 +62,41 @@ export const InputAutomatonField = () => {
         <SyncAlt className={classes.icon}/>
     ]
 
+    const contentRefs = useRef<HTMLInputElement[]>([])
+
+    const width = table()[0].transitions.length + 1 //for the stateName column
+
+    const size = width * table().length
+
+    //move focus to the added line
+    useEffect(() =>{
+        contentRefs.current[size - width].focus()
+    }, [table().length])
+
+    const handleEnter = (e: React.KeyboardEvent<HTMLDivElement>, targetIndex: number) => {
+        if (e.key !== "Enter")
+            return
+
+        //add new line when reaching end of the last line
+        if (targetIndex === size) {
+             const transitions: string[] = symbols().map((symbols) => '')
+             setTable([...table(), {
+                 id: uuidv4(),
+                 type: '',
+                 stateName: '',
+                 transitions: transitions
+             }])
+             return
+         }
+
+        //move focus to the next field
+        const targetElem = contentRefs.current[targetIndex]
+        if (targetElem) {
+            e.stopPropagation()
+            targetElem.focus();
+        }
+    }
+
     const handleSymbolChange = (index: number) => (e: React.ChangeEvent<HTMLInputElement>) => {
         const data = [...symbols()]
         data[index] = e.currentTarget.value
@@ -72,20 +108,6 @@ export const InputAutomatonField = () => {
         data[index].type = e.target.value as StateType
         setTable(data)
     }
-
-    const addRow = useCallback((e: React.KeyboardEvent<HTMLInputElement>) => {
-            if (e.key == 'Enter') {
-                const transitions: string[] = symbols().map((symbols) => '')
-                setTable([...table(), {
-                    id: uuidv4(),
-                    type: '',
-                    stateName: '',
-                    transitions: transitions
-                }])
-            }
-        },
-        [table]
-    )
 
     const addSymbol = useCallback((e: React.KeyboardEvent<HTMLInputElement>) => {
             if (e.key == 'Enter') {
@@ -164,6 +186,10 @@ export const InputAutomatonField = () => {
                             </TableCell>
                             <TableCell align="left">
                                 <TextField
+                                    onKeyDown={(e) =>
+                                        handleEnter(e, get1DIndex(rowIndex, width, 0) + 1)
+                                    }
+                                    inputRef={(el) => (contentRefs.current[get1DIndex(rowIndex, width, 0)] = el)}
                                     key={row.id + "stateTextField"}
                                     value={row.stateName}
                                     onChange={handleNameChange(rowIndex)}
@@ -173,10 +199,13 @@ export const InputAutomatonField = () => {
                             {row.transitions.map((transition, transitionIndex) =>
                                 <TableCell align="center">
                                     <TextField
+                                        onKeyDown={(e) =>
+                                            handleEnter(e, get1DIndex(rowIndex, width, transitionIndex + 1) + 1)
+                                        }
+                                        inputRef={(el) => (contentRefs.current[get1DIndex(rowIndex, width, transitionIndex + 1)] = el)}
                                         key={row.id + transitionIndex + "textField"}
                                         value={transition}
                                         onChange={handleTextChange(rowIndex, transitionIndex)}
-                                        onKeyDown={addRow}
                                     />
                                 </TableCell>
                             )}
