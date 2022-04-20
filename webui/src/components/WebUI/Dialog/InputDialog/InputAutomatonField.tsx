@@ -63,15 +63,19 @@ export const InputAutomatonField = () => {
         <SyncAlt className={classes.icon}/>
     ]
 
+    const headerRefs = useRef<HTMLInputElement[]>([])
     const contentRefs = useRef<HTMLInputElement[]>([])
 
-    const width = table()[0].transitions.length + 1 //for the stateName column
+    const width = table().length > 0
+        ? table()[0].transitions.length + 1 //for the stateName column
+        : 0
 
     const size = width * table().length
 
     //move focus to the added line
     useEffect(() =>{
-        contentRefs.current[size - width].focus()
+        if (table().length > 0)
+            contentRefs.current[size - width].focus()
     }, [table().length])
 
     const handleEnter = (e: React.KeyboardEvent<HTMLDivElement>, targetIndex: number) => {
@@ -92,6 +96,36 @@ export const InputAutomatonField = () => {
 
         //move focus to the next field
         const targetElem = contentRefs.current[targetIndex]
+        if (targetElem) {
+            e.stopPropagation()
+            targetElem.focus();
+        }
+    }
+
+    const handleHeaderEnter = (e: React.KeyboardEvent<HTMLDivElement>, targetIndex: number) => {
+        if (e.key !== "Enter")
+            return
+
+        //add first line on enter in the last symbol's field
+        if (targetIndex === symbols().length && table().length < 1) {
+            const transitions: string[] = symbols().map((symbols) => '')
+            setTable([{
+                id: uuidv4(),
+                type: '',
+                stateName: '',
+                transitions: transitions
+            }])
+            return
+        }
+
+        //move to the first row on enter in the last symbol's field
+        if (targetIndex > symbols().length - 1) {
+            contentRefs.current[0].focus()
+            return
+        }
+
+        //move to the next symbol field
+        const targetElem = headerRefs.current[targetIndex]
         if (targetElem) {
             e.stopPropagation()
             targetElem.focus();
@@ -154,6 +188,10 @@ export const InputAutomatonField = () => {
                         {symbols().map((symbol, index) => (
                             <TableCell align="center">
                                 <TextField
+                                    onKeyDown={(e) =>
+                                        handleHeaderEnter(e, index + 1)
+                                    }
+                                    inputRef={(el) => (headerRefs.current[index] = el)}
                                     value={symbol}
                                     onChange={handleSymbolChange(index)}
                                     inputProps={{style: {fontSize: 20}}}
@@ -210,17 +248,14 @@ export const InputAutomatonField = () => {
                                     />
                                 </TableCell>
                             )}
-                            {rowIndex == 0
-                                ? <TableCell/>
-                                : <TableCell align="center">
+                            <TableCell align="center">
                                     <IconButton
                                         color='default'
                                         onClick={handleDelete(rowIndex)}
                                     >
                                         <RemoveIcon/>
                                     </IconButton>
-                                </TableCell>
-                            }
+                            </TableCell>
                         </TableRow>
                     ))}
                 </TableBody>
