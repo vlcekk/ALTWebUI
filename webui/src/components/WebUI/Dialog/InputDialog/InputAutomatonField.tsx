@@ -25,10 +25,29 @@ import RemoveIcon from '@material-ui/icons/HighlightOff'
 import { InputRow, StateType, stateTypes } from 'interfaces/TableRow'
 import { get1DIndex } from 'utils/automatonTable'
 import AddIcon from '@material-ui/icons/Add'
+import AppBar from '@material-ui/core/AppBar'
+import Tabs from '@material-ui/core/Tabs'
+import Tab from '@material-ui/core/Tab'
+import { a11yProps, TabPanel } from 'components/WebUI/Dialog/TabUtils'
 
 const DELTA = '\u03B4'
 
+interface InputAutomatonFieldProps {
+    stringValue: string
+    onTextFieldChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void
+    tabValue: number
+    onTabChange: (newValue: number) => void
+}
+
 const useStyles = makeStyles({
+    root: {
+        flexGrow: 1,
+        padding: '0px 0px 0px 0px',
+        width: '1'
+    },
+    textField: {
+        width: '100%'
+    },
     table: {
         width: '100%'
     },
@@ -46,7 +65,13 @@ const useStyles = makeStyles({
     }
 })
 
-export const InputAutomatonField = () => {
+export const InputAutomatonField = (props: InputAutomatonFieldProps) => {
+    const {
+        stringValue,
+        onTextFieldChange,
+        tabValue,
+        onTabChange
+    } = props
     const classes = useStyles()
     const [symbols, setSymbols] = useSyncState<string[]>([''])
     const [table, setTable] = useSyncState<InputRow[]>([{
@@ -74,7 +99,7 @@ export const InputAutomatonField = () => {
 
     //move focus to the added line
     useEffect(() =>{
-        if (table().length > 0)
+        if (table().length > 0 && contentRefs.current[size - width])
             contentRefs.current[size - width].focus()
     }, [table().length])
 
@@ -176,91 +201,119 @@ export const InputAutomatonField = () => {
         }, [table]
     )
 
+    const handleTabChange = useCallback((event: React.ChangeEvent<{}>, newValue: number) => {
+        onTabChange(newValue)
+    }, [])
+
     return (
-        <TableContainer component={Paper}>
-            <Table className={classes.table} size="small">
-                <TableHead>
-                    <TableRow>
-                        <TableCell/>
-                        <TableCell align="left">
-                            <Typography variant="h6">{DELTA}</Typography>
-                        </TableCell>
-                        {symbols().map((symbol, index) => (
-                            <TableCell align="center">
-                                <TextField
-                                    onKeyDown={(e) =>
-                                        handleHeaderEnter(e, index + 1)
-                                    }
-                                    inputRef={(el) => (headerRefs.current[index] = el)}
-                                    value={symbol}
-                                    onChange={handleSymbolChange(index)}
-                                    inputProps={{style: {fontSize: 20}}}
-                                />
-                            </TableCell>
-                        ))}
-                        <TableCell align="center">
-                            <IconButton color='default' onClick={handleAdd}>
-                                <AddIcon />
-                            </IconButton>
-                        </TableCell>
-                    </TableRow>
-                </TableHead>
-                <TableBody>
-                    {table().map((row, rowIndex) => (
-                        <TableRow key={rowIndex + row.id}>
-                            <TableCell align="center">
-                                <FormControl fullWidth>
-                                    <Select
-                                        id={row.id + "stateTypeSelect"}
-                                        value={row.type}
-                                        defaultValue=""
-                                        onChange={handleTypeChange(rowIndex)}
-                                    >
-                                        {stateTypes.map((type, index) =>
-                                            <MenuItem
-                                                value={type}>{stateTypeIcons[index]}</MenuItem>
-                                        )}
-                                    </Select>
-                                </FormControl>
-                            </TableCell>
-                            <TableCell align="left">
-                                <TextField
-                                    onKeyDown={(e) =>
-                                        handleEnter(e, get1DIndex(rowIndex, width, 0) + 1)
-                                    }
-                                    inputRef={(el) => (contentRefs.current[get1DIndex(rowIndex, width, 0)] = el)}
-                                    key={row.id + "stateTextField"}
-                                    value={row.stateName}
-                                    onChange={handleNameChange(rowIndex)}
-                                    inputProps={{style: {fontSize: 20}}}
-                                />
-                            </TableCell>
-                            {row.transitions.map((transition, transitionIndex) =>
-                                <TableCell align="center">
-                                    <TextField
-                                        onKeyDown={(e) =>
-                                            handleEnter(e, get1DIndex(rowIndex, width, transitionIndex + 1) + 1)
-                                        }
-                                        inputRef={(el) => (contentRefs.current[get1DIndex(rowIndex, width, transitionIndex + 1)] = el)}
-                                        key={row.id + transitionIndex + "textField"}
-                                        value={transition}
-                                        onChange={handleTextChange(rowIndex, transitionIndex)}
-                                    />
+        <div className={classes.root}>
+            <AppBar position='static'>
+                <Tabs
+                    variant='fullWidth'
+                    indicatorColor='secondary'
+                    value={tabValue}
+                    onChange={handleTabChange}
+                >
+                    <Tab label='String' {...a11yProps(0)} />
+                    <Tab label='Table' {...a11yProps(1)} />
+                </Tabs>
+            </AppBar>
+            <TabPanel value={tabValue} index={0}>
+                <TextField
+                    className={classes.textField}
+                    variant='filled'
+                    multiline
+                    value={stringValue}
+                    onChange={onTextFieldChange}
+                />
+            </TabPanel>
+            <TabPanel value={tabValue} index={1}>
+                <TableContainer component={Paper}>
+                    <Table className={classes.table} size="small">
+                        <TableHead>
+                            <TableRow>
+                                <TableCell/>
+                                <TableCell align="left">
+                                    <Typography variant="h6">{DELTA}</Typography>
                                 </TableCell>
-                            )}
-                            <TableCell align="center">
-                                    <IconButton
-                                        color='default'
-                                        onClick={handleDelete(rowIndex)}
-                                    >
-                                        <RemoveIcon/>
+                                {symbols().map((symbol, index) => (
+                                    <TableCell align="center">
+                                        <TextField
+                                            onKeyDown={(e) =>
+                                                handleHeaderEnter(e, index + 1)
+                                            }
+                                            inputRef={(el) => (headerRefs.current[index] = el)}
+                                            value={symbol}
+                                            onChange={handleSymbolChange(index)}
+                                            inputProps={{style: {fontSize: 20}}}
+                                        />
+                                    </TableCell>
+                                ))}
+                                <TableCell align="center">
+                                    <IconButton color='default' onClick={handleAdd}>
+                                        <AddIcon />
                                     </IconButton>
-                            </TableCell>
-                        </TableRow>
-                    ))}
-                </TableBody>
-            </Table>
-        </TableContainer>
+                                </TableCell>
+                            </TableRow>
+                        </TableHead>
+                        <TableBody>
+                            {table().map((row, rowIndex) => (
+                                <TableRow key={rowIndex + row.id}>
+                                    <TableCell align="center">
+                                        <FormControl fullWidth>
+                                            <Select
+                                                id={row.id + "stateTypeSelect"}
+                                                value={row.type}
+                                                defaultValue=""
+                                                onChange={handleTypeChange(rowIndex)}
+                                            >
+                                                {stateTypes.map((type, index) =>
+                                                    <MenuItem
+                                                        value={type}>{stateTypeIcons[index]}</MenuItem>
+                                                )}
+                                            </Select>
+                                        </FormControl>
+                                    </TableCell>
+                                    <TableCell align="left">
+                                        <TextField
+                                            onKeyDown={(e) =>
+                                                handleEnter(e, get1DIndex(rowIndex, width, 0) + 1)
+                                            }
+                                            inputRef={(el) => (contentRefs.current[get1DIndex(rowIndex, width, 0)] = el)}
+                                            key={row.id + "stateTextField"}
+                                            value={row.stateName}
+                                            onChange={handleNameChange(rowIndex)}
+                                            inputProps={{style: {fontSize: 20}}}
+                                        />
+                                    </TableCell>
+                                    {row.transitions.map((transition, transitionIndex) =>
+                                        <TableCell align="center">
+                                            <TextField
+                                                onKeyDown={(e) =>
+                                                    handleEnter(e, get1DIndex(rowIndex, width, transitionIndex + 1) + 1)
+                                                }
+                                                inputRef={(el) => (contentRefs.current[get1DIndex(rowIndex, width, transitionIndex + 1)] = el)}
+                                                key={row.id + transitionIndex + "textField"}
+                                                value={transition}
+                                                onChange={handleTextChange(rowIndex, transitionIndex)}
+                                            />
+                                        </TableCell>
+                                    )}
+                                    <TableCell align="center">
+                                        <IconButton
+                                            color='default'
+                                            onClick={handleDelete(rowIndex)}
+                                        >
+                                            <RemoveIcon/>
+                                        </IconButton>
+                                    </TableCell>
+                                </TableRow>
+                            ))}
+                        </TableBody>
+                    </Table>
+                </TableContainer>
+            </TabPanel>
+        </div>
     )
 }
 

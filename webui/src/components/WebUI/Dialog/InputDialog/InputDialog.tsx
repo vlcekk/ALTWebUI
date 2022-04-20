@@ -208,6 +208,12 @@ const InputDialog = () => {
 		setRuleFields(values)
 	}
 
+	//automaton form events
+	const [automatonTabValue, setAutomatonTabValue] = useSyncState<number>(0)
+	const handleAutomatonTabChange = (newValue: number) => {
+		setAutomatonTabValue(newValue)
+	}
+
 	//input dialog events
 	const handleClose = useCallback(() => {
 		dispatch(closeInputDialog())
@@ -436,7 +442,11 @@ const InputDialog = () => {
 					/>
 				)}
 				{type === 'Automaton' &&
-					<InputAutomatonField/>
+					<InputAutomatonField
+						stringValue={stringValue}
+						onTextFieldChange={handleTextFieldChange}
+						tabValue={automatonTabValue()}
+						onTabChange={handleAutomatonTabChange}/>
 				}
 				{type !== 'number' && type !== 'boolean' && type !== 'Grammar' && type !== 'Automaton'
 				&& (
