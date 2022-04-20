@@ -24,6 +24,7 @@ import { v4 as uuidv4 } from 'uuid'
 import RemoveIcon from '@material-ui/icons/HighlightOff'
 import { InputRow, StateType, stateTypes } from 'interfaces/TableRow'
 import { get1DIndex } from 'utils/automatonTable'
+import AddIcon from '@material-ui/icons/Add'
 
 const DELTA = '\u03B4'
 
@@ -109,18 +110,15 @@ export const InputAutomatonField = () => {
         setTable(data)
     }
 
-    const addSymbol = useCallback((e: React.KeyboardEvent<HTMLInputElement>) => {
-            if (e.key == 'Enter') {
-                setSymbols([...symbols(), ''])
-                let data = [...table()]
-                data = data.map((row) => {
-                        let newRow = row
-                        newRow.transitions = [...newRow.transitions, '']
-                        return newRow
-                    }
-                )
-                setTable(data)
-            }
+    const handleAdd = useCallback(() => {
+        setSymbols([...symbols(), ''])
+            let data = [...table()]
+            data = data.map((row) => {
+                let newRow = row
+                newRow.transitions = [...newRow.transitions, '']
+                return newRow
+            })
+            setTable(data)
         },
         [table, symbols]
     )
@@ -159,11 +157,14 @@ export const InputAutomatonField = () => {
                                     value={symbol}
                                     onChange={handleSymbolChange(index)}
                                     inputProps={{style: {fontSize: 20}}}
-                                    onKeyDown={addSymbol}
                                 />
                             </TableCell>
                         ))}
-                        <TableCell/>
+                        <TableCell align="center">
+                            <IconButton color='default' onClick={handleAdd}>
+                                <AddIcon />
+                            </IconButton>
+                        </TableCell>
                     </TableRow>
                 </TableHead>
                 <TableBody>
