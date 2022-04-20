@@ -3,7 +3,6 @@ import { makeStyles, Theme } from '@material-ui/core/styles'
 import AppBar from '@material-ui/core/AppBar'
 import Tabs from '@material-ui/core/Tabs'
 import Tab from '@material-ui/core/Tab'
-import Typography from '@material-ui/core/Typography'
 import Box from '@material-ui/core/Box'
 import { FormControl, Grid, Icon, IconButton, InputLabel, MenuItem, Select, TextField } from '@material-ui/core'
 import RemoveIcon from '@material-ui/icons/HighlightOff'
@@ -13,39 +12,7 @@ import {
 } from '@material-ui/icons'
 import { GrammarType, grammarTypes, Rule } from 'interfaces/GrammarData'
 import GrammarFormHint from 'components/WebUI/Dialog/InputDialog/GrammarFormHint'
-
-interface TabPanelProps {
-	children?: React.ReactNode;
-	index: any;
-	value: any;
-}
-
-function TabPanel(props: TabPanelProps) {
-	const { children, value, index, ...other } = props
-
-	return (
-		<div
-			role='tabpanel'
-			hidden={value !== index}
-			id={`nav-tabpanel-${index}`}
-			aria-labelledby={`nav-tab-${index}`}
-			{...other}
-		>
-			{value === index && (
-				<Box p={3}>
-					<Typography>{children}</Typography>
-				</Box>
-			)}
-		</div>
-	)
-}
-
-function a11yProps(index: any) {
-	return {
-		id: `nav-tab-${index}`,
-		'aria-controls': `nav-tabpanel-${index}`
-	}
-}
+import { a11yProps, TabPanel } from 'components/WebUI/Dialog/TabUtils'
 
 const useStyles = makeStyles((theme: Theme) => ({
 	root: {
