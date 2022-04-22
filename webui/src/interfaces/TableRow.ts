@@ -1,6 +1,7 @@
 import Data, { StateMap, TransitionMap } from 'interfaces/StateData'
 import ITransition from 'interfaces/Transition'
 import { Set } from 'immutable'
+import { v4 as uuidv4 } from 'uuid'
 import { EPSILON_CHAR } from 'components/WebUI/Dialog/OutputDialog/OutputTable'
 
 /**
@@ -102,4 +103,72 @@ export interface InputRow { //todo resolve after output dialog merge
     type: StateType
     stateName: string
     transitions: string[]
+}
+
+export function rowToAutomaton(header: string[], rows: InputRow[]) {
+    const states: StateMap = rows.reduce((acc, row) => {
+        const id = uuidv4()
+        return {
+            ...acc,
+            [id]: {
+                id,
+                name: row.stateName,
+                position: {x: 0, y: 0},
+                size: 0
+            }
+        }
+    }, {} as StateMap)
+
+    const initialStates = rows
+        .filter((row) => row.type == 'in' || row.type == 'both')
+        .map((initial) => {
+            const state = Object.values(states).find((state) => state.name === initial.stateName)
+            if (state)
+                return state.id
+        })
+
+    const finalStates = rows
+        .filter((row) => row.type == 'out' || row.type == 'both')
+        .map((final) => {
+            const state = Object.values(states).find((state) => state.name === final.stateName)
+            if (state)
+                return state.id
+        })
+
+    const transitions = rows.reduce(
+        (acc, row) => {
+            const start = Object.values(states).find((state) =>
+                state.name === row.stateName
+            )
+
+            row.transitions.forEach((transition, index) => {
+                const singleTransitions = transition.replace(/\s/g, '').split(',')
+
+                singleTransitions.forEach((endState) => {
+                    const id = uuidv4()
+
+                    const end = Object.values(states).find((state) =>
+                        state.name === endState
+                    )
+
+                    if (start && end)
+                        acc[id] = {
+                            id,
+                            name: header[index],
+                            startState: start.id,
+                            endState: end.id
+                        }
+                })
+            })
+            return acc
+        },
+        {} as TransitionMap
+    )
+
+    return {
+        initialStates,
+        finalStates,
+        states,
+        transitions
+    }
 }
