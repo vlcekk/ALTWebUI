@@ -11,12 +11,13 @@ import { isObject } from '../utils/typeGuards'
 import Data, { emptyAutomaton } from 'interfaces/StateData'
 import exportData from '../utils/export/txt-fit'
 import { v4 as uuidv4 } from 'uuid'
+import { NodeOutputs } from 'interfaces/NodeOutputs'
 import GrammarData, { grammarToString } from 'interfaces/GrammarData'
 
 export interface AlgorithmGraph {
 	nodes: Map<string, AlgorithmNode>
 	edges: Map<string, AlgorithmEdge>
-	outputValues: Map<string, string>
+	outputValues: Map<string, NodeOutputs>
 }
 
 export const algorithmGraphFromJSON = (jsonString: string): AlgorithmGraph => {
@@ -39,7 +40,7 @@ export const algorithmGraphFromJSON = (jsonString: string): AlgorithmGraph => {
 	return {
 		nodes: Map<string, AlgorithmNode>(json.nodes),
 		edges: Map<string, AlgorithmEdge>(json.edges),
-		outputValues: Map<string, string>()
+		outputValues: Map<string, NodeOutputs>()
 	}
 }
 

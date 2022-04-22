@@ -6,6 +6,9 @@
 #include <utility>
 #include "graph/AlgorithmGraph.hpp"
 #include "graph/nodes/AbstractNode.hpp"
+#include "graph/nodes/AlgorithmNode.hpp"
+#include "graph/nodes/InputNode.hpp"
+#include "graph/nodes/OutputNode.hpp"
 #include "utils/alt.hpp"
 
 std::map<std::string, std::shared_ptr<AbstractNode>> nodesVecToMap(const std::vector<std::shared_ptr<AbstractNode>>& nodes)
@@ -85,7 +88,8 @@ TEST_CASE("Evaluate empty graph")
 {
     auto nodes = std::map<std::string, std::shared_ptr<AbstractNode>>();
     auto result = AlgorithmGraph(nodes).evaluate();
-    REQUIRE(result.empty());
+    REQUIRE(result.outputs.empty());
+    REQUIRE(result.types.empty());
 }
 
 TEST_CASE("Evaluate graph with 1 input and 1 output")
@@ -99,8 +103,9 @@ TEST_CASE("Evaluate graph with 1 input and 1 output")
     auto nodes = nodesVecToMap(nodesVec);
     auto result = AlgorithmGraph(nodes).evaluate();
 
-    REQUIRE(result.size() == 1);
-    REQUIRE(result["1"] == "2");
+    REQUIRE(result.outputs.size() == 1);
+    REQUIRE(result.outputs["1"] == "2");
+    REQUIRE(result.types.empty());
 }
 
 TEST_CASE("Evaluate graph with multiple inputs")
@@ -117,8 +122,9 @@ TEST_CASE("Evaluate graph with multiple inputs")
     auto nodes = nodesVecToMap(nodesVec);
     auto result = AlgorithmGraph(nodes).evaluate();
 
-    REQUIRE(result.size() == 1);
-    REQUIRE(result["2"] == "3");
+    REQUIRE(result.outputs.size() == 1);
+    REQUIRE(result.outputs["2"] == "3");
+    REQUIRE(result.types.empty());
 }
 
 TEST_CASE("Evaluate graph with multiple outputs")
@@ -136,9 +142,10 @@ TEST_CASE("Evaluate graph with multiple outputs")
     auto nodes = nodesVecToMap(nodesVec);
     auto result = AlgorithmGraph(nodes).evaluate();
 
-    REQUIRE(result.size() == 2);
-    REQUIRE(result["1"] == "2");
-    REQUIRE(result["2"] == "2");
+    REQUIRE(result.outputs.size() == 2);
+    REQUIRE(result.outputs["1"] == "2");
+    REQUIRE(result.outputs["2"] == "2");
+    REQUIRE(result.types.size() == 0);
 }
 
 TEST_CASE("Evaluate graph with multiple inputs and outputs")
@@ -176,29 +183,30 @@ TEST_CASE("Evaluate graph with multiple inputs and outputs")
 
     auto nodes = nodesVecToMap(nodesVec);
     auto result = AlgorithmGraph(nodes).evaluate();
-    REQUIRE(result.size() == 3);
-    REQUIRE(result["2"] == "4");
-    REQUIRE(result["3"] == "logging something\nmultilined\n");
-    REQUIRE(result["4"] == "5");
+    REQUIRE(result.outputs.size() == 3);
+    REQUIRE(result.outputs["2"] == "4");
+    REQUIRE(result.outputs["3"] == "logging something\nmultilined\n");
+    REQUIRE(result.outputs["4"] == "5");
+    REQUIRE(result.types.empty());
 }
 
-#if 0
-TEST_CASE("Evaluate automaton") {
-    auto automatonNode = std::make_shared<AutomatonNode>("1", "NFA 0 1\n>0 0|1 1\n<1 - -\n", ext::vector<std::string>());
-    auto algorithmNode = std::make_shared<AlgorithmNode>("2", "automaton::determinize::Determinize", ext::vector<std::string>());
-    auto outputNode = std::make_shared<OutputNode>("3");
+TEST_CASE("Evaluate automaton")
+{
+    auto inputNode = std::make_shared<InputNode<std::string>>("1", "NFA 0 1\n>0 0|1 1\n<1 1 1\n", ext::vector<std::string>());
+    auto parseNode = std::make_shared<AlgorithmNode>("2", "string::Parse", ext::vector<std::string> {"Automaton"});
+    auto algorithmNode = std::make_shared<AlgorithmNode>("3", "automaton::determinize::Determinize", ext::vector<std::string>());
+    auto outputNode = std::make_shared<OutputNode>("4");
 
-    automatonNode->createEdge(algorithmNode, 0);
+    inputNode->createEdge(parseNode, 0);
+    parseNode->createEdge(algorithmNode, 0);
     algorithmNode->createEdge(outputNode, 0);
 
-    auto queue = std::make_shared<std::queue<std::shared_ptr<AbstractNode>>>();
+    auto nodes = nodesVecToMap({inputNode, parseNode, algorithmNode, outputNode});
+    auto result = AlgorithmGraph(nodes).evaluate();
 
-    queue->push(automatonNode);
-    queue->push(algorithmNode);
-    queue->push(outputNode);
-
-    auto result = AlgorithmEvaluator(queue).evaluate();
-
-    REQUIRE(result.size() == 1);
+    REQUIRE(result.outputs.size() == 1);
+    REQUIRE(result.outputs["4"] == "(DFA states = {{0}, {0, 1}, {1}} inputAlphabet = {0, 1} initialState = {0} finalStates = {{0, 1}, {1}} transitions = {(({0}, 0), {0, 1}), (({0}, 1), {1}), (({0, 1}, 0), {0, 1}), (({0, 1}, 1), {1}), (({1}, 0), {1}), (({1}, 1), {1})})");
+    REQUIRE(result.types.size() == 2);
+    REQUIRE(result.types["2"] == "automaton::NFA<int, int>");
+    REQUIRE(result.types["3"] == "automaton::DFA<int, ext::set<int>>");
 }
-#endif

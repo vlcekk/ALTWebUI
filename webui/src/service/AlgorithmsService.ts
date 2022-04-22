@@ -1,14 +1,15 @@
 import { Map } from 'immutable'
-import { AlgorithmGraph, serialize } from '../interfaces/AlgorithmGraph'
-import { EvaluateResponse } from '../interfaces/EvaluateResponse'
-import { EvaluateResponseError } from '../interfaces/EvaluateResponseError'
+import { AlgorithmGraph, serialize } from 'interfaces/AlgorithmGraph'
+import { EvaluateResponse } from 'interfaces/EvaluateResponse'
+import { EvaluateResponseError } from 'interfaces/EvaluateResponseError'
+import { NodeOutputs } from 'interfaces/NodeOutputs'
 
 export interface IAlgorithmService {
-	evaluate(data: AlgorithmGraph): Promise<Map<string, string>>
+	evaluate(data: AlgorithmGraph): Promise<Map<string, NodeOutputs>>
 }
 
 class AlgorithmService implements IAlgorithmService {
-	evaluate = async (data: AlgorithmGraph): Promise<Map<string, string>> => {
+	evaluate = async (data: AlgorithmGraph): Promise<Map<string, NodeOutputs>> => {
 		const body = serialize(data)
 		let response: EvaluateResponse
 
@@ -27,7 +28,7 @@ class AlgorithmService implements IAlgorithmService {
 
 		if (response.error) throw new EvaluateResponseError(response.error)
 
-		return Map<string, string>((response.outputs as any) ?? {})
+		return Map<string, NodeOutputs>(response.outputs as any) ?? {}
 	}
 }
 

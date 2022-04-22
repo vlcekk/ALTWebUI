@@ -6,6 +6,7 @@
 #include <optional>
 #include <stdexcept>
 #include <string>
+#include "core/type_details.hpp"
 #include "graph/Edge.hpp"
 
 class NodeException : public std::logic_error {
@@ -73,6 +74,12 @@ public:
      * @return std::optionalresult of evaluation
      */
     virtual std::optional<std::string> getResult() { return std::nullopt; }
+
+    /**
+     * Returns the type of the result of the algorithm node or std::nullopt for other nodes.
+     * @see core::type_details
+     */
+    virtual std::optional<core::type_details> getResultType() { return std::nullopt; }
 
     virtual bool isOutput() const = 0;
     virtual bool isInput() const = 0;

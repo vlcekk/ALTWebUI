@@ -1,11 +1,12 @@
 import { useCallback } from 'react'
-import { batch, useDispatch, useSelector } from 'react-redux'
 import { Map } from 'immutable'
+import { batch, useDispatch, useSelector } from 'react-redux'
 import { algorithmUIActions } from '../reducers/algorithmUI'
 import { algorithmDataActions } from '../reducers/algorithmData'
 import { ReduxState } from '../reducers'
 import { useSnackbar } from 'notistack'
-import { EvaluateResponseError } from '../interfaces/EvaluateResponseError'
+import { EvaluateResponseError } from 'interfaces/EvaluateResponseError'
+import { NodeOutputs } from 'interfaces/NodeOutputs'
 import { createEvalErrorMessage } from '../components/EvalErrorSnackbar'
 
 const { setOutputValues } = algorithmDataActions
@@ -29,7 +30,7 @@ export const useEvaluate = () => {
 		}
 
 		dispatch(setEvaluatingDialogOpen(true))
-		let result: Map<string, string>
+		let result: Map<string, NodeOutputs>
 
 		try {
 			result = await algorithmService.evaluate(algorithmData)

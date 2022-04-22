@@ -36,6 +36,8 @@ void AlgorithmNode::evaluate(abstraction::TemporariesHolder& environment)
     auto result = abstraction::EvalHelper::evalAlgorithm(environment, algorithmName, templateParams, getParamsVec(), abstraction::AlgorithmCategories::AlgorithmCategory::NONE);
     passResultToChilds(result);
 
+    m_resultType = result->getActualType();
+
     if (auto log = logStream.str(); !log.empty()) {
         m_log = log;
     }
@@ -61,4 +63,9 @@ ext::vector<std::shared_ptr<abstraction::Value>> AlgorithmNode::getParamsVec()
 std::optional<std::string> AlgorithmNode::getResult()
 {
     return m_log;
+}
+
+std::optional<core::type_details> AlgorithmNode::getResultType()
+{
+    return m_resultType;
 }

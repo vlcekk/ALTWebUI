@@ -19,11 +19,16 @@ Json::Value replyError(const std::exception& exception)
 }
 
 
-Json::Value replyOutputs(const std::map<std::string, std::string>& outputMap)
+Json::Value replyOutputs(const AlgorithmGraph::EvaluatedGraph& eval)
 {
     Json::Value outputsJson(Json::objectValue);
-    for (const auto& outputEntry : outputMap) {
-        outputsJson[outputEntry.first] = outputEntry.second;
+
+    for (const auto& [nodeId, output] : eval.outputs) {
+        outputsJson[nodeId]["result"] = output;
+    }
+
+    for (const auto& [nodeId, outputType] : eval.types) {
+        outputsJson[nodeId]["type"] = outputType;
     }
 
     Json::Value responseJson;
@@ -42,8 +47,7 @@ std::string evaluate(const std::string& jsonString)
     auto graph = builder.withRoot(json).build();
 
     try {
-        auto resultOutputMap = graph.evaluate();
-        return writeJson(impl::replyOutputs(resultOutputMap));
+        return writeJson(impl::replyOutputs(graph.evaluate()));
     } catch (std::exception& exception) {
         return writeJson(impl::replyError(exception));
     }

@@ -75,7 +75,7 @@ const nodeSelector = (id: string) => (state: ReduxState) => {
 		offset: state.algorithmCanvas.offset,
 		scale: state.algorithmCanvas.scale,
 		mouseDownOffset: state.algorithmCanvas.mouseDownOffset,
-		outputValue: state.algorithmData.present.outputValues.get(id),
+		outputValue: state.algorithmData.present.outputValues.get(id)?.result,
 		gridOn: state.algorithmCanvas.gridOn
 	}
 }

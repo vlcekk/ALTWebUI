@@ -1,5 +1,6 @@
 #include <environment/Environment.h>
 #include "AlgorithmGraph.hpp"
+#include "core/type_details.hpp"
 #include "graph/nodes/AbstractNode.hpp"
 #include "graph/topSort.hpp"
 
@@ -13,11 +14,12 @@ std::map<std::string, std::shared_ptr<AbstractNode>> AlgorithmGraph::nodes() con
     return m_nodes;
 }
 
-std::map<std::string, std::string> AlgorithmGraph::evaluate()
+AlgorithmGraph::EvaluatedGraph AlgorithmGraph::evaluate()
 {
     auto sortedNodes = topSort(m_nodes);
 
-    std::map<std::string, std::string> result;
+    std::map<std::string, std::string> outputs;
+    std::map<std::string, std::string> resultTypes;
     cli::Environment environment;
 
     while (!sortedNodes.empty()) {
@@ -25,10 +27,15 @@ std::map<std::string, std::string> AlgorithmGraph::evaluate()
         sortedNodes.pop_front();
 
         node->evaluate(environment);
+
         if (auto nodeRes = node->getResult()) {
-            result[node->getId()] = std::move(*nodeRes);
+            outputs[node->getId()] = std::move(*nodeRes);
+        }
+
+        if (auto nodeType = node->getResultType()) {
+            resultTypes[node->getId()] = ext::to_string(nodeType);
         }
     }
 
-    return result;
+    return {outputs, resultTypes};
 }

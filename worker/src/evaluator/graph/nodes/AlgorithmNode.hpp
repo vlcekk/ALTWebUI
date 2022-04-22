@@ -23,6 +23,13 @@ public:
      */
     std::optional<std::string> getResult() override;
 
+    /**
+     * @brief Returns the type of the actual result of the algorithm.
+     *
+     * This is needed for algorithms like string::Parse which return abstraction::UnspecifiedType but we can query what actual type is there.
+     */
+    std::optional<core::type_details> getResultType() override;
+
 private:
     const std::string algorithmName;
 
@@ -33,4 +40,6 @@ private:
     ext::vector<std::shared_ptr<abstraction::Value>> getParamsVec();
 
     std::optional<std::string> m_log;
+
+    std::optional<core::type_details> m_resultType; // FIXME: core::type_details doesn't have an 0-param constructor so it is uninitialized until the actual evaluation takes place
 };

@@ -23,6 +23,7 @@ import { Casts } from 'interfaces/Casts'
 import { isCastable } from 'utils/alt/casts'
 import { AlibType } from '../interfaces/Algorithms'
 import { updateIncompatibleEdges } from 'utils/errors'
+import { NodeOutputs } from 'interfaces/NodeOutputs'
 import GrammarData, { grammarTypeMap, isGrammar } from 'interfaces/GrammarData'
 
 export const algorithmDataActions = {
@@ -55,7 +56,7 @@ export const algorithmDataActions = {
 	setInputStringToParse: (id: string, value: string, nodeType: InputNodeTypesToParse, castData: Casts) =>
 		createAction('setInputStringToParse', { id, value, nodeType, castData }),
 
-	setOutputValues: (values: Map<string, string>) =>
+	setOutputValues: (values: Map<string, NodeOutputs>) =>
 		createAction('setOutputValues', values),
 
 	deleteNode: (id: string) => createAction('deleteNode', id),
@@ -78,7 +79,7 @@ export interface AlgorithmGraphState extends AlgorithmGraph {
 export const initialAlgorithmState: AlgorithmGraphState = {
 	nodes: Map(),
 	edges: Map(),
-	outputValues: Map<string, string>(),
+	outputValues: Map<string, NodeOutputs>(),
 	cycleEdges: Set(),
 	incompatibleEdges: Set(),
 	errors: []
