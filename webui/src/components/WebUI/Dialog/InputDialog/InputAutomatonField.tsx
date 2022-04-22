@@ -19,8 +19,6 @@ import {
     ArrowRightAlt,
 } from '@material-ui/icons'
 import { useCallback, useEffect, useRef } from 'react'
-import { useSyncState } from 'hooks/useSyncState'
-import { v4 as uuidv4 } from 'uuid'
 import RemoveIcon from '@material-ui/icons/HighlightOff'
 import { InputRow, StateType, stateTypes } from 'interfaces/TableRow'
 import { get1DIndex } from 'utils/automatonTable'
@@ -34,9 +32,18 @@ const DELTA = '\u03B4'
 
 interface InputAutomatonFieldProps {
     stringValue: string
+    symbols: string[]
+    table: InputRow[]
     onTextFieldChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void
     tabValue: number
     onTabChange: (newValue: number) => void
+    onAddRow: () => void
+    onSymbolChange: (index: number, value: string) => void
+    onStateTypeChange: (index: number, value: StateType) => void
+    onAddColumn: () => void
+    onTransitionChange: (index: number, index2: number, value: string) => void
+    onStateNameChange: (index: number, value: string) => void
+    onDelete: (index: number) => void
 }
 
 const useStyles = makeStyles({
@@ -68,18 +75,20 @@ const useStyles = makeStyles({
 export const InputAutomatonField = (props: InputAutomatonFieldProps) => {
     const {
         stringValue,
+        symbols,
+        table,
         onTextFieldChange,
         tabValue,
-        onTabChange
+        onTabChange,
+        onAddRow,
+        onSymbolChange,
+        onStateTypeChange,
+        onAddColumn,
+        onTransitionChange,
+        onStateNameChange,
+        onDelete
     } = props
     const classes = useStyles()
-    const [symbols, setSymbols] = useSyncState<string[]>([''])
-    const [table, setTable] = useSyncState<InputRow[]>([{
-        id: uuidv4(),
-        type: '',
-        stateName: '',
-        transitions: ['']
-    }])
 
     const stateTypeIcons = [
         <em>None</em>,
@@ -91,17 +100,17 @@ export const InputAutomatonField = (props: InputAutomatonFieldProps) => {
     const headerRefs = useRef<HTMLInputElement[]>([])
     const contentRefs = useRef<HTMLInputElement[]>([])
 
-    const width = table().length > 0
-        ? table()[0].transitions.length + 1 //for the stateName column
+    const width = table.length > 0
+        ? table[0].transitions.length + 1 //for the stateName column
         : 0
 
-    const size = width * table().length
+    const size = width * table.length
 
     //move focus to the added line
     useEffect(() =>{
-        if (table().length > 0 && contentRefs.current[size - width])
+        if (table.length > 0 && contentRefs.current[size - width])
             contentRefs.current[size - width].focus()
-    }, [table().length])
+    }, [table.length])
 
     const handleEnter = (e: React.KeyboardEvent<HTMLDivElement>, targetIndex: number) => {
         if (e.key !== "Enter")
@@ -109,13 +118,7 @@ export const InputAutomatonField = (props: InputAutomatonFieldProps) => {
 
         //add new line when reaching end of the last line
         if (targetIndex === size) {
-             const transitions: string[] = symbols().map((symbols) => '')
-             setTable([...table(), {
-                 id: uuidv4(),
-                 type: '',
-                 stateName: '',
-                 transitions: transitions
-             }])
+             onAddRow()
              return
          }
 
@@ -132,19 +135,13 @@ export const InputAutomatonField = (props: InputAutomatonFieldProps) => {
             return
 
         //add first line on enter in the last symbol's field
-        if (targetIndex === symbols().length && table().length < 1) {
-            const transitions: string[] = symbols().map((symbols) => '')
-            setTable([{
-                id: uuidv4(),
-                type: '',
-                stateName: '',
-                transitions: transitions
-            }])
+        if (targetIndex === symbols.length && table.length < 1) {
+            onAddRow()
             return
         }
 
         //move to the first row on enter in the last symbol's field
-        if (targetIndex > symbols().length - 1) {
+        if (targetIndex > symbols.length - 1) {
             contentRefs.current[0].focus()
             return
         }
@@ -158,48 +155,28 @@ export const InputAutomatonField = (props: InputAutomatonFieldProps) => {
     }
 
     const handleSymbolChange = (index: number) => (e: React.ChangeEvent<HTMLInputElement>) => {
-        const data = [...symbols()]
-        data[index] = e.currentTarget.value
-        setSymbols(data)
+       onSymbolChange(index, e.currentTarget.value)
     }
 
     const handleTypeChange = (index: number) => (e: React.ChangeEvent<{ value: unknown }>) => {
-        const data = [...table()]
-        data[index].type = e.target.value as StateType
-        setTable(data)
+        onStateTypeChange(index, e.target.value as StateType)
     }
 
-    const handleAdd = useCallback(() => {
-        setSymbols([...symbols(), ''])
-            let data = [...table()]
-            data = data.map((row) => {
-                let newRow = row
-                newRow.transitions = [...newRow.transitions, '']
-                return newRow
-            })
-            setTable(data)
-        },
-        [table, symbols]
-    )
+    const handleAddColumn = () => {
+        onAddColumn()
+    }
 
     const handleTextChange = (index: number, index2: number) => (e: React.ChangeEvent<HTMLInputElement>) => {
-        const data = [...table()]
-        data[index].transitions[index2] = e.currentTarget.value
-        setTable(data)
+        onTransitionChange(index, index2, e.currentTarget.value)
     }
 
     const handleNameChange = (index: number) => (e: React.ChangeEvent<HTMLInputElement>) => {
-        const data = [...table()]
-        data[index].stateName = e.currentTarget.value
-        setTable(data)
+        onStateNameChange(index, e.currentTarget.value)
     }
 
-    const handleDelete = useCallback((index: number) => () => {
-            const values = [...table()]
-            values.splice(index, 1)
-            setTable(values)
-        }, [table]
-    )
+    const handleDelete = (index: number) => () => {
+        onDelete(index)
+    }
 
     const handleTabChange = useCallback((event: React.ChangeEvent<{}>, newValue: number) => {
         onTabChange(newValue)
@@ -231,13 +208,13 @@ export const InputAutomatonField = (props: InputAutomatonFieldProps) => {
                 <TableContainer component={Paper}>
                     <Table className={classes.table} size="small">
                         <TableHead>
-                            <TableRow>
-                                <TableCell/>
-                                <TableCell align="left">
+                            <TableRow key="header">
+                                <TableCell key="empty"/>
+                                <TableCell key="delta" align="left">
                                     <Typography variant="h6">{DELTA}</Typography>
                                 </TableCell>
-                                {symbols().map((symbol, index) => (
-                                    <TableCell align="center">
+                                {symbols.map((symbol, index) => (
+                                    <TableCell key={symbol + index} align="center">
                                         <TextField
                                             onKeyDown={(e) =>
                                                 handleHeaderEnter(e, index + 1)
@@ -249,51 +226,47 @@ export const InputAutomatonField = (props: InputAutomatonFieldProps) => {
                                         />
                                     </TableCell>
                                 ))}
-                                <TableCell align="center">
-                                    <IconButton color='default' onClick={handleAdd}>
+                                <TableCell key="button" align="center">
+                                    <IconButton color='default' onClick={handleAddColumn}>
                                         <AddIcon />
                                     </IconButton>
                                 </TableCell>
                             </TableRow>
                         </TableHead>
                         <TableBody>
-                            {table().map((row, rowIndex) => (
-                                <TableRow key={rowIndex + row.id}>
-                                    <TableCell align="center">
+                            {table.map((row, rowIndex) => (
+                                <TableRow key={row.id}>
+                                    <TableCell key={row.id + "stateTypeSelect"} align="center">
                                         <FormControl fullWidth>
                                             <Select
-                                                id={row.id + "stateTypeSelect"}
                                                 value={row.type}
-                                                defaultValue=""
                                                 onChange={handleTypeChange(rowIndex)}
                                             >
                                                 {stateTypes.map((type, index) =>
-                                                    <MenuItem
+                                                    <MenuItem key={row.id + type}
                                                         value={type}>{stateTypeIcons[index]}</MenuItem>
                                                 )}
                                             </Select>
                                         </FormControl>
                                     </TableCell>
-                                    <TableCell align="left">
+                                    <TableCell key={row.id + "stateTextField"} align="left">
                                         <TextField
                                             onKeyDown={(e) =>
                                                 handleEnter(e, get1DIndex(rowIndex, width, 0) + 1)
                                             }
                                             inputRef={(el) => (contentRefs.current[get1DIndex(rowIndex, width, 0)] = el)}
-                                            key={row.id + "stateTextField"}
                                             value={row.stateName}
                                             onChange={handleNameChange(rowIndex)}
                                             inputProps={{style: {fontSize: 20}}}
                                         />
                                     </TableCell>
                                     {row.transitions.map((transition, transitionIndex) =>
-                                        <TableCell align="center">
+                                        <TableCell key={row.id + transitionIndex + "textField"} align="center">
                                             <TextField
                                                 onKeyDown={(e) =>
                                                     handleEnter(e, get1DIndex(rowIndex, width, transitionIndex + 1) + 1)
                                                 }
                                                 inputRef={(el) => (contentRefs.current[get1DIndex(rowIndex, width, transitionIndex + 1)] = el)}
-                                                key={row.id + transitionIndex + "textField"}
                                                 value={transition}
                                                 onChange={handleTextChange(rowIndex, transitionIndex)}
                                             />

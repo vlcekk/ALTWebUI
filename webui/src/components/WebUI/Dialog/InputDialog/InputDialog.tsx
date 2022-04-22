@@ -29,7 +29,8 @@ import { useSyncState } from 'hooks/useSyncState'
 import { useSnackbar } from 'notistack'
 import { isFirstUpper, validateSymbols } from 'utils/validation'
 import InputAutomatonField from 'components/WebUI/Dialog/InputDialog/InputAutomatonField'
-import { emptyAutomaton } from 'interfaces/StateData'
+import { InputRow, rowToAutomaton, StateType } from 'interfaces/TableRow'
+import { v4 as uuidv4 } from 'uuid'
 
 const { closeInputDialog } = algorithmUIActions
 const {
@@ -217,8 +218,67 @@ const InputDialog = () => {
 
 	//automaton form events
 	const [automatonTabValue, setAutomatonTabValue] = useSyncState<number>(0)
+	const [symbols, setSymbols] = useSyncState<string[]>([''])
+	const [table, setTable] = useSyncState<InputRow[]>([{
+		id: uuidv4(),
+		type: '',
+		stateName: '',
+		transitions: ['']
+	}])
+
 	const handleAutomatonTabChange = (newValue: number) => {
 		setAutomatonTabValue(newValue)
+	}
+
+	const handleTableRow = () => {
+		const transitions: string[] = symbols().map((symbols) => '')
+		setTable([...table(), {
+			id: uuidv4(),
+			type: '',
+			stateName: '',
+			transitions: transitions
+		}])
+	}
+
+	const handleSymbolChange = (index: number, value: string) => {
+		const data = [...symbols()]
+		data[index] = value
+		setSymbols(data)
+	}
+
+	const handleStateTypeChange = (index: number, value: StateType) => {
+		const data = [...table()]
+		data[index].type = value
+		setTable(data)
+	}
+
+	const handleAddColumn = () => {
+		setSymbols([...symbols(), ''])
+		let data = [...table()]
+		data = data.map((row) => {
+			let newRow = row
+			newRow.transitions = [...newRow.transitions, '']
+			return newRow
+		})
+		setTable(data)
+	}
+
+	const handleTransitionChange = (index: number, index2: number, value: string) => {
+		const data = [...table()]
+		data[index].transitions[index2] = value
+		setTable(data)
+	}
+
+	const handleNameChange = (index: number, value: string) => {
+		const data = [...table()]
+		data[index].stateName = value
+		setTable(data)
+	}
+
+	const handleDeleteRow = (index: number) => {
+		const values = [...table()]
+		values.splice(index, 1)
+		setTable(values)
 	}
 
 	//input dialog events
@@ -274,10 +334,10 @@ const InputDialog = () => {
 						dispatch(setInputBoolean(editedNode.id, boolValue, castData))
 						break
 					case 'Automaton':
-						if (automatonTabValue() === 0 ) {
+						if (automatonTabValue() === 0) {
 							dispatch(setInputStringToParse(editedNode.id, stringValue, 'inputStringAutomaton', castData))
 						} else {
-							dispatch(setInputTableAutomaton(editedNode.id, emptyAutomaton, castData))
+							dispatch(setInputTableAutomaton(editedNode.id, rowToAutomaton(symbols(), table()), castData))
 						}
 						break
 					case 'Grammar':
@@ -455,9 +515,18 @@ const InputDialog = () => {
 				{type === 'Automaton' &&
 					<InputAutomatonField
 						stringValue={stringValue}
+						symbols={symbols()}
+						table={table()}
 						onTextFieldChange={handleTextFieldChange}
 						tabValue={automatonTabValue()}
-						onTabChange={handleAutomatonTabChange}/>
+						onTabChange={handleAutomatonTabChange}
+						onAddRow={handleTableRow}
+						onSymbolChange={handleSymbolChange}
+						onStateTypeChange={handleStateTypeChange}
+						onAddColumn={handleAddColumn}
+						onTransitionChange={handleTransitionChange}
+						onStateNameChange={handleNameChange}
+						onDelete={handleDeleteRow}/>
 				}
 				{type !== 'number' && type !== 'boolean' && type !== 'Grammar' && type !== 'Automaton'
 				&& (

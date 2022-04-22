@@ -105,7 +105,7 @@ export interface InputRow { //todo resolve after output dialog merge
     transitions: string[]
 }
 
-export function rowToAutomaton(header: string[], rows: InputRow[]) {
+export function rowToAutomaton(header: string[], rows: InputRow[]): Data {
     const states: StateMap = rows.reduce((acc, row) => {
         const id = uuidv4()
         return {
@@ -119,21 +119,27 @@ export function rowToAutomaton(header: string[], rows: InputRow[]) {
         }
     }, {} as StateMap)
 
-    const initialStates = rows
-        .filter((row) => row.type == 'in' || row.type == 'both')
-        .map((initial) => {
-            const state = Object.values(states).find((state) => state.name === initial.stateName)
-            if (state)
-                return state.id
-        })
+    const initialStates: string[] = rows.reduce((acc, row) => {
+        if (row.type == 'in' || row.type == 'both') {
+            const state = Object.values(states).find((state) => state.name === row.stateName)
+            if (state) {
+                acc.push(state.id)
+                return acc
+            }
+        }
+        return acc
+    }, [] as string[])
 
-    const finalStates = rows
-        .filter((row) => row.type == 'out' || row.type == 'both')
-        .map((final) => {
-            const state = Object.values(states).find((state) => state.name === final.stateName)
-            if (state)
-                return state.id
-        })
+    const finalStates: string[] = rows.reduce((acc, row) => {
+        if (row.type == 'out' || row.type == 'both') {
+            const state = Object.values(states).find((state) => state.name === row.stateName)
+            if (state) {
+                acc.push(state.id)
+                return acc
+            }
+        }
+        return acc
+    }, [] as string[])
 
     const transitions = rows.reduce(
         (acc, row) => {
