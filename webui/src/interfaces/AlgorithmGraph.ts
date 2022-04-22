@@ -130,7 +130,7 @@ export const serialize = (graph: AlgorithmGraph) => {
 	const outputs: string[] = []
 
 	nodesSeq
-		.filter((node) => node.nodeType === 'inputAutomaton')
+		.filter((node) => node.nodeType === 'inputAutomaton' || node.nodeType === 'inputTableAutomaton')
 		.forEach((node) => {
 			algorithmNodes = algorithmNodes.set(node.id, {
 				...node,

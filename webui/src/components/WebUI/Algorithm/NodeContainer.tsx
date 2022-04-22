@@ -250,6 +250,7 @@ const NodeContainer = (props: Props) => {
 					case 'inputDouble':
 					case 'inputBoolean':
 					case 'inputStringAutomaton':
+					case 'inputTableAutomaton':
 					case 'inputStringGrammar':
 					case 'inputStringObject':
 					case 'inputStringRegexp':

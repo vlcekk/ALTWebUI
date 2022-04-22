@@ -33,6 +33,7 @@ export const inputNodeTypes = [
 	'inputString',
 	'inputAutomaton',
 	'inputGrammar',
+	'inputTableAutomaton',
 	'inputInt',
 	'inputBoolean',
 	'inputDouble',

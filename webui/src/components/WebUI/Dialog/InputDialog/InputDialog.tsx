@@ -29,10 +29,12 @@ import { useSyncState } from 'hooks/useSyncState'
 import { useSnackbar } from 'notistack'
 import { isFirstUpper, validateSymbols } from 'utils/validation'
 import InputAutomatonField from 'components/WebUI/Dialog/InputDialog/InputAutomatonField'
+import { emptyAutomaton } from 'interfaces/StateData'
 
 const { closeInputDialog } = algorithmUIActions
 const {
 	setInputGrammar,
+	setInputTableAutomaton,
 	setInputString,
 	setInputNumber: setInputInt,
 	setInputBoolean,
@@ -131,7 +133,12 @@ const InputDialog = () => {
 				break
 			case 'inputStringAutomaton':
 				setType('Automaton')
+				setAutomatonTabValue(0)
 				setStringValue(initialValue)
+				break
+			case 'inputTableAutomaton':
+				setType('Automaton')
+				setAutomatonTabValue(1)
 				break
 			case 'inputStringGrammar':
 				setType('Grammar')
@@ -267,7 +274,11 @@ const InputDialog = () => {
 						dispatch(setInputBoolean(editedNode.id, boolValue, castData))
 						break
 					case 'Automaton':
-						dispatch(setInputStringToParse(editedNode.id, stringValue, 'inputStringAutomaton', castData))
+						if (automatonTabValue() === 0 ) {
+							dispatch(setInputStringToParse(editedNode.id, stringValue, 'inputStringAutomaton', castData))
+						} else {
+							dispatch(setInputTableAutomaton(editedNode.id, emptyAutomaton, castData))
+						}
 						break
 					case 'Grammar':
 						if (grammarTabValue() === 0) {
