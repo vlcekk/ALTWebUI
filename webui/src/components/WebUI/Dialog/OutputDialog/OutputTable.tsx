@@ -75,19 +75,19 @@ export const OutputTable = (props: OutputTableProps) => {
                             <TableCell align="center">
                                 <Grid container justifyContent="center" wrap="nowrap" direction="row"
                                       alignItems="center">
-                                    {row.initial && row.final &&
+                                    {row.type === 'both' &&
                                         <SyncAlt className={classes.icon}/>
                                     }
-                                    {row.initial && !row.final &&
+                                    {row.type === 'in' &&
                                         <ArrowRightAlt className={classes.icon}/>
                                     }
-                                    {row.final && !row.initial &&
+                                    {row.type === 'out' &&
                                         <ArrowRightAlt className={classes.out}/>
                                     }
                                 </Grid>
                             </TableCell>
                             <TableCell align="left">
-                                <Typography variant="h6">{row.name}</Typography>
+                                <Typography variant="h6">{row.stateName}</Typography>
                             </TableCell>
                             {row.transitions.map((transition) =>
                                     <TableCell align="center">

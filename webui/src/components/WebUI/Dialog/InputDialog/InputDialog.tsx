@@ -29,7 +29,7 @@ import { useSyncState } from 'hooks/useSyncState'
 import { useSnackbar } from 'notistack'
 import { isFirstUpper, validateSymbols } from 'utils/validation'
 import InputAutomatonField from 'components/WebUI/Dialog/InputDialog/InputAutomatonField'
-import { InputRow, rowToAutomaton, StateType } from 'interfaces/TableRow'
+import { Row, rowToAutomaton, StateType } from 'interfaces/TableRow'
 import { v4 as uuidv4 } from 'uuid'
 
 const { closeInputDialog } = algorithmUIActions
@@ -219,7 +219,7 @@ const InputDialog = () => {
 	//automaton form events
 	const [automatonTabValue, setAutomatonTabValue] = useSyncState<number>(0)
 	const [symbols, setSymbols] = useSyncState<string[]>([''])
-	const [table, setTable] = useSyncState<InputRow[]>([{
+	const [table, setTable] = useSyncState<Row[]>([{
 		id: uuidv4(),
 		type: '',
 		stateName: '',

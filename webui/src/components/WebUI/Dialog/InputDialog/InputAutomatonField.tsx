@@ -20,7 +20,7 @@ import {
 } from '@material-ui/icons'
 import { useCallback, useEffect, useRef } from 'react'
 import RemoveIcon from '@material-ui/icons/HighlightOff'
-import { InputRow, StateType, stateTypes } from 'interfaces/TableRow'
+import { Row, StateType, stateTypes } from 'interfaces/TableRow'
 import { get1DIndex } from 'utils/automatonTable'
 import AddIcon from '@material-ui/icons/Add'
 import AppBar from '@material-ui/core/AppBar'
@@ -33,7 +33,7 @@ const DELTA = '\u03B4'
 interface InputAutomatonFieldProps {
     stringValue: string
     symbols: string[]
-    table: InputRow[]
+    table: Row[]
     onTextFieldChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void
     tabValue: number
     onTabChange: (newValue: number) => void

@@ -4,13 +4,16 @@ import { Set } from 'immutable'
 import { v4 as uuidv4 } from 'uuid'
 import { EPSILON_CHAR } from 'components/WebUI/Dialog/OutputDialog/OutputTable'
 
+export const stateTypes = ['', 'in', 'out', 'both'] as const
+export type StateType = typeof stateTypes[number]
+
 /**
  * Automaton table row
  */
 export interface Row {
-    initial: boolean
-    final: boolean
-    name: string
+    id: string
+    type: StateType
+    stateName: string
     transitions: string[]
 }
 
@@ -58,14 +61,23 @@ function getTransitions(state: string, states: StateMap, transitions: Transition
 export function createTableRows(automaton: Data, alphabet: string[]) {
     let rows: Row[] = []
     Object.values(automaton.states).map((state) => {
-            rows.push(
-                {
-                    initial: automaton.initialStates.some((initial) => initial === state.id),
-                    final: automaton.finalStates.some((final) => final === state.id),
-                    name: state.name,
-                    transitions : getTransitions(state.id, automaton.states, automaton.transitions, alphabet)
-                }
-            )
+        const initial = automaton.initialStates.some((initial) => initial === state.id)
+        const final = automaton.finalStates.some((final) => final === state.id)
+        let type: StateType = ''
+        if (initial && final)
+            type = 'both'
+        else if (initial)
+            type = 'in'
+        else if (final)
+            type = 'out'
+
+        rows.push(
+            {
+                id: uuidv4(),
+                type: type,
+                stateName: state.name,
+                transitions : getTransitions(state.id, automaton.states, automaton.transitions, alphabet)
+            })
         }
     )
 
@@ -95,17 +107,7 @@ export const sortAlphabet = (a: string, b: string) => {
         return a.localeCompare(b)
 }
 
-export const stateTypes = ['', 'in', 'out', 'both'] as const
-export type StateType = typeof stateTypes[number]
-
-export interface InputRow { //todo resolve after output dialog merge
-    id: string
-    type: StateType
-    stateName: string
-    transitions: string[]
-}
-
-export function rowToAutomaton(header: string[], rows: InputRow[]): Data {
+export function rowToAutomaton(header: string[], rows: Row[]): Data {
     const states: StateMap = rows.reduce((acc, row) => {
         const id = uuidv4()
         return {
