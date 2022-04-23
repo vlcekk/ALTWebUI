@@ -385,7 +385,9 @@ const InputDialog = () => {
 			stringValue,
 			numberValue,
 			boolValue,
-			type
+			type,
+			symbols,
+			table
 		]
 	)
 

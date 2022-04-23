@@ -208,13 +208,13 @@ export const InputAutomatonField = (props: InputAutomatonFieldProps) => {
                 <TableContainer component={Paper}>
                     <Table className={classes.table} size="small">
                         <TableHead>
-                            <TableRow key="header">
-                                <TableCell key="empty"/>
-                                <TableCell key="delta" align="left">
+                            <TableRow>
+                                <TableCell/>
+                                <TableCell align="left">
                                     <Typography variant="h6">{DELTA}</Typography>
                                 </TableCell>
                                 {symbols.map((symbol, index) => (
-                                    <TableCell key={symbol + index} align="center">
+                                    <TableCell key={symbol + index.toString()} align="center">
                                         <TextField
                                             onKeyDown={(e) =>
                                                 handleHeaderEnter(e, index + 1)
@@ -226,7 +226,7 @@ export const InputAutomatonField = (props: InputAutomatonFieldProps) => {
                                         />
                                     </TableCell>
                                 ))}
-                                <TableCell key="button" align="center">
+                                <TableCell align="center">
                                     <IconButton color='default' onClick={handleAddColumn}>
                                         <AddIcon />
                                     </IconButton>
@@ -236,9 +236,10 @@ export const InputAutomatonField = (props: InputAutomatonFieldProps) => {
                         <TableBody>
                             {table.map((row, rowIndex) => (
                                 <TableRow key={row.id}>
-                                    <TableCell key={row.id + "stateTypeSelect"} align="center">
-                                        <FormControl fullWidth>
+                                    <TableCell key={row.id + "stateTypeCell"} align="center">
+                                        <FormControl key={row.id + "formControl"} fullWidth>
                                             <Select
+                                                key={row.id + "stateTypeSelect"}
                                                 value={row.type}
                                                 onChange={handleTypeChange(rowIndex)}
                                             >
@@ -249,7 +250,7 @@ export const InputAutomatonField = (props: InputAutomatonFieldProps) => {
                                             </Select>
                                         </FormControl>
                                     </TableCell>
-                                    <TableCell key={row.id + "stateTextField"} align="left">
+                                    <TableCell key={row.id + "stateTextCell"} align="left">
                                         <TextField
                                             onKeyDown={(e) =>
                                                 handleEnter(e, get1DIndex(rowIndex, width, 0) + 1)
@@ -261,7 +262,7 @@ export const InputAutomatonField = (props: InputAutomatonFieldProps) => {
                                         />
                                     </TableCell>
                                     {row.transitions.map((transition, transitionIndex) =>
-                                        <TableCell key={row.id + transitionIndex + "textField"} align="center">
+                                        <TableCell key={row.id + transitionIndex + "cell"} align="center">
                                             <TextField
                                                 onKeyDown={(e) =>
                                                     handleEnter(e, get1DIndex(rowIndex, width, transitionIndex + 1) + 1)
