@@ -62,16 +62,16 @@ export const OutputTable = (props: OutputTableProps) => {
                         <TableCell align="left">
                             <Typography variant="h6">{DELTA}</Typography>
                         </TableCell>
-                        {alphabet.map((symbol) => (
-                            <TableCell align="center">
+                        {alphabet.map((symbol, index) => (
+                            <TableCell key={index} align="center">
                                 <Typography variant="h6">{symbol !== EPSILON_CHAR ? symbol : EPSILON}</Typography>
                             </TableCell>
                         ))}
                     </TableRow>
                 </TableHead>
                 <TableBody>
-                    {rows.map((row, index) => (
-                        <TableRow key={index}>
+                    {rows.map((row) => (
+                        <TableRow key={row.id}>
                             <TableCell align="center">
                                 <Grid container justifyContent="center" wrap="nowrap" direction="row"
                                       alignItems="center">
@@ -89,8 +89,8 @@ export const OutputTable = (props: OutputTableProps) => {
                             <TableCell align="left">
                                 <Typography variant="h6">{row.stateName}</Typography>
                             </TableCell>
-                            {row.transitions.map((transition) =>
-                                    <TableCell align="center">
+                            {row.transitions.map((transition, transitionIndex) =>
+                                    <TableCell key={row.id + transitionIndex} align="center">
                                         <Typography className={classes.transition}>{transition}</Typography>
                                     </TableCell>
                             )}
