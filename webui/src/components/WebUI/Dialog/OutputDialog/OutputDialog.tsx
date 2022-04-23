@@ -82,7 +82,7 @@ export const OutputDialog = () => {
 			</DialogTitle>
 			<Divider />
 			<DialogContent>
-				{type === 'output' &&
+				{type === 'plain' &&
 					<TextField
 						className={classes.textField}
 						InputProps={outputFont}
@@ -91,7 +91,7 @@ export const OutputDialog = () => {
 						value={content}
 					/>
 				}
-				{type === 'outputComposeAutomaton' &&
+				{type === 'automaton' &&
 					<OutputTabs
 						label='TABLE'
 						firstComponent={<OutputTable content={content}/>}
@@ -105,7 +105,7 @@ export const OutputDialog = () => {
 						}
 					/>
 				}
-				{type === 'outputComposeGrammar' &&
+				{type === 'grammar' &&
 					<OutputTabs
 						label='GRAMMAR'
 						firstComponent={<OutputGrammar value={content}/>}

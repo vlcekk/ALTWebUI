@@ -15,6 +15,8 @@ import importData from 'utils/import/automaton-txt-fit'
 import { getNodeLabelText } from 'utils/textSize'
 import useNodeSize from 'hooks/useNodeSize'
 import { OUTPUT_HEADER, VERBOSE_HEADER } from 'components/WebUI/Dialog/OutputDialog/OutputDialog'
+import { OutputDialogType } from 'interfaces/OutputDialog'
+import * as typeConstraints from 'utils/alt/typeConstraints'
 
 const {
 	positionNode,
@@ -80,6 +82,11 @@ const nodeSelector = (id: string) => (state: ReduxState) => {
 	}
 }
 
+const inputNodesTypesSelector = (nodeId: string) => (state: ReduxState) => {
+	const edges = Array.from(state.algorithmData.present.edges.values()).filter(edge => edge.endNodeId === nodeId)
+	return edges.map(edge => state.algorithmData.present.outputValues.get(edge.startNodeId)?.type)
+}
+
 /**
  * Represents state machine's individual state
  * It can be dragged around and be selected
@@ -121,6 +128,9 @@ const NodeContainer = (props: Props) => {
 
 	// Ref to state name
 	const textRef = useNodeSize(text, handleUpdate, data.params.length, false)
+
+	// predecessors, this to determine the type of the node directing to the output node
+	const inputNodesTypes = useSelector(inputNodesTypesSelector(id))
 
 	// Dragging state
 	const handleMouseMove = React.useCallback(
@@ -272,14 +282,28 @@ const NodeContainer = (props: Props) => {
 				})
 				break
 			case 'output':
-			case 'outputComposeGrammar':
-			case 'outputComposeAutomaton':
-				if (outputValue !== undefined)
-					dispatch(openOutputDialog(OUTPUT_HEADER, outputValue, data.nodeType))
+				if (outputValue !== undefined) {
+					if (inputNodesTypes.length !== 1) {
+						console.error("Output node has more than 1 predecessors")
+						break;
+					}
+
+					let dialogType: OutputDialogType = 'plain'
+
+					if (inputNodesTypes[0]) {
+						if (typeConstraints.isFiniteAutomaton(inputNodesTypes[0])) {
+							dialogType = 'automaton'
+						} else if (typeConstraints.isGrammar(inputNodesTypes[0])) {
+							dialogType = 'grammar'
+						}
+					}
+
+					dispatch(openOutputDialog(OUTPUT_HEADER, outputValue, dialogType))
+				}
 				break
 			case 'algorithm':
 				if (outputValue !== undefined)
-					dispatch(openOutputDialog(VERBOSE_HEADER, outputValue, 'output'))
+					dispatch(openOutputDialog(VERBOSE_HEADER, outputValue, 'plain'))
 				break
 		}
 	}, [dispatch, data.nodeType, outputValue])

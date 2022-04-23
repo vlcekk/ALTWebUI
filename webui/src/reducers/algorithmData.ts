@@ -2,18 +2,15 @@ import * as uuid from 'uuid'
 import { Map, Set } from 'immutable'
 import { ActionsUnion, createAction } from '../utils/redux'
 import AlgorithmNode, {
-	AlgorithmNodeType,
 	emptyNode,
 	InputNodeTypesToParse,
-	isOutputNodeTextType,
 	parsedInputType
 } from 'interfaces/AlgorithmNode'
 import AlgorithmEdge from '../interfaces/AlgorithmEdge'
 import StateData from '../interfaces/StateData'
 import {
 	automanAlibTypeMap,
-	classifyAutomaton,
-	isAutomaton
+	classifyAutomaton
 } from 'interfaces/AutomatonTypes'
 import { PartialProperties } from '../interfaces/types'
 import { AlgorithmGraph } from '../interfaces/AlgorithmGraph'
@@ -24,7 +21,7 @@ import { isCastable } from 'utils/alt/casts'
 import { AlibType } from '../interfaces/Algorithms'
 import { updateIncompatibleEdges } from 'utils/errors'
 import { NodeOutputs } from 'interfaces/NodeOutputs'
-import GrammarData, { grammarTypeMap, isGrammar } from 'interfaces/GrammarData'
+import GrammarData, { grammarTypeMap } from 'interfaces/GrammarData'
 
 export const algorithmDataActions = {
 	addNode: (data: PartialProperties<AlgorithmNode, 'id'>) =>
@@ -170,31 +167,6 @@ export const algorithmReducer = (
 				errors.push(incompatibleTypeError(fromType, toType))
 			}
 
-			//for output end nodes change nodeType
-			let endNodeType: AlgorithmNodeType =  state.nodes.get(data.endNodeId)?.nodeType as AlgorithmNodeType
-			if (isOutputNodeTextType(endNodeType as AlgorithmNodeType)) {
-				if (isGrammar(fromType as AlibType)) {
-					endNodeType = 'outputComposeGrammar'
-				} else if (isAutomaton(fromType as AlibType)) {
-					endNodeType = 'outputComposeAutomaton'
-				} else {
-					endNodeType = 'output'
-				}
-
-				return {
-					...state,
-					edges: newEdges,
-					cycleEdges: cycleEdges,
-					nodes: state.nodes.update(data.endNodeId, emptyNode, (node: AlgorithmNode) => ({
-						...node,
-						nodeType: endNodeType,
-						resultType: fromType ? fromType : 'abstraction::UnspecifiedType'
-					})),
-					outputValues: Map(),
-					errors: errors,
-					incompatibleEdges: incompatibleEdges
-				}
-			}
 			return {
 				...state,
 				edges: newEdges,
