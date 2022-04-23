@@ -368,7 +368,7 @@ const InputDialog = () => {
 			</DialogTitle>
 			<Divider />
 			<DialogContent className={classes.dialogContent}>
-			<Grid container justify="center" spacing={2}>
+			<Grid container justifyContent="center" spacing={2}>
 				<Grid item xs={6}>
 					<FormControl className={classes.typeSelectFormControl}>
 						<InputLabel id="typeSelectLabel">Type</InputLabel>

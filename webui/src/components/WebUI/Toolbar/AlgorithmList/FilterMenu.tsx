@@ -46,7 +46,7 @@ export const FilterMenu = (props: FilterMenuProps) => {
     return (
         <React.Fragment>
             <Grid container direction={'column'}>
-            <Grid container direction={'row'} justify="flex-end" alignItems="center">
+            <Grid container direction={'row'} justifyContent="flex-end" alignItems="center">
                 <FormLabel component="legend">filtering options</FormLabel>
                 <IconButton onClick={handleClick}>
                     <ExpandMore className={show() ? classes.open : classes.close}/>

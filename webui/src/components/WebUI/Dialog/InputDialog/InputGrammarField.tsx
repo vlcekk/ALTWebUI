@@ -248,7 +248,7 @@ const InputGrammarField = (props: InputParseGrammarFieldProps) => {
 							</div>
 						))
 					}
-					<Grid container justify='flex-end'>
+					<Grid container justifyContent='flex-end'>
 						<IconButton
 							color='default'
 							onClick={handleAdd}

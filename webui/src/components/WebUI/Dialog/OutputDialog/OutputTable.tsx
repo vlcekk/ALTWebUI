@@ -73,7 +73,7 @@ export const OutputTable = (props: OutputTableProps) => {
                     {rows.map((row, index) => (
                         <TableRow key={index}>
                             <TableCell align="center">
-                                <Grid container justify="center" wrap="nowrap" direction="row"
+                                <Grid container justifyContent="center" wrap="nowrap" direction="row"
                                       alignItems="center">
                                     {row.initial && row.final &&
                                         <SyncAlt className={classes.icon}/>

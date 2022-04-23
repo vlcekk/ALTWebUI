@@ -93,7 +93,7 @@ export const WebUI = () => {
 		>
 			<AppBar className={classes.appBar} data-shift={toolbarOpen}>
 				<Toolbar className={classes.toolbar} variant="dense">
-					<Grid container justify="space-between">
+					<Grid container justifyContent="space-between">
 						<IconButton
 							color="inherit"
 							onClick={handleToolbarButtonClick}
