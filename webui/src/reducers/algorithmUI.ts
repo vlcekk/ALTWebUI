@@ -9,10 +9,12 @@ export interface AlgorithmUIState {
 	/** Show/hide Statemaker apply and cancel buttons */
 	showStatemakerApplyButton: boolean
 	/** Open/close output dialog */
-	outputDialogOpen: boolean
-	outputDialogHeader: string
-	outputDialogContent: string
-	outputDialogType: OutputNodeType
+	outputDialog: {
+		open: boolean,
+		header: string,
+		content: string,
+		type: OutputNodeType,
+	},
 	/** Open/close Dot dialog */
 	dotDialogOpen: boolean
 	/** Dot content of the Dot dialog */
@@ -34,10 +36,12 @@ export interface AlgorithmUIState {
 export const initialAlgorithmUIState: AlgorithmUIState = {
 	statemakerOpen: false,
 	showStatemakerApplyButton: false,
-	outputDialogContent: '',
-	outputDialogHeader: '',
-	outputDialogOpen: false,
-	outputDialogType: 'output',
+	outputDialog: {
+		content: '',
+		header: '',
+		open: false,
+		type: 'output'
+	},
 	dotDialogOpen: false,
 	dotDialogContent: '',
 	evaluatingDialogOpen: false,
@@ -125,7 +129,10 @@ export const algorithmUIReducer = (
 		case 'setOutputDialogOpen': {
 			return {
 				...state,
-				outputDialogOpen: action.payload
+				outputDialog: {
+					...state.outputDialog,
+					open: action.payload,
+				}
 			}
 		}
 		case 'setDotDialogOpen': {
@@ -174,10 +181,12 @@ export const algorithmUIReducer = (
 			const { header, content, type } = action.payload
 			return {
 				...state,
-				outputDialogOpen: true,
-				outputDialogHeader: header,
-				outputDialogContent: content,
-				outputDialogType: type
+				outputDialog: {
+					open: true,
+					header: header,
+					content: content,
+					type: type
+				},
 			}
 		}
 		case 'openInputDialog': {
