@@ -44,7 +44,7 @@ const {
 
 const useStyles = makeStyles({
 	dialogPaper: {
-		width: '100%',
+		minWidth: '600px',
 		overflow: 'visible'
 	},
 	dialogTitle: {
@@ -433,12 +433,11 @@ const InputDialog = () => {
 	return (
 		<Dialog
 			classes={dialogClasses}
-			fullWidth
 			scroll="body"
 			open={open}
 			onClose={handleClose}
 			onKeyDown={handleKeyDown}
-			maxWidth="sm"
+			maxWidth="lg"
 		>
 			<DialogTitle disableTypography className={classes.dialogTitle}>
 				<Typography variant="h6">Input editor</Typography>

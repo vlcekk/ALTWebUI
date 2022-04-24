@@ -55,6 +55,9 @@ const useStyles = makeStyles({
     textField: {
         width: '100%'
     },
+    cellTextField: {
+        width: '50px'
+    },
     table: {
         width: '100%'
     },
@@ -216,6 +219,7 @@ export const InputAutomatonField = (props: InputAutomatonFieldProps) => {
                                 {symbols.map((symbol, index) => (
                                     <TableCell key={symbol + index.toString()} align="center">
                                         <TextField
+                                            className={classes.cellTextField}
                                             onKeyDown={(e) =>
                                                 handleHeaderEnter(e, index + 1)
                                             }
@@ -252,6 +256,7 @@ export const InputAutomatonField = (props: InputAutomatonFieldProps) => {
                                     </TableCell>
                                     <TableCell key={row.id + "stateTextCell"} align="left">
                                         <TextField
+                                            className={classes.cellTextField}
                                             onKeyDown={(e) =>
                                                 handleEnter(e, get1DIndex(rowIndex, width, 0) + 1)
                                             }
@@ -264,6 +269,7 @@ export const InputAutomatonField = (props: InputAutomatonFieldProps) => {
                                     {row.transitions.map((transition, transitionIndex) =>
                                         <TableCell key={row.id + transitionIndex + "cell"} align="center">
                                             <TextField
+                                                className={classes.cellTextField}
                                                 onKeyDown={(e) =>
                                                     handleEnter(e, get1DIndex(rowIndex, width, transitionIndex + 1) + 1)
                                                 }

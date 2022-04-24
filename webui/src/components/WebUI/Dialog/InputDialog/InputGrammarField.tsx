@@ -21,10 +21,13 @@ const useStyles = makeStyles((theme: Theme) => ({
 		width: '1'
 	},
 	textField: {
-		width: '100%'
+		minWidth: '500px',
+		width: '100%',
+		height: '100%',
 	},
 	symbolTextField: {
-		width: '50%'
+		width: '100%',
+		height: '100%',
 	},
 	leftTextField: {
 		width: '15%'
@@ -159,10 +162,10 @@ const InputGrammarField = (props: InputParseGrammarFieldProps) => {
 								<GrammarFormHint/>
 							</Grid>
 						</Grid>
-						<Grid item container xs={6}>
+						<Grid item container direction={'column'} xs={6}>
 							<InputLabel id='initialSymbolLabel'>Initial symbol</InputLabel>
 							<TextField
-								className={classes.textField}
+								className={classes.symbolTextField}
 								variant='filled'
 								color='primary'
 								name='initialSymbol'
