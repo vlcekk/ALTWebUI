@@ -90,11 +90,21 @@ const InputDialog = () => {
 	const [numberValue, setNumberValue] = useState<string>('')
 	const [boolValue, setBoolValue] = useState<boolean>(true)
 
-	//grammar form data
+	//grammar state
 	const [initialSymbol, setInitialSymbol] = useSyncState<string>('')
 	const [ruleFields, setRuleFields] = useSyncState<Rule[]>([{ left: '', right: '' }])
 	const [grammarTabValue, setGrammarTabValue] = useSyncState<number>(0)
 	const [grammarType, setGrammarType] = useSyncState<GrammarType>('RIGHT_RG')
+
+	//automaton state
+	const [automatonTabValue, setAutomatonTabValue] = useSyncState<number>(0)
+	const [symbols, setSymbols] = useSyncState<string[]>([''])
+	const [table, setTable] = useSyncState<Row[]>([{
+		id: uuidv4(),
+		type: '',
+		stateName: '',
+		transitions: ['']
+	}])
 
 	const dispatch = useDispatch()
 	const classes = useStyles()
@@ -119,14 +129,13 @@ const InputDialog = () => {
 
 	const { enqueueSnackbar } = useSnackbar()
 
-	useLayoutEffect(() => {
-		if (!open) return
-
+	const clearForms = () => {
 		setGrammarType('RIGHT_RG')
 		setInitialSymbol('')
 		setRuleFields([{ left: '', right: '' }])
 		setGrammarTabValue(0)
 
+		setAutomatonTabValue(0)
 		setSymbols([''])
 		setTable([{
 			id: uuidv4(),
@@ -134,6 +143,12 @@ const InputDialog = () => {
 			stateName: '',
 			transitions: ['']
 		}])
+	}
+
+	useLayoutEffect(() => {
+		if (!open) return
+
+		clearForms()
 
 		switch (dataType) {
 			case 'inputString':
@@ -195,120 +210,6 @@ const InputDialog = () => {
 		}
 	}, [open, initialValue, dataType])
 
-	//grammar form events
-	const handleGrammarTypeChange = (newValue: GrammarType) => {
-		setGrammarType(newValue)
-	}
-
-	const handleTabChange = (newValue: number) => {
-		setGrammarTabValue(newValue)
-	}
-
-	const handleAdd = () => {
-		setRuleFields([...ruleFields(), { left: '', right: '' }])
-	}
-
-	const handleInitSymbolTextField = (text: string) => {
-		setInitialSymbol(text)
-	}
-
-	const handleLeftInput = (index: number, value: string) => {
-		const values = [...ruleFields()]
-		values[index].left = value
-		setRuleFields(values)
-	}
-
-	const handleRightInput = (index: number, value: string) => {
-		const values = [...ruleFields()]
-		values[index].right = value
-		setRuleFields(values)
-	}
-
-	const handleDelete =(index: number) => {
-		const values = [...ruleFields()]
-		values.splice(index, 1)
-		setRuleFields(values)
-	}
-
-	//automaton form events
-	const [automatonTabValue, setAutomatonTabValue] = useSyncState<number>(0)
-	const [symbols, setSymbols] = useSyncState<string[]>([''])
-	const [table, setTable] = useSyncState<Row[]>([{
-		id: uuidv4(),
-		type: '',
-		stateName: '',
-		transitions: ['']
-	}])
-
-	const handleAutomatonTabChange = (newValue: number) => {
-		setAutomatonTabValue(newValue)
-	}
-
-	const handleTableRow = () => {
-		const transitions: string[] = symbols().map((symbols) => '')
-		setTable([...table(), {
-			id: uuidv4(),
-			type: '',
-			stateName: '',
-			transitions: transitions
-		}])
-	}
-
-	const handleSymbolChange = (index: number, value: string) => {
-		const data = [...symbols()]
-		data[index] = value
-		setSymbols(data)
-	}
-
-	const handleStateTypeChange = (index: number, value: StateType) => {
-		const data = [...table()]
-		data[index].type = value
-		setTable(data)
-	}
-
-	const handleAddColumn = () => {
-		setSymbols([...symbols(), ''])
-		let data = [...table()]
-		data = data.map((row) => {
-			let newRow = row
-			newRow.transitions = [...newRow.transitions, '']
-			return newRow
-		})
-		setTable(data)
-	}
-
-	const handleTransitionChange = (index: number, index2: number, value: string) => {
-		const data = [...table()]
-		data[index].transitions[index2] = value
-		setTable(data)
-	}
-
-	const handleNameChange = (index: number, value: string) => {
-		const data = [...table()]
-		data[index].stateName = value
-		setTable(data)
-	}
-
-	const handleDeleteRow = (index: number) => {
-		const values = [...table()]
-		values.splice(index, 1)
-		setTable(values)
-	}
-
-	const handleDeleteColumn = (index: number) => {
-		const alphabet = [...symbols()]
-		alphabet.splice(index, 1)
-		setSymbols(alphabet)
-
-		const data = table().map((row) =>  {
-			let newRow = row
-			newRow.transitions.splice(index, 1)
-			return newRow
-		})
-		setTable(data)
-	}
-
-	//input dialog events
 	const handleClose = useCallback(() => {
 		dispatch(closeInputDialog())
 		setStringValue('')
@@ -316,37 +217,8 @@ const InputDialog = () => {
 		setBoolValue(false)
 		setType('string')
 
-		setGrammarType('RIGHT_RG')
-		setInitialSymbol('')
-		setRuleFields([{ left: '', right: '' }])
-
-		setSymbols([''])
-		setTable([{
-			id: uuidv4(),
-			type: '',
-			stateName: '',
-			transitions: ['']
-		}])
+		clearForms()
 	}, [dispatch])
-
-	const validateInitialSymbol = () => {
-		if (type === 'Grammar' && grammarTabValue() === 1) {
-			if (initialSymbol() === '') {
-				enqueueSnackbar('Please fill in initial symbol', { variant: 'error' })
-				return false
-			} else if (!isFirstUpper(initialSymbol())) {
-				enqueueSnackbar('Initial symbol must be nonterminal', { variant: 'error' })
-				return false
-			}
-			return true
-		}
-		return true
-	}
-
-	const clearEmptyRules = () => {
-		const values = ruleFields().filter((rule) => rule.left !== '')
-		setRuleFields(values)
-	}
 
 	const handleApply = useCallback(
 		() =>
@@ -383,13 +255,13 @@ const InputDialog = () => {
 						else {
 							clearEmptyRules()
 							let content = dataToGrammar(initialSymbol(), grammarType(), ruleFields())
-							 try {
-								 validateSymbols(content.terminals)
-								 validateSymbols(content.nonterminals)
-							 } catch(e: any) {
+							try {
+								validateSymbols(content.terminals)
+								validateSymbols(content.nonterminals)
+							} catch(e: any) {
 								enqueueSnackbar(e.message, { variant: 'error' })
-								 isError = true
-							 }
+								isError = true
+							}
 
 							dispatch(setInputGrammar(editedNode.id, content, castData))
 						}
@@ -463,6 +335,129 @@ const InputDialog = () => {
 		},
 		[type]
 	)
+
+	//GRAMMAR
+	const handleGrammarTypeChange = (newValue: GrammarType) => {
+		setGrammarType(newValue)
+	}
+
+	const handleTabChange = (newValue: number) => {
+		setGrammarTabValue(newValue)
+	}
+
+	const handleAdd = () => {
+		setRuleFields([...ruleFields(), { left: '', right: '' }])
+	}
+
+	const handleInitSymbolTextField = (text: string) => {
+		setInitialSymbol(text)
+	}
+
+	const handleLeftInput = (index: number, value: string) => {
+		const values = [...ruleFields()]
+		values[index].left = value
+		setRuleFields(values)
+	}
+
+	const handleRightInput = (index: number, value: string) => {
+		const values = [...ruleFields()]
+		values[index].right = value
+		setRuleFields(values)
+	}
+
+	const handleDelete =(index: number) => {
+		const values = [...ruleFields()]
+		values.splice(index, 1)
+		setRuleFields(values)
+	}
+
+	const validateInitialSymbol = () => {
+		if (type === 'Grammar' && grammarTabValue() === 1) {
+			if (initialSymbol() === '') {
+				enqueueSnackbar('Please fill in initial symbol', { variant: 'error' })
+				return false
+			} else if (!isFirstUpper(initialSymbol())) {
+				enqueueSnackbar('Initial symbol must be nonterminal', { variant: 'error' })
+				return false
+			}
+			return true
+		}
+		return true
+	}
+
+	const clearEmptyRules = () => {
+		const values = ruleFields().filter((rule) => rule.left !== '')
+		setRuleFields(values)
+	}
+
+	//AUTOMATON
+	const handleAutomatonTabChange = (newValue: number) => {
+		setAutomatonTabValue(newValue)
+	}
+
+	const handleTableRow = () => {
+		const transitions: string[] = symbols().map((symbols) => '')
+		setTable([...table(), {
+			id: uuidv4(),
+			type: '',
+			stateName: '',
+			transitions: transitions
+		}])
+	}
+
+	const handleSymbolChange = (index: number, value: string) => {
+		const data = [...symbols()]
+		data[index] = value
+		setSymbols(data)
+	}
+
+	const handleStateTypeChange = (index: number, value: StateType) => {
+		const data = [...table()]
+		data[index].type = value
+		setTable(data)
+	}
+
+	const handleAddColumn = () => {
+		setSymbols([...symbols(), ''])
+		let data = [...table()]
+		data = data.map((row) => {
+			let newRow = row
+			newRow.transitions = [...newRow.transitions, '']
+			return newRow
+		})
+		setTable(data)
+	}
+
+	const handleTransitionChange = (index: number, index2: number, value: string) => {
+		const data = [...table()]
+		data[index].transitions[index2] = value
+		setTable(data)
+	}
+
+	const handleNameChange = (index: number, value: string) => {
+		const data = [...table()]
+		data[index].stateName = value
+		setTable(data)
+	}
+
+	const handleDeleteRow = (index: number) => {
+		const values = [...table()]
+		values.splice(index, 1)
+		setTable(values)
+	}
+
+	const handleDeleteColumn = (index: number) => {
+		const alphabet = [...symbols()]
+		alphabet.splice(index, 1)
+		setSymbols(alphabet)
+
+		const data = table().map((row) =>  {
+			let newRow = row
+			newRow.transitions.splice(index, 1)
+			return newRow
+		})
+		setTable(data)
+	}
 
 	if (!editedNode) return null
 
