@@ -29,7 +29,14 @@ import { useSyncState } from 'hooks/useSyncState'
 import { useSnackbar } from 'notistack'
 import { isFirstUpper, validateSymbols } from 'utils/validation'
 import InputAutomatonField from 'components/WebUI/Dialog/InputDialog/InputAutomatonField'
-import { Row, rowToAutomaton, StateType } from 'interfaces/TableRow'
+import {
+	createTableRows,
+	getAlphabet,
+	Row,
+	rowToAutomaton,
+	sortAlphabet,
+	StateType
+} from 'interfaces/TableRow'
 import { v4 as uuidv4 } from 'uuid'
 
 const { closeInputDialog } = algorithmUIActions
@@ -123,6 +130,14 @@ const InputDialog = () => {
 		setRuleFields([{ left: '', right: '' }])
 		setGrammarTabValue(0)
 
+		setSymbols([''])
+		setTable([{
+			id: uuidv4(),
+			type: '',
+			stateName: '',
+			transitions: ['']
+		}])
+
 		switch (dataType) {
 			case 'inputString':
 				setType('string')
@@ -140,6 +155,9 @@ const InputDialog = () => {
 			case 'inputTableAutomaton':
 				setType('Automaton')
 				setAutomatonTabValue(1)
+				setSymbols(Array.from(getAlphabet(initialValue.transitions).values())
+					.sort((a, b) => sortAlphabet(a, b)))
+				setTable(createTableRows(initialValue, symbols()))
 				break
 			case 'inputStringGrammar':
 				setType('Grammar')
@@ -288,9 +306,18 @@ const InputDialog = () => {
 		setNumberValue('')
 		setBoolValue(false)
 		setType('string')
+
 		setGrammarType('RIGHT_RG')
 		setInitialSymbol('')
 		setRuleFields([{ left: '', right: '' }])
+
+		setSymbols([''])
+		setTable([{
+			id: uuidv4(),
+			type: '',
+			stateName: '',
+			transitions: ['']
+		}])
 	}, [dispatch])
 
 	const validateInitialSymbol = () => {
