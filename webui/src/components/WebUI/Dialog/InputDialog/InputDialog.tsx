@@ -295,6 +295,19 @@ const InputDialog = () => {
 		setTable(values)
 	}
 
+	const handleDeleteColumn = (index: number) => {
+		const alphabet = [...symbols()]
+		alphabet.splice(index, 1)
+		setSymbols(alphabet)
+
+		const data = table().map((row) =>  {
+			let newRow = row
+			newRow.transitions.splice(index, 1)
+			return newRow
+		})
+		setTable(data)
+	}
+
 	//input dialog events
 	const handleClose = useCallback(() => {
 		dispatch(closeInputDialog())
@@ -550,7 +563,8 @@ const InputDialog = () => {
 						onAddColumn={handleAddColumn}
 						onTransitionChange={handleTransitionChange}
 						onStateNameChange={handleNameChange}
-						onDelete={handleDeleteRow}/>
+						onDelete={handleDeleteRow}
+						onDeleteColumn={handleDeleteColumn}/>
 				}
 				{type !== 'number' && type !== 'boolean' && type !== 'Grammar' && type !== 'Automaton'
 				&& (

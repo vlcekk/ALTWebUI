@@ -44,6 +44,7 @@ interface InputAutomatonFieldProps {
     onTransitionChange: (index: number, index2: number, value: string) => void
     onStateNameChange: (index: number, value: string) => void
     onDelete: (index: number) => void
+    onDeleteColumn: (index: number) => void
 }
 
 const useStyles = makeStyles({
@@ -89,7 +90,8 @@ export const InputAutomatonField = (props: InputAutomatonFieldProps) => {
         onAddColumn,
         onTransitionChange,
         onStateNameChange,
-        onDelete
+        onDelete,
+        onDeleteColumn
     } = props
     const classes = useStyles()
 
@@ -115,6 +117,12 @@ export const InputAutomatonField = (props: InputAutomatonFieldProps) => {
             contentRefs.current[size - width].focus()
     }, [table.length])
 
+    //set focus when columns are modified
+    useEffect(() =>{
+        if (headerRefs.current[0])
+            headerRefs.current[0].focus()
+    }, [symbols.length])
+
     const handleEnter = (e: React.KeyboardEvent<HTMLDivElement>, targetIndex: number) => {
         if (e.key !== "Enter")
             return
@@ -133,7 +141,12 @@ export const InputAutomatonField = (props: InputAutomatonFieldProps) => {
         }
     }
 
-    const handleHeaderEnter = (e: React.KeyboardEvent<HTMLDivElement>, targetIndex: number) => {
+    const handleHeaderKeys = (e: React.KeyboardEvent<HTMLDivElement>, targetIndex: number) => {
+        if (e.key === "Delete") {
+            onDeleteColumn(targetIndex - 1)
+            return
+        }
+
         if (e.key !== "Enter")
             return
 
@@ -221,7 +234,7 @@ export const InputAutomatonField = (props: InputAutomatonFieldProps) => {
                                         <TextField
                                             className={classes.cellTextField}
                                             onKeyDown={(e) =>
-                                                handleHeaderEnter(e, index + 1)
+                                                handleHeaderKeys(e, index + 1)
                                             }
                                             inputRef={(el) => (headerRefs.current[index] = el)}
                                             value={symbol}
