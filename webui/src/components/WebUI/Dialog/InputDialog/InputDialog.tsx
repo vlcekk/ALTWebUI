@@ -294,6 +294,11 @@ const InputDialog = () => {
 			numberValue,
 			boolValue,
 			type,
+			grammarTabValue,
+			grammarType,
+			initialSymbol,
+			ruleFields,
+			automatonTabValue,
 			symbols,
 			table
 		]
