@@ -30,12 +30,9 @@ import { useSnackbar } from 'notistack'
 import { isFirstUpper, validateSymbols } from 'utils/validation'
 import InputAutomatonField from 'components/WebUI/Dialog/InputDialog/InputAutomatonField'
 import {
-	createTableRows,
-	getAlphabet,
 	Row,
-	rowToAutomaton,
-	sortAlphabet,
-	StateType
+	StateType,
+	TableAutomaton
 } from 'interfaces/TableRow'
 import { v4 as uuidv4 } from 'uuid'
 
@@ -155,9 +152,8 @@ const InputDialog = () => {
 			case 'inputTableAutomaton':
 				setType('Automaton')
 				setAutomatonTabValue(1)
-				setSymbols(Array.from(getAlphabet(initialValue.transitions).values())
-					.sort((a, b) => sortAlphabet(a, b)))
-				setTable(createTableRows(initialValue, symbols()))
+				setSymbols(initialValue.symbols)
+				setTable(initialValue.table)
 				break
 			case 'inputStringGrammar':
 				setType('Grammar')
@@ -364,7 +360,7 @@ const InputDialog = () => {
 						if (automatonTabValue() === 0) {
 							dispatch(setInputStringToParse(editedNode.id, stringValue, 'inputStringAutomaton', castData))
 						} else {
-							dispatch(setInputTableAutomaton(editedNode.id, rowToAutomaton(symbols(), table()), castData))
+							dispatch(setInputTableAutomaton(editedNode.id, { symbols: symbols(), table: table() } as TableAutomaton, castData))
 						}
 						break
 					case 'Grammar':

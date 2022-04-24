@@ -13,6 +13,7 @@ import exportData from '../utils/export/txt-fit'
 import { v4 as uuidv4 } from 'uuid'
 import { NodeOutputs } from 'interfaces/NodeOutputs'
 import GrammarData, { grammarToString } from 'interfaces/GrammarData'
+import { rowToAutomaton, TableAutomaton } from 'interfaces/TableRow'
 
 export interface AlgorithmGraph {
 	nodes: Map<string, AlgorithmNode>
@@ -138,11 +139,17 @@ export const serialize = (graph: AlgorithmGraph) => {
 				templateParams: ['automaton::Automaton']
 			})
 
+			let data = emptyAutomaton
+			if (node.nodeType === 'inputAutomaton') {
+				if (typeof node.value === 'object')
+					data = node.value as Data
+			} else {
+				data = rowToAutomaton(node.value as TableAutomaton)
+			}
+
 			const inputId = uuidv4()
 			inputs.strings = inputs.strings.set(inputId, {
-				value: exportData(
-					typeof node.value === 'object' ? node.value as Data : emptyAutomaton
-				)
+				value: exportData(data)
 			})
 
 			edges = createEdge(inputId, node.id, edges)

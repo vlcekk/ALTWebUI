@@ -30,7 +30,7 @@ const rowsNKA: InputRow[] = [
 ]
 
 test('Convert row to state data DKA', () => {
-    const stateData = rowToAutomaton(alphabetDKA, rowsDKA)
+    const stateData = rowToAutomaton({ symbols: alphabetDKA, table: rowsDKA })
     //check with generated ids
     const initial = Object.values(stateData.states).find((state) => state.name === '0')
     expect(stateData.initialStates).toEqual([initial?.id])
@@ -47,7 +47,7 @@ test('Convert row to state data DKA', () => {
 })
 
 test('Convert row to state data NKA', () => {
-    const stateData = rowToAutomaton(alphabetNKA, rowsNKA)
+    const stateData = rowToAutomaton({ symbols: alphabetNKA, table: rowsNKA })
     //check with generated ids
     const initial1 = Object.values(stateData.states).find((state) => state.name === 'A')
     const initial2 = Object.values(stateData.states).find((state) => state.name === 'D')

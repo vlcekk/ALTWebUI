@@ -22,6 +22,7 @@ import { AlibType } from '../interfaces/Algorithms'
 import { updateIncompatibleEdges } from 'utils/errors'
 import { NodeOutputs } from 'interfaces/NodeOutputs'
 import GrammarData, { grammarTypeMap } from 'interfaces/GrammarData'
+import { rowToAutomaton, TableAutomaton } from 'interfaces/TableRow'
 
 export const algorithmDataActions = {
 	addNode: (data: PartialProperties<AlgorithmNode, 'id'>) =>
@@ -41,7 +42,7 @@ export const algorithmDataActions = {
 	setInputGrammar: (id: string, grammar: GrammarData, castData: Casts) =>
 		createAction('setInputGrammar', { id, grammar, castData }),
 
-	setInputTableAutomaton: (id: string, automaton: StateData, castData: Casts) =>
+	setInputTableAutomaton: (id: string, automaton: TableAutomaton, castData: Casts) =>
 		createAction('setInputTableAutomaton', { id, automaton, castData }),
 
 	setInputString: (id: string, value: string, castData: Casts) =>
@@ -241,7 +242,7 @@ export const algorithmReducer = (
 		}
 		case 'setInputTableAutomaton': {
 			const { id, automaton, castData } = action.payload
-			const nodeResultType = automanAlibTypeMap[classifyAutomaton(automaton)]
+			const nodeResultType = automanAlibTypeMap[classifyAutomaton(rowToAutomaton(automaton))]
 			//find all edges where this node is start node
 			const edges = Array.from(state.edges.values()).filter((edge) => edge.startNodeId === id)
 			const nodes = state.nodes

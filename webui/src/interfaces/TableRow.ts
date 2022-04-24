@@ -17,6 +17,14 @@ export interface Row {
     transitions: string[]
 }
 
+/**
+ * Table object
+ */
+export interface TableAutomaton {
+    symbols: string[]
+    table: Row[]
+}
+
 function findStateNameById(id: string, states: StateMap) {
     let value = Object.values(states).find((state) => state.id === id)
     if (value === undefined)
@@ -107,8 +115,8 @@ export const sortAlphabet = (a: string, b: string) => {
         return a.localeCompare(b)
 }
 
-export function rowToAutomaton(header: string[], rows: Row[]): Data {
-    const states: StateMap = rows.reduce((acc, row) => {
+export function rowToAutomaton(automaton: TableAutomaton): Data {
+    const states: StateMap = automaton.table.reduce((acc, row) => {
         const id = uuidv4()
         return {
             ...acc,
@@ -121,7 +129,7 @@ export function rowToAutomaton(header: string[], rows: Row[]): Data {
         }
     }, {} as StateMap)
 
-    const initialStates: string[] = rows.reduce((acc, row) => {
+    const initialStates: string[] = automaton.table.reduce((acc, row) => {
         if (row.type == 'in' || row.type == 'both') {
             const state = Object.values(states).find((state) => state.name === row.stateName)
             if (state) {
@@ -132,7 +140,7 @@ export function rowToAutomaton(header: string[], rows: Row[]): Data {
         return acc
     }, [] as string[])
 
-    const finalStates: string[] = rows.reduce((acc, row) => {
+    const finalStates: string[] = automaton.table.reduce((acc, row) => {
         if (row.type == 'out' || row.type == 'both') {
             const state = Object.values(states).find((state) => state.name === row.stateName)
             if (state) {
@@ -143,7 +151,7 @@ export function rowToAutomaton(header: string[], rows: Row[]): Data {
         return acc
     }, [] as string[])
 
-    const transitions = rows.reduce(
+    const transitions = automaton.table.reduce(
         (acc, row) => {
             const start = Object.values(states).find((state) =>
                 state.name === row.stateName
@@ -162,7 +170,7 @@ export function rowToAutomaton(header: string[], rows: Row[]): Data {
                     if (start && end)
                         acc[id] = {
                             id,
-                            name: header[index],
+                            name: automaton.symbols[index],
                             startState: start.id,
                             endState: end.id
                         }

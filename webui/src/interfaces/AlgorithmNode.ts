@@ -3,6 +3,7 @@ import Position from './Position'
 import StateData from './StateData'
 import { isString, isNumber } from '../utils/typeGuards'
 import GrammarData from 'interfaces/GrammarData'
+import { TableAutomaton } from 'interfaces/TableRow'
 
 interface ParsedInputParameters {
 	name: string
@@ -75,7 +76,7 @@ export const isOutputNodeTextType = (
 ): nodeType is OutputNodeType =>
 	isOutputNode(nodeType) && nodeType === 'output'
 
-export type AlgorithmNodeValue = string | number | boolean | StateData | GrammarData
+export type AlgorithmNodeValue = string | number | boolean | StateData | GrammarData | TableAutomaton
 
 export default interface AlgorithmNode {
 	id: string
