@@ -117,6 +117,10 @@ export const sortAlphabet = (a: string, b: string) => {
 
 export function rowToAutomaton(automaton: TableAutomaton): Data {
     const states: StateMap = automaton.table.reduce((acc, row) => {
+        //skip empty row
+        if (row.stateName === '')
+            return acc
+
         const id = uuidv4()
         return {
             ...acc,
