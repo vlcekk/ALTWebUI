@@ -227,7 +227,7 @@ export const InputAutomatonField = (props: InputAutomatonFieldProps) => {
                             <TableRow>
                                 <TableCell/>
                                 <TableCell align="left">
-                                    <Typography variant="h6">{DELTA}</Typography>
+                                    <Typography component="span" variant="h6">{DELTA}</Typography>
                                 </TableCell>
                                 {symbols.map((symbol, index) => (
                                     <TableCell key={symbol + index.toString()} align="center">

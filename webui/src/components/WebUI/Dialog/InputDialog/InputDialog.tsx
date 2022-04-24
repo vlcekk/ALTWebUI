@@ -476,7 +476,7 @@ const InputDialog = () => {
 			maxWidth="lg"
 		>
 			<DialogTitle disableTypography className={classes.dialogTitle}>
-				<Typography variant="h6">Input editor</Typography>
+				<Typography component="span" variant="h6">Input editor</Typography>
 				<IconButton onClick={handleClose}>
 					<CloseIcon />
 				</IconButton>

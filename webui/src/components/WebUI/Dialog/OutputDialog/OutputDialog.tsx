@@ -75,7 +75,7 @@ export const OutputDialog = () => {
 			maxWidth="lg"
 		>
 			<DialogTitle disableTypography className={classes.dialogTitle}>
-				<Typography variant="h6">{header}</Typography>
+				<Typography component="span" variant="h6">{header}</Typography>
 				<IconButton onClick={handleClose}>
 					<CloseIcon />
 				</IconButton>

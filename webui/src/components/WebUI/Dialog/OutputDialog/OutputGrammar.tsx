@@ -33,10 +33,10 @@ export const OutputGrammar = (props: OutputGrammarContentProps) => {
     return (
         <Card className={classes.root}>
             <CardContent>
-                <Typography color="textSecondary" gutterBottom>
-                    {grammar.type}
+                <Typography component="span" color="textSecondary" gutterBottom>
+                    {grammar.type} <br/>
                 </Typography>
-                <Typography color="textSecondary" gutterBottom>
+                <Typography component="span" color="textSecondary" gutterBottom>
                     Initial symbol: {grammar.initialSymbol}
                     <br/>
                     Nonterminals: {grammar.nonterminals.join(", ")}
@@ -45,9 +45,9 @@ export const OutputGrammar = (props: OutputGrammarContentProps) => {
                 </Typography>
                 {grammar.rules.map((rule) =>
                     <Grid container direction="row" alignItems="center">
-                        <Typography className={classes.rules}>{rule.left}</Typography>
+                        <Typography component="span" className={classes.rules}>{rule.left}</Typography>
                         <ArrowRightAlt />
-                        <Typography className={classes.rules}>
+                        <Typography component="span" className={classes.rules}>
                             {rule.right === '' ? EPSILON : rule.right}
                         </Typography>
                     </Grid>)
