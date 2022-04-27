@@ -6,8 +6,9 @@ import AlgorithmEdge from 'interfaces/AlgorithmEdge'
 import { Map, Set } from 'immutable'
 import AlgorithmNode from 'interfaces/AlgorithmNode'
 import { Casts } from 'interfaces/Casts'
-import { isCastable } from 'utils/alt/casts'
+import { areCastable, toTypes } from 'utils/alt/casts'
 import { incompatibleTypeError } from 'reducers/algorithmData'
+import { AlibType } from 'interfaces/Algorithms'
 
 interface DataMap<T> {
 	[key: string]: T
@@ -194,17 +195,18 @@ export function getErrors(state: StateData, canvas: Canvas): string[] {
  * @param castData
  * @param incompatibleEdges
  */
-export function updateIncompatibleEdges(edges: AlgorithmEdge[], nodes: Map<string, AlgorithmNode>, nodeResultType: string,
+export function updateIncompatibleEdges(edges: AlgorithmEdge[], nodes: Map<string, AlgorithmNode>, nodeResultType: AlibType,
 										castData: Casts, incompatibleEdges: Set<AlgorithmEdge>) {
 	const errors: string[] = []
+	const fromTypes = Set.of(nodeResultType)
 
 	edges.forEach((edge) => {
 		//get type of end node
-		let toType = nodes.get(edge.endNodeId)?.params[edge.endParamIndex].type
+		let toType = toTypes(nodes, edge.endNodeId, edge.endParamIndex)
 
-		if (nodeResultType && toType && !isCastable(castData, nodeResultType, toType)) {
+		if (nodeResultType && toType && !areCastable(castData, fromTypes, toType)) {
 			incompatibleEdges = incompatibleEdges.add(edge)
-			errors.push(incompatibleTypeError(nodeResultType, toType))
+			errors.push(incompatibleTypeError(nodes.get(edge.endNodeId)?.name ?? '', toType))
 		} else {
 			incompatibleEdges = incompatibleEdges.delete(edge)
 		}

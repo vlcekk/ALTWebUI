@@ -17,7 +17,7 @@ import { AlgorithmGraph } from '../interfaces/AlgorithmGraph'
 import { detectCycles } from '../utils/detectCycle'
 import Position from '../interfaces/Position'
 import { Casts } from 'interfaces/Casts'
-import { isCastable } from 'utils/alt/casts'
+import { areCastable, fromTypes, toTypes } from 'utils/alt/casts'
 import { AlibType } from '../interfaces/Algorithms'
 import { updateIncompatibleEdges } from 'utils/errors'
 import { NodeOutputs } from 'interfaces/NodeOutputs'
@@ -86,8 +86,8 @@ export const initialAlgorithmState: AlgorithmGraphState = {
 	errors: []
 }
 
-export const incompatibleTypeError = (from: AlibType, to: AlibType) =>
-	`Type ${from} is not castable to type ${to}`
+export const incompatibleTypeError = (algorithm: string, to: Set<AlibType>) =>
+	`Incorrect parameter type for ${algorithm}, allowed types: ${to.toJS()}`
 
 const localStorageKey = 'webui_graph'
 
@@ -162,13 +162,13 @@ export const algorithmReducer = (
 			const cycleEdges = detectCycles(newEdges.toSet())
 			if (!cycleEdges.isEmpty()) errors.push('Cycle detected')
 
-			const fromType = state.nodes.get(data.startNodeId)?.resultType
-			const toType = state.nodes.get(data.endNodeId)?.params[data.endParamIndex].type
+			const from = fromTypes(state.nodes, data.startNodeId)
+			const to = toTypes(state.nodes, data.endNodeId, data.endParamIndex)
 			let incompatibleEdges = state.incompatibleEdges
 
-			if (fromType && toType && !isCastable(castData, fromType, toType)) {
+			if (from && to && !areCastable(castData, from, to)) {
 				incompatibleEdges = incompatibleEdges.add(newEdge)
-				errors.push(incompatibleTypeError(fromType, toType))
+				errors.push(incompatibleTypeError(state.nodes.get(data.endNodeId)?.name ?? '', to))
 			}
 
 			return {
@@ -422,10 +422,12 @@ export const algorithmReducer = (
 					return false
 				}
 
-				const endType = endNode.params[edge.endParamIndex].type
-				if (!isCastable(castData, startNode.resultType, endType)) {
+				const from = fromTypes(nodes, edge.startNodeId)
+				const to = toTypes(nodes, edge.endNodeId, edge.endParamIndex)
+
+				if (!areCastable(castData, from, to)) {
 					incompatibleEdges = incompatibleEdges.add(edge)
-					errors.push(incompatibleTypeError(startNode.resultType, endType))
+					errors.push(incompatibleTypeError(state.nodes.get(edge.endNodeId)?.name ?? '', to))
 				}
 
 				return true
