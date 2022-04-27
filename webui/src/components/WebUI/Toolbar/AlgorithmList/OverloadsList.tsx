@@ -34,7 +34,7 @@ export const AlgorithmListItem = (props: AlgorithmListItemProps) => {
 	const classes = useStyles()
 
 	const handleClick = useCallback(
-		(overloads: Overload[]) =>
+		(overloads: Overload[], docs?: string) =>
 			batch(() => {
 				dispatch(setBuildNode(true))
 				dispatch(
@@ -44,7 +44,8 @@ export const AlgorithmListItem = (props: AlgorithmListItemProps) => {
 						nodeType: 'algorithm',
 						params: overloads[0].params,
 						resultType: overloads[0].resultType,
-						overloads: overloads
+						overloads: overloads,
+						docs: docs
 					})
 				)
 				dispatch(setAlgorithmToolbarOpen(false))

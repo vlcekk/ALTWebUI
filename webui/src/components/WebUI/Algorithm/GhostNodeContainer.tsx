@@ -66,6 +66,7 @@ function GhostNodeContainer(props: GhostNodeProps) {
 					resultType: data.resultType,
 					nodeType: data.nodeType,
 					value: data.value,
+					overloads: data.overloads,
 					docs: data.docs
 				})
 			)

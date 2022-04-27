@@ -15,7 +15,7 @@ import { Doxygen } from './Doxygen'
 interface OverloadListItemProps {
 	overloads: Overload[]
 	docs?: string
-	onClick?: (overload: Overload[]) => void
+	onClick?: (overload: Overload[], docs?: string) => void
 }
 
 const useStyles = makeStyles({
@@ -60,11 +60,6 @@ export const OverloadListItem = (props: OverloadListItemProps) => {
 	const { overloads, docs, onClick } = props
 	const classes = useStyles()
 
-	const handleClick = useCallback(() => onClick?.(overloads), [
-		onClick,
-		overloads
-	])
-
 	const params = (): AlgorithmParam[] => {
 		if (overloads.length === 1)
 			return overloads[0].params
@@ -86,6 +81,14 @@ export const OverloadListItem = (props: OverloadListItemProps) => {
 		return "various types"
 	}
 
+	const getDocs = overloads.length === 1 ? overloads[0].docs : docs
+
+	const handleClick = useCallback(() => onClick?.(overloads, getDocs), [
+		onClick,
+		overloads,
+		getDocs
+	])
+
 	return (
 		<Paper className={classes.paper} variant="outlined">
 			<ListItem className={classes.root} button onClick={handleClick}>
@@ -99,10 +102,10 @@ export const OverloadListItem = (props: OverloadListItemProps) => {
 							type={returnType()}
 							order="return"
 						/>
-						{docs && (
+						{getDocs && (
 							<>
 								<Divider />
-								<Doxygen docstring={docs} />
+								<Doxygen docstring={getDocs} />
 							</>
 						)}
 					</List>
