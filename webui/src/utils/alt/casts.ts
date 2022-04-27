@@ -1,8 +1,8 @@
-import { AlibType, Algorithm, Overload } from 'interfaces/Algorithms'
+import { AlibType, Overload, AlgorithmALT } from 'interfaces/Algorithms'
 import { Casts } from 'interfaces/Casts'
 import { removeTemplate } from 'utils/alt/removeTemplate'
 
-export const processCasts = (algorithms: Algorithm[], casts: Casts) => {
+export const processCasts = (algorithms: AlgorithmALT[], casts: Casts) => {
 	let ret : Casts
 
 	ret = Object.fromEntries(Object.entries(casts).map(([typeFrom, typesTo]) => [

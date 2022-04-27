@@ -1,6 +1,7 @@
 import { Map } from 'immutable'
-import { Algorithm } from 'interfaces/Algorithms'
+import { Algorithm, AlgorithmALT } from 'interfaces/Algorithms'
 import { AlgorithmCategory } from 'interfaces/Algorithms'
+import { categorizeOverloads } from 'utils/alt/overloads'
 
 const createCategory = (
 	categories: string[],
@@ -30,21 +31,34 @@ const createCategory = (
 const addAlgorithm = (
 	algorithmCategories: Map<string, AlgorithmCategory>,
 	categories: string[],
-	algorithm: Algorithm
+	algorithm: AlgorithmALT
 ): Map<string, AlgorithmCategory> => {
 	const [category, ...subcategories] = categories
 	const algorithmCategory = algorithmCategories.get(category)
 
-	if (!algorithmCategory)
+	if (!algorithmCategory) {
+		const resultAlgorithm: Algorithm = {
+			name: algorithm.name,
+			templateParams: algorithm.templateParams,
+			overloads: categorizeOverloads(algorithm.overloads),
+			docs: algorithm.docs
+		}
 		// create new category
 		return algorithmCategories.set(
 			category,
-			createCategory(categories, [algorithm])
+			createCategory(categories, [resultAlgorithm])
 		).sort((a, b) => a.categoryName.localeCompare(b.categoryName))
+	}
 
 	if (subcategories.length === 0) {
 		// no more categories to delve into, add algorithm here
-		algorithmCategory.algorithms.push(algorithm)
+		const resultAlgorithm: Algorithm = {
+			name: algorithm.name,
+			templateParams: algorithm.templateParams,
+			overloads: categorizeOverloads(algorithm.overloads),
+			docs: algorithm.docs
+		}
+		algorithmCategory.algorithms.push(resultAlgorithm)
 		algorithmCategory.algorithms.sort((a, b) => a.name.localeCompare(b.name))
 		return algorithmCategories
 	}
@@ -58,7 +72,7 @@ const addAlgorithm = (
 	return algorithmCategories
 }
 
-export const categorizeAlgorithms = (algorithms: Algorithm[]) =>
+export const categorizeAlgorithms = (algorithms: AlgorithmALT[]) =>
 	algorithms.reduce((acc, algorithm) => {
 		const categories = algorithm.name.split('::')
 

@@ -1,5 +1,5 @@
 import React, { useCallback } from 'react'
-import { Algorithm, Overload } from '../../../../interfaces/Algorithms'
+import { Algorithm, Overload } from 'interfaces/Algorithms'
 import { OverloadListItem } from './OverloadListItem'
 import { Actions } from '../../../../reducers'
 import { useDispatch, batch } from 'react-redux'
@@ -34,10 +34,10 @@ export const AlgorithmListItem = (props: AlgorithmListItemProps) => {
 	const classes = useStyles()
 
 	const handleClick = useCallback(
-		(overload: Overload) =>
+		(overload: Overload[]) =>
 			batch(() => {
 				dispatch(setBuildNode(true))
-				dispatch(
+				dispatch( //todo node will encapsulate all overloads
 					updateGhostNode({
 						name: algorithm.name,
 						templateParams: algorithm.templateParams,
@@ -52,11 +52,12 @@ export const AlgorithmListItem = (props: AlgorithmListItemProps) => {
 
 	return (
 		<List className={classes.root} dense>
-			{algorithm.overloads.map((overload, index) => (
-				filterAll(overload, filters, filterValue) &&
+			{algorithm.overloads.keySeq().map((overload, index) => (
+				//filterAll(overload, filters, filterValue) && //todo change filter
 				<OverloadListItem
 					key={index}
-					overload={overload}
+					overloads={algorithm.overloads.get(overload) as Overload[]}
+					docs={algorithm.docs}
 					onClick={handleClick}
 				/>
 			))}

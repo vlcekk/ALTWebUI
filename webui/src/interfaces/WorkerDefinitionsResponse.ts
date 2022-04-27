@@ -1,8 +1,8 @@
-import { Algorithm } from 'interfaces/Algorithms'
+import { AlgorithmALT } from 'interfaces/Algorithms'
 import { Casts } from 'interfaces/Casts'
 
 export interface WorkerDefinitionsResponse {
-	algorithms: Algorithm[]
+	algorithms: AlgorithmALT[]
 	casts: Casts
 	version: string
 }

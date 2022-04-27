@@ -87,12 +87,13 @@ export const Param = (props: ParamProps) => {
 	}
 
 	if (nameBlock) {
-		typeBlock = (
-			<span>
-				<Typography variant="body2" component="span" display="inline">: </Typography>
-				{typeBlock}
-			</span>
-		)
+		if (type !== '')
+			typeBlock = (
+				<span>
+					<Typography variant="body2" component="span" display="inline">: </Typography>
+					{typeBlock}
+				</span>
+			)
 	}
 
 	return (

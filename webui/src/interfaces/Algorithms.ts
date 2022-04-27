@@ -14,10 +14,19 @@ export interface Overload {
   docs?: string
 }
 
-export interface Algorithm {
+export interface AlgorithmALT {
   name: string
   templateParams: AlibTemplateType[]
   overloads: Overload[]
+  docs?: string
+}
+
+export interface Algorithm {
+  name: string
+  templateParams: AlibTemplateType[]
+  //categorized overloads by number of parameters
+  overloads: Map<number, Overload[]>
+  docs?: string
 }
 
 export interface AlgorithmCategory {

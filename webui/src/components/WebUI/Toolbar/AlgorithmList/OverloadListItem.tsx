@@ -1,5 +1,5 @@
 import React, { useCallback } from 'react'
-import { Overload } from '../../../../interfaces/Algorithms'
+import { AlgorithmParam, Overload } from 'interfaces/Algorithms'
 import {
 	List,
 	ListItem,
@@ -13,8 +13,9 @@ import { Param } from './Param'
 import { Doxygen } from './Doxygen'
 
 interface OverloadListItemProps {
-	overload: Overload
-	onClick?: (overload: Overload) => void
+	overloads: Overload[]
+	docs?: string
+	onClick?: (overload: Overload[]) => void
 }
 
 const useStyles = makeStyles({
@@ -56,13 +57,34 @@ export function createParam(param: any, idx: number) {
 }
 
 export const OverloadListItem = (props: OverloadListItemProps) => {
-	const { overload, onClick } = props
+	const { overloads, docs, onClick } = props
 	const classes = useStyles()
 
-	const handleClick = useCallback(() => onClick?.(overload), [
+	const handleClick = useCallback(() => onClick?.(overloads), [
 		onClick,
-		overload
+		overloads
 	])
+
+	const params = (): AlgorithmParam[] => {
+		if (overloads.length === 1)
+			return overloads[0].params
+
+		if (overloads.length > 1) {
+			return overloads[0].params.map((param, index) => {
+				const indexParam = index + 1
+				return { name: "param" + indexParam , type: '' } as AlgorithmParam
+			})
+		}
+
+		return []
+	}
+
+	const returnType = () : string => {
+		if (overloads.every((overload) => overload.resultType === overloads[0].resultType))
+			return overloads[0].resultType
+
+		return "various types"
+	}
 
 	return (
 		<Paper className={classes.paper} variant="outlined">
@@ -72,15 +94,15 @@ export const OverloadListItem = (props: OverloadListItemProps) => {
 					disableTypography
 				>
 					<List dense className={classes.overload}>
-						{overload.params.map((param, paramIndex) => createParam(param, paramIndex + 1))}
+						{params().map((param, paramIndex) => createParam(param, paramIndex + 1))}
 						<Param
-							type={overload.resultType}
+							type={returnType()}
 							order="return"
 						/>
-						{overload.docs && (
+						{docs && (
 							<>
 								<Divider />
-								<Doxygen docstring={overload.docs} />
+								<Doxygen docstring={docs} />
 							</>
 						)}
 					</List>
