@@ -1,4 +1,4 @@
-import { AlgorithmParam, AlibType, AlibTemplateType } from './Algorithms'
+import { AlgorithmParam, AlibType, AlibTemplateType, Overload } from 'interfaces/Algorithms'
 import Position from './Position'
 import StateData from './StateData'
 import { isString, isNumber } from '../utils/typeGuards'
@@ -88,6 +88,7 @@ export default interface AlgorithmNode {
 	params: AlgorithmParam[]
 	templateParams: AlibTemplateType[]
 	resultType: AlibType
+	overloads?: Overload[]
 	value?: AlgorithmNodeValue
 	docs?: string
 }

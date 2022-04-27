@@ -34,15 +34,17 @@ export const AlgorithmListItem = (props: AlgorithmListItemProps) => {
 	const classes = useStyles()
 
 	const handleClick = useCallback(
-		(overload: Overload[]) =>
+		(overloads: Overload[]) =>
 			batch(() => {
 				dispatch(setBuildNode(true))
-				dispatch( //todo node will encapsulate all overloads
+				dispatch(
 					updateGhostNode({
 						name: algorithm.name,
 						templateParams: algorithm.templateParams,
 						nodeType: 'algorithm',
-						...overload,
+						params: overloads[0].params,
+						resultType: overloads[0].resultType,
+						overloads: overloads
 					})
 				)
 				dispatch(setAlgorithmToolbarOpen(false))
