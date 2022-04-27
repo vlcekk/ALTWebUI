@@ -3,12 +3,16 @@ import { Filter } from 'interfaces/Filter'
 
 /**
  * Check if overload match some filter
- * @param overload
+ * @param overloads
  * @param filters
  * @param value
  */
-export const filterAll = (overload: Overload, filters: Filter[], value: string) : boolean => {
-    return filters.some((filter) => filter.filter(overload, value))
+export const filterAll = (overloads: Overload[], filters: Filter[], value: string) : boolean => {
+    for (let filter of filters)
+        if (overloads.some((overload) => filter.filter(overload, value)))
+            return true
+
+    return false
 }
 
 /**

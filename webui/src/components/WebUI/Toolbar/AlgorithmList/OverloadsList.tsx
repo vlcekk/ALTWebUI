@@ -56,7 +56,7 @@ export const AlgorithmListItem = (props: AlgorithmListItemProps) => {
 	return (
 		<List className={classes.root} dense>
 			{algorithm.overloads.keySeq().map((overload, index) => (
-				//filterAll(overload, filters, filterValue) && //todo change filter
+				filterAll(algorithm.overloads.get(overload) as Overload[], filters, filterValue) &&
 				<OverloadListItem
 					key={index}
 					overloads={algorithm.overloads.get(overload) as Overload[]}
