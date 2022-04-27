@@ -8,7 +8,7 @@ import {
 } from '@material-ui/core'
 import { ArrowRightAlt } from '@material-ui/icons'
 import GrammarData from 'interfaces/GrammarData'
-import { parseGrammar } from 'utils/import/grammar'
+import { parseGrammar } from 'utils/alt/import/parsers'
 import { EPSILON } from 'components/WebUI/Dialog/OutputDialog/OutputTable'
 
 interface OutputGrammarContentProps {

@@ -1,5 +1,5 @@
 import { Set } from 'immutable'
-import { parseGrammar } from 'utils/import/grammar'
+import { parseGrammar } from 'utils/alt/import/parsers'
 import GrammarData from 'interfaces/GrammarData'
 
 const data1 = `CFG (
@@ -80,9 +80,19 @@ const expected3: GrammarData = {
 	]
 };
 
-const data4 = "RIGHT_RG ( {A}, {a}, {}, A) ooops"
+const data4 = "RIGHT_RG ( {A}, {}, {}, A)"
 
-const data5 = "RIGHT_RGFFFFFFF ( {A}, {a}, {}, A)"
+const expected4: GrammarData = {
+	initialSymbol: 'A',
+	type: 'RIGHT_RG',
+	nonterminals: Set.of('A'),
+	terminals: Set.of(),
+	rules: []
+};
+
+const data5 = "RIGHT_RG ( {A}, {a}, {}, A) ooops"
+
+const data6 = "RIGHT_RGFFFFFFF ( {A}, {a}, {}, A)"
 
 describe('import alt-grammar', () => {
 	it('converts CFG', () => {
@@ -94,11 +104,14 @@ describe('import alt-grammar', () => {
 	it('converts RightRG with composed names', () => {
 		expect(parseGrammar(data3)).toEqual(expected3)
 	})
+	it('parses empty terminal set and rule set', () => {
+		expect(parseGrammar(data4)).toEqual(expected4)
+	})
 	it('throws when not an EOF after parsing', () => {
-		expect(() => parseGrammar(data4)).toThrow('Expected EOF')
+		expect(() => parseGrammar(data5)).toThrow("but \"o\" found")
 	})
 	it('throws on invalid grammar type', () => {
-		expect(() => parseGrammar(data5)).toThrow("Invalid grammar type 'RIGHT_RGFFFFFFF'")
+		expect(() => parseGrammar(data6)).toThrow("but \"F\" found")
 	})
 
 	afterAll(() => jest.resetModules())
