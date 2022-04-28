@@ -204,7 +204,7 @@ export function updateIncompatibleEdges(edges: AlgorithmEdge[], nodes: Map<strin
 		//get type of end node
 		let toType = toTypes(nodes, edge.endNodeId, edge.endParamIndex)
 
-		if (nodeResultType && toType && !areCastable(castData, fromTypes, toType)) {
+		if (nodeResultType && !toType?.isEmpty() && !areCastable(castData, fromTypes, toType)) {
 			incompatibleEdges = incompatibleEdges.add(edge)
 			errors.push(incompatibleTypeError(nodes.get(edge.endNodeId)?.name ?? '', toType))
 		} else {

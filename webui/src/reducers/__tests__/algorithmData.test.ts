@@ -1,3 +1,5 @@
+import { AlibType } from 'interfaces/Algorithms'
+
 jest.mock('uuid', () => {
 	let id = 0
 	return { v4: () => (++id).toString(), reset: () => (id = 0) }
@@ -14,6 +16,10 @@ import AlgorithmNode from '../../interfaces/AlgorithmNode'
 import AlgorithmEdge from '../../interfaces/AlgorithmEdge'
 import { emptyAutomaton } from '../../interfaces/StateData'
 import { AlgorithmGraph } from '../../interfaces/AlgorithmGraph'
+
+const casts: Record<AlibType, AlibType[]> = {
+	'abstraction::UnspecifiedType': ['abstraction::UnspecifiedType']
+}
 
 const node: AlgorithmNode = {
 	height: 0,
@@ -55,7 +61,7 @@ describe('algorithm data reducer', () => {
 	it('creates edge', () => {
 		const state = algorithmReducer(
 			initialAlgorithmState,
-			algorithmDataActions.addEdge(edge)
+			algorithmDataActions.addEdge(edge, casts)
 		)
 		expect(state.edges.size).toBe(1)
 		expect(JSON.stringify(state.edges.first())).toBe(JSON.stringify(edge))
@@ -91,7 +97,7 @@ describe('algorithm data reducer', () => {
 	it('sets input string', () => {
 		const state = algorithmReducer(
 			stateWithData,
-			algorithmDataActions.setInputString('1', 'test')
+			algorithmDataActions.setInputString('1', 'test', casts)
 		)
 		expect(state.nodes.get(node.id)?.value).toBe('test')
 	})
@@ -99,7 +105,7 @@ describe('algorithm data reducer', () => {
 	it('sets input number', () => {
 		const state = algorithmReducer(
 			stateWithData,
-			algorithmDataActions.setInputNumber('1', 1)
+			algorithmDataActions.setInputNumber('1', 1, casts)
 		)
 		expect(state.nodes.get(node.id)?.value).toBe(1)
 	})
@@ -107,7 +113,7 @@ describe('algorithm data reducer', () => {
 	it('sets input boolean', () => {
 		const state = algorithmReducer(
 			stateWithData,
-			algorithmDataActions.setInputBoolean('1', true)
+			algorithmDataActions.setInputBoolean('1', true, casts)
 		)
 		expect(state.nodes.get(node.id)?.value).toBe(true)
 	})
@@ -144,7 +150,7 @@ describe('algorithm data reducer', () => {
 			nodes: stateWithData.nodes.set(originNode.id, originNode)
     }
     
-    const state = algorithmReducer(initialAlgorithmState, algorithmDataActions.importGraph(graph))
+    const state = algorithmReducer(initialAlgorithmState, algorithmDataActions.importGraph(graph, casts))
     
     expect(state.nodes.contains(originNode)).toBe(true)
     expect(state.nodes.contains(node)).toBe(true)

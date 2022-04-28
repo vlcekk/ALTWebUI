@@ -166,7 +166,7 @@ export const algorithmReducer = (
 			const to = toTypes(state.nodes, data.endNodeId, data.endParamIndex)
 			let incompatibleEdges = state.incompatibleEdges
 
-			if (from && to && !areCastable(castData, from, to)) {
+			if (!from.isEmpty() && !to.isEmpty() && !areCastable(castData, from, to)) {
 				incompatibleEdges = incompatibleEdges.add(newEdge)
 				errors.push(incompatibleTypeError(state.nodes.get(data.endNodeId)?.name ?? '', to))
 			}

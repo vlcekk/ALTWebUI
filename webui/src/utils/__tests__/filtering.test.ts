@@ -1,91 +1,135 @@
 import { Algorithm, Overload } from 'interfaces/Algorithms'
 import { DocsFilter, NameFilter, ParamFilter, ReturnValueFilter } from 'interfaces/Filter'
 import { filterAlgorithms, filterAll, filterCategory } from 'utils/filtering'
+import { Map } from 'immutable'
 
-const overload: Overload =
+const overloads: Overload[] = [
+        {
+            params: [
+                {
+                    name: "grammar",
+                    type: "grammar::LeftRG"
+                },
+                {
+                    name: "automaton",
+                    type: "automaton"
+                }
+            ],
+            resultType: "grammar::LeftRG",
+            docs: "fugiat"
+        },
     {
-        "params": [
+        params: [
             {
-                "name": "param1",
-                "type": "regexp"
+                name: "automaton",
+                type: "automaton::DFA"
             },
             {
-                "name": "param2",
-                "type": "automaton"
+                name: "grammar",
+                type: "grammar::LeftRG"
             }
         ],
-        "resultType": "string",
-        "docs": "veniam STR"
+        resultType: "string",
+        docs: "eiusmod"
+    },
+    {
+        params: [
+            {
+                name: "grammar",
+                type: "string"
+            },
+            {
+                name: "automaton",
+                type: "string"
+            }
+        ],
+        resultType: "regexp",
+        docs: "elit"
     }
+]
+
+const overload: Overload[] = [{
+    params: [
+        {
+            name: "automaton",
+            type: "automaton"
+        }
+    ],
+    resultType: "grammar::LeftRG",
+    docs: "fugiat"
+}]
+
+const overload2: Overload[] = [
+    {
+        params: [
+            {
+                name: "grammar",
+                type: "string"
+            },
+            {
+                name: "automaton",
+                type: "string"
+            }
+        ],
+        resultType: "regexp",
+        docs: "elit"
+    }
+]
+
+const overload3: Overload[] =  [
+    {
+        params: [
+            {
+                name: "grammar",
+                type: "grammar::LeftRG"
+            },
+            {
+                name: "automaton",
+                type: "automaton::DFA"
+            },
+            {
+                name: "grammar",
+                type: "grammar::LeftRG"
+            }
+        ],
+        resultType: "string",
+        docs: "eiusmod"
+    }
+]
+
+const overload4: Overload[] = [
+    {
+        params: [
+            {
+                name: "grammar",
+                type: "regexp"
+            },
+            {
+                name: "grammar",
+                type: "grammar::LeftRG"
+            }
+        ],
+
+        resultType: "regexp",
+        docs: "dolore"
+    }
+]
 
 const algorithms: Algorithm[] = [
     {
-        "name": "togrammar",
-        "templateParams": [ ],
-        "overloads": [
-            {
-                "params": [
-                    {
-                        "name": "automaton",
-                        "type": "automaton"
-                    }
-                ],
-                "resultType": "grammar::LeftRG",
-                "docs": "fugiat"
-            },
-            {
-                "params": [
-                    {
-                        "name": "grammar",
-                        "type": "grammar::LeftRG"
-                    },
-                    {
-                        "name": "automaton",
-                        "type": "automaton::DFA"
-                    },
-                    {
-                        "name": "grammar",
-                        "type": "grammar::LeftRG"
-                    }
-                ],
-                "resultType": "string",
-                "docs": "eiusmod"
-            },
-            {
-                "params": [
-                    {
-                        "name": "grammar",
-                        "type": "string"
-                    },
-                    {
-                        "name": "automaton",
-                        "type": "string"
-                    }
-                ],
-                "resultType": "regexp",
-                "docs": "elit"
-            }
-        ]
+        name: "togrammar",
+        templateParams: [],
+        overloads: Map<number, Overload[]>()
+            .set(1, overload)
+            .set(2, overload2)
+            .set(3, overload3),
+        docs: "foo"
     },
     {
-        "name": "determinize",
-        "templateParams": [],
-        "overloads": [
-            {
-                "params": [
-                    {
-                        "name": "grammar",
-                        "type": "regexp"
-                    },
-                    {
-                        "name": "grammar",
-                        "type": "grammar::LeftRG"
-                    }
-                ],
-                "resultType": "regexp",
-                "docs": "dolore"
-            }
-        ]
+        name: "determinize",
+        templateParams: [],
+        overloads: Map<number, Overload[]>()
+            .set(2, overload4)
     }
 ]
 
@@ -93,24 +137,24 @@ test('filter params in overload', () => {
     const filters = []
     filters.push(new ParamFilter())
 
-    expect(filterAll(overload, filters, 'AUTOMATON')).toEqual(true)
-    expect(filterAll(overload, filters, 'Gramm')).toEqual(false)
+    expect(filterAll(overloads, filters, 'AUTOMATON')).toEqual(true)
+    expect(filterAll(overloads, filters, 'regex')).toEqual(false)
 })
 
 test('filter docs in overload', () => {
     const filters = []
     filters.push(new DocsFilter())
 
-    expect(filterAll(overload, filters, 'str')).toEqual(true)
-    expect(filterAll(overload, filters, 'string')).toEqual(false)
+    expect(filterAll(overloads, filters, 'fu')).toEqual(true)
+    expect(filterAll(overloads, filters, 'string')).toEqual(false)
 })
 
 test('filter return value in overload', () => {
     const filters = []
     filters.push(new ReturnValueFilter())
 
-    expect(filterAll(overload, filters, 'ing')).toEqual(true)
-    expect(filterAll(overload, filters, 'grammar')).toEqual(false)
+    expect(filterAll(overloads, filters, 'gramm')).toEqual(true)
+    expect(filterAll(overloads, filters, 'automaton')).toEqual(false)
 })
 
 test('filter name in overload', () => {
@@ -118,16 +162,16 @@ test('filter name in overload', () => {
     filters.push(new NameFilter())
 
     //always returns true for name filter
-    expect(filterAll(overload, filters, 'foo')).toEqual(true)
+    expect(filterAll(overloads, filters, 'foo')).toEqual(true)
 })
 
 test('filter all in overload', () => {
     const filters = []
     filters.push(new ReturnValueFilter(), new DocsFilter(), new ParamFilter())
 
-    expect(filterAll(overload, filters, 'string')).toEqual(true)
-    expect(filterAll(overload, filters, 'ven')).toEqual(true)
-    expect(filterAll(overload, filters, 'regex')).toEqual(true)
+    expect(filterAll(overloads, filters, 'string')).toEqual(true)
+    expect(filterAll(overloads, filters, 'ei')).toEqual(true)
+    expect(filterAll(overloads, filters, 'regex')).toEqual(true)
 })
 
 test('filter category by name', () => {
@@ -137,7 +181,7 @@ test('filter category by name', () => {
     expect(filterCategory(category, 'automat')).toEqual(false)
 })
 
-test('filter algorithms oveloads by return value', () => {
+test('filter algorithms overloads by return value', () => {
     const filters = []
     filters.push(new ReturnValueFilter())
 
