@@ -162,7 +162,7 @@ export function rowToAutomaton(automaton: TableAutomaton): Data {
             )
 
             row.transitions.forEach((transition, index) => {
-                const singleTransitions = transition.replace(/\s/g, '').split(',')
+                const singleTransitions = transition.replace(/\s/g, '').split(/[,|]/g)
 
                 singleTransitions.forEach((endState) => {
                     const id = uuidv4()
