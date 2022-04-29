@@ -116,7 +116,7 @@ export const sortAlphabet = (a: string, b: string) => {
 }
 
 export function rowToAutomaton(automaton: TableAutomaton): Data {
-    const states: StateMap = automaton.table.reduce((acc, row) => {
+    let states: StateMap = automaton.table.reduce((acc, row) => {
         //skip empty row
         if (row.stateName === '')
             return acc
@@ -162,7 +162,9 @@ export function rowToAutomaton(automaton: TableAutomaton): Data {
             )
 
             row.transitions.forEach((transition, index) => {
-                const singleTransitions = transition.replace(/\s/g, '').split(/[,|]/g)
+                const singleTransitions = transition
+                    .replace(/\s/g, '').split(/[,|]/g)
+                    .filter((filterState) => filterState !== '')
 
                 singleTransitions.forEach((endState) => {
                     const id = uuidv4()
@@ -171,12 +173,27 @@ export function rowToAutomaton(automaton: TableAutomaton): Data {
                         state.name === endState
                     )
 
-                    if (start && end)
+                    let endId = ''
+                    //add states with missing row
+                    if (!end) {
+                        endId = uuidv4()
+                        states = {
+                            ...states,
+                            [endId]: {
+                                id: endId,
+                                name: endState,
+                                position: {x: 0, y: 0},
+                                size: 0
+                            }
+                        }
+                    }
+
+                    if (start)
                         acc[id] = {
                             id,
                             name: automaton.symbols[index],
                             startState: start.id,
-                            endState: end.id
+                            endState: end ? end.id : endId
                         }
                 })
             })
