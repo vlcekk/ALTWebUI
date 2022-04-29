@@ -13,6 +13,7 @@ import { Param } from './Param'
 import { Doxygen } from './Doxygen'
 import { InfoOutlined } from '@material-ui/icons'
 import { DocsPopover } from 'components/WebUI/DocsPopover'
+import { removeTemplate } from 'utils/alt/removeTemplate'
 
 interface OverloadListItemProps {
 	name: string
@@ -70,16 +71,23 @@ export const OverloadListItem = (props: OverloadListItemProps) => {
 			return overloads[0].params
 
 		if (overloads.length > 1) {
-			//check matches
-
 			return overloads[0].params.map((param, index) => {
 				const prefix = param.type.split("::")[0]
-				let name = 'parameter'
-				const values = overloads.map((overload) => overload.params[index].type)
-				if (values.every((val, i, arr) => val.startsWith(prefix)))
-					name = prefix
+				let paramName = ''
+				let type = 'various types'
+				const allParameters = overloads.map((overload) => overload.params[index])
+				//use type if its the same for all overloads
+				if (allParameters.every((parameter) => removeTemplate(parameter.type) === removeTemplate(param.type)))
+					type = param.type
 
-				return { name: name , type: 'overload type' } as AlgorithmParam
+				//use common name
+				if (allParameters.every((parameter) => parameter.name === allParameters[0].name))
+					paramName = param.name
+				//use common namespace as name of parameter
+				else if (allParameters.every((parameter) => parameter.type.startsWith(prefix)))
+					paramName = prefix
+
+				return { name: paramName , type: type } as AlgorithmParam
 			})
 		}
 
