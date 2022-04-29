@@ -13,6 +13,7 @@ import {
 import { GrammarType, grammarTypes, Rule } from 'interfaces/GrammarData'
 import GrammarFormHint from 'components/WebUI/Dialog/InputDialog/GrammarFormHint'
 import { a11yProps, TabPanel } from 'components/WebUI/Dialog/TabUtils'
+import InfoButton from 'components/WebUI/Dialog/InfoButton'
 
 const useStyles = makeStyles((theme: Theme) => ({
 	root: {
@@ -159,7 +160,9 @@ const InputGrammarField = (props: InputParseGrammarFieldProps) => {
 								</FormControl>
 							</Grid>
 							<Grid item xs={1}>
-								<GrammarFormHint/>
+								<InfoButton
+									content={<GrammarFormHint/>}
+								/>
 							</Grid>
 						</Grid>
 						<Grid item container direction={'column'} xs={6}>

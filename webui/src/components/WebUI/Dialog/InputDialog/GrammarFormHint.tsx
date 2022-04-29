@@ -1,10 +1,9 @@
-import { IconButton, Tooltip, Typography } from '@material-ui/core'
-import HelpIcon from '@material-ui/icons/Help'
+import { Typography } from '@material-ui/core'
 import React from 'react'
 
 const GrammarFormHint = () => {
 
-    const content = <>
+    return(<>
         <Typography color='inherit'>Input is case sensitive</Typography>
         <Typography color='inherit'>- symbol starting with [A-Z] is considered to be nonterminal</Typography>
         <Typography color='inherit'>- symbol starting with anything else is terminal</Typography>
@@ -26,16 +25,7 @@ const GrammarFormHint = () => {
         <Typography color='inherit'>Context on the left hand side in CSG or CONTEXT_PRESERVING_UNRESTRICTED_GRAMMAR
             types must be separated by pipe symbol |</Typography>
         <Typography color='inherit' align='right'>a | B | c -&gt; a C C c</Typography>
-    </>
-
-    return (
-        <Tooltip
-            title={content}
-            placement='right'
-        >
-            <IconButton><HelpIcon/></IconButton>
-        </Tooltip>
-    )
+    </>)
 }
 
 export default GrammarFormHint
