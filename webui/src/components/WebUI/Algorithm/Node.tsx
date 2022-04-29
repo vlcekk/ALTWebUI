@@ -2,7 +2,7 @@ import * as React from 'react'
 
 import { Theme } from '@material-ui/core/styles'
 import { makeStyles } from '@material-ui/styles'
-import { Visibility as VisibilityIcon, Edit as EditIcon } from '@material-ui/icons'
+import { Visibility as VisibilityIcon, Edit as EditIcon, Info as InfoIcon } from '@material-ui/icons'
 import AlgorithmNode from '../../../interfaces/AlgorithmNode'
 import ParamNode from './ParamNodeContainer'
 import {
@@ -140,6 +140,16 @@ function Node(props: Props, textRef: React.Ref<SVGTextElement>) {
 		[]
 	)
 
+	const [anchorEl, setAnchorEl] = React.useState<SVGGElement | null>(null)
+
+	const handleClick = (event: React.MouseEvent<SVGGElement>) => {
+		setAnchorEl(event.currentTarget)
+	}
+
+	const handleClose = (event: React.MouseEvent<HTMLButtonElement>) => {
+		setAnchorEl(null)
+	}
+
 	return (
 		<g id={id} className={classes.root} data-ghost={isGhost}>
 			<rect
@@ -168,11 +178,23 @@ function Node(props: Props, textRef: React.Ref<SVGTextElement>) {
 				{text.map(textLines)}
 			</text>
 			{data.nodeType === 'algorithm' && (
-				<DocsPopover
-					data={data}
-					x={x + width}
-					y={y + height}
-				/>
+				<React.Fragment>
+					<SVGButton
+						x={x + width}
+						y={y + height}
+						onClick={handleClick}
+						icon={InfoIcon}
+					/>
+					<DocsPopover
+						dataId={data.id}
+						anchorEl={anchorEl}
+						name={data.name}
+						templateParams={data.templateParams}
+						overloads={data.overloads!}
+						docs={data.docs!}
+						onClose={handleClose}
+					/>
+				</React.Fragment>
 			)}
 			{showEditButton && (
 				<SVGButton

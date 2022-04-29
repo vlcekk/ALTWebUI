@@ -46,9 +46,6 @@ export const Doxygen = (props: DoxygenProps) => {
 
 	return (
 		<ListItem classes={{ root: classes.item }}>
-			<ListItemIcon>
-				<InfoOutlined />
-			</ListItemIcon>
 			<ListItemText>
 				{ createDocumentation(docLines, more) }
 				<Link

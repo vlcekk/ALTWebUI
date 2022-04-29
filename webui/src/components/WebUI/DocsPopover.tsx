@@ -5,11 +5,19 @@ import Typography from '@material-ui/core/Typography'
 import { createParam } from 'components/WebUI//Toolbar/AlgorithmList/OverloadListItem'
 import { Param } from 'components/WebUI/Toolbar/AlgorithmList/Param'
 import { Doxygen } from 'components/WebUI/Toolbar/AlgorithmList/Doxygen'
-import AlgorithmNode from 'interfaces/AlgorithmNode'
 import { makeStyles } from '@material-ui/styles'
 import { Theme } from '@material-ui/core/styles'
-import { Info } from '@material-ui/icons'
-import { SVGButton } from 'components/WebUI/SVGButton'
+import { AlibTemplateType, Overload } from 'interfaces/Algorithms'
+
+interface DocsPopoverProps {
+    dataId: string
+    anchorEl: HTMLElement | SVGGElement | null
+    name: string
+    templateParams: AlibTemplateType[]
+    overloads: Overload[]
+    docs: string
+    onClose: (event: React.MouseEvent<HTMLButtonElement>) => void
+}
 
 const useStyles = makeStyles((theme: Theme) => ({
     typography: {
@@ -17,79 +25,56 @@ const useStyles = makeStyles((theme: Theme) => ({
     }
 }))
 
-interface DocsPopoverProps {
-    data: AlgorithmNode
-    x: number
-    y: number
-}
-
 export const DocsPopover = (props: DocsPopoverProps) => {
     const classes = useStyles()
-    const { data, x, y } = props
-    const [anchorEl, setAnchorEl] = React.useState<SVGGElement | null>(null)
+    const { dataId, anchorEl, name, templateParams, overloads, docs, onClose } = props
     const open = Boolean(anchorEl)
-    const id = open ? 'popover_' + data.id : undefined
-
-    const handleClick = (event: React.MouseEvent<SVGGElement>) => {
-        setAnchorEl(event.currentTarget)
-    }
-
-    const handleClose = () => {
-        setAnchorEl(null)
-    }
+    const id = open ? 'popover_' + dataId : undefined
 
     let nameTitle = <Typography variant="subtitle2">
-        {data.name}
+        {name}
     </Typography>
 
-    let templateParamsTitles = data.templateParams.map(param =>
+    let templateParamsTitles = templateParams.map(param =>
         <Typography variant="body2">
             {param}
         </Typography>
     )
 
-    const overloadsParams = data.overloads?.map((overload) =>
+    const overloadsParams = overloads?.map((overload, index) =>
         <React.Fragment>
-        <List>
-            {overload.params.map((param, paramIndex) => createParam(param, paramIndex + 1))}
-            <Param
-                type={overload.resultType}
-                order="return"
-            />
-        </List>
+            <List>
+                {overload.params.map((param, paramIndex) => createParam(param, paramIndex + 1))}
+                <Param
+                    type={overload.resultType}
+                    order="return"
+                />
+                {overload.docs ? <Doxygen docstring={overload.docs || ''} /> : ''}
+            </List>
             <Divider/>
         </React.Fragment>
     )
 
-    let docs = data.docs ? <Doxygen docstring={data.docs || ''} /> : ''
-
     return (
         <React.Fragment>
-            <SVGButton
-                x={x}
-                y={y}
-                onClick={handleClick}
-                icon={Info}
-            />,
             <Popover
                 id={id}
                 open={open}
                 anchorEl={anchorEl}
-                onClose={handleClose}
+                onClose={onClose}
                 anchorOrigin={{
-                    vertical: 'bottom',
-                    horizontal: 'center',
+                    vertical: 'center',
+                    horizontal: 'right',
                 }}
                 transformOrigin={{
-                    vertical: 'top',
-                    horizontal: 'center',
+                    vertical: 'center',
+                    horizontal: 'left',
                 }}>
                 <div className={classes.typography}>
                     {nameTitle}
                     {templateParamsTitles}
                     <Divider/>
                     {overloadsParams}
-                    {docs}
                 </div>
             </Popover>
         </React.Fragment>

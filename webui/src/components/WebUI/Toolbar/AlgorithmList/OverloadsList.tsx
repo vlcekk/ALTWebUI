@@ -59,6 +59,8 @@ export const AlgorithmListItem = (props: AlgorithmListItemProps) => {
 				filterAll(algorithm.overloads.get(overload) as Overload[], filters, filterValue) &&
 				<OverloadListItem
 					key={index}
+					name={algorithm.name}
+					templateParams={algorithm.templateParams}
 					overloads={algorithm.overloads.get(overload) as Overload[]}
 					docs={algorithm.docs}
 					onClick={handleClick}
