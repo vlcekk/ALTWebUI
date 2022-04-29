@@ -52,9 +52,6 @@ const ParamNode = (props: ParamNodeProps) => {
 			onMouseUp={onMouseUp}
 			data-error={error}
 		>
-			<title>
-				{name || 'result'}: {type}
-			</title>
 		</circle>
 	)
 }
