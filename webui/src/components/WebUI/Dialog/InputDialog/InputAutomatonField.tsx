@@ -1,6 +1,7 @@
 import * as React from 'react'
 import {
     FormControl,
+    Grid,
     IconButton,
     makeStyles,
     MenuItem,
@@ -27,6 +28,8 @@ import AppBar from '@material-ui/core/AppBar'
 import Tabs from '@material-ui/core/Tabs'
 import Tab from '@material-ui/core/Tab'
 import { a11yProps, TabPanel } from 'components/WebUI/Dialog/TabUtils'
+import AutomatonFormHint from 'components/WebUI/Dialog/OutputDialog/AutomatonFormHint'
+import InfoButton from 'components/WebUI/Dialog/InfoButton'
 
 const DELTA = '\u03B4'
 
@@ -221,6 +224,11 @@ export const InputAutomatonField = (props: InputAutomatonFieldProps) => {
                 />
             </TabPanel>
             <TabPanel value={tabValue} index={1}>
+                <Grid container justifyContent='flex-end'>
+                    <InfoButton
+                        content={<AutomatonFormHint/>}
+                    />
+                </Grid>
                 <TableContainer component={Paper}>
                     <Table className={classes.table} size="small">
                         <TableHead>
