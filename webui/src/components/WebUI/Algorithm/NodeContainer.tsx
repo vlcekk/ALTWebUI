@@ -8,8 +8,9 @@ import { add, subtract, normalize } from '../../../interfaces/Position'
 import { cursorPositionOnCanvas } from '../../../utils/positioning'
 import AlgorithmNode, {
 	isOutputNode,
-	isInputNode
-} from '../../../interfaces/AlgorithmNode'
+	isInputNode,
+	isCustomFunction
+} from 'interfaces/AlgorithmNode'
 import StateData from '../../../interfaces/StateData'
 import { parseAutomaton } from 'utils/alt/import/parsers'
 import { getNodeLabelText } from 'utils/textSize'
@@ -30,6 +31,7 @@ const {
 	position: positionAutomaton,
 	openOutputDialog,
 	openInputDialog,
+	openCustomFunctionDialog,
 	resizeNode
 } = Actions
 
@@ -259,6 +261,8 @@ const NodeContainer = (props: Props) => {
 					case 'inputStringTree':
 						dispatch(openInputDialog(id, data.nodeType, data.value))
 						break
+					case "customFunction":
+						dispatch(openCustomFunctionDialog(id, data.value))
 				}
 			}),
 		[dispatch, id, data.nodeType, data.value]
@@ -321,7 +325,7 @@ const NodeContainer = (props: Props) => {
 			}}
 			isSelected={isSelected}
 			hasTransitionSelected={hasTransitionSelected}
-			showEditButton={isInputNode(data.nodeType)}
+			showEditButton={isInputNode(data.nodeType) || isCustomFunction(data.nodeType)}
 			hasValue={!!outputValue}
 			hasOutput={!isOutputNode(data.nodeType)}
 			onMouseDown={handleMouseDown}

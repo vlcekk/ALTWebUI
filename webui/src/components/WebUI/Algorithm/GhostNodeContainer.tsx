@@ -9,6 +9,7 @@ import { isOutputNode } from '../../../interfaces/AlgorithmNode'
 import { v4 as uuidv4 } from 'uuid'
 import { getNodeLabelText } from 'utils/textSize'
 import useNodeSize from 'hooks/useNodeSize'
+import { emptyCustomFunction } from 'interfaces/CustomFunction'
 
 const {
 	addNode,
@@ -89,7 +90,7 @@ function GhostNodeContainer(props: GhostNodeProps) {
 					dispatch(openInputDialog(id, 'string'))
 					break
 				case 'customFunction':
-					dispatch(openCustomFunctionDialog(id, ''))
+					dispatch(openCustomFunctionDialog(id, emptyCustomFunction))
 					break
 			}
 		})

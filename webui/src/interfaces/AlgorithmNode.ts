@@ -63,6 +63,11 @@ export type OutputNodeType = typeof outputNodeTypes[number]
 
 export type AlgorithmNodeType = typeof algorithmNodeTypes[number]
 
+export const isCustomFunction = (
+	nodeType: AlgorithmNodeType
+) =>
+	nodeType === 'customFunction'
+
 export const isInputNode = (
 	nodeType: AlgorithmNodeType
 ): nodeType is InputNodeType =>

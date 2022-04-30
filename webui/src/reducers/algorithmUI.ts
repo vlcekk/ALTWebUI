@@ -3,6 +3,7 @@ import AlgorithmNode from 'interfaces/AlgorithmNode'
 import AlgorithmEdge from '../interfaces/AlgorithmEdge'
 import { AlgorithmDataActions } from './algorithmData'
 import { OutputDialogType } from 'interfaces/OutputDialog'
+import { CustomFunction, emptyCustomFunction } from 'interfaces/CustomFunction'
 
 export interface AlgorithmUIState {
 	/** Open/close Statemaker dialog */
@@ -33,7 +34,7 @@ export interface AlgorithmUIState {
 	}
 	customFunctionDialog: {
 		open: boolean
-		initialValue: string
+		initialValue: CustomFunction
 		editedNodeId: string
 	}
 	showHint: boolean
@@ -77,7 +78,7 @@ export const initialAlgorithmUIState: AlgorithmUIState = {
 	},
 	customFunctionDialog: {
 		open: false,
-		initialValue: '',
+		initialValue: emptyCustomFunction,
 		editedNodeId: ''
 	},
 	showHint: true

@@ -1,4 +1,4 @@
-import React, { useCallback, useState, useMemo } from 'react'
+import React, { useCallback, useState, useMemo, useLayoutEffect } from 'react'
 import { batch, useDispatch, useSelector } from 'react-redux'
 import {
 	Dialog,
@@ -17,7 +17,12 @@ import {
 import CloseIcon from '@material-ui/icons/Close'
 import { ReduxState } from 'reducers'
 import { algorithmUIActions } from 'reducers/algorithmUI'
-import { dataToCustomFunction } from 'interfaces/CustomFunction'
+import {
+	dataToCustomFunction,
+	emptyCustomFunction,
+	functionBodyToString,
+	functionParamsToString
+} from 'interfaces/CustomFunction'
 import { algorithmDataActions } from 'reducers/algorithmData'
 
 const {
@@ -73,6 +78,23 @@ const CustomFunctionDialog = () => {
 			)
 		})
 	)
+
+	useLayoutEffect(() => {
+		if (!open) return
+
+		if (initialValue !== emptyCustomFunction) {
+			setName(initialValue.name)
+			setParameters(functionParamsToString(initialValue.params))
+			setResultType(initialValue.resultType)
+			setFunctions(functionBodyToString(initialValue.functions))
+		} else {
+			setName('')
+			setParameters('')
+			setResultType('')
+			setFunctions('')
+		}
+
+	}, [open, initialValue])
 
 	const handleClose = useCallback(() => {
 		dispatch(closeCustomFunctionDialog())
