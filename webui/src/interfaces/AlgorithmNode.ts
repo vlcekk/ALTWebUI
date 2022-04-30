@@ -53,6 +53,7 @@ export const outputNodeTypes = [
 
 export const algorithmNodeTypes = [
 	'algorithm',
+	'customFunction',
 	...inputNodeTypes,
 	...outputNodeTypes
 ] as const

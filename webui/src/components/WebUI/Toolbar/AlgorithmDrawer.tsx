@@ -131,6 +131,12 @@ export const AlgorithmDrawer = () => {
 		[handleButtonClick]
 	)
 
+	const handleCustomFunction = useCallback(
+		() =>
+			handleButtonClick('customFunction', 'Custom Function', '', []),
+		[handleButtonClick]
+	)
+
 	return (
 		<Drawer
 			className={classes.drawer}
@@ -158,7 +164,13 @@ export const AlgorithmDrawer = () => {
 					<ListItemText>Dot Output</ListItemText>
 				</ListItem>
 			</List>
-      <Divider />
+			<Divider />
+			<List>
+				<ListItem button onClick={handleCustomFunction}>
+					<ListItemText>Custom Function</ListItemText>
+				</ListItem>
+			</List>
+      			<Divider />
 			<AlgorithmList />
 		</Drawer>
 	)

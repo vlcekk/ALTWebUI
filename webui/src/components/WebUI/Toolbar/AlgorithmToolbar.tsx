@@ -10,6 +10,7 @@ import { WebUITheme } from '../../../interfaces/Theme'
 import { AlgorithmCanvasToolbar } from './AlgorithmCanvasToolbar'
 import { OutputDialog } from 'components/WebUI/Dialog/OutputDialog/OutputDialog'
 import { AlgorithmHints } from '../AlgorithmHints'
+import CustomFunctionDialog from 'components/WebUI/Dialog/CustomFunctionDialog'
 
 const useStyles = makeStyles<WebUITheme>((theme) => ({
 	root: {
@@ -41,6 +42,7 @@ const AlgorithmToolbar = () => {
 				Evaluate
 			</Fab>
 			<InputDialog />
+			<CustomFunctionDialog />
 			<OutputDialog />
 			<StatemakerDialog />
 			<DotDialog />

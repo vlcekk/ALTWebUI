@@ -31,6 +31,11 @@ export interface AlgorithmUIState {
 		initialValue: any
 		editedNodeId: string
 	}
+	customFunctionDialog: {
+		open: boolean
+		initialValue: string
+		editedNodeId: string
+	}
 	showHint: boolean
 }
 
@@ -67,6 +72,11 @@ export const initialAlgorithmUIState: AlgorithmUIState = {
 	inputDialog: {
 		open: false,
 		dataType: '',
+		initialValue: '',
+		editedNodeId: ''
+	},
+	customFunctionDialog: {
+		open: false,
 		initialValue: '',
 		editedNodeId: ''
 	},
@@ -107,6 +117,11 @@ export const algorithmUIActions = {
 		createAction('openInputDialog', { editedNodeId, dataType, initialValue }),
 
 	closeInputDialog: () => createAction('closeInputDialog'),
+
+	openCustomFunctionDialog: (editedNodeId: string, initialValue: any = '') =>
+		createAction('openCustomFunctionDialog', { editedNodeId, initialValue }),
+
+	closeCustomFunctionDialog: () => createAction('closeCustomFunctionDialog'),
 
 	toggleHint: () => createAction('toggleHint')
 }
@@ -207,6 +222,26 @@ export const algorithmUIReducer = (
 				...state,
 				inputDialog: {
 					...state.inputDialog,
+					open: false
+				}
+			}
+		}
+		case 'openCustomFunctionDialog': {
+			const { editedNodeId, initialValue } = action.payload
+			return {
+				...state,
+				customFunctionDialog: {
+					open: true,
+					editedNodeId,
+					initialValue
+				}
+			}
+		}
+		case 'closeCustomFunctionDialog': {
+			return {
+				...state,
+				customFunctionDialog: {
+					...state.customFunctionDialog,
 					open: false
 				}
 			}
