@@ -1,10 +1,22 @@
+#include <algorithm>
 #include <iostream>
 #include <json/json.h>
 #include <json/writer.h>
+#include <regex>
 #include <registry/Registry.h>
 #include <version.hpp>
 #include "introspect.hpp"
 #include "utils/json.hpp"
+
+namespace {
+static const std::array ignoredAlgorithms = {std::regex {"^example::.*"}};
+
+bool isIgnored(const std::string& fullyQualifiedName)
+{
+    return std::any_of(ignoredAlgorithms.begin(), ignoredAlgorithms.end(), [&](const auto& regex) { return std::regex_match(fullyQualifiedName, regex); });
+}
+
+}
 
 Json::Value getAlgorithmOverloadJSON(const ext::tuple<abstraction::AlgorithmFullInfo, std::optional<std::string>>& overload)
 {
@@ -77,8 +89,13 @@ Json::Value getAlgorithmJSON(const ext::pair<std::string, ext::vector<std::strin
 Json::Value getAlgorithmsJSON()
 {
     Json::Value algorithmsJSON(Json::arrayValue);
-    for (const auto& algorithm : abstraction::Registry::listAlgorithms())
+    for (const auto& algorithm : abstraction::Registry::listAlgorithms()) {
+        if (isIgnored(algorithm.first)) {
+            continue;
+        }
+
         algorithmsJSON.append(getAlgorithmJSON(algorithm));
+    }
 
     return algorithmsJSON;
 }
