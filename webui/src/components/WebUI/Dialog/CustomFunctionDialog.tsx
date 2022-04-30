@@ -11,6 +11,8 @@ import {
 	Divider,
 	TextField,
 	DialogContent,
+	Grid,
+	InputLabel
 } from '@material-ui/core'
 import CloseIcon from '@material-ui/icons/Close'
 import { ReduxState } from 'reducers'
@@ -76,7 +78,25 @@ const CustomFunctionDialog = () => {
 		[]
 	)
 
-	const handleTextFieldChange = useCallback(
+	const handleNameChange = useCallback(
+		(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+			setName(e.currentTarget.value),
+		[]
+	)
+
+	const handleParameterChange = useCallback(
+		(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+			setParameters(e.currentTarget.value),
+		[]
+	)
+
+	const handleResultTypeChange = useCallback(
+		(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+			setResultType(e.currentTarget.value),
+		[]
+	)
+
+	const handleFunctionChange = useCallback(
 		(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
 			setFunctions(e.currentTarget.value),
 		[]
@@ -100,13 +120,51 @@ const CustomFunctionDialog = () => {
 			</DialogTitle>
 			<Divider />
 			<DialogContent className={classes.dialogContent}>
-					<TextField
-						className={classes.textField}
-						variant="filled"
-						multiline
-						value={functions}
-						onChange={handleTextFieldChange}
-					/>
+				<Grid container direction={'column'} spacing={2}>
+						<Grid item xs={12}>
+							<InputLabel id='functionNameLabel'>Function name</InputLabel>
+							<TextField
+								className={classes.textField}
+								variant='filled'
+								color='primary'
+								size='small'
+								value={name}
+								onChange={handleNameChange}
+							/>
+						</Grid>
+						<Grid item xs={12}>
+							<InputLabel id='parametersLabel'>Parameters</InputLabel>
+							<TextField
+								className={classes.textField}
+								variant='filled'
+								color='primary'
+								size='small'
+								value={parameters}
+								onChange={handleParameterChange}
+							/>
+						</Grid>
+					<Grid item container xs={12}>
+						<InputLabel id='returnTypeLabel'>Return type</InputLabel>
+						<TextField
+							className={classes.textField}
+							variant='filled'
+							color='primary'
+							size='small'
+							value={resultType}
+							onChange={handleResultTypeChange}
+						/>
+					</Grid>
+					<Grid item container xs={12}>
+						<InputLabel id='functionLabel'>Function body</InputLabel>
+						<TextField
+							className={classes.textField}
+							variant="filled"
+							multiline
+							value={functions}
+							onChange={handleFunctionChange}
+						/>
+					</Grid>
+				</Grid>
 			</DialogContent>
 			<DialogActions>
 				<Button onClick={handleClose} color="primary">
