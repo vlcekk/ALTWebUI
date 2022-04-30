@@ -1,5 +1,5 @@
 import React, { useCallback, useState, useMemo } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
+import { batch, useDispatch, useSelector } from 'react-redux'
 import {
 	Dialog,
 	DialogActions,
@@ -17,10 +17,16 @@ import {
 import CloseIcon from '@material-ui/icons/Close'
 import { ReduxState } from 'reducers'
 import { algorithmUIActions } from 'reducers/algorithmUI'
+import { dataToCustomFunction } from 'interfaces/CustomFunction'
+import { algorithmDataActions } from 'reducers/algorithmData'
 
 const {
 	closeCustomFunctionDialog
 } = algorithmUIActions
+
+const {
+	setCustomFunctionNode
+} = algorithmDataActions
 
 const useStyles = makeStyles({
 	dialogPaper: {
@@ -102,6 +108,25 @@ const CustomFunctionDialog = () => {
 		[]
 	)
 
+	const handleApply = useCallback(
+		() =>
+			batch(() => {
+				handleClose()
+
+				if (editedNode)
+					dispatch(setCustomFunctionNode(editedNode.id, dataToCustomFunction(name, parameters, resultType, functions)))
+			}),
+		[
+			dispatch,
+			handleClose,
+			editedNode,
+			name,
+			parameters,
+			resultType,
+			functions
+		]
+	)
+
 	return (
 		<Dialog
 			classes={dialogClasses}
@@ -167,7 +192,7 @@ const CustomFunctionDialog = () => {
 				</Grid>
 			</DialogContent>
 			<DialogActions>
-				<Button onClick={handleClose} color="primary">
+				<Button onClick={handleApply} color="primary">
 					Done
 				</Button>
 			</DialogActions>

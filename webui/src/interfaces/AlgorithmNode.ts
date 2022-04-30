@@ -4,6 +4,7 @@ import StateData from './StateData'
 import { isString, isNumber } from '../utils/typeGuards'
 import GrammarData from 'interfaces/GrammarData'
 import { TableAutomaton } from 'interfaces/TableRow'
+import { CustomFunction } from 'interfaces/CustomFunction'
 
 interface ParsedInputParameters {
 	name: string
@@ -77,7 +78,7 @@ export const isOutputNodeTextType = (
 ): nodeType is OutputNodeType =>
 	isOutputNode(nodeType) && nodeType === 'output'
 
-export type AlgorithmNodeValue = string | number | boolean | StateData | GrammarData | TableAutomaton
+export type AlgorithmNodeValue = string | number | boolean | StateData | GrammarData | TableAutomaton | CustomFunction
 
 export default interface AlgorithmNode {
 	id: string

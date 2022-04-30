@@ -23,6 +23,7 @@ import { updateIncompatibleEdges } from 'utils/errors'
 import { NodeOutputs } from 'interfaces/NodeOutputs'
 import GrammarData, { grammarTypeMap } from 'interfaces/GrammarData'
 import { rowToAutomaton, TableAutomaton } from 'interfaces/TableRow'
+import { CustomFunction } from 'interfaces/CustomFunction'
 
 export const algorithmDataActions = {
 	addNode: (data: PartialProperties<AlgorithmNode, 'id'>) =>
@@ -56,6 +57,9 @@ export const algorithmDataActions = {
 
 	setInputStringToParse: (id: string, value: string, nodeType: InputNodeTypesToParse, castData: Casts) =>
 		createAction('setInputStringToParse', { id, value, nodeType, castData }),
+
+	setCustomFunctionNode: (id: string, value: CustomFunction) =>
+		createAction('setCustomFunctionNode', { id, value }),
 
 	setOutputValues: (values: Map<string, NodeOutputs>) =>
 		createAction('setOutputValues', values),
@@ -366,6 +370,23 @@ export const algorithmReducer = (
 				outputValues: Map(),
 				errors,
 				incompatibleEdges
+			}
+		}
+		case 'setCustomFunctionNode': {
+			const { id, value } = action.payload
+			const nodeResultType = value.resultType
+
+			return {
+				...state,
+				nodes: state.nodes.update(id, emptyNode, (node) => ({
+					...node,
+					name: value.name,
+					params: value.params,
+					resultType: nodeResultType,
+					nodeType: 'customFunction',
+					value: value
+				})),
+				outputValues: Map()
 			}
 		}
 		case 'setOutputValues': {
