@@ -55,7 +55,7 @@ function getTransitions(state: string, states: StateMap, transitions: Transition
         })
         if (endStatesNames.length === 0)
             endStatesNames.push('-')
-        resultTransitions.push(endStatesNames.join(','))
+        resultTransitions.push(endStatesNames.join(', '))
     })
 
     return resultTransitions
