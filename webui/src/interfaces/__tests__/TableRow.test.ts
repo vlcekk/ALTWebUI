@@ -1,4 +1,4 @@
-import { InputRow, rowToAutomaton, sortAlphabet } from 'interfaces/TableRow'
+import { Row, rowToAutomaton, sortAlphabet } from 'interfaces/TableRow'
 
 test('Alphabet sorting 1', () => {
     const input = ['a', '#E', 'b', 'z', 'aa']
@@ -14,7 +14,7 @@ test('Alphabet sorting 2', () => {
 
 const alphabetDKA = ['0', '1']
 
-const rowsDKA: InputRow[] = [
+const rowsDKA: Row[] = [
     { id: '1', type: 'both', stateName: '0', transitions: ['0', '1']},
     { id: '2', type: '', stateName: '1', transitions: ['2', '0']},
     { id: '3', type: '', stateName: '2', transitions: ['1', '2']}
@@ -22,7 +22,7 @@ const rowsDKA: InputRow[] = [
 
 const alphabetNKA = ['a', 'b']
 
-const rowsNKA: InputRow[] = [
+const rowsNKA: Row[] = [
     { id: '1', type: 'both', stateName: 'A', transitions: ['A,C', 'B']},
     { id: '2', type: '', stateName: 'B', transitions: ['B ,D', '']},
     { id: '3', type: 'out', stateName: 'C', transitions: ['', '']},
