@@ -162,8 +162,8 @@ export function rowToAutomaton(automaton: TableAutomaton): Data {
             )
 
             row.transitions.forEach((transition, index) => {
-                const singleTransitions = transition
-                    .replace(/\s/g, '').split(/[,|]/g)
+                const singleTransitions = transition.split(/[,|]/g)
+                    .map((singleTransition) => singleTransition.trim())
                     .filter((filterState) => filterState !== '')
 
                 singleTransitions.forEach((endState) => {
