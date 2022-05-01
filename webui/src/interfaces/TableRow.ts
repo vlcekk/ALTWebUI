@@ -115,6 +115,12 @@ export const sortAlphabet = (a: string, b: string) => {
         return a.localeCompare(b)
 }
 
+export function splitTransitions(states: string): string[] {
+    return states.split(/[,|]/g)
+        .map((singleState) => singleState.trim())
+        .filter((filterState) => filterState !== '')
+}
+
 export function rowToAutomaton(automaton: TableAutomaton): Data {
     let states: StateMap = automaton.table.reduce((acc, row) => {
         //skip empty row
@@ -162,9 +168,7 @@ export function rowToAutomaton(automaton: TableAutomaton): Data {
             )
 
             row.transitions.forEach((transition, index) => {
-                const singleTransitions = transition.split(/[,|]/g)
-                    .map((singleTransition) => singleTransition.trim())
-                    .filter((filterState) => filterState !== '')
+                const singleTransitions = splitTransitions(transition)
 
                 singleTransitions.forEach((endState) => {
                     const id = uuidv4()

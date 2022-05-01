@@ -31,6 +31,7 @@ import { isFirstUpper, validateSymbols } from 'utils/validation'
 import InputAutomatonField from 'components/WebUI/Dialog/InputDialog/InputAutomatonField'
 import {
 	Row,
+	splitTransitions,
 	StateType,
 	TableAutomaton
 } from 'interfaces/TableRow'
@@ -223,7 +224,7 @@ const InputDialog = () => {
 	const handleApply = useCallback(
 		() =>
 			batch(() => {
-				if (!validateInitialSymbol()) {
+				if (!validateInitialSymbol() || !validateTransitions()) {
 					return
 				}
 
@@ -462,6 +463,55 @@ const InputDialog = () => {
 			return newRow
 		})
 		setTable(data)
+	}
+
+	const validateTransitions = () => {
+		if (type === 'Automaton' && automatonTabValue() === 1) {
+			//check symbols
+			for (let symbol of symbols()) {
+				const name = symbol.trim()
+				//check state name
+				if (/[\\/\-()=*`!@#$%^&+?\s]/g.test(name)) {
+					enqueueSnackbar('Symbol contains a forbidden character', {variant: 'error'})
+					return false
+				} else if (/^[0-9]/g.test(name)) {
+					enqueueSnackbar('Symbol starts with a digit', {variant: 'error'})
+					return false
+				}
+			}
+
+			for (let row of table()) {
+				const name = row.stateName.trim()
+				//check state name
+				if (/[\\/\-()=*`!@#$%^&+?\s]/g.test(name)) {
+					enqueueSnackbar('State name contains a forbidden character', {variant: 'error'})
+					return false
+				} else if (/^[0-9]/g.test(name)) {
+					enqueueSnackbar('State name starts with a digit', {variant: 'error'})
+					return false
+				}
+
+				//check transitions
+				for (let field of row.transitions) {
+					const states = splitTransitions(field)
+
+					if (states.some((state) => /\s/g.test(state))) {
+						enqueueSnackbar('State name from transitions contains a whitespace', {variant: 'error'})
+						return false
+					} else if (states.some((state) => /[\\/\-()=*`!@#$%^&+?]/g.test(state))) {
+						enqueueSnackbar('State name from transitions contains a forbidden character', {variant: 'error'})
+						return false
+					} else if (states.some((state) => /^[0-9]/g.test(state))) {
+						enqueueSnackbar('State name from transitions starts with a digit', {variant: 'error'})
+						return false
+					}
+				}
+			}
+
+			return true
+		}
+
+		return true
 	}
 
 	if (!editedNode) return null
