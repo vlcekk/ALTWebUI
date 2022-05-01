@@ -1,4 +1,5 @@
 import { Set } from 'immutable'
+import { Row, splitTransitions } from 'interfaces/TableRow'
 
 /**
  * Checks if object has p property
@@ -148,4 +149,60 @@ export const validateSymbols = (symbols: Set<string>) => {
 	else if (symbols.some((symbol) => /(\(|\)|^\d|{|}|-)/.test(symbol)))
 		throw new Error('Symbol contains forbidden character')
 	return
+}
+
+/**
+ * Validates automaton data from form
+ * @param symbols
+ * @param table
+ */
+export const validateTransitions = (symbols: string[], table: Row[]) => {
+	const transitionRegex = /[\\/\-()=*`!@#$%^&+?'"<>]/g
+	const regex = /[|\\/\-()=*`!@#$%^&+?'"<>\s]/g
+	const digits = /^[0-9]/g
+	//check symbols
+	for (let symbol of symbols) {
+		const name = symbol.trim()
+		if (regex.test(name)) {
+			throw new Error('Symbol contains a forbidden character')
+		} else if (digits.test(name)) {
+			throw new Error('Symbol starts with a digit')
+		}
+	}
+
+	for (let row of table) {
+		const name = row.stateName.trim()
+		//check state name
+		if (regex.test(name)) {
+			throw new Error('State name contains a forbidden character')
+		}
+		else if (digits.test(name)) {
+			throw new Error('State name starts with a digit')
+		}
+
+		//check transitions
+		for (let field of row.transitions) {
+			const states = splitTransitions(field)
+
+			if (states.some((state) => /\s/g.test(state))) {
+				throw new Error('State name in transitions contains a whitespace')
+			} else if (states.some((state) => transitionRegex.test(state))) {
+				throw new Error('State name in transitions contains a forbidden character')
+			} else if (states.some((state) => digits.test(state))) {
+				throw new Error('State name in transitions starts with a digit')
+			}
+		}
+	}
+}
+
+/**
+ * Check if initial symbol is present and nonterminal
+ * @param initialSymbol
+ */
+export const validateInitialSymbol = (initialSymbol: string) => {
+	if (initialSymbol === '') {
+		throw new Error('Please fill in initial symbol')
+	} else if (!isFirstUpper(initialSymbol)) {
+		throw new Error('Initial symbol must be nonterminal')
+	}
 }

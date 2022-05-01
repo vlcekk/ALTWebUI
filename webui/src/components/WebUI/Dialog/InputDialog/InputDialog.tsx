@@ -27,11 +27,14 @@ import InputFormatLink from 'components/WebUI/Dialog/InputDialog/InputFormatLink
 import { dataToGrammar, GrammarType, Rule } from 'interfaces/GrammarData'
 import { useSyncState } from 'hooks/useSyncState'
 import { useSnackbar } from 'notistack'
-import { isFirstUpper, validateSymbols } from 'utils/validation'
+import {
+	validateInitialSymbol,
+	validateSymbols,
+	validateTransitions
+} from 'utils/validation'
 import InputAutomatonField from 'components/WebUI/Dialog/InputDialog/InputAutomatonField'
 import {
 	Row,
-	splitTransitions,
 	StateType,
 	TableAutomaton
 } from 'interfaces/TableRow'
@@ -224,10 +227,6 @@ const InputDialog = () => {
 	const handleApply = useCallback(
 		() =>
 			batch(() => {
-				if (!validateInitialSymbol() || !validateTransitions()) {
-					return
-				}
-
 				let isError = false
 
 				if (!editedNode) return
@@ -246,6 +245,12 @@ const InputDialog = () => {
 						if (automatonTabValue() === 0) {
 							dispatch(setInputStringToParse(editedNode.id, stringValue, 'inputStringAutomaton', castData))
 						} else {
+							try {
+								validateTransitions(symbols(), table())
+							} catch(e: any) {
+								enqueueSnackbar(e.message, { variant: 'error' })
+								return
+							}
 							dispatch(setInputTableAutomaton(editedNode.id, { symbols: symbols(), table: table() } as TableAutomaton, castData))
 						}
 						break
@@ -254,6 +259,13 @@ const InputDialog = () => {
 							dispatch(setInputStringToParse(editedNode.id, stringValue, 'inputStringGrammar', castData))
 						}
 						else {
+							try {
+								validateInitialSymbol(initialSymbol())
+							} catch(e: any) {
+								enqueueSnackbar(e.message, { variant: 'error' })
+								return
+							}
+
 							clearEmptyRules()
 							let content = dataToGrammar(initialSymbol(), grammarType(), ruleFields())
 							try {
@@ -377,20 +389,6 @@ const InputDialog = () => {
 		setRuleFields(values)
 	}
 
-	const validateInitialSymbol = () => {
-		if (type === 'Grammar' && grammarTabValue() === 1) {
-			if (initialSymbol() === '') {
-				enqueueSnackbar('Please fill in initial symbol', { variant: 'error' })
-				return false
-			} else if (!isFirstUpper(initialSymbol())) {
-				enqueueSnackbar('Initial symbol must be nonterminal', { variant: 'error' })
-				return false
-			}
-			return true
-		}
-		return true
-	}
-
 	const clearEmptyRules = () => {
 		const values = ruleFields().filter((rule) => rule.left !== '')
 		setRuleFields(values)
@@ -463,55 +461,6 @@ const InputDialog = () => {
 			return newRow
 		})
 		setTable(data)
-	}
-
-	const validateTransitions = () => {
-		if (type === 'Automaton' && automatonTabValue() === 1) {
-			//check symbols
-			for (let symbol of symbols()) {
-				const name = symbol.trim()
-				//check state name
-				if (/[\\/\-()=*`!@#$%^&+?\s]/g.test(name)) {
-					enqueueSnackbar('Symbol contains a forbidden character', {variant: 'error'})
-					return false
-				} else if (/^[0-9]/g.test(name)) {
-					enqueueSnackbar('Symbol starts with a digit', {variant: 'error'})
-					return false
-				}
-			}
-
-			for (let row of table()) {
-				const name = row.stateName.trim()
-				//check state name
-				if (/[\\/\-()=*`!@#$%^&+?\s]/g.test(name)) {
-					enqueueSnackbar('State name contains a forbidden character', {variant: 'error'})
-					return false
-				} else if (/^[0-9]/g.test(name)) {
-					enqueueSnackbar('State name starts with a digit', {variant: 'error'})
-					return false
-				}
-
-				//check transitions
-				for (let field of row.transitions) {
-					const states = splitTransitions(field)
-
-					if (states.some((state) => /\s/g.test(state))) {
-						enqueueSnackbar('State name from transitions contains a whitespace', {variant: 'error'})
-						return false
-					} else if (states.some((state) => /[\\/\-()=*`!@#$%^&+?]/g.test(state))) {
-						enqueueSnackbar('State name from transitions contains a forbidden character', {variant: 'error'})
-						return false
-					} else if (states.some((state) => /^[0-9]/g.test(state))) {
-						enqueueSnackbar('State name from transitions starts with a digit', {variant: 'error'})
-						return false
-					}
-				}
-			}
-
-			return true
-		}
-
-		return true
 	}
 
 	if (!editedNode) return null
