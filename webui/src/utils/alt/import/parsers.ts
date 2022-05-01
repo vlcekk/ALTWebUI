@@ -6,17 +6,18 @@ import StateData from 'interfaces/StateData'
 import { grammar as pegForGrammar } from 'utils/alt/import/grammars/grammar'
 import { automaton as pegForAutomaton } from 'utils/alt/import/grammars/automaton'
 
-function parse(input: string, grammar: string) {
-    const parser = peggy.generate(grammar, {
-    	grammarSource: grammar,
+function createParser(peg: string) {
+    return peggy.generate(peg, {
+        grammarSource: peg,
         output: 'parser',
     })
-
-    return parser.parse(input)
 }
 
+const grammarParser = createParser(pegForGrammar)
+const automatonParser = createParser(pegForAutomaton)
+
 export function parseGrammar(input: string): GrammarData {
-    const res = parse(input, pegForGrammar)
+    const res = grammarParser.parse(input)
 	return { ...res, nonterminals: Set.of(...res.nonterminals), terminals: Set.of(...res.terminals) } // FIXME: Create set in the parser
 }
 
@@ -88,5 +89,5 @@ function toStateData(parsedAutomaton: any): StateData {
 }
 
 export function parseAutomaton(input: string): StateData {
-    return toStateData(parse(input, pegForAutomaton))
+    return toStateData(automatonParser.parse(input))
 }
