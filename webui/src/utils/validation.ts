@@ -156,7 +156,7 @@ export const validateSymbols = (symbols: Set<string>) => {
  * @param symbols
  * @param table
  */
-export const validateTransitions = (symbols: string[], table: Row[]) => {
+export const validateAutomaton = (symbols: string[], table: Row[]) => {
 	const transitionRegex = /[\\/\-()=*`!@#$%^&+?'"<>]/g
 	const regex = /[|\\/\-()=*`!@#$%^&+?'"<>\s]/g
 	const digits = /^[0-9]/g
@@ -170,6 +170,8 @@ export const validateTransitions = (symbols: string[], table: Row[]) => {
 		}
 	}
 
+	let hasInitial = false
+
 	for (let row of table) {
 		const name = row.stateName.trim()
 		//check state name
@@ -179,6 +181,9 @@ export const validateTransitions = (symbols: string[], table: Row[]) => {
 		else if (digits.test(name)) {
 			throw new Error('State name starts with a digit')
 		}
+
+		if (row.type === 'in' || row.type === 'both')
+			hasInitial = true
 
 		//check transitions
 		for (let field of row.transitions) {
@@ -193,6 +198,9 @@ export const validateTransitions = (symbols: string[], table: Row[]) => {
 			}
 		}
 	}
+
+	if (!hasInitial)
+		throw new Error('Missing initial state')
 }
 
 /**

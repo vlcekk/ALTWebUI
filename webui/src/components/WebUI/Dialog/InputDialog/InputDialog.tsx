@@ -30,7 +30,7 @@ import { useSnackbar } from 'notistack'
 import {
 	validateInitialSymbol,
 	validateSymbols,
-	validateTransitions
+	validateAutomaton
 } from 'utils/validation'
 import InputAutomatonField from 'components/WebUI/Dialog/InputDialog/InputAutomatonField'
 import {
@@ -246,7 +246,7 @@ const InputDialog = () => {
 							dispatch(setInputStringToParse(editedNode.id, stringValue, 'inputStringAutomaton', castData))
 						} else {
 							try {
-								validateTransitions(symbols(), table())
+								validateAutomaton(symbols(), table())
 							} catch(e: any) {
 								enqueueSnackbar(e.message, { variant: 'error' })
 								return
