@@ -15,7 +15,7 @@ import {
     SyncAlt,
     ArrowRightAlt,
 } from '@material-ui/icons'
-import importData from 'utils/import/automaton-txt-fit'
+import { parseAutomaton } from 'utils/alt/import/parsers'
 import { createTableRows, getAlphabet, sortAlphabet } from 'interfaces/TableRow'
 
 const DELTA = '\u03B4'
@@ -48,7 +48,7 @@ export const OutputTable = (props: OutputTableProps) => {
     const { content } = props
     const classes = useStyles()
 
-    const automaton = importData(content)
+    const automaton = parseAutomaton(content)
     const alphabet = Array.from(getAlphabet(automaton.transitions).values())
         .sort((a, b) => sortAlphabet(a, b))
     const rows = createTableRows(automaton, alphabet)

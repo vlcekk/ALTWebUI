@@ -11,7 +11,7 @@ import AlgorithmNode, {
 	isInputNode
 } from '../../../interfaces/AlgorithmNode'
 import StateData from '../../../interfaces/StateData'
-import importData from 'utils/import/automaton-txt-fit'
+import { parseAutomaton } from 'utils/alt/import/parsers'
 import { getNodeLabelText } from 'utils/textSize'
 import useNodeSize from 'hooks/useNodeSize'
 import { OUTPUT_HEADER, VERBOSE_HEADER } from 'components/WebUI/Dialog/OutputDialog/OutputDialog'
@@ -270,7 +270,7 @@ const NodeContainer = (props: Props) => {
 		switch (data.nodeType) {
 			case 'outputAutomaton': {
 				batch(() => {
-					dispatch(set(importData(outputValue)))
+					dispatch(set(parseAutomaton(outputValue)))
 					dispatch(positionAutomaton())
 					dispatch(setStatemakerOpen(true, false))
 				})

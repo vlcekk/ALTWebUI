@@ -4,12 +4,12 @@ jest.mock('uuid', () => {
 })
 
 import uuid from 'uuid'
-import importData from 'utils/import/automaton-txt-fit'
+import { parseAutomaton } from 'utils/alt/import/parsers'
 
-import StateData from '../../../interfaces/StateData'
-import Map from '../../../interfaces/Map'
-import State from '../../../interfaces/State'
-import Transition from '../../../interfaces/Transition'
+import StateData from 'interfaces/StateData'
+import Map from 'interfaces/Map'
+import State from 'interfaces/State'
+import Transition from 'interfaces/Transition'
 
 type StateMap = Map<State>
 type TransitionMap = Map<Transition>
@@ -27,50 +27,46 @@ const stateMap = stateMapFactory(
 	{ id: '1', name: 's1' },
 	{ id: '2', name: 's2' },
 	{ id: '3', name: 's3' },
-	{ id: '4', name: 's4' }
+	{ id: '4', name: 's4' },
+	{ id: '5', name: 's5' }
 )
 
 const transition1: Transition = {
-	id: '5',
+	id: '6',
 	name: 't1',
 	startState: '1',
 	endState: '2'
 }
 const transition2: Transition = {
-	id: '6',
+	id: '7',
 	name: 't2',
 	startState: '1',
 	endState: '1'
 }
 const transition3: Transition = {
-	id: '7',
+	id: '8',
 	name: 't3',
 	startState: '2',
 	endState: '3'
 }
 const transition4: Transition = {
 	id: '9',
+	name: 't3',
+	startState: '4',
+	endState: '5'
+}
+const transition5: Transition = {
+	id: '10',
 	name: 't4',
 	startState: '4',
 	endState: '1'
 }
-const transition5: Transition = {
-	id: '9',
-	name: 't5',
-	startState: '4',
-	endState: '1a'
-}
-const transition6: Transition = {
-	id: '10',
-	name: 't4',
-	startState: '4',
-	endState: '2'
-}
 const transitionMap: TransitionMap = {
-	5: transition1,
-	6: transition2,
-	7: transition3,
-	9: transition4
+	6: transition1,
+	7: transition2,
+	8: transition3,
+	9: transition4,
+	10: transition5,
 }
 
 export const data: StateData = {
@@ -247,23 +243,23 @@ describe('import txt-fit', () => {
 	beforeEach(() => (uuid as any).reset())
 
 	it('converts DFA', () => {
-		expect(importData(file)).toEqual(data)
+		expect(parseAutomaton(file)).toEqual(data)
 	})
 
 	it('converts NFA', () => {
-		expect(importData(NFAFile)).toEqual(NFA)
+		expect(parseAutomaton(NFAFile)).toEqual(NFA)
 	})
 
 	it('converts DFA with set syntax', () => {
-		expect(importData(DFASetFile)).toEqual(setDFA)
+		expect(parseAutomaton(DFASetFile)).toEqual(setDFA)
 	})
 
 	it('converts GlushkovNFA', () => {
-		expect(importData(GlushkovNFAFile)).toEqual(GluskovNFA)
+		expect(parseAutomaton(GlushkovNFAFile)).toEqual(GluskovNFA)
 	})
 
 	it('converts an NFA with states identified by a sequence of numbers', () => {
-		expect(importData(MultipleDigitStatesFile)).toEqual(MultipleDigitStates)
+		expect(parseAutomaton(MultipleDigitStatesFile)).toEqual(MultipleDigitStates)
 	})
 
 	afterAll(() => jest.resetModules())
