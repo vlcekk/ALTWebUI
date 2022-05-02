@@ -4,7 +4,7 @@ import { Set } from 'immutable'
 import { v4 as uuidv4 } from 'uuid'
 import { EPSILON_CHAR } from 'components/WebUI/Dialog/OutputDialog/OutputTable'
 
-export const stateTypes = ['', 'in', 'out', 'both'] as const
+export const stateTypes = ['', 'in', 'out', 'inout'] as const
 export type StateType = typeof stateTypes[number]
 
 /**
@@ -73,7 +73,7 @@ export function createTableRows(automaton: Data, alphabet: string[]) {
         const final = automaton.finalStates.some((final) => final === state.id)
         let type: StateType = ''
         if (initial && final)
-            type = 'both'
+            type = 'inout'
         else if (initial)
             type = 'in'
         else if (final)
@@ -140,7 +140,7 @@ export function rowToAutomaton(automaton: TableAutomaton): Data {
     }, {} as StateMap)
 
     const initialStates: string[] = automaton.table.reduce((acc, row) => {
-        if (row.type == 'in' || row.type == 'both') {
+        if (row.type == 'in' || row.type == 'inout') {
             const state = Object.values(states).find((state) => state.name === row.stateName)
             if (state) {
                 acc.push(state.id)
@@ -151,7 +151,7 @@ export function rowToAutomaton(automaton: TableAutomaton): Data {
     }, [] as string[])
 
     const finalStates: string[] = automaton.table.reduce((acc, row) => {
-        if (row.type == 'out' || row.type == 'both') {
+        if (row.type == 'out' || row.type == 'inout') {
             const state = Object.values(states).find((state) => state.name === row.stateName)
             if (state) {
                 acc.push(state.id)

@@ -75,7 +75,7 @@ export const OutputTable = (props: OutputTableProps) => {
                             <TableCell align="center">
                                 <Grid container justifyContent="center" wrap="nowrap" direction="row"
                                       alignItems="center">
-                                    {row.type === 'both' &&
+                                    {row.type === 'inout' &&
                                         <SyncAlt className={classes.icon}/>
                                     }
                                     {row.type === 'in' &&

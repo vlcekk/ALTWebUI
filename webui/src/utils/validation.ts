@@ -182,7 +182,7 @@ export const validateAutomaton = (symbols: string[], table: Row[]) => {
 			throw new Error('State name starts with a digit')
 		}
 
-		if (row.type === 'in' || row.type === 'both')
+		if (row.type === 'in' || row.type === 'inout')
 			hasInitial = true
 
 		//check transitions
