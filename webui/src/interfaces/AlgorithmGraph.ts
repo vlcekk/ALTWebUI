@@ -14,6 +14,7 @@ import { v4 as uuidv4 } from 'uuid'
 import { NodeOutputs } from 'interfaces/NodeOutputs'
 import GrammarData, { grammarToString } from 'interfaces/GrammarData'
 import { rowToAutomaton, TableAutomaton } from 'interfaces/TableRow'
+import { CustomFunction, customFunctionToString } from 'interfaces/CustomFunction'
 
 export interface AlgorithmGraph {
 	nodes: Map<string, AlgorithmNode>
@@ -127,8 +128,18 @@ export const serialize = (graph: AlgorithmGraph) => {
 
 	let nodes = graph.nodes
 	const inputs = inputMaps(graph.nodes)
-	let algorithmNodes = nodes.filter((node) => node.nodeType === 'algorithm')
+	let algorithmNodes = nodes.filter((node) => node.nodeType === 'algorithm' || node.nodeType === 'customFunction')
 	const outputs: string[] = []
+	const customFunctions: string[] = []
+
+	nodesSeq
+		.filter((node) => node.nodeType === 'customFunction')
+		.forEach((node) => {
+			//todo check if its already defined
+			if (node.value) {
+				customFunctions.push(customFunctionToString(node.value as CustomFunction))
+			}
+	})
 
 	nodesSeq
 		.filter((node) => node.nodeType === 'inputAutomaton' || node.nodeType === 'inputTableAutomaton')
@@ -239,23 +250,26 @@ export const serialize = (graph: AlgorithmGraph) => {
 		})
 
 	return {
-		inputs: {
-			bools: inputs.bools.toJS(),
-			ints: inputs.ints.toJS(),
-			doubles: inputs.doubles.toJS(),
-			strings: inputs.strings.toJS()
-		},
-		algorithms: algorithmNodes
-			.map(({ name, templateParams }) => ({ name, templateParams }))
-			.toJS(),
-		outputs,
-		pipes: edges
-			.valueSeq()
-			.map((edge) => ({
-				from: edge.startNodeId,
-				to: edge.endNodeId,
-				paramIndex: edge.endParamIndex
-			}))
-			.toArray()
+		customFunctions: customFunctions,
+		graph: {
+			inputs: {
+				bools: inputs.bools.toJS(),
+				ints: inputs.ints.toJS(),
+				doubles: inputs.doubles.toJS(),
+				strings: inputs.strings.toJS()
+			},
+			algorithms: algorithmNodes
+				.map(({ name, templateParams }) => ({ name, templateParams }))
+				.toJS(),
+			outputs,
+			pipes: edges
+				.valueSeq()
+				.map((edge) => ({
+					from: edge.startNodeId,
+					to: edge.endNodeId,
+					paramIndex: edge.endParamIndex
+				}))
+				.toArray()
+		}
 	}
 }

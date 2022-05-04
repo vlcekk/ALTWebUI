@@ -20,7 +20,6 @@ import { algorithmUIActions } from 'reducers/algorithmUI'
 import {
 	dataToCustomFunction,
 	emptyCustomFunction,
-	functionBodyToString,
 	functionParamsToString
 } from 'interfaces/CustomFunction'
 import { algorithmDataActions } from 'reducers/algorithmData'
@@ -86,7 +85,7 @@ const CustomFunctionDialog = () => {
 			setName(initialValue.name)
 			setParameters(functionParamsToString(initialValue.params))
 			setResultType(initialValue.resultType)
-			setFunctions(functionBodyToString(initialValue.functions))
+			setFunctions(initialValue.body)
 		} else {
 			setName('')
 			setParameters('')

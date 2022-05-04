@@ -4,14 +4,14 @@ export interface CustomFunction {
     name: string
     params: AlgorithmParam[]
     resultType: AlibType
-    functions: string[]
+    body: string
 }
 
 export const emptyCustomFunction: CustomFunction = {
     name: '',
     params: [],
     resultType: '',
-    functions: []
+    body: ''
 }
 
 export function dataToCustomFunction(name: string, params: string, resultType: string, body: string): CustomFunction {
@@ -25,13 +25,12 @@ export function dataToCustomFunction(name: string, params: string, resultType: s
         return acc
     }, [] as AlgorithmParam[])
 
-    const functions = body.split(',')
 
     return {
         name: name,
         params: parsedParameters,
         resultType: resultType,
-        functions: functions
+        body: body
     }
 }
 
@@ -43,8 +42,8 @@ export function functionParamsToString(params: AlgorithmParam[]): string {
     return paramArray.join(', ')
 }
 
-export function functionBodyToString(functions: string[]): string {
-    return functions.reduce((acc, string) => {
-        return acc.concat(string)
-    }, '' as string)
+export function customFunctionToString(func: CustomFunction): string {
+    const params = func.params.map((param) => param.type + ' ' + param.name)
+    return 'function ' + func.name + ' ( ' + params.join(', ') + ' ) '
+    + 'returning ' + func.resultType + ' ' + func.body
 }
