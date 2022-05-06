@@ -81,9 +81,11 @@ export const toTypes = (nodes:  Map<string, AlgorithmNode>, nodeId: string, inde
 }
 
 export const isCastable = (casts: Casts, from: AlibType, to: AlibType) => {
-	return [from, to].includes('abstraction::UnspecifiedType') ||
-	removeTemplate(from) === removeTemplate(to) ||
-	casts[removeTemplate(from)]?.includes(removeTemplate(to))
+	return from === 'auto'
+		|| to === 'auto'
+		|| [from, to].includes('abstraction::UnspecifiedType')
+		|| removeTemplate(from) === removeTemplate(to)
+		|| casts[removeTemplate(from)]?.includes(removeTemplate(to))
 }
 
 /**
