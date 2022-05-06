@@ -1,5 +1,5 @@
-import { validateTypesName, validateStringArr } from '../validation'
-import { ValidateFn } from '../../interfaces/Transformations'
+import { validateTypesName, validateStringArr } from 'utils/validation'
+import { ValidateFn } from 'interfaces/Transformations'
 
 /**
  * Validate txt file

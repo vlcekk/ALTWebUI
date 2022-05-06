@@ -1,8 +1,8 @@
 import { v4 as uuidv4 } from 'uuid'
 
-import StateData from '../../interfaces/StateData'
-import { ImportFn } from '../../interfaces/Transformations'
-import { parseToIndex, parseComposedName } from 'utils/import/alt-common'
+import StateData from 'interfaces/StateData'
+import { ImportFn } from 'interfaces/Transformations'
+import { parseToIndex, parseComposedName } from 'utils/statemaker/import/alt-common'
 
 interface ImportTransition {
 	endState: string

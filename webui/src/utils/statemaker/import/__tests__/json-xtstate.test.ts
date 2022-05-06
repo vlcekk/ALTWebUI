@@ -1,9 +1,16 @@
-import StateData from '../../../interfaces/StateData'
-import Map from '../../../interfaces/Map'
-import State from '../../../interfaces/State'
-import Transition from '../../../interfaces/Transition'
 
-import exportData from '../json-xstate'
+jest.mock('uuid', () => {
+	let id = 0
+	return { v4: () => (++id).toString(), reset: () => (id = 0) }
+})
+
+import uuid from 'uuid'
+import StateData from '../interfaces/StateData'
+import Map from '../interfaces/Map'
+import State from '../interfaces/State'
+import Transition from '../interfaces/Transition'
+
+import importData from '../json-xstate'
 
 type StateMap = Map<State>
 type TransitionMap = Map<Transition>
@@ -52,13 +59,13 @@ const transition2: Transition = {
 	endState: '1'
 }
 const transition3: Transition = {
-	id: '7',
+	id: '8',
 	name: 't3',
 	startState: '2',
 	endState: '3'
 }
 const transition4: Transition = {
-	id: '8',
+	id: '9',
 	name: 't4',
 	startState: '4',
 	endState: '1'
@@ -66,8 +73,8 @@ const transition4: Transition = {
 const transitionMap: TransitionMap = {
 	5: transition1,
 	6: transition2,
-	7: transition3,
-	8: transition4
+	8: transition3,
+	9: transition4
 }
 
 export const data: StateData = {
@@ -84,7 +91,8 @@ export const file: string = `{
         \"s1\": {
             "on": {
                 \"t1\": \"s2\",
-                \"t2\": \"s1\"
+                \"t2\": \"s1\",
+                \"t5\": \"s5\"
             }
         },
         \"s2\": {
@@ -105,12 +113,13 @@ export const file: string = `{
 
 export const file2: string = `{
     \"id\": "statemaker",
-    \"initial\": "",
+    \"initial\": "s5",
     \"states\": {
         \"s1\": {
             "on": {
                 \"t1\": \"s2\",
-                \"t2\": \"s1\"
+                \"t2\": \"s1\",
+                \"t5\": \"s5\"
             }
         },
         \"s2\": {
@@ -129,7 +138,67 @@ export const file2: string = `{
     }
 }`
 
-test('expect convert data to json-xstate', () => {
-	expect(exportData(data)).toEqual(file)
-	expect(exportData({ ...data, initialStates: [] })).toEqual(file2)
+export const data2: StateData = {
+	states: {
+		10: {
+			...state1,
+			id: '10'
+		},
+		11: {
+			...state2,
+			id: '11'
+		},
+		12: {
+			...state3,
+			id: '12'
+		},
+		13: {
+			...state4,
+			id: '13'
+		}
+	},
+	transitions: {
+		14: {
+			...transition1,
+			id: '14',
+			startState: '10',
+			endState: '11'
+		},
+		15: {
+			...transition2,
+			id: '15',
+			startState: '10',
+			endState: '10'
+		},
+		17: {
+			...transition3,
+			id: '17',
+			startState: '11',
+			endState: '12'
+		},
+		18: {
+			...transition4,
+			id: '18',
+			startState: '13',
+			endState: '10'
+		}
+	},
+	initialStates: ['1'],
+	finalStates: ['2']
+}
+
+describe('import json-xstate', () => {	
+	it('converts', () => {
+		expect(importData(file)).toEqual({ ...data, finalStates: [] })
+	})
+
+	it('converts wrong initial', () => {
+		expect(importData(file2)).toEqual({
+			...data2,
+			finalStates: [],
+			initialStates: []
+		})
+	})
+
+	afterAll(() => jest.resetModules())
 })

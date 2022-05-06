@@ -1,7 +1,7 @@
 import { v4 as uuidv4 } from 'uuid'
 
-import StateData, { StateMap, TransitionMap } from '../../interfaces/StateData'
-import { ImportFn } from '../../interfaces/Transformations'
+import StateData, { StateMap, TransitionMap } from 'interfaces/StateData'
+import { ImportFn } from 'interfaces/Transformations'
 
 /**
  * Convert txt data string to data object

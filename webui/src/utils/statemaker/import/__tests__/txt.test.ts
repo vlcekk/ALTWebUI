@@ -1,11 +1,16 @@
-import StateData from '../../../interfaces/StateData'
-import Map from '../../../interfaces/Map'
-import State from '../../../interfaces/State'
-import Transition from '../../../interfaces/Transition'
+jest.mock('uuid', () => {
+	let id = 0
+	return { v4: () => (++id).toString(), reset: () => (id = 0) }
+})
 
-import { downloadData } from '../'
+import uuid from 'uuid'
 
-jest.mock('file-saver')
+import importData from '../txt'
+
+import StateData from '../interfaces/StateData'
+import Map from '../interfaces/Map'
+import State from '../interfaces/State'
+import Transition from '../interfaces/Transition'
 
 type StateMap = Map<State>
 type TransitionMap = Map<Transition>
@@ -60,16 +65,22 @@ const transition3: Transition = {
 	endState: '3'
 }
 const transition4: Transition = {
-	id: '8',
+	id: '9',
 	name: 't4',
 	startState: '4',
 	endState: '1'
+}
+const transition5: Transition = {
+	id: '9',
+	name: 't5',
+	startState: '4',
+	endState: '1a'
 }
 const transitionMap: TransitionMap = {
 	5: transition1,
 	6: transition2,
 	7: transition3,
-	8: transition4
+	9: transition4
 }
 
 export const data: StateData = {
@@ -79,10 +90,21 @@ export const data: StateData = {
 	finalStates: ['2']
 }
 
-test('expect download all file types', () => {
-	downloadData(data, 'json')
-	downloadData(data, 'json-xstate')
-	downloadData(data, 'txt')
-	downloadData(data, 'txt-fit')
-	downloadData(data, '' as any)
+export const file: string = `s1	s2	s3	s4
+s1	s5
+s2	s5
+s1	t1	s2
+s1	t2	s1
+s2	t3	s3
+s2	t3	s5
+s4	t4	s1`
+
+describe('import txt', () => {
+	beforeEach(() => (uuid as any).reset())
+	
+	it('converts', () => {
+		expect(importData(file)).toEqual(data)
+	})
+	
+	afterAll(() => jest.resetModules())
 })

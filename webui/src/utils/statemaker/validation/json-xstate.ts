@@ -5,8 +5,8 @@ import {
 	validateTypesName,
 	validateTypesData,
 	validateProp
-} from '../validation'
-import { ValidateFn } from '../../interfaces/Transformations'
+} from 'utils/validation'
+import { ValidateFn } from 'interfaces/Transformations'
 
 /**
  * Validate json-xstate file

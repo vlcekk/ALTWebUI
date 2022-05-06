@@ -1,4 +1,4 @@
-import { ExportFn } from '../../interfaces/Transformations'
+import { ExportFn } from 'interfaces/Transformations'
 
 /**
  * Exports data in txt format

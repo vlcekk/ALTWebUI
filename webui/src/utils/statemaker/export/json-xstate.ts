@@ -1,4 +1,4 @@
-import { ExportFn } from '../../interfaces/Transformations'
+import { ExportFn } from 'interfaces/Transformations'
 
 interface ExportData {
 	id: string

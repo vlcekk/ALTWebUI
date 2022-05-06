@@ -1,9 +1,10 @@
-import StateData from '../../../interfaces/StateData'
-import Map from '../../../interfaces/Map'
-import State from '../../../interfaces/State'
-import Transition from '../../../interfaces/Transition'
+import StateData from '../interfaces/StateData'
+import Map from '../interfaces/Map'
+import State from '../interfaces/State'
+import Transition from '../interfaces/Transition'
 
-import exportData from '../txt'
+import exportData from '../txt-fit'
+import { classifyAutomaton } from '../interfaces/AutomatonTypes'
 
 type StateMap = Map<State>
 type TransitionMap = Map<Transition>
@@ -69,6 +70,12 @@ const transition5: Transition = {
 	startState: '4',
 	endState: '1a'
 }
+const transition6: Transition = {
+	id: '10',
+	name: 't4',
+	startState: '4',
+	endState: '2'
+}
 const transitionMap: TransitionMap = {
 	5: transition1,
 	6: transition2,
@@ -83,24 +90,19 @@ export const data: StateData = {
 	finalStates: ['2']
 }
 
-export const file: string = `s1	s2	s3	s4
-s1
-s2
-s1	t1	s2
-s1	t2	s1
-s2	t3	s3
-s4	t4	s1`
+export const file: string = `DFA	t1	t2	t3	t4
+>s1	s2	s1	-	-
+<s2	-	-	s3	-
+s3	-	-	-	-
+s4	-	-	-	s1`
 
-export const file2: string = `s1	s2	s3	s4
-s1	
-s2	
-s1	t1	s2
-s1	t2	s1
-s2	t3	s3
-s4	t4	s1
-`
+export const file2: string = `NFA	t1	t2	t3	t4	t5
+>s1	s2	s1	-	-	-
+<s2	-	-	s3	-	-
+s3	-	-	-	-	-
+s4	-	-	-	s1|s2	-`
 
-test('expect convert data to txt', () => {
+test('expect convert data to txt-fit', () => {
 	expect(exportData(data)).toEqual(file)
 	expect(
 		exportData({
@@ -109,8 +111,35 @@ test('expect convert data to txt', () => {
 			finalStates: ['2', 's'],
 			transitions: {
 				...data.transitions,
-				9: transition5
+				9: transition5,
+				10: transition6
 			}
 		})
 	).toEqual(file2)
+})
+
+test('expect automaton type', () => {
+	expect(classifyAutomaton(data)).toEqual('DFA')
+	expect(classifyAutomaton({ ...data, initialStates: ['1', '2'] })).toEqual(
+		'MISNFA'
+	)
+	expect(
+		classifyAutomaton({
+			...data,
+			transitions: {
+				...data.transitions,
+				'9': { startState: '1', endState: '3', id: '9', name: '#E' }
+			}
+		})
+	).toEqual('ENFA')
+	expect(
+		classifyAutomaton({
+			...data,
+			transitions: {
+				...data.transitions,
+				9: transition5,
+				10: transition6
+			}
+		})
+	).toEqual('NFA')
 })

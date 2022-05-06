@@ -1,9 +1,9 @@
-import StateData from '../../../interfaces/StateData'
-import Map from '../../../interfaces/Map'
-import State from '../../../interfaces/State'
-import Transition from '../../../interfaces/Transition'
+import StateData from '../interfaces/StateData'
+import Map from '../interfaces/Map'
+import State from '../interfaces/State'
+import Transition from '../interfaces/Transition'
 
-import exportData from '../json'
+import exportData from '../json-xstate'
 
 type StateMap = Map<State>
 type TransitionMap = Map<Transition>
@@ -78,27 +78,58 @@ export const data: StateData = {
 }
 
 export const file: string = `{
-    \"initial\": [
-        \"s1\"
-    ],
-    \"final\": [
-        \"s2\"
-    ],
+    \"id\": "statemaker",
+    \"initial\": "s1",
     \"states\": {
         \"s1\": {
-            \"t1\": \"s2\",
-            \"t2\": \"s1\"
+            "on": {
+                \"t1\": \"s2\",
+                \"t2\": \"s1\"
+            }
         },
         \"s2\": {
-            \"t3\": \"s3\"
+            "on": {
+                \"t3\": \"s3\"
+            }
         },
-        \"s3\": {},
+        \"s3\": {
+            "on": {}
+        },
         \"s4\": {
-            \"t4\": \"s1\"
+            "on": {
+                \"t4\": \"s1\"
+            }
         }
     }
 }`
 
-test('expect convert data to json', () => {
+export const file2: string = `{
+    \"id\": "statemaker",
+    \"initial\": "",
+    \"states\": {
+        \"s1\": {
+            "on": {
+                \"t1\": \"s2\",
+                \"t2\": \"s1\"
+            }
+        },
+        \"s2\": {
+            "on": {
+                \"t3\": \"s3\"
+            }
+        },
+        \"s3\": {
+            "on": {}
+        },
+        \"s4\": {
+            "on": {
+                \"t4\": \"s1\"
+            }
+        }
+    }
+}`
+
+test('expect convert data to json-xstate', () => {
 	expect(exportData(data)).toEqual(file)
+	expect(exportData({ ...data, initialStates: [] })).toEqual(file2)
 })

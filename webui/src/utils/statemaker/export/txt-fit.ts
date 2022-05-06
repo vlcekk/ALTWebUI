@@ -1,5 +1,5 @@
-import { ExportFn } from '../../interfaces/Transformations'
-import { classifyAutomaton } from '../../interfaces/AutomatonTypes'
+import { ExportFn } from 'interfaces/Transformations'
+import { classifyAutomaton } from 'interfaces/AutomatonTypes'
 
 interface ExportState {
 	initial: boolean

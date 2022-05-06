@@ -4,7 +4,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import ExportIcon from '@material-ui/icons/CloudDownload'
 
 import { Actions, ReduxState } from '../../../reducers'
-import { downloadData, Variant as ExportVariant } from '../../../utils/export'
+import { downloadData, Variant as ExportVariant } from 'utils/statemaker/export'
 import MenuButton from './MenuButton'
 
 const { addError } = Actions

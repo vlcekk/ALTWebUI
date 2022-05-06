@@ -9,7 +9,7 @@ import AlgorithmNode, {
 import AlgorithmEdge, { isAlgorithmEdge } from './AlgorithmEdge'
 import { isObject } from '../utils/typeGuards'
 import Data, { emptyAutomaton } from 'interfaces/StateData'
-import exportData from '../utils/export/txt-fit'
+import exportData from 'utils/statemaker/export/txt-fit'
 import { v4 as uuidv4 } from 'uuid'
 import { NodeOutputs } from 'interfaces/NodeOutputs'
 import GrammarData, { grammarToString } from 'interfaces/GrammarData'

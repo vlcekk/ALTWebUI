@@ -1,6 +1,6 @@
-import { existsInArr, hasEmptyString } from '../validation'
-import StateData from '../../interfaces/StateData'
-import { ValidateFn } from '../../interfaces/Transformations'
+import { existsInArr, hasEmptyString } from 'utils/validation'
+import StateData from 'interfaces/StateData'
+import { ValidateFn } from 'interfaces/Transformations'
 
 /**
  * Validate data to check for state machine constraints
