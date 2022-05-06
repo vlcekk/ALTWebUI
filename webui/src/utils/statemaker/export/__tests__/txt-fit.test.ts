@@ -4,7 +4,7 @@ import State from '../interfaces/State'
 import Transition from '../interfaces/Transition'
 
 import exportData from '../txt-fit'
-import { classifyAutomaton } from '../interfaces/AutomatonTypes'
+import { classifyAutomaton } from 'interfaces/AutomatonTypes'
 
 type StateMap = Map<State>
 type TransitionMap = Map<Transition>
