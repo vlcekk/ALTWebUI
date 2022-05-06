@@ -13,6 +13,8 @@
 #include "utils/log.hpp"
 #include "worker.hpp"
 
+using namespace std::string_literals;
+
 void validateEvaluator(const std::filesystem::path& pathToEvaluator)
 {
     if (!std::filesystem::exists(pathToEvaluator))
@@ -23,15 +25,18 @@ int main(int argc, char* argv[])
 {
     argparse::ArgumentParser program("alt-webui-worker");
 
-    program.add_argument("brokerURL")
-        .help("URL of the broker to connect to.");
+    program.add_argument("--broker")
+        .help("URL of the broker to connect to.")
+        .default_value("tcp://localhost:61616"s);
 
-    program.add_argument("evaluator")
-        .help("Path to evaluator");
+    program.add_argument("--evaluator")
+        .help("Path to the graph evaluator")
+        .default_value("./alt-webui-worker-evaluator"s);
 
-    program.add_argument("timeout")
+    program.add_argument("--timeout")
         .help("Timeout (in milliseconds) of a single job.")
-        .action([](const std::string& val) { return std::stoul(val); });
+        .action([](const std::string& val) { return std::stoul(val); })
+        .default_value(static_cast<long unsigned int>(15000));
 
     program.add_argument("-v", "--log-level")
         .help("Log level. Values: 0 (off), 1 (error), ..., 5 (trace).")
@@ -60,19 +65,19 @@ int main(int argc, char* argv[])
             spdlog::default_logger()->sinks().push_back(sink);
         }
 
-        std::string brokerURL = program.get<std::string>("brokerURL");
-        std::filesystem::path evaluatorPath = program.get<std::string>("evaluator");
-        auto timeout = program.get<long unsigned int>("timeout");
+        auto brokerURL = program.get<std::string>("--broker");
+        auto timeout = program.get<long unsigned int>("--timeout");
+        auto evaluator = program.get<std::string>("--evaluator");
 
         spdlog::set_level(parseLogLevel(program.get<int>("--log-level")));
-        validateEvaluator(evaluatorPath);
+        validateEvaluator(evaluator);
 
         spdlog::info("Connecting to broker {}", brokerURL);
         spdlog::info("Timeout set to {} milliseconds", timeout);
-        spdlog::info("Evaluator is: {}", std::string(evaluatorPath));
+        spdlog::info("Evaluator is: {}", evaluator);
 
-        auto evaluateGraphWorker = std::make_unique<Worker>(brokerURL, "EvaluateGraph", "response", [&timeout, &evaluatorPath](const long& id, const std::string& type, const std::string& message) {
-            const auto [resultType, resultJsonText] = evaluate(std::chrono::milliseconds(timeout), message, evaluatorPath);
+        auto evaluateGraphWorker = std::make_unique<Worker>(brokerURL, "EvaluateGraph", "response", [&timeout, &evaluator](const long& id, const std::string& type, const std::string& message) {
+            const auto [resultType, resultJsonText] = evaluate(std::chrono::milliseconds(timeout), message, evaluator);
 
             Json::Value reply;
             if (resultType == ResultType::TIMEOUT) {
