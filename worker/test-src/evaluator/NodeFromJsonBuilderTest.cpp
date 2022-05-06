@@ -77,35 +77,38 @@ TEST_CASE("Build graph from JSON")
     {
         jsonString = R"EOF(
 {
-  "algorithms": {
-    "2": {
-      "name": "automaton::determinize::Determinize",
-      "degree": 1
-    }
-  },
-  "inputs": {
-    "strings": {
-      "1": {
-        "value": "ENFA\tTransition1\nState1\tState2\nState2\t-",
-        "degree": 0
+  "customFunctions": [],
+  "graph": {
+    "algorithms": {
+      "2": {
+        "name": "automaton::determinize::Determinize",
+        "degree": 1
       }
-    }
-  },
-  "outputs": [
-    "3"
-  ],
-  "pipes": [
-    {
-      "from": "1",
-      "to": "2",
-      "paramIndex": 0
     },
-    {
-      "from": "2",
-      "to": "3",
-      "paramIndex": 0
-    }
-  ]
+    "inputs": {
+      "strings": {
+        "1": {
+          "value": "ENFA\tTransition1\nState1\tState2\nState2\t-",
+          "degree": 0
+        }
+      }
+    },
+    "outputs": [
+      "3"
+    ],
+    "pipes": [
+      {
+        "from": "1",
+        "to": "2",
+        "paramIndex": 0
+      },
+      {
+        "from": "2",
+        "to": "3",
+        "paramIndex": 0
+      }
+    ]
+  }
 }
 )EOF";
 
@@ -123,46 +126,49 @@ TEST_CASE("Build graph from JSON")
     {
         jsonString = R"EOF(
 {
-  "algorithms": {
-    "3": {
-      "name": "compare::AutomatonCompare",
-      "degree": 2
-    }
-  },
-  "inputs": {
-    "automatons": {
-    },
-    "strings": {
-      "1": {
-        "value": "ENFA\tTransition1\nState1\tState2\nState2\t-",
-        "degree": 0
-      },
-      "2": {
-        "degree": 0,
-        "value": "foo"
+  "customFunctions": [],
+  "graph": {
+    "algorithms": {
+      "3": {
+        "name": "compare::AutomatonCompare",
+        "degree": 2
       }
-    }
-  },
-  "outputs": [
-    "4"
-  ],
-  "pipes": [
-    {
-      "from": "1",
-      "to": "3",
-      "paramIndex": 0
     },
-    {
-      "from": "2",
-      "to": "3",
-      "paramIndex": 1
+    "inputs": {
+      "automatons": {
+      },
+      "strings": {
+        "1": {
+          "value": "ENFA\tTransition1\nState1\tState2\nState2\t-",
+          "degree": 0
+        },
+        "2": {
+          "degree": 0,
+          "value": "foo"
+        }
+      }
     },
-    {
-      "from": "3",
-      "to": "4",
-      "paramIndex": 0
-    }
-  ]
+    "outputs": [
+      "4"
+    ],
+    "pipes": [
+      {
+        "from": "1",
+        "to": "3",
+        "paramIndex": 0
+      },
+      {
+        "from": "2",
+        "to": "3",
+        "paramIndex": 1
+      },
+      {
+        "from": "3",
+        "to": "4",
+        "paramIndex": 0
+      }
+    ]
+  }
 }
 )EOF";
 
@@ -182,57 +188,60 @@ TEST_CASE("Build graph from JSON")
     {
         jsonString = R"EOF(
 {
-  "algorithms": {
-    "2": {
-      "name": "automaton::determinize::Determinize",
-      "degree": 1
-    },
-    "5": {
-      "name": "string::Parse",
-      "degree": 1
-    }
-  },
-  "inputs": {
-    "automatons": {
-
-    },
-    "strings": {
-      "1": {
-        "value": "ENFA\tTransition1\nState1\tState2\nState2\t-",
-        "degree": 0
+  "customFunctions": [],
+  "graph": {
+    "algorithms": {
+      "2": {
+        "name": "automaton::determinize::Determinize",
+        "degree": 1
       },
-      "4": {
-        "degree": 0,
-        "value": "foo"
+      "5": {
+        "name": "string::Parse",
+        "degree": 1
       }
-    }
-  },
-  "outputs": [
-    "3",
-    "6"
-  ],
-  "pipes": [
-    {
-      "from": "1",
-      "to": "2",
-      "paramIndex": 0
     },
-    {
-      "from": "2",
-      "to": "3",
-      "paramIndex": 0
+    "inputs": {
+      "automatons": {
+
+       },
+      "strings": {
+        "1": {
+          "value": "ENFA\tTransition1\nState1\tState2\nState2\t-",
+          "degree": 0
+        },
+        "4": {
+          "degree": 0,
+          "value": "foo"
+        }
+      }
     },
-    {
-      "from": "4",
-      "to": "5",
-      "paramIndex": 0
-    },
-    {
-      "from": "5",
-      "to": "6",
-      "paramIndex": 0
-    }
-  ]
+    "outputs": [
+      "3",
+      "6"
+    ],
+    "pipes": [
+      {
+        "from": "1",
+        "to": "2",
+        "paramIndex": 0
+      },
+      {
+        "from": "2",
+        "to": "3",
+        "paramIndex": 0
+      },
+      {
+        "from": "4",
+        "to": "5",
+        "paramIndex": 0
+      },
+      {
+        "from": "5",
+        "to": "6",
+        "paramIndex": 0
+      }
+    ]
+  }
 }
 )EOF";
 
@@ -255,31 +264,34 @@ TEST_CASE("Build graph from JSON")
     {
         jsonString = R"EOF(
 {
-  "algorithms": {},
-  "inputs": {
-    "strings": {
-      "1": {
-        "value": "ENFA\tTransition1\nState1\tState2\nState2\t-",
-        "degree": 0
+  "customFunctions": [],
+  "graph": {
+    "algorithms": {},
+    "inputs": {
+      "strings": {
+        "1": {
+          "value": "ENFA\tTransition1\nState1\tState2\nState2\t-",
+          "degree": 0
+        }
       }
-    }
-  },
-  "outputs": [
-    "2",
-    "3"
-  ],
-  "pipes": [
-    {
-      "from": "1",
-      "to": "2",
-      "paramIndex": 0
     },
-    {
-      "from": "1",
-      "to": "3",
-      "paramIndex": 0
-    }
-  ]
+    "outputs": [
+      "2",
+      "3"
+    ],
+    "pipes": [
+      {
+        "from": "1",
+        "to": "2",
+        "paramIndex": 0
+      },
+      {
+        "from": "1",
+        "to": "3",
+        "paramIndex": 0
+      }
+    ]
+  }
 }
 )EOF";
         expectedMap = {
@@ -296,38 +308,41 @@ TEST_CASE("Build graph from JSON")
     {
         jsonString = R"EOF(
 {
-  "algorithms": {
-    "2": {
-      "name": "automaton::determinize::Determinize",
-      "degree": 1
-    }
-  },
-  "inputs": {
-    "strings": {
-      "1": {
-        "value": "NFA\t1\t0\n>0\t1|0\t0\n<1\t-\t-",
-        "degree": 0
+  "customFunctions": [],
+  "graph": {
+    "algorithms": {
+      "2": {
+        "name": "automaton::determinize::Determinize",
+        "degree": 1
       }
-    }
-  },
-  "outputs": ["4", "3"],
-  "pipes": [
-    {
-      "from": "1",
-      "to": "2",
-      "paramIndex": 0
     },
-    {
-      "from": "2",
-      "to": "4",
-      "paramIndex": 0
+    "inputs": {
+      "strings": {
+        "1": {
+          "value": "NFA\t1\t0\n>0\t1|0\t0\n<1\t-\t-",
+          "degree": 0
+        }
+      }
     },
-    {
-      "from": "2",
-      "to": "3",
-      "paramIndex": 0
-    }
-  ]
+    "outputs": ["4", "3"],
+    "pipes": [
+      {
+        "from": "1",
+        "to": "2",
+        "paramIndex": 0
+      },
+      {
+        "from": "2",
+        "to": "4",
+        "paramIndex": 0
+      },
+      {
+        "from": "2",
+        "to": "3",
+        "paramIndex": 0
+      }
+    ]
+  }
 }
 )EOF";
 
@@ -356,4 +371,56 @@ TEST_CASE("Build graph from JSON")
         REQUIRE(itA->first == itB->first);
         checkNodes(*itA->second, *itB->second);
     }
+}
+
+TEST_CASE("Build graph with custom function")
+{
+    Json::Value json;
+    std::string jsonString;
+
+    jsonString = R"EOF(
+{
+  "customFunctions": ["function myf ( auto $a ) returning auto begin \nreturn $a;\nend"],
+  "graph": {
+    "algorithms": {
+      "2": {
+        "name": "myF",
+        "degree": 1
+      }
+    },
+    "inputs": {
+      "strings": {
+        "1": {
+          "value": "a",
+          "degree": 0
+        }
+      }
+    },
+    "outputs": ["3"],
+    "pipes": [
+      {
+        "from": "1",
+        "to": "2",
+        "paramIndex": 0
+      },
+      {
+        "from": "2",
+        "to": "3",
+        "paramIndex": 0
+      }
+    ]
+  }
+}
+)EOF";
+    std::string errs;
+    std::istringstream iss(jsonString);
+    REQUIRE(Json::parseFromStream(Json::CharReaderBuilder(), iss, &json, &errs));
+    REQUIRE(!json.isNull());
+    REQUIRE(json.isObject());
+
+    auto graph = NodesFromJSONBuilder().withRoot(json).build();
+
+    auto actual = graph.getFunctions();
+    REQUIRE(actual.size() == 1);
+    REQUIRE(actual[0] == "function myf ( auto $a ) returning auto begin \nreturn $a;\nend");
 }

@@ -45,6 +45,7 @@ public:
 
 private:
     std::map<std::string, std::shared_ptr<AbstractNode>> nodes;
+    std::vector<std::string> functions;
 
     template <class NodeType>
     void createNodes(const Json::Value& nodesJson);

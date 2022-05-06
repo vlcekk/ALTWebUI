@@ -1,5 +1,4 @@
 #include <ext/exception>
-#include <spdlog/spdlog.h>
 #include "evaluator.hpp"
 #include "graph/AlgorithmGraph.hpp"
 #include "graph/NodesFromJSONBuilder.hpp"
@@ -45,7 +44,7 @@ std::string evaluate(const std::string& jsonString)
     auto json = parseJson(jsonString);
 
     NodesFromJSONBuilder builder;
-    auto graph = builder.withRoot(json["graph"]).build();
+    auto graph = builder.withRoot(json).build();
 
     try {
         return writeJson(impl::replyOutputs(graph.evaluate()));

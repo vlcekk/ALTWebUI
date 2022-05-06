@@ -6,6 +6,7 @@
 class AbstractNode;
 
 class AlgorithmGraph {
+    std::vector<std::string> m_functions;
     std::map<std::string, std::shared_ptr<AbstractNode>> m_nodes;
 
 public:
@@ -15,6 +16,8 @@ public:
     };
 
     explicit AlgorithmGraph(const std::map<std::string, std::shared_ptr<AbstractNode>>& nodes);
+    explicit AlgorithmGraph(const std::map<std::string, std::shared_ptr<AbstractNode>>& nodes, const std::vector<std::string>& functions);
+    std::vector<std::string> getFunctions() const;
     std::map<std::string, std::shared_ptr<AbstractNode>> nodes() const;
     EvaluatedGraph evaluate();
 };

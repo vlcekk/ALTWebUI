@@ -11,14 +11,20 @@ using namespace std::string_literals;
 
 NodesFromJSONBuilder& NodesFromJSONBuilder::withRoot(const Json::Value& root)
 {
-    const auto& inputs = root["inputs"];
-    const auto& algorithms = root["algorithms"];
-    const auto& outputs = root["outputs"];
+    const auto& newFunctions = root["customFunctions"];
+    const auto& graphRoot = root["graph"];
+    const auto& inputs = graphRoot["inputs"];
+    const auto& algorithms = graphRoot["algorithms"];
+    const auto& outputs = graphRoot["outputs"];
     const auto& strings = inputs["strings"];
     const auto& ints = inputs["ints"];
     const auto& doubles = inputs["doubles"];
     const auto& bools = inputs["bools"];
-    const auto& edges = root["pipes"];
+    const auto& edges = graphRoot["pipes"];
+
+    for (const auto& function : newFunctions) {
+        functions.emplace_back(function.asString());
+    }
 
     if (inputs.isNull())
         throw NodesFromJSONBuilderException("Missing inputs");
@@ -87,7 +93,7 @@ NodesFromJSONBuilder& NodesFromJSONBuilder::withEdges(const Json::Value& edgesJs
 
 AlgorithmGraph NodesFromJSONBuilder::build()
 {
-    return AlgorithmGraph(nodes);
+    return AlgorithmGraph(nodes, functions);
 }
 
 template <class NodeType>

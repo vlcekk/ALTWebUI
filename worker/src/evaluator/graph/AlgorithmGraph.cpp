@@ -1,4 +1,6 @@
+#include <ast/command/CommandResult.h>
 #include <environment/Environment.h>
+#include <readline/StringLineInterface.h>
 #include "AlgorithmGraph.hpp"
 #include "core/type_details.hpp"
 #include "graph/nodes/AbstractNode.hpp"
@@ -7,6 +9,17 @@
 AlgorithmGraph::AlgorithmGraph(const std::map<std::string, std::shared_ptr<AbstractNode>>& nodes)
     : m_nodes(nodes)
 {
+}
+
+AlgorithmGraph::AlgorithmGraph(const std::map<std::string, std::shared_ptr<AbstractNode>>& nodes, const std::vector<std::string>& functions)
+    : m_nodes(nodes)
+    , m_functions(functions)
+{
+}
+
+std::vector<std::string> AlgorithmGraph::getFunctions() const
+{
+    return m_functions;
 }
 
 std::map<std::string, std::shared_ptr<AbstractNode>> AlgorithmGraph::nodes() const
@@ -21,6 +34,12 @@ AlgorithmGraph::EvaluatedGraph AlgorithmGraph::evaluate()
     std::map<std::string, std::string> outputs;
     std::map<std::string, std::string> resultTypes;
     cli::Environment environment;
+
+    for (const auto& function : m_functions) {
+        if (auto state = environment.execute(std::make_shared<cli::StringLineInterface>(cli::StringLineInterface(function))); state != cli::CommandResult::OK && state != cli::CommandResult::EOT) {
+            throw std::invalid_argument("Custom function has invalid format");
+        }
+    }
 
     while (!sortedNodes.empty()) {
         auto node = std::move(sortedNodes.front());
