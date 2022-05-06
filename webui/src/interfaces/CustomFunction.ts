@@ -36,7 +36,7 @@ export function dataToCustomFunction(name: string, params: string, resultType: s
 
 export function functionParamsToString(params: AlgorithmParam[]): string {
     const paramArray: string[] = params.reduce((acc: string[], param: AlgorithmParam) => {
-        return [...acc, param.name + ' ' + param.type]
+        return [...acc, param.type + ' ' + param.name]
     }, [] as string[])
 
     return paramArray.join(', ')
