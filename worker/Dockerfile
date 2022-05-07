@@ -5,7 +5,7 @@ ARG BASE_IMAGE=gitlab.fit.cvut.cz:5000/algorithms-library-toolkit/webui-client/c
 FROM ${BASE_IMAGE} as builder
 
 RUN apk add --no-cache curl && curl https://alt.fit.cvut.cz/repo/alpine/alt-dev-repo.sh | sh && \
-    apk add --no-cache build-base cmake jsoncpp-dev pkgconf apr-dev samurai spdlog-dev catch2 activemq-cpp-dev argparse
+    apk add --no-cache build-base cmake jsoncpp-dev pkgconf apr-dev samurai spdlog-dev catch2 activemq-cpp-dev argparse boost-dev
 
 COPY worker /build/worker
 COPY cmake /build/cmake

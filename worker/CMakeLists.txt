@@ -11,6 +11,7 @@ find_package(Threads REQUIRED)
 find_package(ALT REQUIRED)
 find_package(spdlog REQUIRED)
 find_package(argparse REQUIRED)
+find_package(Boost REQUIRED)
 
 pkg_check_modules(JSONCPP REQUIRED IMPORTED_TARGET jsoncpp>=1.9.4)
 pkg_check_modules(ACTIVEMQ-CPP REQUIRED IMPORTED_TARGET activemq-cpp>=3.9.5)
@@ -28,8 +29,10 @@ add_library(alt-webui-worker-utils_lib STATIC
 	src/utils/log.cpp
 	src/utils/log.hpp
 	src/utils/log-sinks.hpp
+	src/utils/process.cpp
+	src/utils/process.hpp
 )
-target_link_libraries(alt-webui-worker-utils_lib PRIVATE PkgConfig::JSONCPP ${ALT_LIBRARIES} PUBLIC spdlog::spdlog)
+target_link_libraries(alt-webui-worker-utils_lib PRIVATE PkgConfig::JSONCPP ${ALT_LIBRARIES} Boost::boost PUBLIC spdlog::spdlog)
 target_include_directories(alt-webui-worker-utils_lib PRIVATE ${ALT_INCLUDE_DIR})
 
 # -------------------------------------------------------------
@@ -148,15 +151,16 @@ if(BUILD_TESTING)
 		test-src/evaluator/InputNodeTest.cpp
 		test-src/evaluator/NodeFromJsonBuilderTest.cpp
 		)
+	target_link_libraries(test_alt-webui-worker-evaluator alt-webui-worker-evaluator_lib Catch2::Catch2)
+	target_include_directories(test_alt-webui-worker-evaluator PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/test-src)
 
-	target_link_libraries(test_alt-webui-worker-evaluator
-		alt-webui-worker-evaluator_lib
-		Catch2::Catch2
+	add_executable(test_alt-webui-worker-utils
+		test-src/main.cpp
+		test-src/utils/process.cpp
 		)
-	target_include_directories(test_alt-webui-worker-evaluator
-		PUBLIC
-			${CMAKE_CURRENT_SOURCE_DIR}/test-src
-		)
+	target_link_libraries(test_alt-webui-worker-utils alt-webui-worker-utils_lib Catch2::Catch2)
+	target_include_directories(test_alt-webui-worker-utils PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/test-src)
 
 	catch_discover_tests(test_alt-webui-worker-evaluator)
+	catch_discover_tests(test_alt-webui-worker-utils)
 endif()
