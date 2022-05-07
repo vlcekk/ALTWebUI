@@ -5,7 +5,7 @@
 #include <json/value.h>
 #include "utils/log.hpp"
 
-using message_processor_t = std::function<std::string(long /* message id */, std::string /* message type */, std::string /* message content */)>;
+using message_processor_t = std::function<std::string(long /* message id */, std::string /* message content */)>;
 
 /**
  * Class representing an individual worker

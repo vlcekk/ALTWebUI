@@ -65,7 +65,7 @@ void MessageProcessor::listen()
         spdlog::info("{}: Decoded task {}", taskId, taskType);
         spdlog::trace("{}: {}", taskId, message->getText());
 
-        auto reply = m_workerCb(taskId, taskType, message->getText());
+        auto reply = m_workerCb(taskId, message->getText());
 
         std::unique_ptr<cms::TextMessage> replyMessage(m_responseSession->createTextMessage(reply));
         replyMessage->setLongProperty("TaskID", taskId);

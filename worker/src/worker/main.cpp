@@ -86,7 +86,7 @@ int main(int argc, char* argv[])
         spdlog::info("Timeout set to {} milliseconds", timeout);
         spdlog::info("Evaluator is: {}", evaluator);
 
-        auto evaluateGraphWorker = std::make_unique<MessageProcessor>(brokerURL, "EvaluateGraph", "response", [&timeout, &evaluator](const long& id, const std::string& type, const std::string& message) {
+        auto evaluateGraphWorker = std::make_unique<MessageProcessor>(brokerURL, "EvaluateGraph", "response", [&timeout, &evaluator](const long& id, const std::string& message) {
             const auto [resultType, resultJsonText] = evaluate(std::chrono::milliseconds(timeout), message, evaluator);
 
             Json::Value reply;
@@ -116,7 +116,7 @@ int main(int argc, char* argv[])
         });
 
         auto introspectCache = introspect();
-        auto algorithmListWorker = std::make_unique<MessageProcessor>(brokerURL, "WorkerDefinitions", "response", [&introspectCache](auto, auto, auto) {
+        auto algorithmListWorker = std::make_unique<MessageProcessor>(brokerURL, "WorkerDefinitions", "response", [&introspectCache](auto, auto) {
             return introspectCache;
         });
 
