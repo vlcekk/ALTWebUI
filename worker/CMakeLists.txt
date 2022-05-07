@@ -90,8 +90,8 @@ install(TARGETS alt-webui-worker-evaluator RUNTIME DESTINATION bin)
 # Worker-introspection as a static library
 
 add_library(alt-webui-worker-introspection_lib
-	src/worker/introspection/introspect.hpp
-	src/worker/introspection/introspect.cpp
+	src/introspection/introspect.hpp
+	src/introspection/introspect.cpp
 	)
 target_include_directories(alt-webui-worker-introspection_lib
 	PUBLIC
