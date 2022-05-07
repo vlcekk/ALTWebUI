@@ -3,11 +3,11 @@
 #include <csignal>
 #include <memory>
 #include <utility>
-#include "worker.hpp"
+#include "worker/MessageProcessor.hpp"
 
 volatile sig_atomic_t g_exit = 0;
 
-Worker::Worker(std::string brokerURL, const std::string& requestQueueName, const std::string& responseQueueName, WorkerCallback workerCb)
+MessageProcessor::MessageProcessor(std::string brokerURL, const std::string& requestQueueName, const std::string& responseQueueName, message_processor_t workerCb)
     : m_brokerURL(std::move(brokerURL))
     , m_connection(cms::ConnectionFactory::createCMSConnectionFactory(m_brokerURL)->createConnection())
     // each request message needs to be manually acknowledged once it's processed, this is needed so the worker can only receive at most one message at any given moment
@@ -22,12 +22,12 @@ Worker::Worker(std::string brokerURL, const std::string& requestQueueName, const
 {
 }
 
-Worker::~Worker()
+MessageProcessor::~MessageProcessor()
 {
     m_connection->close();
 }
 
-void Worker::listen()
+void MessageProcessor::listen()
 {
     m_connection->start();
 

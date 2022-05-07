@@ -112,8 +112,8 @@ add_executable(alt-webui-worker
 	src/worker/main.cpp
 	src/worker/runner.hpp
 	src/worker/runner.cpp
-	src/worker/worker.hpp
-	src/worker/worker.cpp
+	src/worker/MessageProcessor.hpp
+	src/worker/MessageProcessor.cpp
 	)
 target_link_libraries(alt-webui-worker
 	PUBLIC
