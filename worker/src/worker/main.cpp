@@ -15,6 +15,16 @@
 
 using namespace std::string_literals;
 
+namespace {
+static const auto ARG_BROKER = "--broker";
+static const auto ARG_EVALUATOR = "--evaluator";
+static const auto ARG_TIMEOUT = "--timeout";
+static const auto ARG_LOG_LEVEL = "--log-level";
+static const auto ARG_LOG_LEVEL_SHORT = "-v";
+static const auto ARG_LOG_STDERR = "--log-stderr";
+
+}
+
 void validateEvaluator(const std::filesystem::path& pathToEvaluator)
 {
     if (!std::filesystem::exists(pathToEvaluator))
@@ -25,25 +35,25 @@ int main(int argc, char* argv[])
 {
     argparse::ArgumentParser program("alt-webui-worker");
 
-    program.add_argument("--broker")
+    program.add_argument(ARG_BROKER)
         .help("URL of the broker to connect to.")
         .default_value("tcp://localhost:61616"s);
 
-    program.add_argument("--evaluator")
-        .help("Path to the graph evaluator")
+    program.add_argument(ARG_EVALUATOR)
+        .help("Path to the graph evaluator executable")
         .default_value("./alt-webui-worker-evaluator"s);
 
-    program.add_argument("--timeout")
+    program.add_argument(ARG_TIMEOUT)
         .help("Timeout (in milliseconds) of a single job.")
         .action([](const std::string& val) { return std::stoul(val); })
         .default_value(static_cast<long unsigned int>(15000));
 
-    program.add_argument("-v", "--log-level")
+    program.add_argument(ARG_LOG_LEVEL_SHORT, ARG_LOG_LEVEL)
         .help("Log level. Values: 0 (off), 1 (error), ..., 5 (trace).")
         .default_value(3)
         .action([](const std::string& val) { return std::stoi(val); });
 
-    program.add_argument("--log-stderr")
+    program.add_argument(ARG_LOG_STDERR)
         .help("Log warnings and errors to stderr instead of stdout.")
         .default_value(false)
         .implicit_value(true);
@@ -55,7 +65,7 @@ int main(int argc, char* argv[])
     try {
         program.parse_args(argc, argv);
 
-        if (program.get<bool>("--log-stderr")) {
+        if (program.get<bool>(ARG_LOG_STDERR)) {
             auto sink = std::make_shared<loglevel_dist_sink_st>();
             sink->add_sink(std::make_shared<spdlog::sinks::stdout_sink_st>(), spdlog::level::trace, spdlog::level::info);
             sink->add_sink(std::make_shared<spdlog::sinks::stderr_sink_st>(), spdlog::level::warn, spdlog::level::n_levels);
@@ -65,11 +75,11 @@ int main(int argc, char* argv[])
             spdlog::default_logger()->sinks().push_back(sink);
         }
 
-        auto brokerURL = program.get<std::string>("--broker");
-        auto timeout = program.get<long unsigned int>("--timeout");
-        auto evaluator = program.get<std::string>("--evaluator");
+        auto brokerURL = program.get<std::string>(ARG_BROKER);
+        auto timeout = program.get<long unsigned int>(ARG_TIMEOUT);
+        auto evaluator = program.get<std::string>(ARG_EVALUATOR);
 
-        spdlog::set_level(parseLogLevel(program.get<int>("--log-level")));
+        spdlog::set_level(parseLogLevel(program.get<int>(ARG_LOG_LEVEL)));
         validateEvaluator(evaluator);
 
         spdlog::info("Connecting to broker {}", brokerURL);
