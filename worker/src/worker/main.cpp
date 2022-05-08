@@ -7,10 +7,10 @@
 #include <json/value.h>
 #include <thread>
 #include "introspection/introspect.hpp"
-#include "runner.hpp"
 #include "utils/json.hpp"
 #include "utils/log-sinks.hpp"
 #include "utils/log.hpp"
+#include "utils/process.hpp"
 #include "worker/MessageProcessor.hpp"
 
 using namespace std::string_literals;
@@ -87,28 +87,23 @@ int main(int argc, char* argv[])
         spdlog::info("Evaluator is: {}", evaluator);
 
         auto evaluateGraphWorker = std::make_unique<MessageProcessor>(brokerURL, "EvaluateGraph", "response", [&timeout, &evaluator](const long& id, const std::string& message) {
-            const auto [resultType, resultJsonText] = evaluate(std::chrono::milliseconds(timeout), message, evaluator);
-
+            std::string resultJsonText;
             Json::Value reply;
-            if (resultType == ResultType::TIMEOUT) {
+
+            try {
+                resultJsonText = utils::execAndWait(evaluator, {}, message, std::chrono::milliseconds(timeout));
+                reply = parseJson(resultJsonText);
+            } catch (const utils::ExecTimeoutError& e) {
                 reply = Json::objectValue;
                 reply["error"][0] = "Time limit exceeded.";
 
                 spdlog::warn("{}: Evaluator timeouted", id);
                 spdlog::warn("{}: {}", id, message);
-            } else if (resultType == ResultType::SIGNAL) {
+            } catch (const utils::ExecReturnCodeError& e) {
                 reply = Json::objectValue;
                 reply["error"][0] = "Internal error. Something went bad on our side.";
 
-                spdlog::error("{}: Evaluator was terminated with a non-timeout signal", id);
-                spdlog::error("{}: {}", id, message);
-            } else if (resultType == ResultType::EXIT_OK) {
-                reply = parseJson(resultJsonText);
-            } else if (resultType == ResultType::EXIT_FAIL) {
-                reply = Json::objectValue;
-                reply["error"][0] = "Internal error. Something went bad on our side.";
-
-                spdlog::error("{}: Evaluator did not exited successfully", id);
+                spdlog::error("{}: Evaluator did not exited successfully ({})", id, e.what());
                 spdlog::error("{}: {}", id, message);
             }
 
