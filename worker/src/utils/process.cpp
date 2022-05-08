@@ -62,7 +62,7 @@ std::string execAndWait(const std::string& absolutePath, std::initializer_list<s
     c.wait();
 
     if (timeouted) {
-        throw std::runtime_error(absolutePath + " timeouted");
+        throw ExecTimeoutError(absolutePath + " timeouted");
     }
 
     if (c.exit_code()) {
@@ -70,7 +70,7 @@ std::string execAndWait(const std::string& absolutePath, std::initializer_list<s
         spdlog::critical(" - {}:  stdout: {}", absolutePath, stdoutFuture.get());
         spdlog::critical(" - {}:  stderr: {}", absolutePath, stderrFuture.get());
 
-        throw std::runtime_error(absolutePath + " returned non-zero exit code " + std::to_string(c.exit_code()));
+        throw ExecReturnCodeError(absolutePath + " returned non-zero exit code " + std::to_string(c.exit_code()));
     }
 
     return stdoutFuture.get();
