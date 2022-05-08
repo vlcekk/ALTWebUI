@@ -143,6 +143,13 @@ if(BUILD_TESTING)
 	find_package(Catch2 REQUIRED)
 	include(Catch)
 
+    configure_file(test-src/test_vars.hpp.in ${CMAKE_CURRENT_BINARY_DIR}/test_vars.hpp)
+	include_directories(${CMAKE_CURRENT_BINARY_DIR})
+
+	add_executable(signal
+    	test-src/signal.cpp
+    )
+
 	add_executable(test_alt-webui-worker-evaluator
 		test-src/main.cpp
 		test-src/evaluator/topSortTest.cpp

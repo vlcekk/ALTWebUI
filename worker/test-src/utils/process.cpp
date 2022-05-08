@@ -1,6 +1,7 @@
 #include "testing.hpp"
 #include <catch2/catch.hpp>
 #include <chrono>
+#include "test_vars.hpp"
 #include "utils/log.hpp"
 #include "utils/process.hpp"
 
@@ -14,7 +15,7 @@ using namespace std::chrono_literals;
         return end - start;                                     \
     }()
 
-static const auto reserve = 1s;
+static const auto reserve = 2s;
 
 TEST_CASE("process")
 {
@@ -27,5 +28,9 @@ TEST_CASE("process")
 
     utils::execAndWait("/bin/sleep", {"0.2"}, std::nullopt, 300ms);
     REQUIRE(TIMEIT([]() { REQUIRE_THROWS_MATCHES(utils::execAndWait("/bin/sleep", {"50"}, std::nullopt, 200ms), utils::ExecTimeoutError, Catch::Matchers::Message("/bin/sleep timeouted")); }) < 200ms + reserve);
-    REQUIRE(TIMEIT([]() { REQUIRE_THROWS_MATCHES(utils::execAndWait("/bin/cat", {"/dev/zero"}, std::nullopt, 1s), utils::ExecTimeoutError, Catch::Matchers::Message("/bin/cat timeouted")); }) < 1s + reserve);
+    REQUIRE(TIMEIT([]() { REQUIRE_THROWS_MATCHES(utils::execAndWait("/bin/cat", {"/dev/zero"}, std::nullopt, 333ms), utils::ExecTimeoutError, Catch::Matchers::Message("/bin/cat timeouted")); }) < 333ms + reserve);
+
+    REQUIRE_THROWS_MATCHES(utils::execAndWait(CMAKE_CURRENT_BINARY_DIR "/signal", {}, std::nullopt, 1s), utils::ExecReturnCodeError, Catch::Matchers::Message(CMAKE_CURRENT_BINARY_DIR "/signal signalled with 6 (Aborted)"));
+    REQUIRE_THROWS_MATCHES(utils::execAndWait(CMAKE_CURRENT_BINARY_DIR "/signal", {"9"}, std::nullopt, 1s), utils::ExecReturnCodeError, Catch::Matchers::Message(CMAKE_CURRENT_BINARY_DIR "/signal signalled with 9 (Killed)"));
+    // TODO: I don't know how to test SIGSEGV because when instrumented with asan the segfault is catched by it and the process exits cleanly
 }

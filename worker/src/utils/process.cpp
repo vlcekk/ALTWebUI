@@ -65,6 +65,12 @@ std::string execAndWait(const std::string& absolutePath, std::initializer_list<s
         throw ExecTimeoutError(absolutePath + " timeouted");
     }
 
+    if (auto nativeExitCode = c.native_exit_code(); WIFSIGNALED(nativeExitCode)) {
+        const auto signo = WTERMSIG(nativeExitCode);
+        spdlog::critical(" - {}: signalled with {} ({})", absolutePath, signo, strsignal(signo));
+        throw ExecReturnCodeError(absolutePath + " signalled with " + std::to_string(signo) + " (" + strsignal(signo) + ")");
+    }
+
     if (c.exit_code()) {
         spdlog::critical(" - {}: ended with a non-zero exit code {}", absolutePath, c.exit_code());
         spdlog::critical(" - {}:  stdout: {}", absolutePath, stdoutFuture.get());
