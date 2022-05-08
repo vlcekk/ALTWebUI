@@ -166,6 +166,6 @@ if(BUILD_TESTING)
 	target_link_libraries(test_alt-webui-worker-utils alt-webui-worker-utils_lib Catch2::Catch2)
 	target_include_directories(test_alt-webui-worker-utils PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/test-src)
 
-	catch_discover_tests(test_alt-webui-worker-evaluator)
-	catch_discover_tests(test_alt-webui-worker-utils)
+	catch_discover_tests(test_alt-webui-worker-evaluator TEST_PREFIX "[evaluator]")
+	catch_discover_tests(test_alt-webui-worker-utils TEST_PREFIX "[utils]")
 endif()
