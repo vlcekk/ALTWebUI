@@ -168,6 +168,10 @@ const CustomFunctionDialog = () => {
 
 	return (
 		<Dialog
+			hideBackdrop={true}
+			disableEnforceFocus
+			style={{ pointerEvents: 'none' }}
+			PaperProps={{ style: { pointerEvents: 'auto' } }}
 			classes={dialogClasses}
 			fullWidth
 			scroll="body"
