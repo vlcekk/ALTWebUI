@@ -23,6 +23,7 @@ import {
 	functionParamsToString
 } from 'interfaces/CustomFunction'
 import { algorithmDataActions } from 'reducers/algorithmData'
+import {useSnackbar} from "notistack";
 
 const {
 	closeCustomFunctionDialog
@@ -78,6 +79,8 @@ const CustomFunctionDialog = () => {
 		})
 	)
 
+	const { enqueueSnackbar } = useSnackbar()
+
 	useLayoutEffect(() => {
 		if (!open) return
 
@@ -129,9 +132,24 @@ const CustomFunctionDialog = () => {
 		[]
 	)
 
+	const checkFields = useCallback(() => {
+		if (name === ''
+			|| parameters === ''
+			|| resultType === ''
+			|| functions === '') {
+			enqueueSnackbar('Please fill in all fields', { variant: 'error' })
+			return false
+		}
+		return true
+		}, [name, parameters, resultType, functions]
+	)
+
 	const handleApply = useCallback(
 		() =>
 			batch(() => {
+				if (!checkFields())
+					return
+
 				handleClose()
 
 				if (editedNode)
