@@ -3,7 +3,7 @@ import * as React from 'react'
 import { Theme } from '@material-ui/core/styles'
 import { makeStyles } from '@material-ui/styles'
 import { Visibility as VisibilityIcon, Edit as EditIcon, Info as InfoIcon, LibraryAdd as AddIcon } from '@material-ui/icons'
-import AlgorithmNode from '../../../interfaces/AlgorithmNode'
+import AlgorithmNode, { isCustomFunction, isOutputNode } from 'interfaces/AlgorithmNode'
 import ParamNode from './ParamNodeContainer'
 import {
 	inputParamNodePosition,
@@ -169,7 +169,7 @@ function Node(props: Props, textRef: React.Ref<SVGTextElement>) {
 				data-error={hasError}
 				data-selected={isSelected}
 				data-transition-selected={hasTransitionSelected}
-				data-highlight={hasValue}
+				data-highlight={hasValue && isOutputNode(data.nodeType)}
 				data-verbose={hasValue && data.nodeType === 'algorithm'}
 			/>
 			<text
@@ -216,8 +216,9 @@ function Node(props: Props, textRef: React.Ref<SVGTextElement>) {
 					icon={AddIcon}
 				/>
 			)}
-			{hasValue && (
-				<SVGButton
+			{hasValue
+				&& !isCustomFunction(data.nodeType) && (
+					<SVGButton
 					className={classes.viewButton}
 					x={data.position.x}
 					y={y}
