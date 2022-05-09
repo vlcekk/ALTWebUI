@@ -194,6 +194,7 @@ const CustomFunctionDialog = () => {
 								size='small'
 								value={name}
 								onChange={handleNameChange}
+								placeholder='myFunction'
 							/>
 						</Grid>
 						<Grid item xs={12}>
@@ -205,6 +206,7 @@ const CustomFunctionDialog = () => {
 								size='small'
 								value={parameters}
 								onChange={handleParameterChange}
+								placeholder='type $name, ...'
 							/>
 						</Grid>
 					<Grid item container xs={12}>
@@ -216,6 +218,7 @@ const CustomFunctionDialog = () => {
 							size='small'
 							value={resultType}
 							onChange={handleResultTypeChange}
+							placeholder='type'
 						/>
 					</Grid>
 					<Grid item container xs={12}>
@@ -226,6 +229,10 @@ const CustomFunctionDialog = () => {
 							multiline
 							value={functions}
 							onChange={handleFunctionChange}
+							InputLabelProps={{
+								shrink: true
+							}}
+							placeholder='begin ... end'
 						/>
 					</Grid>
 				</Grid>
