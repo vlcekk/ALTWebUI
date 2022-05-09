@@ -15,6 +15,7 @@ import { NodeOutputs } from 'interfaces/NodeOutputs'
 import GrammarData, { grammarToString } from 'interfaces/GrammarData'
 import { rowToAutomaton, TableAutomaton } from 'interfaces/TableRow'
 import { CustomFunction, customFunctionToString } from 'interfaces/CustomFunction'
+import { Set } from 'immutable'
 
 export interface AlgorithmGraph {
 	nodes: Map<string, AlgorithmNode>
@@ -130,14 +131,13 @@ export const serialize = (graph: AlgorithmGraph) => {
 	const inputs = inputMaps(graph.nodes)
 	let algorithmNodes = nodes.filter((node) => node.nodeType === 'algorithm' || node.nodeType === 'customFunction')
 	const outputs: string[] = []
-	const customFunctions: string[] = []
+	let customFunctions: Set<string> = Set<string>()
 
 	nodesSeq
 		.filter((node) => node.nodeType === 'customFunction')
 		.forEach((node) => {
-			//todo check if its already defined
 			if (node.value) {
-				customFunctions.push(customFunctionToString(node.value as CustomFunction))
+				customFunctions = customFunctions.add(customFunctionToString(node.value as CustomFunction))
 			}
 	})
 
@@ -250,7 +250,7 @@ export const serialize = (graph: AlgorithmGraph) => {
 		})
 
 	return {
-		customFunctions: customFunctions,
+		customFunctions: Array.from(customFunctions),
 		graph: {
 			inputs: {
 				bools: inputs.bools.toJS(),
