@@ -21,6 +21,7 @@ import * as typeConstraints from 'utils/alt/typeConstraints'
 
 const {
 	positionNode,
+	setBuildNode,
 	setPositioningNode,
 	selectNode,
 	setMouseDownOffset,
@@ -32,7 +33,8 @@ const {
 	openOutputDialog,
 	openInputDialog,
 	openCustomFunctionDialog,
-	resizeNode
+	resizeNode,
+	updateGhostNode
 } = Actions
 
 interface Props {
@@ -313,6 +315,25 @@ const NodeContainer = (props: Props) => {
 		}
 	}, [dispatch, data.nodeType, outputValue])
 
+	const handleCopy = React.useCallback(() =>
+			batch(() => {
+				dispatch(
+					updateGhostNode({
+						nodeType: data.nodeType,
+						name: data.name,
+						position: data.position,
+						height: data.height,
+						width: data.width,
+						params: data.params,
+						resultType: data.resultType,
+						value: data.value
+					})
+				)
+				dispatch(setBuildNode(true))
+			}),
+		[dispatch, data]
+	)
+
 	return (
 		<Node
 			ref={textRef}
@@ -326,12 +347,14 @@ const NodeContainer = (props: Props) => {
 			isSelected={isSelected}
 			hasTransitionSelected={hasTransitionSelected}
 			showEditButton={isInputNode(data.nodeType) || isCustomFunction(data.nodeType)}
+			showCopyButton={isCustomFunction(data.nodeType)}
 			hasValue={!!outputValue}
 			hasOutput={!isOutputNode(data.nodeType)}
 			onMouseDown={handleMouseDown}
 			onMouseUp={handleMouseUp}
 			onMouseMove={handleMouseMove}
 			onEdit={handleEdit}
+			onCopy={handleCopy}
 			onView={handleView}
 		/>
 	)

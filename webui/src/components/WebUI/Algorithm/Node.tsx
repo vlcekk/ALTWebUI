@@ -2,7 +2,7 @@ import * as React from 'react'
 
 import { Theme } from '@material-ui/core/styles'
 import { makeStyles } from '@material-ui/styles'
-import { Visibility as VisibilityIcon, Edit as EditIcon, Info as InfoIcon } from '@material-ui/icons'
+import { Visibility as VisibilityIcon, Edit as EditIcon, Info as InfoIcon, LibraryAdd as AddIcon } from '@material-ui/icons'
 import AlgorithmNode from '../../../interfaces/AlgorithmNode'
 import ParamNode from './ParamNodeContainer'
 import {
@@ -24,12 +24,14 @@ interface Props {
 	/** Some transition from or to this state is selected */
 	hasTransitionSelected?: boolean
 	showEditButton?: boolean
+	showCopyButton?: boolean
 	hasOutput?: boolean
 	onClick?: (e: React.MouseEvent<SVGRectElement, MouseEvent>) => void
 	onMouseUp?: (e: React.MouseEvent<SVGRectElement, MouseEvent>) => void
 	onMouseDown?: (e: React.MouseEvent<SVGRectElement, MouseEvent>) => void
 	onMouseMove?: (e: React.MouseEvent<SVGRectElement, MouseEvent>) => void
 	onEdit?: (e: React.MouseEvent<SVGGElement, MouseEvent>) => void
+	onCopy?: (e: React.MouseEvent<SVGGElement, MouseEvent>) => void
 	onView?: (e: React.MouseEvent<SVGGElement, MouseEvent>) => void
 }
 
@@ -110,12 +112,14 @@ function Node(props: Props, textRef: React.Ref<SVGTextElement>) {
 		isGhost,
 		isSelected,
 		showEditButton,
+		showCopyButton,
 		hasOutput,
 		onClick,
 		onMouseDown,
 		onMouseMove,
 		onMouseUp,
 		onEdit,
+		onCopy,
 		onView
 	} = props
 	const classes = useStyles()
@@ -204,6 +208,14 @@ function Node(props: Props, textRef: React.Ref<SVGTextElement>) {
 					icon={EditIcon}
 				/>
 			)}
+			{showCopyButton && (
+				<SVGButton
+					x={data.position.x}
+					y={y + height}
+					onClick={onCopy}
+					icon={AddIcon}
+				/>
+			)}
 			{hasValue && (
 				<SVGButton
 					className={classes.viewButton}
@@ -250,8 +262,10 @@ export default React.memo(React.forwardRef(Node), (prevProps, nextProps) => {
 	if (prevProps.hasTransitionSelected !== nextProps.hasTransitionSelected)
 		return false
 	if (prevProps.onEdit !== nextProps.onEdit) return false
+	if (prevProps.onCopy !== nextProps.onCopy) return false
 	if (prevProps.onView !== nextProps.onView) return false
 	if (prevProps.showEditButton !== nextProps.showEditButton) return false
+	if (prevProps.showCopyButton !== nextProps.showCopyButton) return false
 	if (prevProps.hasValue !== nextProps.hasValue) return false
 	if (prevProps.hasOutput !== nextProps.hasOutput) return false
 	return true
