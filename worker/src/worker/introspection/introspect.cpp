@@ -9,7 +9,7 @@
 #include "utils/json.hpp"
 
 namespace {
-static const std::array ignoredAlgorithms = {std::regex {"^example::.*"}};
+static const std::array ignoredAlgorithms = {std::regex {"^example::.*"}, std::regex {"^xml::.*"}, std::regex {"^sax::.*"}, std::regex {"^raw::.*"}, std::regex {"^cli::.*"}};
 
 bool isIgnored(const std::string& fullyQualifiedName)
 {

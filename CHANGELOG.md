@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## Unreleased
 ### Changed
 - Bump [core] version to ref [00d54e0edfded9f60dc530cbae65e3fe7384fd91](https://gitlab.fit.cvut.cz/algorithms-library-toolkit/automata-library/commit/00d54e0edfded9f60dc530cbae65e3fe7384fd91). Due to some not-yet solved compatibility issues this commit is a copy of tree of ref [9530f384c8331a83bf68782d8daf6f16ee47c2a0](https://gitlab.fit.cvut.cz/algorithms-library-toolkit/automata-library/commit/9530f384c8331a83bf68782d8daf6f16ee47c2a0) with problematic commit [1a4de925c48aace75ff364fbc85dc7d8ffac5924](https://gitlab.fit.cvut.cz/algorithms-library-toolkit/automata-library/commit/1a4de925c48aace75ff364fbc85dc7d8ffac5924) removed.
+- Hide some algorithms from the webui (example, raw, cli, xml, and sax namespaces).
 
 ## [0.3.0] - 2021-04-17
 ### Added
