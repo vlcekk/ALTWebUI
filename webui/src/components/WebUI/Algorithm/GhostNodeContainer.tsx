@@ -90,7 +90,8 @@ function GhostNodeContainer(props: GhostNodeProps) {
 					dispatch(openInputDialog(id, 'string'))
 					break
 				case 'customFunction':
-					dispatch(openCustomFunctionDialog(id, emptyCustomFunction))
+					if (!data.value)
+						dispatch(openCustomFunctionDialog(id, emptyCustomFunction))
 					break
 			}
 		})
