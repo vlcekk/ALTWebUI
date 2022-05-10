@@ -46,10 +46,14 @@ const useStyles = makeStyles({
 	},
 })
 
-export function createParam(param: any, idx: number) {
+export function isUnnamedParam(name: string) {
 	// Let's consider param names that are named 'arg<i>' as unnamed, i.e., remove 'name' key
 	const ARG_REGEXP = /^arg\d+$/g
-	if (param.name.match(ARG_REGEXP)) {
+	return name.match(ARG_REGEXP)
+}
+
+export function createParam(param: any, idx: number) {
+	if (isUnnamedParam(param.name)) {
 		const {name, ...nparam} = param;
 		param = nparam;
 	}
@@ -81,7 +85,7 @@ export const OverloadListItem = (props: OverloadListItemProps) => {
 					type = param.type
 
 				//use common name
-				if (allParameters.every((parameter) => parameter.name === allParameters[0].name))
+				if (!isUnnamedParam(allParameters[0].name) && allParameters.every((parameter) => parameter.name === allParameters[0].name))
 					paramName = param.name
 				//use common namespace as name of parameter
 				else if (allParameters.every((parameter) => parameter.type.startsWith(prefix)))
