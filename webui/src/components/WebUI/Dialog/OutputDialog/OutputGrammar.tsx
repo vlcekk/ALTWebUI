@@ -28,33 +28,48 @@ export const OutputGrammar = (props: OutputGrammarContentProps) => {
     const { value } = props
     const classes = useStyles()
 
-    const grammar: GrammarData = parseGrammar(value)
+	try {
+	    const grammar: GrammarData = parseGrammar(value)
+		return (
+			<Card className={classes.root}>
+				<CardContent>
+					<Typography component="span" color="textSecondary" gutterBottom>
+						{grammar.type} <br/>
+					</Typography>
+					<Typography component="span" color="textSecondary" gutterBottom>
+						Initial symbol: {grammar.initialSymbol}
+						<br/>
+						Nonterminals: {grammar.nonterminals.join(", ")}
+						<br/>
+						Terminals: {grammar.terminals.join(", ")}
+					</Typography>
+					{grammar.rules.map((rule) =>
+						<Grid container direction="row" alignItems="center">
+							<Typography component="span" className={classes.rules}>{rule.left}</Typography>
+							<ArrowRightAlt />
+							<Typography component="span" className={classes.rules}>
+								{rule.right === '' ? EPSILON : rule.right}
+							</Typography>
+						</Grid>)
+					}
+				</CardContent>
+			</Card>
+		)
+    } catch(e) {
+		console.log(value)
+		console.error(e)
+    	return (
+    		<Card>
+    			<CardContent>
+					<Typography component="span" color="error">
+						We are unable to show nice grammar output due to parse error.
+						You can try string output view.
+					</Typography>
+    			</CardContent>
+    		</Card>
+    	)
+    }
 
-    return (
-        <Card className={classes.root}>
-            <CardContent>
-                <Typography component="span" color="textSecondary" gutterBottom>
-                    {grammar.type} <br/>
-                </Typography>
-                <Typography component="span" color="textSecondary" gutterBottom>
-                    Initial symbol: {grammar.initialSymbol}
-                    <br/>
-                    Nonterminals: {grammar.nonterminals.join(", ")}
-                    <br/>
-                    Terminals: {grammar.terminals.join(", ")}
-                </Typography>
-                {grammar.rules.map((rule) =>
-                    <Grid container direction="row" alignItems="center">
-                        <Typography component="span" className={classes.rules}>{rule.left}</Typography>
-                        <ArrowRightAlt />
-                        <Typography component="span" className={classes.rules}>
-                            {rule.right === '' ? EPSILON : rule.right}
-                        </Typography>
-                    </Grid>)
-                }
-            </CardContent>
-        </Card>
-    )
 }
 
 export default OutputGrammar
