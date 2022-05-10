@@ -65,12 +65,18 @@ comma_delimited_symbol_sequence
         }
 
 symbol
-    = characters:[_'a-z0-9]i+ { return characters.join(""); }
+	= symbol:symbol_seq cont:symbol_cont?
+    { return symbol + (cont !== null ? cont : ""); }
+
+symbol_seq
+    = characters:[_a-z0-9]i+ { return characters.join(""); }
     / _ "{" _ symbols:comma_delimited_symbol_sequence _ "}" _ { return "{" + symbols.join(", ") +  "}"; }
     / _ "(" _ symbols:comma_delimited_symbol_sequence _ ")" _ { return "(" + symbols.join(", ") +  ")"; }
     / _ "<" _ symbols:comma_delimited_symbol_sequence _ ">" _ { return "<" + symbols.join(", ") +  ">"; }
     / _ "[" _ symbols:comma_delimited_symbol_sequence _ "]" _ { return "[" + symbols.join(", ") +  "]"; }
 
+symbol_cont
+	= [']
 
 type
     = 'RIGHT_RG'

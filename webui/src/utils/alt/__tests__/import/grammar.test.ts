@@ -94,6 +94,15 @@ const data5 = "RIGHT_RG ( {A}, {a}, {}, A) ooops"
 
 const data6 = "RIGHT_RGFFFFFFF ( {A}, {a}, {}, A)"
 
+const data7 = `CFG( {[S]', [S'], S'}, {a}, {}, [S]')`
+const expected7: GrammarData = {
+	initialSymbol: "[S]'",
+	type: 'CFG',
+	nonterminals: Set.of("[S]'", "[S']", "S'"),
+	terminals: Set.of("a"),
+	rules: []
+};
+
 describe('import alt-grammar', () => {
 	it('converts CFG', () => {
 		expect(parseGrammar(data1)).toEqual(expected1)
@@ -112,6 +121,9 @@ describe('import alt-grammar', () => {
 	})
 	it('throws on invalid grammar type', () => {
 		expect(() => parseGrammar(data6)).toThrow("but \"F\" found")
+	})
+	it('parses [S]\' symbol', () => {
+		expect(parseGrammar(data7)).toEqual(expected7)
 	})
 
 	afterAll(() => jest.resetModules())
