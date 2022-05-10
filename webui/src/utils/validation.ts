@@ -1,5 +1,6 @@
 import { Set } from 'immutable'
 import { Row, splitTransitions } from 'interfaces/TableRow'
+import { EPSILON_CHAR } from 'components/WebUI/Dialog/OutputDialog/OutputTable'
 
 /**
  * Checks if object has p property
@@ -163,7 +164,7 @@ export const validateAutomaton = (symbols: string[], table: Row[]) => {
 	//check symbols
 	for (let symbol of symbols) {
 		const name = symbol.trim()
-		if (regex.test(name)) {
+		if (regex.test(name) && name !== EPSILON_CHAR) {
 			throw new Error('Symbol contains a forbidden character')
 		} else if (digits.test(name)) {
 			throw new Error('Symbol starts with a digit')
