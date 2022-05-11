@@ -3,13 +3,14 @@
 Worker consumes requests from the [ActiveMQ](https://activemq.apache.org/) brokers `request` queue and evaluates them. Responses are then sent to the `response` queue.
 
 ## Dependencies
-- g++
+- C++20-compatible compiler (e.g., g++>=10)
 - cmake
 - pkg-config
 - [ALT](https://alt.fit.cvut.cz/)
 - [activemq-cpp](https://activemq.apache.org/components/cms/)
 - [jsoncpp](https://github.com/open-source-parsers/jsoncpp)
 - [spdlog](https://github.com/gabime/spdlog)
+- [argparse](https://github.com/p-ranav/argparse)
 - [catch2](https://github.com/catchorg/Catch2) for tests
 
 ## Compiling

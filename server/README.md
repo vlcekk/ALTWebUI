@@ -9,6 +9,9 @@ Responses are consumed form the `response` queue.
 The server is listening for HTTP requests on port `3001`.
 The broker is listening for TCP connections on port `61616`.
 
+## Dependencies
+- JDK >= 16
+
 ## Building
 
 To build the API Server `jar`, run `./gradlew build jar` from the server directory. The `jar` is then located in `./build/libs`.
