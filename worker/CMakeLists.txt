@@ -9,7 +9,7 @@ set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -Wl,-no-as-needed")
 find_package(PkgConfig REQUIRED)
 find_package(Threads REQUIRED)
 find_package(ALT REQUIRED)
-find_package(spdlog REQUIRED)
+find_package(spdlog 1.8 REQUIRED)
 find_package(argparse REQUIRED)
 
 pkg_check_modules(JSONCPP REQUIRED IMPORTED_TARGET jsoncpp>=1.9.4)
