@@ -20,14 +20,14 @@ export function dataToCustomFunction(name: string, params: string, resultType: s
         const split = param.trim().split(' ')
         if (split.length === 2) {
             return [...acc, { name: split[1], type: split[0] }]
+        } else {
+            throw new Error('Missing type or name of parameter')
         }
-        //todo add error handling
-        return acc
     }, [] as AlgorithmParam[])
 
 
     return {
-        name: name,
+        name: name === '' ? 'Custom Function' : name,
         params: parsedParameters,
         resultType: resultType,
         body: body
@@ -35,6 +35,8 @@ export function dataToCustomFunction(name: string, params: string, resultType: s
 }
 
 export function functionParamsToString(params: AlgorithmParam[]): string {
+    if (params === undefined)
+        return ''
     const paramArray: string[] = params.reduce((acc: string[], param: AlgorithmParam) => {
         return [...acc, param.type + ' ' + param.name]
     }, [] as string[])
@@ -46,4 +48,9 @@ export function customFunctionToString(func: CustomFunction): string {
     const params = func.params.map((param) => param.type + ' ' + param.name)
     return 'function ' + func.name + ' ( ' + params.join(', ') + ' ) '
     + 'returning ' + func.resultType + ' ' + func.body
+}
+
+export const isEmptyFunction = (name: string, parameters: string, resultType: string, functions: string) => {
+    return name === '' || name === undefined || parameters === '' || parameters === undefined || resultType === ''
+        || resultType === undefined || functions === '' || functions === undefined
 }

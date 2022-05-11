@@ -19,8 +19,8 @@ import { ReduxState } from 'reducers'
 import { algorithmUIActions } from 'reducers/algorithmUI'
 import {
 	dataToCustomFunction,
-	emptyCustomFunction,
-	functionParamsToString
+	functionParamsToString,
+	isEmptyFunction
 } from 'interfaces/CustomFunction'
 import { algorithmDataActions } from 'reducers/algorithmData'
 import {useSnackbar} from "notistack";
@@ -84,7 +84,7 @@ const CustomFunctionDialog = () => {
 	useLayoutEffect(() => {
 		if (!open) return
 
-		if (initialValue !== emptyCustomFunction) {
+		if (!isEmptyFunction(initialValue.name, functionParamsToString(initialValue.params), initialValue.resultType, initialValue.body)) {
 			setName(initialValue.name)
 			setParameters(functionParamsToString(initialValue.params))
 			setResultType(initialValue.resultType)
@@ -133,10 +133,7 @@ const CustomFunctionDialog = () => {
 	)
 
 	const checkFields = useCallback(() => {
-		if (name === ''
-			|| parameters === ''
-			|| resultType === ''
-			|| functions === '') {
+		if (isEmptyFunction(name, parameters, resultType, functions)) {
 			enqueueSnackbar('Please fill in all fields', { variant: 'error' })
 			return false
 		}
@@ -150,10 +147,15 @@ const CustomFunctionDialog = () => {
 				if (!checkFields())
 					return
 
-				handleClose()
-
 				if (editedNode)
-					dispatch(setCustomFunctionNode(editedNode.id, dataToCustomFunction(name, parameters, resultType, functions)))
+					try {
+						dispatch(setCustomFunctionNode(editedNode.id, dataToCustomFunction(name, parameters, resultType, functions)))
+					} catch(e: any) {
+						enqueueSnackbar(e.message, { variant: 'error' })
+						return
+					}
+
+				handleClose()
 			}),
 		[
 			dispatch,
