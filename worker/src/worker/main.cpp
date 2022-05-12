@@ -107,7 +107,9 @@ int main(int argc, char* argv[])
                 spdlog::error("{}: {}", id, message);
             }
 
-            return writeJson(reply);
+            auto jsonReply = writeJson(reply);
+            spdlog::trace("{}: {}", id, jsonReply);
+            return jsonReply;
         });
 
         auto introspectCache = introspect();
