@@ -1,3 +1,4 @@
+#include <common/EvalHelper.h>
 #include "OutputNode.hpp"
 #include "utils/string.hpp"
 
@@ -26,7 +27,18 @@ std::optional<std::string> OutputNode::getResult()
     return result;
 }
 
+std::optional<std::string> OutputNode::getResultStringCompose()
+{
+    return resultCompose;
+}
+
 void OutputNode::evaluate(abstraction::TemporariesHolder& environment)
 {
     result = utils::trim(abstractValueToString(params[0]));
+
+    try {
+        auto composeValue = abstraction::EvalHelper::evalAlgorithm(environment, "string::Compose", {}, {params[0]}, abstraction::AlgorithmCategories::AlgorithmCategory::NONE);
+        resultCompose = utils::trim(abstractValueToString(composeValue));
+    } catch (...) {
+    }
 }

@@ -71,9 +71,15 @@ public:
 
     /**
      * Returns the result of the node (result can be debug output)
-     * @return std::optionalresult of evaluation
+     * @return std::optional result of evaluation
      */
     virtual std::optional<std::string> getResult() { return std::nullopt; }
+
+    /**
+     * Returns the result of the node printed with string::Compose
+     * @return std::optional result of evaluation
+     */
+    virtual std::optional<std::string> getResultStringCompose() { return std::nullopt; }
 
     /**
      * Returns the type of the result of the algorithm node or std::nullopt for other nodes.

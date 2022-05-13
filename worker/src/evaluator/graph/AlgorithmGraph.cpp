@@ -32,6 +32,7 @@ AlgorithmGraph::EvaluatedGraph AlgorithmGraph::evaluate()
     auto sortedNodes = topSort(m_nodes);
 
     std::map<std::string, std::string> outputs;
+    std::map<std::string, std::string> prettyOutputs;
     std::map<std::string, std::string> resultTypes;
     cli::Environment environment;
 
@@ -51,10 +52,14 @@ AlgorithmGraph::EvaluatedGraph AlgorithmGraph::evaluate()
             outputs[node->getId()] = std::move(*nodeRes);
         }
 
+        if (auto nodeRes = node->getResultStringCompose()) {
+            prettyOutputs[node->getId()] = std::move(*nodeRes);
+        }
+
         if (auto nodeType = node->getResultType()) {
             resultTypes[node->getId()] = ext::to_string(nodeType);
         }
     }
 
-    return {outputs, resultTypes};
+    return {outputs, prettyOutputs, resultTypes};
 }
