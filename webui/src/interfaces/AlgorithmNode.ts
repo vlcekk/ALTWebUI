@@ -78,11 +78,6 @@ export const isOutputNode = (
 ): nodeType is OutputNodeType =>
 	outputNodeTypes.includes(nodeType as OutputNodeType)
 
-export const isOutputNodeTextType = (
-	nodeType: AlgorithmNodeType
-): nodeType is OutputNodeType =>
-	isOutputNode(nodeType) && nodeType === 'output'
-
 export type AlgorithmNodeValue = string | number | boolean | StateData | GrammarData | TableAutomaton | CustomFunction
 
 export default interface AlgorithmNode {

@@ -24,7 +24,11 @@ Json::Value replyOutputs(const AlgorithmGraph::EvaluatedGraph& eval)
     Json::Value outputsJson(Json::objectValue);
 
     for (const auto& [nodeId, output] : eval.outputs) {
-        outputsJson[nodeId]["result"] = output;
+        outputsJson[nodeId]["result"]["plain"] = output;
+    }
+
+    for (const auto& [nodeId, output] : eval.prettyOutputs) {
+        outputsJson[nodeId]["result"]["pretty"] = output;
     }
 
     for (const auto& [nodeId, outputType] : eval.types) {

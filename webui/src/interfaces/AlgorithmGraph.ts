@@ -3,7 +3,7 @@ import AlgorithmNode, {
 	InputNodeTypesToParse,
 	inputNodeTypesToParse,
 	isAlgorithmNode,
-	isOutputNodeTextType,
+	isOutputNode,
 	parsedInputType
 } from 'interfaces/AlgorithmNode'
 import AlgorithmEdge, { isAlgorithmEdge } from './AlgorithmEdge'
@@ -201,37 +201,9 @@ export const serialize = (graph: AlgorithmGraph) => {
 		})
 
 	nodesSeq
-		.filter((node) => isOutputNodeTextType(node.nodeType))
+		.filter((node) => isOutputNode(node.nodeType))
 		.forEach((node) => {
-			if (node.resultType !== 'std::string' && node.resultType !== 'double' && node.resultType !== 'int') {
-				const algorithmId = uuidv4()
-				algorithmNodes = algorithmNodes.set(algorithmId, {
-					...node,
-					id: algorithmId,
-					name: 'string::Compose'
-				})
-
-				outputs.push(node.id)
-				edges = reassignEdgeEnds(edges, node.id, algorithmId)
-				edges = createEdge(algorithmId, node.id, edges)
-			} else {
-				outputs.push(node.id)
-			}
-		})
-
-	nodesSeq
-		.filter((node) => node.nodeType === 'outputAutomaton')
-		.forEach((node) => {
-			const algorithmId = uuidv4()
-			algorithmNodes = algorithmNodes.set(algorithmId, {
-				...node,
-				id: algorithmId,
-				name: 'string::Compose'
-			})
-
 			outputs.push(node.id)
-			edges = reassignEdgeEnds(edges, node.id, algorithmId)
-			edges = createEdge(algorithmId, node.id, edges)
 		})
 
 	nodesSeq

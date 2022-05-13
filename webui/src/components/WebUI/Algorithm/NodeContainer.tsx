@@ -276,26 +276,31 @@ const NodeContainer = (props: Props) => {
 		switch (data.nodeType) {
 			case 'outputAutomaton': {
 				batch(() => {
-					dispatch(set(parseAutomaton(outputValue)))
-					dispatch(positionAutomaton())
-					dispatch(setStatemakerOpen(true, false))
+					if (outputValue?.pretty) {
+						dispatch(set(parseAutomaton(outputValue.pretty)))
+						dispatch(positionAutomaton())
+						dispatch(setStatemakerOpen(true, false))
+					}
 				})
 				break
 			}
 			case 'outputDot':
 				batch(() => {
-					dispatch(setDotDialogContent(outputValue))
-					dispatch(setDotDialogOpen(true))
+					if (outputValue?.plain) {
+						dispatch(setDotDialogContent(outputValue.plain))
+						dispatch(setDotDialogOpen(true))
+					}
 				})
 				break
 			case 'output':
-				if (outputValue !== undefined) {
+				if (outputValue !== undefined && (outputValue.pretty !== undefined || outputValue.plain !== undefined)) {
 					if (inputNodesTypes.length !== 1) {
 						console.error("Output node has more than 1 predecessors")
 						break;
 					}
 
 					let dialogType: OutputDialogType = 'plain'
+					let outputSelectedValue: string = outputValue.pretty ? outputValue.pretty! : outputValue.plain!
 
 					if (inputNodesTypes[0]) {
 						if (typeConstraints.isFiniteAutomaton(inputNodesTypes[0])) {
@@ -305,12 +310,13 @@ const NodeContainer = (props: Props) => {
 						}
 					}
 
-					dispatch(openOutputDialog(OUTPUT_HEADER, outputValue, dialogType))
+					dispatch(openOutputDialog(OUTPUT_HEADER, outputSelectedValue, dialogType))
 				}
 				break
 			case 'algorithm':
-				if (outputValue !== undefined)
-					dispatch(openOutputDialog(VERBOSE_HEADER, outputValue, 'plain'))
+				if (outputValue !== undefined && (outputValue.pretty !== undefined || outputValue.plain !== undefined)) {
+					dispatch(openOutputDialog(VERBOSE_HEADER, outputValue.pretty ? outputValue.pretty! : outputValue.plain!, 'plain'))
+				}
 				break
 		}
 	}, [dispatch, data.nodeType, outputValue])
