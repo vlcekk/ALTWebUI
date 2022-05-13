@@ -49,12 +49,12 @@ TEST_CASE("Input nodes evaluation")
 
         SECTION("A sequence of strings")
         {
-            expected = "   hello     world    ";
+            expected = "hello     world";
         }
 
         SECTION("Random garbage?")
         {
-            expected = " 12 / * && $@#$ *^ {$% #$!$ $%& ^*  <  ahoj >   ";
+            expected = "12 / * && $@#$ *^ {$% #$!$ $%& ^*  <  ahoj >";
         }
 
         StringNode node("string-node", expected, {});

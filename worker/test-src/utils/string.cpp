@@ -3,6 +3,7 @@
 
 TEST_CASE("string")
 {
+    REQUIRE(utils::trim("bash") == "bash");
     REQUIRE(utils::trim("  bash") == "bash");
     REQUIRE(utils::trim("bash  ") == "bash");
     REQUIRE(utils::trim("bash\r\n") == "bash");

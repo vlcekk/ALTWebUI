@@ -1,4 +1,5 @@
 #include "OutputNode.hpp"
+#include "utils/string.hpp"
 
 OutputNode::OutputNode(const std::string& id, const ext::vector<std::string>& templateParams)
     : AbstractNode(id, templateParams)
@@ -27,8 +28,5 @@ std::optional<std::string> OutputNode::getResult()
 
 void OutputNode::evaluate(abstraction::TemporariesHolder& environment)
 {
-    auto str = abstractValueToString(params[0]);
-
-    // remove newline
-    result = str.substr(0, str.length() > 0 ? str.length() - 1 : 0);
+    result = utils::trim(abstractValueToString(params[0]));
 }
