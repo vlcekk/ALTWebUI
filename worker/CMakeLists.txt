@@ -31,6 +31,8 @@ add_library(alt-webui-worker-utils_lib STATIC
 	src/utils/log-sinks.hpp
 	src/utils/process.cpp
 	src/utils/process.hpp
+	src/utils/string.cpp
+	src/utils/string.hpp
 )
 target_link_libraries(alt-webui-worker-utils_lib PRIVATE PkgConfig::JSONCPP ${ALT_LIBRARIES} Boost::boost PUBLIC spdlog::spdlog)
 target_include_directories(alt-webui-worker-utils_lib PRIVATE ${ALT_INCLUDE_DIR})
@@ -162,6 +164,7 @@ if(BUILD_TESTING)
 	add_executable(test_alt-webui-worker-utils
 		test-src/main.cpp
 		test-src/utils/process.cpp
+		test-src/utils/string.cpp
 		)
 	target_link_libraries(test_alt-webui-worker-utils alt-webui-worker-utils_lib Catch2::Catch2)
 	target_include_directories(test_alt-webui-worker-utils PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/test-src)
