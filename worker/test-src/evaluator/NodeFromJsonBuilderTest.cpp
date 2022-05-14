@@ -50,27 +50,27 @@ void checkNodes(AbstractNode& a, AbstractNode& b)
     checkEdges(a.getEdges(), b.getEdges());
 }
 
-TEST_CASE("Build empty graph")
-{
-    Json::Value emptyJson(Json::objectValue);
-    Json::Value emptyArray(Json::arrayValue);
-
-    auto nodeMap = NodesFromJSONBuilder()
-                       .withStrings(emptyJson)
-                       .withAlgorithmNodes(emptyJson)
-                       .withOutputs(emptyArray)
-                       .withEdges(emptyArray)
-                       .build()
-                       .nodes();
-
-    REQUIRE(nodeMap.empty());
-}
-
 TEST_CASE("Build graph from JSON")
 {
     Json::Value json;
     std::string jsonString;
     std::map<std::string, std::shared_ptr<AbstractNode>> expectedMap;
+
+    SECTION("Empty graph")
+    {
+        jsonString = R"EOF(
+{
+  "customFunctions": [],
+  "graph": {
+    "algorithms": {},
+    "inputs": {},
+    "outputs": [],
+    "pipes": []
+  }
+}
+)EOF";
+        expectedMap = {};
+    }
 
     SECTION("Example graph")
     {
@@ -363,7 +363,7 @@ TEST_CASE("Build graph from JSON")
     REQUIRE(!json.isNull());
     REQUIRE(json.isObject());
 
-    auto nodeMap = NodesFromJSONBuilder().withRoot(json).build().nodes();
+    auto nodeMap = NodesFromJSONBuilder().fromJson(json).build().nodes();
 
     REQUIRE(nodeMap.size() == expectedMap.size());
     for (auto itA = nodeMap.begin(), itB = expectedMap.begin(); itA != nodeMap.end(); ++itA, ++itB) {
@@ -417,7 +417,7 @@ TEST_CASE("Build graph with custom function")
     REQUIRE(!json.isNull());
     REQUIRE(json.isObject());
 
-    auto graph = NodesFromJSONBuilder().withRoot(json).build();
+    auto graph = NodesFromJSONBuilder().fromJson(json).build();
 
     auto actual = graph.getFunctions();
     REQUIRE(actual.size() == 1);

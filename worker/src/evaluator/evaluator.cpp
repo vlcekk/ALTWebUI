@@ -47,8 +47,7 @@ std::string evaluate(const std::string& jsonString)
 {
     auto json = parseJson(jsonString);
 
-    NodesFromJSONBuilder builder;
-    auto graph = builder.withRoot(json).build();
+    auto graph = NodesFromJSONBuilder {}.fromJson(json).build();
 
     try {
         return writeJson(replyOutputs(graph.evaluate()));

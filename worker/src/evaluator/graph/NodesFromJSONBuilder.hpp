@@ -9,31 +9,10 @@
 
 class AlgorithmGraph;
 
-/**
- * Builder class which converts evaluation request JSON to a node graph
- */
+/** @brief * Builds an AlgorithmGraph from a JSON value */
 class NodesFromJSONBuilder {
 public:
-    /**
-     * Converts the whole request JSON to a node graph
-     * @param root root object of the request JSON
-     * @return reference to this
-     */
-    NodesFromJSONBuilder& withRoot(const Json::Value& root);
-
-    NodesFromJSONBuilder& withInts(const Json::Value& intNodesJson);
-
-    NodesFromJSONBuilder& withDoubles(const Json::Value& doubleNodesJson);
-
-    NodesFromJSONBuilder& withBools(const Json::Value& boolNodesJson);
-
-    NodesFromJSONBuilder& withStrings(const Json::Value& stringNodesJson);
-
-    NodesFromJSONBuilder& withAlgorithmNodes(const Json::Value& algorithmNodesJson);
-
-    NodesFromJSONBuilder& withOutputs(const Json::Value& outputsJson);
-
-    NodesFromJSONBuilder& withEdges(const Json::Value& edgesJson);
+    NodesFromJSONBuilder& fromJson(const Json::Value& root);
 
     /** @brief Retrieves the built graph */
     AlgorithmGraph build();
@@ -49,4 +28,12 @@ private:
     void createOutputNodes(const Json::Value& nodesJson);
 
     void linkNodes(const Json::Value& edgesJson);
+
+    void withInts(const Json::Value& intNodesJson);
+    void withDoubles(const Json::Value& doubleNodesJson);
+    void withBools(const Json::Value& boolNodesJson);
+    void withStrings(const Json::Value& stringNodesJson);
+    void withAlgorithmNodes(const Json::Value& algorithmNodesJson);
+    void withOutputs(const Json::Value& outputsJson);
+    void withEdges(const Json::Value& edgesJson);
 };

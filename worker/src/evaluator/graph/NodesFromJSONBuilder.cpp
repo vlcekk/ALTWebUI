@@ -9,7 +9,7 @@
 
 using namespace std::string_literals;
 
-NodesFromJSONBuilder& NodesFromJSONBuilder::withRoot(const Json::Value& root)
+NodesFromJSONBuilder& NodesFromJSONBuilder::fromJson(const Json::Value& root)
 {
     const auto& newFunctions = root["customFunctions"];
     const auto& graphRoot = root["graph"];
@@ -49,46 +49,39 @@ NodesFromJSONBuilder& NodesFromJSONBuilder::withRoot(const Json::Value& root)
     return *this;
 }
 
-NodesFromJSONBuilder& NodesFromJSONBuilder::withInts(const Json::Value& intNodesJson)
+void NodesFromJSONBuilder::withInts(const Json::Value& intNodesJson)
 {
     createNodes<IntNode>(intNodesJson);
-    return *this;
 }
 
-NodesFromJSONBuilder& NodesFromJSONBuilder::withDoubles(const Json::Value& doubleNodesJson)
+void NodesFromJSONBuilder::withDoubles(const Json::Value& doubleNodesJson)
 {
     createNodes<DoubleNode>(doubleNodesJson);
-    return *this;
 }
 
-NodesFromJSONBuilder& NodesFromJSONBuilder::withBools(const Json::Value& boolNodesJson)
+void NodesFromJSONBuilder::withBools(const Json::Value& boolNodesJson)
 {
     createNodes<BoolNode>(boolNodesJson);
-    return *this;
 }
 
-NodesFromJSONBuilder& NodesFromJSONBuilder::withStrings(const Json::Value& stringNodesJson)
+void NodesFromJSONBuilder::withStrings(const Json::Value& stringNodesJson)
 {
     createNodes<StringNode>(stringNodesJson);
-    return *this;
 }
 
-NodesFromJSONBuilder& NodesFromJSONBuilder::withAlgorithmNodes(const Json::Value& algorithmNodesJson)
+void NodesFromJSONBuilder::withAlgorithmNodes(const Json::Value& algorithmNodesJson)
 {
     createNodes<AlgorithmNode>(algorithmNodesJson);
-    return *this;
 }
 
-NodesFromJSONBuilder& NodesFromJSONBuilder::withOutputs(const Json::Value& outputsJson)
+void NodesFromJSONBuilder::withOutputs(const Json::Value& outputsJson)
 {
     createOutputNodes<OutputNode>(outputsJson);
-    return *this;
 }
 
-NodesFromJSONBuilder& NodesFromJSONBuilder::withEdges(const Json::Value& edgesJson)
+void NodesFromJSONBuilder::withEdges(const Json::Value& edgesJson)
 {
     linkNodes(edgesJson);
-    return *this;
 }
 
 AlgorithmGraph NodesFromJSONBuilder::build()
