@@ -11,7 +11,7 @@ COPY worker /build/worker
 COPY cmake /build/cmake
 
 WORKDIR /build/worker
-RUN cmake . -GNinja && ninja -j$(grep -c processor /proc/cpuinfo) && ninja install
+RUN cmake . -GNinja && ninja -j$(grep -c processor /proc/cpuinfo) && ctest -j $(nproc) && ninja install
 
 #-----------------------------------------------------------------------------------------
 
