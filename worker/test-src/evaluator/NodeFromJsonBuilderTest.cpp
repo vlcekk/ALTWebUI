@@ -55,6 +55,7 @@ TEST_CASE("Build graph from JSON")
     Json::Value json;
     std::string jsonString;
     std::map<std::string, std::shared_ptr<AbstractNode>> expectedMap;
+    std::vector<std::string> expectedFunctions;
 
     SECTION("Empty graph")
     {
@@ -70,6 +71,7 @@ TEST_CASE("Build graph from JSON")
 }
 )EOF";
         expectedMap = {};
+        expectedFunctions = {};
     }
 
     SECTION("Example graph")
@@ -111,6 +113,7 @@ TEST_CASE("Build graph from JSON")
 }
 )EOF";
 
+        expectedFunctions = {};
         expectedMap = {
             {"1", std::make_shared<StringNode>("1", "ENFA\tTransition1\nState1\tState2\nState2\t-", ext::vector<std::string>())},
             {"2", std::make_shared<AlgorithmNode>("2", "automaton::determinize::Determinize", ext::vector<std::string>())},
@@ -171,6 +174,7 @@ TEST_CASE("Build graph from JSON")
 }
 )EOF";
 
+        expectedFunctions = {};
         expectedMap = {
             {"1", std::make_shared<StringNode>("1", "ENFA\tTransition1\nState1\tState2\nState2\t-", ext::vector<std::string>())},
             {"2", std::make_shared<StringNode>("2", "foo", ext::vector<std::string>())},
@@ -244,6 +248,7 @@ TEST_CASE("Build graph from JSON")
 }
 )EOF";
 
+        expectedFunctions = {};
         expectedMap = {
             {"1", std::make_shared<StringNode>("1", "ENFA\tTransition1\nState1\tState2\nState2\t-", ext::vector<std::string>())},
             {"2", std::make_shared<AlgorithmNode>("2", "automaton::determinize::Determinize", ext::vector<std::string>())},
@@ -293,6 +298,7 @@ TEST_CASE("Build graph from JSON")
   }
 }
 )EOF";
+        expectedFunctions = {};
         expectedMap = {
             {"1", std::make_shared<StringNode>("1", "ENFA\tTransition1\nState1\tState2\nState2\t-", ext::vector<std::string>())},
             {"2", std::make_shared<OutputNode>("2")},
@@ -345,6 +351,7 @@ TEST_CASE("Build graph from JSON")
 }
 )EOF";
 
+        expectedFunctions = {};
         expectedMap = {
             {"1", std::make_shared<StringNode>("1", "NFA	1\t0\n>0\t1|0\t0\n<1\t-\t-", ext::vector<std::string>())},
             {"2", std::make_shared<AlgorithmNode>("2", "automaton::determinize::Determinize", ext::vector<std::string>())},
@@ -357,27 +364,9 @@ TEST_CASE("Build graph from JSON")
         EDGE(2, 4, 0);
     }
 
-    std::string errs;
-    std::istringstream iss(jsonString);
-    REQUIRE(Json::parseFromStream(Json::CharReaderBuilder(), iss, &json, &errs));
-    REQUIRE(!json.isNull());
-    REQUIRE(json.isObject());
-
-    auto nodeMap = NodesFromJSONBuilder().fromJson(json).build().nodes();
-
-    REQUIRE(nodeMap.size() == expectedMap.size());
-    for (auto itA = nodeMap.begin(), itB = expectedMap.begin(); itA != nodeMap.end(); ++itA, ++itB) {
-        REQUIRE(itA->first == itB->first);
-        checkNodes(*itA->second, *itB->second);
-    }
-}
-
-TEST_CASE("Build graph with custom function")
-{
-    Json::Value json;
-    std::string jsonString;
-
-    jsonString = R"EOF(
+    SECTION("Graph with custom function")
+    {
+        jsonString = R"EOF(
 {
   "customFunctions": ["function myf ( auto $a ) returning auto begin \nreturn $a;\nend"],
   "graph": {
@@ -411,6 +400,18 @@ TEST_CASE("Build graph with custom function")
   }
 }
 )EOF";
+
+        expectedFunctions = {"function myf ( auto $a ) returning auto begin \nreturn $a;\nend"};
+        expectedMap = {
+            {"1", std::make_shared<StringNode>("1", "a", ext::vector<std::string>())},
+            {"2", std::make_shared<AlgorithmNode>("2", "myF", ext::vector<std::string>())},
+            {"3", std::make_shared<OutputNode>("3")},
+        };
+
+        EDGE(1, 2, 0);
+        EDGE(2, 3, 0);
+    }
+
     std::string errs;
     std::istringstream iss(jsonString);
     REQUIRE(Json::parseFromStream(Json::CharReaderBuilder(), iss, &json, &errs));
@@ -418,8 +419,13 @@ TEST_CASE("Build graph with custom function")
     REQUIRE(json.isObject());
 
     auto graph = NodesFromJSONBuilder().fromJson(json).build();
+    auto nodeMap = graph.nodes();
 
-    auto actual = graph.getFunctions();
-    REQUIRE(actual.size() == 1);
-    REQUIRE(actual[0] == "function myf ( auto $a ) returning auto begin \nreturn $a;\nend");
+    REQUIRE(nodeMap.size() == expectedMap.size());
+    for (auto itA = nodeMap.begin(), itB = expectedMap.begin(); itA != nodeMap.end(); ++itA, ++itB) {
+        REQUIRE(itA->first == itB->first);
+        checkNodes(*itA->second, *itB->second);
+    }
+
+    REQUIRE(graph.getFunctions() == expectedFunctions);
 }
