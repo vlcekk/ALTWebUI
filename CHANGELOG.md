@@ -5,9 +5,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## Unreleased
+### Added
+- webui: A custom functions experimental support
+
 ### Changed
 - Bump [core] version to ref [00d54e0edfded9f60dc530cbae65e3fe7384fd91](https://gitlab.fit.cvut.cz/algorithms-library-toolkit/automata-library/commit/00d54e0edfded9f60dc530cbae65e3fe7384fd91). Due to some not-yet solved compatibility issues this commit is a copy of tree of ref [9530f384c8331a83bf68782d8daf6f16ee47c2a0](https://gitlab.fit.cvut.cz/algorithms-library-toolkit/automata-library/commit/9530f384c8331a83bf68782d8daf6f16ee47c2a0) with problematic commit [1a4de925c48aace75ff364fbc85dc7d8ffac5924](https://gitlab.fit.cvut.cz/algorithms-library-toolkit/automata-library/commit/1a4de925c48aace75ff364fbc85dc7d8ffac5924) removed.
 - Hide some algorithms from the webui (example, raw, cli, xml, and sax namespaces).
+- worker: Simplified argument passing. All args are now optional, defaults equal to standard local setups (i.e. 15s job timeout, tcp://localhost:61616).
+- worker: Now uses boost::asio and boost::process for subprocess timeout handling (Boost header only dependency).
+- webui: Rewritten ALT format parsers using peggy.js (new npm dependency).
+- webui: We now group algorithm overloads with same number of parameters.
+- webui: We now show the Algorithm docs (not only the overload specific one)
 
 ## [0.3.0] - 2021-04-17
 ### Added
