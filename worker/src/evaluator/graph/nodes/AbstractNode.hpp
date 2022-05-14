@@ -49,11 +49,6 @@ public:
     const std::string& getId() const;
 
     /**
-     * @return The total number of parent nodes
-     */
-    int getInDegree() const;
-
-    /**
      * @return Set of edges to child nodes
      */
     const std::set<Edge>& getEdges() const;
@@ -92,7 +87,6 @@ public:
 
 protected:
     const std::string id;
-    int inDegree;
     std::set<Edge> edges;
     std::map<int, std::shared_ptr<abstraction::Value>> params;
     ext::vector<std::string> templateParams;

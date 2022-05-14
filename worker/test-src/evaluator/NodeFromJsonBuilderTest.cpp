@@ -45,7 +45,6 @@ void checkNodes(AbstractNode& a, AbstractNode& b)
 {
     REQUIRE(a.getId() == b.getId());
     REQUIRE(a.isOutput() == b.isOutput());
-    REQUIRE(a.getInDegree() == b.getInDegree());
     checkParams(a.getParams(), b.getParams());
 
     checkEdges(a.getEdges(), b.getEdges());
