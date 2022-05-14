@@ -27,9 +27,9 @@ NodesFromJSONBuilder& NodesFromJSONBuilder::withRoot(const Json::Value& root)
     }
 
     if (inputs.isNull())
-        throw NodesFromJSONBuilderException("Missing inputs");
+        throw std::invalid_argument("Missing inputs");
     if (outputs.isNull())
-        throw NodesFromJSONBuilderException("Missing outputs");
+        throw std::invalid_argument("Missing outputs");
 
     if (!algorithms.isNull())
         withAlgorithmNodes(algorithms);
@@ -104,12 +104,12 @@ void NodesFromJSONBuilder::createNodes(const Json::Value& nodesJson)
             const auto& nodeObject = nodesJson[nodeId];
 
             if (!nodeObject.isObject())
-                throw NodesFromJSONBuilderException("Node " + nodeId + " is not a JSON object");
+                throw std::invalid_argument("Node " + nodeId + " is not a JSON object");
 
             nodes.insert_or_assign(nodeId, std::make_shared<NodeType>(nodeId, nodeObject));
         }
     } catch (Json::Exception::exception& e) {
-        throw NodesFromJSONBuilderException("JSON error when creating nodes: "s + e.what());
+        throw std::invalid_argument("JSON error when creating nodes: "s + e.what());
     }
 }
 
@@ -117,25 +117,25 @@ template <class OutputNodeType>
 void NodesFromJSONBuilder::createOutputNodes(const Json::Value& nodesJson)
 {
     if (!nodesJson.isArray())
-        throw NodesFromJSONBuilderException("Invalid output nodes JSON");
+        throw std::invalid_argument("Invalid output nodes JSON");
 
     try {
         for (const auto& jsonValue : nodesJson) {
             if (!jsonValue.isString())
-                throw NodesFromJSONBuilderException("Output node ID must be a string");
+                throw std::invalid_argument("Output node ID must be a string");
             const auto& nodeId = jsonValue.asString();
 
             nodes.insert_or_assign(nodeId, std::make_shared<OutputNodeType>(nodeId));
         }
     } catch (Json::Exception::exception& e) {
-        throw NodesFromJSONBuilderException("JSON error when creating output nodes: "s + e.what());
+        throw std::invalid_argument("JSON error when creating output nodes: "s + e.what());
     }
 }
 
 void NodesFromJSONBuilder::linkNodes(const Json::Value& edgesJson)
 {
     if (!edgesJson.isArray())
-        throw NodesFromJSONBuilderException("Pipes must be of JSON array type");
+        throw std::invalid_argument("Pipes must be of JSON array type");
     try {
         for (auto& edgeJson : edgesJson) {
             const auto& startNodeId = edgeJson["from"].asString();
@@ -146,18 +146,13 @@ void NodesFromJSONBuilder::linkNodes(const Json::Value& edgesJson)
             const auto& endNodeIterator = nodes.find(endNodeId);
 
             if (startNodeIterator == nodes.end())
-                throw NodesFromJSONBuilderException("Node '" + startNodeId + "' doesn't exist");
+                throw std::invalid_argument("Node '" + startNodeId + "' doesn't exist");
             if (endNodeIterator == nodes.end())
-                throw NodesFromJSONBuilderException("Node '" + endNodeId + "' doesn't exist");
+                throw std::invalid_argument("Node '" + endNodeId + "' doesn't exist");
 
             startNodeIterator->second->createEdge(endNodeIterator->second, paramIndex);
         }
     } catch (Json::Exception::exception& e) {
-        throw NodesFromJSONBuilderException("JSON error when creating edges: "s + e.what());
+        throw std::invalid_argument("JSON error when creating edges: "s + e.what());
     }
-}
-
-NodesFromJSONBuilderException::NodesFromJSONBuilderException(const std::string& msg)
-    : std::logic_error(msg)
-{
 }

@@ -1,11 +1,6 @@
 #include "graph/nodes/AbstractNode.hpp"
 #include "topSort.hpp"
 
-TopSortException::TopSortException(const std::string& msg)
-    : std::logic_error(msg)
-{
-}
-
 bool traverseNodes(
     std::shared_ptr<AbstractNode>& node,
     std::set<std::shared_ptr<AbstractNode>>& visitedNodes,
@@ -14,7 +9,7 @@ bool traverseNodes(
 {
     if (!visitedNodes.insert(node).second)
         // has been visited in current traversal, this means a cycle exists
-        throw TopSortException("Cycle detected");
+        throw std::logic_error("Cycle detected");
 
     if (validNodes.find(node) != validNodes.end()) {
         // already has been visited in previous traversals and is valid

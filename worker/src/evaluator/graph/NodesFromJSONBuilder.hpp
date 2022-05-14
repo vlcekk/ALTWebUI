@@ -9,11 +9,6 @@
 
 class AlgorithmGraph;
 
-class NodesFromJSONBuilderException : public std::logic_error {
-public:
-    explicit NodesFromJSONBuilderException(const std::string& msg);
-};
-
 /**
  * Builder class which converts evaluation request JSON to a node graph
  */

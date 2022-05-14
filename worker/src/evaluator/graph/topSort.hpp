@@ -8,11 +8,6 @@
 
 class AbstractNode;
 
-class TopSortException : public std::logic_error {
-public:
-    explicit TopSortException(const std::string& msg);
-};
-
 /**
  * Traverses depth-first through all children nodes deleting children without a path to output node
  * @param node Current node
