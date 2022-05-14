@@ -6,10 +6,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 ### Added
+### Changed
+
+## [0.4.0] - 2021-05-14
+### Added
 - webui: A custom functions experimental support
 
 ### Changed
-- Bump [core] version to ref [00d54e0edfded9f60dc530cbae65e3fe7384fd91](https://gitlab.fit.cvut.cz/algorithms-library-toolkit/automata-library/commit/00d54e0edfded9f60dc530cbae65e3fe7384fd91). Due to some not-yet solved compatibility issues this commit is a copy of tree of ref [9530f384c8331a83bf68782d8daf6f16ee47c2a0](https://gitlab.fit.cvut.cz/algorithms-library-toolkit/automata-library/commit/9530f384c8331a83bf68782d8daf6f16ee47c2a0) with problematic commit [1a4de925c48aace75ff364fbc85dc7d8ffac5924](https://gitlab.fit.cvut.cz/algorithms-library-toolkit/automata-library/commit/1a4de925c48aace75ff364fbc85dc7d8ffac5924) removed.
+- Bump [core] version to ref [1b02620e2078987347e022f8dd8155db7d39c40f](https://gitlab.fit.cvut.cz/algorithms-library-toolkit/automata-library/commit/1b02620e2078987347e022f8dd8155db7d39c40f).
 - Hide some algorithms from the webui (example, raw, cli, xml, and sax namespaces).
 - worker: Simplified argument passing. All args are now optional, defaults equal to standard local setups (i.e. 15s job timeout, tcp://localhost:61616).
 - worker: Now uses boost::asio and boost::process for subprocess timeout handling (Boost header only dependency).
@@ -64,7 +68,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Bump supported [core] version to ref [9808385fd97d465959275fe007acce3c9b11e29d](https://gitlab.fit.cvut.cz/algorithms-library-toolkit/automata-library/commit/9808385fd97d465959275fe007acce3c9b11e29d)
 
 [core]: https://gitlab.fit.cvut.cz/algorithms-library-toolkit/automata-library
-[Unreleased]: https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/compare/v0.3.0...master
+[Unreleased]: https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/compare/v0.4.0...master
+[0.3.0]: https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/compare/v0.3.0...v0.4.0
 [0.3.0]: https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/compare/v0.2.1...v0.3.0
 [0.2.1]: https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/compare/v0.2.0...v0.2.1
 [0.2.0]: https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/compare/v0.1.0...v0.2.0
