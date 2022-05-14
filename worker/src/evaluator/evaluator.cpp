@@ -4,7 +4,7 @@
 #include "graph/NodesFromJSONBuilder.hpp"
 #include "utils/json.hpp"
 
-namespace impl {
+namespace {
 
 Json::Value replyError(const std::exception& exception)
 {
@@ -41,7 +41,7 @@ Json::Value replyOutputs(const AlgorithmGraph::EvaluatedGraph& eval)
     return responseJson;
 }
 
-} /* namespace impl */
+}
 
 std::string evaluate(const std::string& jsonString)
 {
@@ -51,8 +51,8 @@ std::string evaluate(const std::string& jsonString)
     auto graph = builder.withRoot(json).build();
 
     try {
-        return writeJson(impl::replyOutputs(graph.evaluate()));
+        return writeJson(replyOutputs(graph.evaluate()));
     } catch (std::exception& exception) {
-        return writeJson(impl::replyError(exception));
+        return writeJson(replyError(exception));
     }
 }
