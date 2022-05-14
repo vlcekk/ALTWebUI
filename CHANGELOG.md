@@ -24,10 +24,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - webui: Add advanced filters for the algorithm list
 - webui: Added documentation button to algorithm boxes on canvas
 - webui: string::Parse<T> algorithms now show the T type on its box on canvas
+- webui: A custom functions support
 
 ### Changed
 - Bump [core] version to ref [6fa14a8d87b625cf90204a79a415e85c87acc465](https://gitlab.fit.cvut.cz/algorithms-library-toolkit/automata-library/commit/6fa14a8d87b625cf90204a79a415e85c87acc465)
 - webui: Nodes with verbose output from core are now visualized in another color than output boxes and their content is now printed in monospace font
+- worker: Simplified argument passing. All args are now optional, defaults equal to standard local setups (i.e. 15s job timeout, tcp://localhost:61616).
+- worker: Now uses boost::asio and boost::process for subprocess timeout handling (Boost header only dependency).
+- webui: Rewritten ALT format parsers using peggy.js (new npm dependency).
+- webui: We now group algorithm overloads with same number of parameters.
+- webui: Some algorithms (like the cli:: builtins, xml-handling algorithms, or example::) are now hidden from webui.
+- webui: We now show the Algorithm docs (not only the overload specific one)
 
 ### Fixed
 - webui: Fixed a bug where AutomatonOutput failed to open [#48](https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/issues/48)
