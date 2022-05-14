@@ -82,15 +82,13 @@ TEST_CASE("Build graph from JSON")
   "graph": {
     "algorithms": {
       "2": {
-        "name": "automaton::determinize::Determinize",
-        "degree": 1
+        "name": "automaton::determinize::Determinize"
       }
     },
     "inputs": {
       "strings": {
         "1": {
-          "value": "ENFA\tTransition1\nState1\tState2\nState2\t-",
-          "degree": 0
+          "value": "ENFA\tTransition1\nState1\tState2\nState2\t-"
         }
       }
     },
@@ -132,8 +130,7 @@ TEST_CASE("Build graph from JSON")
   "graph": {
     "algorithms": {
       "3": {
-        "name": "compare::AutomatonCompare",
-        "degree": 2
+        "name": "compare::AutomatonCompare"
       }
     },
     "inputs": {
@@ -141,11 +138,9 @@ TEST_CASE("Build graph from JSON")
       },
       "strings": {
         "1": {
-          "value": "ENFA\tTransition1\nState1\tState2\nState2\t-",
-          "degree": 0
+          "value": "ENFA\tTransition1\nState1\tState2\nState2\t-"
         },
         "2": {
-          "degree": 0,
           "value": "foo"
         }
       }
@@ -195,12 +190,10 @@ TEST_CASE("Build graph from JSON")
   "graph": {
     "algorithms": {
       "2": {
-        "name": "automaton::determinize::Determinize",
-        "degree": 1
+        "name": "automaton::determinize::Determinize"
       },
       "5": {
-        "name": "string::Parse",
-        "degree": 1
+        "name": "string::Parse"
       }
     },
     "inputs": {
@@ -209,11 +202,9 @@ TEST_CASE("Build graph from JSON")
        },
       "strings": {
         "1": {
-          "value": "ENFA\tTransition1\nState1\tState2\nState2\t-",
-          "degree": 0
+          "value": "ENFA\tTransition1\nState1\tState2\nState2\t-"
         },
         "4": {
-          "degree": 0,
           "value": "foo"
         }
       }
@@ -274,8 +265,7 @@ TEST_CASE("Build graph from JSON")
     "inputs": {
       "strings": {
         "1": {
-          "value": "ENFA\tTransition1\nState1\tState2\nState2\t-",
-          "degree": 0
+          "value": "ENFA\tTransition1\nState1\tState2\nState2\t-"
         }
       }
     },
@@ -317,15 +307,13 @@ TEST_CASE("Build graph from JSON")
   "graph": {
     "algorithms": {
       "2": {
-        "name": "automaton::determinize::Determinize",
-        "degree": 1
+        "name": "automaton::determinize::Determinize"
       }
     },
     "inputs": {
       "strings": {
         "1": {
-          "value": "NFA\t1\t0\n>0\t1|0\t0\n<1\t-\t-",
-          "degree": 0
+          "value": "NFA\t1\t0\n>0\t1|0\t0\n<1\t-\t-"
         }
       }
     },
@@ -372,15 +360,13 @@ TEST_CASE("Build graph from JSON")
   "graph": {
     "algorithms": {
       "2": {
-        "name": "myF",
-        "degree": 1
+        "name": "myF"
       }
     },
     "inputs": {
       "strings": {
         "1": {
-          "value": "a",
-          "degree": 0
+          "value": "a"
         }
       }
     },
