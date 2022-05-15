@@ -3,7 +3,6 @@ import { useDispatch, useSelector } from 'react-redux'
 import {
 	Dialog,
 	DialogContent,
-	TextField,
 	DialogTitle,
 	IconButton,
 	makeStyles,
@@ -16,6 +15,7 @@ import { algorithmUIActions } from 'reducers/algorithmUI'
 import OutputTable from 'components/WebUI/Dialog/OutputDialog/OutputTable'
 import OutputGrammar from 'components/WebUI/Dialog/OutputDialog/OutputGrammar'
 import OutputTabs from 'components/WebUI/Dialog/OutputDialog/OutputTabs'
+import OutputStrings from 'components/WebUI/Dialog/OutputDialog/OutputStrings'
 
 const { setOutputDialogOpen } = algorithmUIActions
 
@@ -61,10 +61,6 @@ export const OutputDialog = () => {
 		[]
 	)
 
-	const outputFont = header === VERBOSE_HEADER
-		? { style: { fontFamily: 'Roboto Mono' } }
-		: { }
-
 	return (
 		<Dialog
 			classes={dialogClasses}
@@ -83,40 +79,24 @@ export const OutputDialog = () => {
 			<Divider />
 			<DialogContent>
 				{type === 'plain' &&
-					<TextField
-						className={classes.textField}
-						InputProps={outputFont}
-						variant="filled"
-						multiline
-						value={content}
+					<OutputStrings
+						pretty={content.pretty}
+						plain={content.plain}
+						verbose={header === VERBOSE_HEADER}
 					/>
 				}
 				{type === 'automaton' &&
 					<OutputTabs
 						label='TABLE'
-						firstComponent={<OutputTable content={content}/>}
-						secondComponent={
-							<TextField
-								className={classes.textField}
-								variant="filled"
-								multiline
-								value={content}
-							/>
-						}
+						firstComponent={<OutputTable content={content.pretty!}/>}
+						secondComponent={<OutputStrings pretty={content.pretty} plain={content.plain} />}
 					/>
 				}
 				{type === 'grammar' &&
 					<OutputTabs
 						label='GRAMMAR'
-						firstComponent={<OutputGrammar value={content}/>}
-						secondComponent={
-							<TextField
-								className={classes.textField}
-								variant="filled"
-								multiline
-								value={content}
-							/>
-						}
+						firstComponent={<OutputGrammar value={content.pretty!}/>}
+						secondComponent={<OutputStrings pretty={content.pretty} plain={content.plain} />}
 					/>
 				}
 			</DialogContent>

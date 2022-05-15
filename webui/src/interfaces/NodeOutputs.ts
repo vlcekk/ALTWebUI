@@ -1,4 +1,4 @@
-interface StringNodeOutput {
+export interface StringNodeOutput {
 	plain?: string,
 	pretty?: string,
 }

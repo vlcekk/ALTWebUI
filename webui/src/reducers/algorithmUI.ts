@@ -1,6 +1,7 @@
 import { createAction, ActionsUnion } from '../utils/redux'
 import AlgorithmNode from 'interfaces/AlgorithmNode'
 import AlgorithmEdge from '../interfaces/AlgorithmEdge'
+import { StringNodeOutput } from 'interfaces/NodeOutputs'
 import { AlgorithmDataActions } from './algorithmData'
 import { OutputDialogType } from 'interfaces/OutputDialog'
 import { CustomFunction, emptyCustomFunction } from 'interfaces/CustomFunction'
@@ -14,7 +15,7 @@ export interface AlgorithmUIState {
 	outputDialog: {
 		open: boolean,
 		header: string,
-		content: string,
+		content: StringNodeOutput,
 		type: OutputDialogType
 	},
 	/** Open/close Dot dialog */
@@ -44,7 +45,7 @@ export const initialAlgorithmUIState: AlgorithmUIState = {
 	statemakerOpen: false,
 	showStatemakerApplyButton: false,
 	outputDialog: {
-		content: '',
+		content: {},
 		header: '',
 		open: false,
 		type: 'output' as OutputDialogType
@@ -111,7 +112,7 @@ export const algorithmUIActions = {
 	setAlgorithmToolbarOpen: (value: boolean) =>
 		createAction('setAlgorithmToolbarOpen', value),
 
-	openOutputDialog: (header: string, content: string, type: OutputDialogType) =>
+	openOutputDialog: (header: string, content: StringNodeOutput, type: OutputDialogType) =>
 		createAction('openOutputDialog', { header, content, type }),
 
 	openInputDialog: (editedNodeId: string, dataType: string, initialValue: any = '') =>

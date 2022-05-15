@@ -293,14 +293,13 @@ const NodeContainer = (props: Props) => {
 				})
 				break
 			case 'output':
-				if (outputValue !== undefined && (outputValue.pretty !== undefined || outputValue.plain !== undefined)) {
+				if (outputValue !== undefined) {
 					if (inputNodesTypes.length !== 1) {
 						console.error("Output node has more than 1 predecessors")
 						break;
 					}
 
 					let dialogType: OutputDialogType = 'plain'
-					let outputSelectedValue: string = outputValue.pretty ? outputValue.pretty! : outputValue.plain!
 
 					if (inputNodesTypes[0]) {
 						if (typeConstraints.isFiniteAutomaton(inputNodesTypes[0])) {
@@ -310,12 +309,12 @@ const NodeContainer = (props: Props) => {
 						}
 					}
 
-					dispatch(openOutputDialog(OUTPUT_HEADER, outputSelectedValue, dialogType))
+					dispatch(openOutputDialog(OUTPUT_HEADER, outputValue, dialogType))
 				}
 				break
 			case 'algorithm':
-				if (outputValue !== undefined && (outputValue.pretty !== undefined || outputValue.plain !== undefined)) {
-					dispatch(openOutputDialog(VERBOSE_HEADER, outputValue.pretty ? outputValue.pretty! : outputValue.plain!, 'plain'))
+				if (outputValue !== undefined) {
+					dispatch(openOutputDialog(VERBOSE_HEADER, outputValue, 'plain'))
 				}
 				break
 		}
