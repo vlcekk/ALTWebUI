@@ -72,7 +72,7 @@ void MessageProcessor::listen()
         m_responseProducer->send(replyMessage.get());
 
         message->acknowledge();
-        spdlog::debug("{}: Reply sent", taskId);
+        spdlog::debug("{}: Reply sent ({} bytes)", taskId, reply.size());
         spdlog::info("{}: Acknowledged", taskId);
     }
 }
