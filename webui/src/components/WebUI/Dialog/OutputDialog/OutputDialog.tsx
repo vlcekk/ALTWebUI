@@ -17,6 +17,7 @@ import OutputGrammar from 'components/WebUI/Dialog/OutputDialog/OutputGrammar'
 import OutputTabs from 'components/WebUI/Dialog/OutputDialog/OutputTabs'
 import OutputStrings from 'components/WebUI/Dialog/OutputDialog/OutputStrings'
 import OutputDot from 'components/WebUI/Dialog/OutputDialog/OutputDot'
+import OutputLatex from 'components/WebUI/Dialog/OutputDialog/OutputLatex'
 import * as typeConstraints from 'utils/alt/typeConstraints'
 
 const { setOutputDialogOpen } = algorithmUIActions
@@ -91,6 +92,10 @@ export const OutputDialog = () => {
 
 		if (content?.result?.dot) {
 			tabs.push({ label: "Graphviz", component: (<OutputDot content={content?.result?.dot!} />) })
+		}
+
+		if (content?.result?.latex) {
+			tabs.push({ label: "LaTeX", component: (<OutputLatex content={content?.result?.latex} />) })
 		}
 
 		dialogContent = ( <OutputTabs tabs={tabs} /> )
