@@ -37,9 +37,15 @@ std::optional<std::string> OutputNode::getResultDot()
     return resultDot;
 }
 
+std::optional<core::type_details> OutputNode::getResultType()
+{
+    return resultType;
+}
+
 void OutputNode::evaluate(abstraction::TemporariesHolder& environment)
 {
     result = utils::trim(abstractValueToString(params[0]));
+    resultType = params[0]->getActualType();
 
     try {
         auto composeValue = abstraction::EvalHelper::evalAlgorithm(environment, "string::Compose", {}, {params[0]}, abstraction::AlgorithmCategories::AlgorithmCategory::NONE);

@@ -82,13 +82,9 @@ const nodeSelector = (id: string) => (state: ReduxState) => {
 		scale: state.algorithmCanvas.scale,
 		mouseDownOffset: state.algorithmCanvas.mouseDownOffset,
 		outputValue: state.algorithmData.present.outputValues.get(id)?.result,
+		outputType: state.algorithmData.present.outputValues.get(id)?.type,
 		gridOn: state.algorithmCanvas.gridOn
 	}
-}
-
-const inputNodesTypesSelector = (nodeId: string) => (state: ReduxState) => {
-	const edges = Array.from(state.algorithmData.present.edges.values()).filter(edge => edge.endNodeId === nodeId)
-	return edges.map(edge => state.algorithmData.present.outputValues.get(edge.startNodeId)?.type)
 }
 
 /**
@@ -121,6 +117,7 @@ const NodeContainer = (props: Props) => {
 		scale,
 		mouseDownOffset,
 		outputValue,
+		outputType,
 		gridOn
 	} = useSelector(nodeSelector(id))
 
@@ -132,9 +129,6 @@ const NodeContainer = (props: Props) => {
 
 	// Ref to state name
 	const textRef = useNodeSize(text, handleUpdate, data.params.length, false)
-
-	// predecessors, this to determine the type of the node directing to the output node
-	const inputNodesTypes = useSelector(inputNodesTypesSelector(id))
 
 	// Dragging state
 	const handleMouseMove = React.useCallback(
@@ -294,17 +288,12 @@ const NodeContainer = (props: Props) => {
 				break
 			case 'output':
 				if (outputValue !== undefined) {
-					if (inputNodesTypes.length !== 1) {
-						console.error("Output node has more than 1 predecessors")
-						break;
-					}
-
 					let dialogType: OutputDialogType = 'plain'
 
-					if (inputNodesTypes[0]) {
-						if (typeConstraints.isFiniteAutomaton(inputNodesTypes[0])) {
+					if (outputType) {
+						if (typeConstraints.isFiniteAutomaton(outputType)) {
 							dialogType = 'automaton'
-						} else if (typeConstraints.isGrammar(inputNodesTypes[0])) {
+						} else if (typeConstraints.isGrammar(outputType)) {
 							dialogType = 'grammar'
 						}
 					}

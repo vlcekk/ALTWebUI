@@ -206,7 +206,8 @@ TEST_CASE("Evaluate automaton")
 
     REQUIRE(result.outputs.size() == 1);
     REQUIRE(result.outputs["4"] == "(DFA states = {{0}, {0, 1}, {1}} inputAlphabet = {0, 1} initialState = {0} finalStates = {{0, 1}, {1}} transitions = {(({0}, 0), {0, 1}), (({0}, 1), {1}), (({0, 1}, 0), {0, 1}), (({0, 1}, 1), {1}), (({1}, 0), {1}), (({1}, 1), {1})})");
-    REQUIRE(result.types.size() == 2);
+    REQUIRE(result.types.size() == 3);
     REQUIRE(result.types["2"] == "automaton::NFA<int, int>");
     REQUIRE(result.types["3"] == "automaton::DFA<int, ext::set<int>>");
+    REQUIRE(result.types["4"] == "automaton::DFA<int, ext::set<int>>");
 }
