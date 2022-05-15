@@ -103,8 +103,7 @@ TEST_CASE("Evaluate graph with 1 input and 1 output")
     auto nodes = nodesVecToMap(nodesVec);
     auto result = AlgorithmGraph(nodes).evaluate();
 
-    REQUIRE(result.outputs.size() == 1);
-    REQUIRE(result.outputs["1"] == "2");
+    REQUIRE(result.outputs == std::map<std::string, std::string> {{"1", "2"}});
     REQUIRE(result.types.empty());
 }
 
@@ -122,8 +121,7 @@ TEST_CASE("Evaluate graph with multiple inputs")
     auto nodes = nodesVecToMap(nodesVec);
     auto result = AlgorithmGraph(nodes).evaluate();
 
-    REQUIRE(result.outputs.size() == 1);
-    REQUIRE(result.outputs["2"] == "3");
+    REQUIRE(result.outputs == std::map<std::string, std::string> {{"2", "3"}});
     REQUIRE(result.types.empty());
 }
 
@@ -142,9 +140,7 @@ TEST_CASE("Evaluate graph with multiple outputs")
     auto nodes = nodesVecToMap(nodesVec);
     auto result = AlgorithmGraph(nodes).evaluate();
 
-    REQUIRE(result.outputs.size() == 2);
-    REQUIRE(result.outputs["1"] == "2");
-    REQUIRE(result.outputs["2"] == "2");
+    REQUIRE(result.outputs == std::map<std::string, std::string> {{"1", "2"}, {"2", "2"}});
     REQUIRE(result.types.size() == 0);
 }
 
@@ -183,10 +179,7 @@ TEST_CASE("Evaluate graph with multiple inputs and outputs")
 
     auto nodes = nodesVecToMap(nodesVec);
     auto result = AlgorithmGraph(nodes).evaluate();
-    REQUIRE(result.outputs.size() == 3);
-    REQUIRE(result.outputs["2"] == "4");
-    REQUIRE(result.outputs["3"] == "logging something\nmultilined\n");
-    REQUIRE(result.outputs["4"] == "5");
+    REQUIRE(result.outputs == std::map<std::string, std::string> {{"2", "4"}, {"3", "logging something\nmultilined\n"}, {"4", "5"}});
     REQUIRE(result.types.empty());
 }
 
@@ -204,10 +197,6 @@ TEST_CASE("Evaluate automaton")
     auto nodes = nodesVecToMap({inputNode, parseNode, algorithmNode, outputNode});
     auto result = AlgorithmGraph(nodes).evaluate();
 
-    REQUIRE(result.outputs.size() == 1);
-    REQUIRE(result.outputs["4"] == "(DFA states = {{0}, {0, 1}, {1}} inputAlphabet = {0, 1} initialState = {0} finalStates = {{0, 1}, {1}} transitions = {(({0}, 0), {0, 1}), (({0}, 1), {1}), (({0, 1}, 0), {0, 1}), (({0, 1}, 1), {1}), (({1}, 0), {1}), (({1}, 1), {1})})");
-    REQUIRE(result.types.size() == 3);
-    REQUIRE(result.types["2"] == "automaton::NFA<int, int>");
-    REQUIRE(result.types["3"] == "automaton::DFA<int, ext::set<int>>");
-    REQUIRE(result.types["4"] == "automaton::DFA<int, ext::set<int>>");
+    REQUIRE(result.outputs == std::map<std::string, std::string> {{"4", "(DFA states = {{0}, {0, 1}, {1}} inputAlphabet = {0, 1} initialState = {0} finalStates = {{0, 1}, {1}} transitions = {(({0}, 0), {0, 1}), (({0}, 1), {1}), (({0, 1}, 0), {0, 1}), (({0, 1}, 1), {1}), (({1}, 0), {1}), (({1}, 1), {1})})"}});
+    REQUIRE(result.types == std::map<std::string, std::string> {{"2", "automaton::NFA<int, int>"}, {"3", "automaton::DFA<int, ext::set<int>>"}, {"4", "automaton::DFA<int, ext::set<int>>"}});
 }
