@@ -25,6 +25,8 @@ public:
 
     std::optional<std::string> getResultDot() override;
 
+    std::optional<std::string> getResultLatex() override;
+
     /**
      * Returns result type of the input
      */
@@ -40,4 +42,5 @@ protected:
     std::optional<core::type_details> resultType; // FIXME: core::type_details doesn't have an 0-param constructor so it is uninitialized until the actual evaluation takes place
     std::optional<std::string> resultCompose;
     std::optional<std::string> resultDot;
+    std::optional<std::string> resultLatex;
 };

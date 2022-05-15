@@ -37,6 +37,11 @@ std::optional<std::string> OutputNode::getResultDot()
     return resultDot;
 }
 
+std::optional<std::string> OutputNode::getResultLatex()
+{
+    return resultLatex;
+}
+
 std::optional<core::type_details> OutputNode::getResultType()
 {
     return resultType;
@@ -56,6 +61,12 @@ void OutputNode::evaluate(abstraction::TemporariesHolder& environment)
     try {
         auto composeValue = abstraction::EvalHelper::evalAlgorithm(environment, "convert::DotConverter", {}, {params[0]}, abstraction::AlgorithmCategories::AlgorithmCategory::NONE);
         resultDot = utils::trim(abstractValueToString(composeValue));
+    } catch (...) {
+    }
+
+    try {
+        auto composeValue = abstraction::EvalHelper::evalAlgorithm(environment, "convert::LatexConverter", {}, {params[0]}, abstraction::AlgorithmCategories::AlgorithmCategory::NONE);
+        resultLatex = utils::trim(abstractValueToString(composeValue));
     } catch (...) {
     }
 }

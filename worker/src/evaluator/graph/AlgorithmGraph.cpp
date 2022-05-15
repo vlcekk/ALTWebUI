@@ -34,6 +34,7 @@ AlgorithmGraph::EvaluatedGraph AlgorithmGraph::evaluate()
     std::map<std::string, std::string> outputs;
     std::map<std::string, std::string> prettyOutputs;
     std::map<std::string, std::string> dotOutputs;
+    std::map<std::string, std::string> latexOutputs;
     std::map<std::string, std::string> resultTypes;
     cli::Environment environment;
 
@@ -61,10 +62,14 @@ AlgorithmGraph::EvaluatedGraph AlgorithmGraph::evaluate()
             dotOutputs[node->getId()] = std::move(*nodeRes);
         }
 
+        if (auto nodeRes = node->getResultLatex()) {
+            latexOutputs[node->getId()] = std::move(*nodeRes);
+        }
+
         if (auto nodeType = node->getResultType()) {
             resultTypes[node->getId()] = ext::to_string(nodeType);
         }
     }
 
-    return {outputs, prettyOutputs, dotOutputs, resultTypes};
+    return {outputs, prettyOutputs, dotOutputs, latexOutputs, resultTypes};
 }

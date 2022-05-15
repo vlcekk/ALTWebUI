@@ -35,6 +35,10 @@ Json::Value replyOutputs(const AlgorithmGraph::EvaluatedGraph& eval)
         outputsJson[nodeId]["result"]["dot"] = output;
     }
 
+    for (const auto& [nodeId, output] : eval.latexOutputs) {
+        outputsJson[nodeId]["result"]["latex"] = output;
+    }
+
     for (const auto& [nodeId, outputType] : eval.types) {
         outputsJson[nodeId]["type"] = outputType;
     }
