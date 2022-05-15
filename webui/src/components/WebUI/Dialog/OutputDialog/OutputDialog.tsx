@@ -17,6 +17,7 @@ import OutputGrammar from 'components/WebUI/Dialog/OutputDialog/OutputGrammar'
 import OutputTabs from 'components/WebUI/Dialog/OutputDialog/OutputTabs'
 import OutputStrings from 'components/WebUI/Dialog/OutputDialog/OutputStrings'
 import OutputDot from 'components/WebUI/Dialog/OutputDialog/OutputDot'
+import * as typeConstraints from 'utils/alt/typeConstraints'
 
 const { setOutputDialogOpen } = algorithmUIActions
 
@@ -50,7 +51,7 @@ export const OutputDialog = () => {
 		[classes.dialogPaper]
 	)
 
-	const { open, content, header, type } = useSelector((state: ReduxState) => state.algorithmUI.outputDialog)
+	const { open, content, header, nodeType } = useSelector((state: ReduxState) => state.algorithmUI.outputDialog)
 
 	const handleClose = useCallback(
 		() => dispatch(setOutputDialogOpen(false)),
@@ -61,6 +62,44 @@ export const OutputDialog = () => {
 		(e: React.KeyboardEvent) => e.stopPropagation(),
 		[]
 	)
+
+	let dialogContent: React.ReactNode;
+	switch(nodeType) {
+	case 'algorithm': // verbose output
+		dialogContent = (
+			<OutputStrings
+				pretty={content?.result?.pretty}
+				plain={content?.result?.plain}
+				verbose
+			/> )
+		break;
+
+	case 'output': // output node
+		let tabs: any[] = [];
+
+		if (content?.type && typeConstraints.isGrammar(content?.type)) {
+			tabs.push({ label: "Grammar", component: (<OutputGrammar value={content?.result?.pretty!}/>) })
+		}
+
+		if (content?.type && typeConstraints.isFiniteAutomaton(content?.type)) {
+			tabs.push({ label: "Automaton", component: (<OutputTable content={content?.result?.pretty!}/>) })
+		}
+
+		if (content?.result?.pretty || content?.result?.plain) {
+			tabs.push({ label: "Strings", component: (<OutputStrings pretty={content?.result?.pretty} plain={content?.result?.plain} />) })
+		}
+
+		if (content?.result?.dot) {
+			tabs.push({ label: "Graphviz", component: (<OutputDot content={content?.result?.dot!} />) })
+		}
+
+		dialogContent = ( <OutputTabs tabs={tabs} /> )
+		break;
+
+	default:
+		console.error(`Opening OutputDialog on node of type ${nodeType}`)
+		dialogContent = ( <div /> )
+	}
 
 	return (
 		<Dialog
@@ -79,30 +118,7 @@ export const OutputDialog = () => {
 			</DialogTitle>
 			<Divider />
 			<DialogContent>
-				{type === 'plain' &&
-					<OutputStrings
-						pretty={content.pretty}
-						plain={content.plain}
-						verbose={header === VERBOSE_HEADER}
-					/>
-				}
-				{type === 'automaton' &&
-					<OutputTabs
-						tabs={[
-							{ label: "Automaton", component: (<OutputTable content={content.pretty!}/>)},
-							{ label: "Strings", component: (<OutputStrings pretty={content.pretty} plain={content.plain} />)},
-							{ label: "Graphviz", component: (<OutputDot content={content.dot!} />)}
-						]}
-					/>
-				}
-				{type === 'grammar' &&
-					<OutputTabs
-						tabs={[
-							{ label: "Grammar", component: (<OutputGrammar value={content.pretty!}/>)},
-							{ label: "Strings", component: (<OutputStrings pretty={content.pretty} plain={content.plain} />)}
-						]}
-					/>
-				}
+				{dialogContent}
 			</DialogContent>
 		</Dialog>
 	)

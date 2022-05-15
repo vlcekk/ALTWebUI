@@ -16,8 +16,6 @@ import { parseAutomaton } from 'utils/alt/import/parsers'
 import { getNodeLabelText } from 'utils/textSize'
 import useNodeSize from 'hooks/useNodeSize'
 import { OUTPUT_HEADER, VERBOSE_HEADER } from 'components/WebUI/Dialog/OutputDialog/OutputDialog'
-import { OutputDialogType } from 'interfaces/OutputDialog'
-import * as typeConstraints from 'utils/alt/typeConstraints'
 
 const {
 	positionNode,
@@ -81,8 +79,7 @@ const nodeSelector = (id: string) => (state: ReduxState) => {
 		offset: state.algorithmCanvas.offset,
 		scale: state.algorithmCanvas.scale,
 		mouseDownOffset: state.algorithmCanvas.mouseDownOffset,
-		outputValue: state.algorithmData.present.outputValues.get(id)?.result,
-		outputType: state.algorithmData.present.outputValues.get(id)?.type,
+		outputValue: state.algorithmData.present.outputValues.get(id),
 		gridOn: state.algorithmCanvas.gridOn
 	}
 }
@@ -117,7 +114,6 @@ const NodeContainer = (props: Props) => {
 		scale,
 		mouseDownOffset,
 		outputValue,
-		outputType,
 		gridOn
 	} = useSelector(nodeSelector(id))
 
@@ -270,8 +266,8 @@ const NodeContainer = (props: Props) => {
 		switch (data.nodeType) {
 			case 'outputAutomaton': {
 				batch(() => {
-					if (outputValue?.pretty) {
-						dispatch(set(parseAutomaton(outputValue.pretty)))
+					if (outputValue?.result?.pretty) {
+						dispatch(set(parseAutomaton(outputValue?.result?.pretty)))
 						dispatch(positionAutomaton())
 						dispatch(setStatemakerOpen(true, false))
 					}
@@ -280,30 +276,16 @@ const NodeContainer = (props: Props) => {
 			}
 			case 'outputDot':
 				batch(() => {
-					if (outputValue?.plain) {
-						dispatch(setDotDialogContent(outputValue.plain))
+					if (outputValue?.result?.plain) {
+						dispatch(setDotDialogContent(outputValue?.result?.plain))
 						dispatch(setDotDialogOpen(true))
 					}
 				})
 				break
+			case 'algorithm':
 			case 'output':
 				if (outputValue !== undefined) {
-					let dialogType: OutputDialogType = 'plain'
-
-					if (outputType) {
-						if (typeConstraints.isFiniteAutomaton(outputType)) {
-							dialogType = 'automaton'
-						} else if (typeConstraints.isGrammar(outputType)) {
-							dialogType = 'grammar'
-						}
-					}
-
-					dispatch(openOutputDialog(OUTPUT_HEADER, outputValue, dialogType))
-				}
-				break
-			case 'algorithm':
-				if (outputValue !== undefined) {
-					dispatch(openOutputDialog(VERBOSE_HEADER, outputValue, 'plain'))
+					dispatch(openOutputDialog(data.nodeType === 'output' ? OUTPUT_HEADER : VERBOSE_HEADER, outputValue, data.nodeType))
 				}
 				break
 		}
@@ -342,7 +324,7 @@ const NodeContainer = (props: Props) => {
 			hasTransitionSelected={hasTransitionSelected}
 			showEditButton={isInputNode(data.nodeType) || isCustomFunction(data.nodeType)}
 			showCopyButton={isCustomFunction(data.nodeType)}
-			hasValue={!!outputValue}
+			hasValue={!!(outputValue?.result)}
 			hasOutput={!isOutputNode(data.nodeType)}
 			onMouseDown={handleMouseDown}
 			onMouseUp={handleMouseUp}

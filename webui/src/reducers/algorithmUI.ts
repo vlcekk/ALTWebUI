@@ -1,9 +1,9 @@
 import { createAction, ActionsUnion } from '../utils/redux'
 import AlgorithmNode from 'interfaces/AlgorithmNode'
 import AlgorithmEdge from '../interfaces/AlgorithmEdge'
-import { StringNodeOutput } from 'interfaces/NodeOutputs'
+import { NodeOutputs } from 'interfaces/NodeOutputs'
 import { AlgorithmDataActions } from './algorithmData'
-import { OutputDialogType } from 'interfaces/OutputDialog'
+import { AlgorithmNodeType } from 'interfaces/AlgorithmNode'
 import { CustomFunction, emptyCustomFunction } from 'interfaces/CustomFunction'
 
 export interface AlgorithmUIState {
@@ -15,8 +15,8 @@ export interface AlgorithmUIState {
 	outputDialog: {
 		open: boolean,
 		header: string,
-		content: StringNodeOutput,
-		type: OutputDialogType
+		content: NodeOutputs,
+		nodeType: AlgorithmNodeType,
 	},
 	/** Open/close Dot dialog */
 	dotDialogOpen: boolean
@@ -45,10 +45,10 @@ export const initialAlgorithmUIState: AlgorithmUIState = {
 	statemakerOpen: false,
 	showStatemakerApplyButton: false,
 	outputDialog: {
-		content: {},
-		header: '',
 		open: false,
-		type: 'output' as OutputDialogType
+		header: '',
+		content: {},
+		nodeType: 'output' as AlgorithmNodeType
 	},
 	dotDialogOpen: false,
 	dotDialogContent: '',
@@ -112,8 +112,8 @@ export const algorithmUIActions = {
 	setAlgorithmToolbarOpen: (value: boolean) =>
 		createAction('setAlgorithmToolbarOpen', value),
 
-	openOutputDialog: (header: string, content: StringNodeOutput, type: OutputDialogType) =>
-		createAction('openOutputDialog', { header, content, type }),
+	openOutputDialog: (header: string, content: NodeOutputs, nodeType: AlgorithmNodeType) =>
+		createAction('openOutputDialog', { header, content, nodeType }),
 
 	openInputDialog: (editedNodeId: string, dataType: string, initialValue: any = '') =>
 		createAction('openInputDialog', { editedNodeId, dataType, initialValue }),
@@ -196,14 +196,14 @@ export const algorithmUIReducer = (
 			}
 		}
 		case 'openOutputDialog': {
-			const { header, content, type } = action.payload
+			const { header, content, nodeType } = action.payload
 			return {
 				...state,
 				outputDialog: {
 					open: true,
 					header: header,
 					content: content,
-					type: type
+					nodeType: nodeType
 				},
 			}
 		}
