@@ -4,9 +4,9 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## Unreleased
-### Added
+## [Unreleased]
 
+## [0.4.1] - 2021-05-15
 ### Changed
 - Bump [core] version to ref [e38a6578eca11b18a0fbe5802e5d9f110d2c38d8](https://gitlab.fit.cvut.cz/algorithms-library-toolkit/automata-library/commit/e38a6578eca11b18a0fbe5802e5d9f110d2c38d8).
 - webui: output dialog now offers all output types available (text, graphviz, latex, and specialized formats for grammars and finite automata)
@@ -74,8 +74,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Bump supported [core] version to ref [9808385fd97d465959275fe007acce3c9b11e29d](https://gitlab.fit.cvut.cz/algorithms-library-toolkit/automata-library/commit/9808385fd97d465959275fe007acce3c9b11e29d)
 
 [core]: https://gitlab.fit.cvut.cz/algorithms-library-toolkit/automata-library
-[Unreleased]: https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/compare/v0.4.0...master
-[0.3.0]: https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/compare/v0.3.0...v0.4.0
+[Unreleased]: https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/compare/v0.4.1...master
+[0.4.1]: https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/compare/v0.4.0...v0.4.1
+[0.4.0]: https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/compare/v0.3.0...v0.4.0
 [0.3.0]: https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/compare/v0.2.1...v0.3.0
 [0.2.1]: https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/compare/v0.2.0...v0.2.1
 [0.2.0]: https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/compare/v0.1.0...v0.2.0
