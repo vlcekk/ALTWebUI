@@ -13,6 +13,7 @@ public:
     struct EvaluatedGraph {
         std::map<std::string, std::string> outputs;
         std::map<std::string, std::string> prettyOutputs;
+        std::map<std::string, std::string> dotOutputs;
         std::map<std::string, std::string> types;
     };
 

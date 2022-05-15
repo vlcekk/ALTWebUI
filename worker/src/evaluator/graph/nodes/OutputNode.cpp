@@ -32,6 +32,11 @@ std::optional<std::string> OutputNode::getResultStringCompose()
     return resultCompose;
 }
 
+std::optional<std::string> OutputNode::getResultDot()
+{
+    return resultDot;
+}
+
 void OutputNode::evaluate(abstraction::TemporariesHolder& environment)
 {
     result = utils::trim(abstractValueToString(params[0]));
@@ -39,6 +44,12 @@ void OutputNode::evaluate(abstraction::TemporariesHolder& environment)
     try {
         auto composeValue = abstraction::EvalHelper::evalAlgorithm(environment, "string::Compose", {}, {params[0]}, abstraction::AlgorithmCategories::AlgorithmCategory::NONE);
         resultCompose = utils::trim(abstractValueToString(composeValue));
+    } catch (...) {
+    }
+
+    try {
+        auto composeValue = abstraction::EvalHelper::evalAlgorithm(environment, "convert::DotConverter", {}, {params[0]}, abstraction::AlgorithmCategories::AlgorithmCategory::NONE);
+        resultDot = utils::trim(abstractValueToString(composeValue));
     } catch (...) {
     }
 }

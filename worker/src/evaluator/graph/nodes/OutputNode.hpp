@@ -23,6 +23,8 @@ public:
 
     std::optional<std::string> getResultStringCompose() override;
 
+    std::optional<std::string> getResultDot() override;
+
     /**
      * Retrieves the parameter on index 0 and converts it to a string value
      */
@@ -31,4 +33,5 @@ public:
 protected:
     std::string result;
     std::optional<std::string> resultCompose;
+    std::optional<std::string> resultDot;
 };

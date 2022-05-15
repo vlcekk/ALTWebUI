@@ -77,6 +77,12 @@ public:
     virtual std::optional<std::string> getResultStringCompose() { return std::nullopt; }
 
     /**
+     * Returns the result of the node printed with convert::DotConverter
+     * @return std::optional result of evaluation
+     */
+    virtual std::optional<std::string> getResultDot() { return std::nullopt; }
+
+    /**
      * Returns the type of the result of the algorithm node or std::nullopt for other nodes.
      * @see core::type_details
      */
