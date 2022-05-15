@@ -82,11 +82,11 @@ export const OutputDialog = () => {
 		}
 
 		if (content?.type && typeConstraints.isFiniteAutomaton(content?.type)) {
-			tabs.push({ label: "Automaton", component: (<OutputTable content={content?.result?.pretty!}/>) })
+			tabs.push({ label: "Table", component: (<OutputTable content={content?.result?.pretty!}/>) })
 		}
 
 		if (content?.result?.pretty || content?.result?.plain) {
-			tabs.push({ label: "Strings", component: (<OutputStrings pretty={content?.result?.pretty} plain={content?.result?.plain} />) })
+			tabs.push({ label: "Text", component: (<OutputStrings pretty={content?.result?.pretty} plain={content?.result?.plain} />) })
 		}
 
 		if (content?.result?.dot) {
