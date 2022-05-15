@@ -119,18 +119,6 @@ export const AlgorithmDrawer = () => {
 		[handleButtonClick]
 	)
 
-	const handleDotOutputClick = useCallback(
-		() =>
-			handleButtonClick('outputDot', 'Dot Output', '', [
-				{
-					name: 'input',
-					type:
-						'DotConvertible',
-				},
-			]),
-		[handleButtonClick]
-	)
-
 	const handleCustomFunction = useCallback(
 		() =>
 			handleButtonClick('customFunction', 'Custom Function', '', []),
@@ -159,9 +147,6 @@ export const AlgorithmDrawer = () => {
 				</ListItem>
 				<ListItem button onClick={handleAutomatonOutputClick}>
 					<ListItemText>Automaton Output</ListItemText>
-				</ListItem>
-				<ListItem button onClick={handleDotOutputClick}>
-					<ListItemText>Dot Output</ListItemText>
 				</ListItem>
 			</List>
 			<Divider />

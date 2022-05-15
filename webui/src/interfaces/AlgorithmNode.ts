@@ -48,7 +48,6 @@ export type InputNodeTypesToParse = typeof inputNodeTypesToParse[number]
 
 export const outputNodeTypes = [
 	'output',
-	'outputDot',
 	'outputAutomaton'
 ] as const
 

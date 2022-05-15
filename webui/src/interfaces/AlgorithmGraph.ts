@@ -206,21 +206,6 @@ export const serialize = (graph: AlgorithmGraph) => {
 			outputs.push(node.id)
 		})
 
-	nodesSeq
-		.filter((node) => node.nodeType === 'outputDot')
-		.forEach((node) => {
-			const algorithmId = uuidv4()
-			algorithmNodes = algorithmNodes.set(algorithmId, {
-				...node,
-				id: algorithmId,
-				name: 'convert::DotConverter'
-			})
-
-			outputs.push(node.id)
-			edges = reassignEdgeEnds(edges, node.id, algorithmId)
-			edges = createEdge(algorithmId, node.id, edges)
-		})
-
 	return {
 		customFunctions: Array.from(customFunctions),
 		graph: {

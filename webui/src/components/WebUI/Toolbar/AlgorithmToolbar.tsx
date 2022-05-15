@@ -1,7 +1,6 @@
 import React from 'react'
 import InputDialog from 'components/WebUI/Dialog/InputDialog/InputDialog'
 import StatemakerDialog from '../../Statemaker/StatemakerDialog'
-import { DotDialog } from '../Dialog/DotDialog'
 import { EvaluatingDialog } from '../Dialog/EvaluatingDialog'
 import { Fab, makeStyles } from '@material-ui/core'
 import { useEvaluate } from '../../../hooks/useEvaluate'
@@ -45,7 +44,6 @@ const AlgorithmToolbar = () => {
 			<CustomFunctionDialog />
 			<OutputDialog />
 			<StatemakerDialog />
-			<DotDialog />
 			<EvaluatingDialog />
 			<AlgorithmCanvasToolbar />
 			<AlgorithmHints />

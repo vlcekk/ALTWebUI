@@ -16,16 +16,6 @@ export const processCasts = (algorithms: AlgorithmALT[], casts: Casts) => {
 		typesTo.map((typeTo: any) => removeTemplate(typeTo))
 	]))
 
-	let dotConverterOverloads: Overload[] | undefined = algorithms.find((algorithm) => algorithm.name === 'convert::DotConverter')?.overloads
-	dotConverterOverloads
-		?.map((overload) => removeTemplate(overload.params[0].type))
-		.forEach((dotConvertible) => {
-			if (!ret[dotConvertible])
-				ret[dotConvertible] = []
-
-			ret[dotConvertible].push('DotConvertible')
-		})
-
 	return ret
 }
 

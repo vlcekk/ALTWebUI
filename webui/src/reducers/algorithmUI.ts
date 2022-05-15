@@ -18,10 +18,6 @@ export interface AlgorithmUIState {
 		content: NodeOutputs,
 		nodeType: AlgorithmNodeType,
 	},
-	/** Open/close Dot dialog */
-	dotDialogOpen: boolean
-	/** Dot content of the Dot dialog */
-	dotDialogContent: string
 	/** Open/close evaluating dialog */
 	evaluatingDialogOpen: boolean
 	ghostNode: AlgorithmNode
@@ -50,8 +46,6 @@ export const initialAlgorithmUIState: AlgorithmUIState = {
 		content: {},
 		nodeType: 'output' as AlgorithmNodeType
 	},
-	dotDialogOpen: false,
-	dotDialogContent: '',
 	evaluatingDialogOpen: false,
 	ghostNode: {
 		id: 'ghostNode',
@@ -93,12 +87,6 @@ export const algorithmUIActions = {
 	setOutputDialogOpen: (value: boolean) =>
 		createAction('setOutputDialogOpen', value),
 
-	/** Opens/closes Dot dialog */
-	setDotDialogOpen: (value: boolean) =>
-		createAction('setDotDialogOpen', value),
-	/** Sets the content of the Dot dialog */
-	setDotDialogContent: (value: string) =>
-		createAction('setDotDialogContent', value),
 	/** Opens/closes evaluating dialog */
 	setEvaluatingDialogOpen: (value: boolean) =>
 		createAction('setEvaluatingDialogOpen', value),
@@ -151,18 +139,6 @@ export const algorithmUIReducer = (
 					...state.outputDialog,
 					open: action.payload,
 				}
-			}
-		}
-		case 'setDotDialogOpen': {
-			return {
-				...state,
-				dotDialogOpen: action.payload
-			}
-		}
-		case 'setDotDialogContent': {
-			return {
-				...state,
-				dotDialogContent: action.payload
 			}
 		}
 		case 'setEvaluatingDialogOpen': {

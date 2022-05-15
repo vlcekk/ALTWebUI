@@ -25,8 +25,6 @@ const {
 	setMouseDownOffset,
 	setStatemakerOpen,
 	set,
-	setDotDialogOpen,
-	setDotDialogContent,
 	position: positionAutomaton,
 	openOutputDialog,
 	openInputDialog,
@@ -274,14 +272,6 @@ const NodeContainer = (props: Props) => {
 				})
 				break
 			}
-			case 'outputDot':
-				batch(() => {
-					if (outputValue?.result?.plain) {
-						dispatch(setDotDialogContent(outputValue?.result?.plain))
-						dispatch(setDotDialogOpen(true))
-					}
-				})
-				break
 			case 'algorithm':
 			case 'output':
 				if (outputValue !== undefined) {
