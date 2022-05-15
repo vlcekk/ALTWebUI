@@ -16,6 +16,7 @@ import OutputTable from 'components/WebUI/Dialog/OutputDialog/OutputTable'
 import OutputGrammar from 'components/WebUI/Dialog/OutputDialog/OutputGrammar'
 import OutputTabs from 'components/WebUI/Dialog/OutputDialog/OutputTabs'
 import OutputStrings from 'components/WebUI/Dialog/OutputDialog/OutputStrings'
+import OutputDot from 'components/WebUI/Dialog/OutputDialog/OutputDot'
 
 const { setOutputDialogOpen } = algorithmUIActions
 
@@ -89,7 +90,8 @@ export const OutputDialog = () => {
 					<OutputTabs
 						tabs={[
 							{ label: "Automaton", component: (<OutputTable content={content.pretty!}/>)},
-							{ label: "Strings", component: (<OutputStrings pretty={content.pretty} plain={content.plain} />)}
+							{ label: "Strings", component: (<OutputStrings pretty={content.pretty} plain={content.plain} />)},
+							{ label: "Graphviz", component: (<OutputDot content={content.dot!} />)}
 						]}
 					/>
 				}
