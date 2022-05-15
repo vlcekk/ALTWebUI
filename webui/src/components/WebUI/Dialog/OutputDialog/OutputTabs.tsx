@@ -5,10 +5,13 @@ import Tabs from '@material-ui/core/Tabs'
 import Tab from '@material-ui/core/Tab'
 import { a11yProps, TabPanel } from 'components/WebUI/Dialog/TabUtils'
 
-interface TabsProps {
-    label: string
-    firstComponent: React.ReactNode
-    secondComponent: React.ReactNode
+interface Tab {
+    label: string,
+    component: React.ReactNode,
+}
+
+interface Props {
+    tabs: Tab[]
 }
 
 const useStyles = makeStyles((theme: Theme) => ({
@@ -19,12 +22,8 @@ const useStyles = makeStyles((theme: Theme) => ({
     }
 }))
 
-const OutputTabs = (props: TabsProps) => {
-    const {
-        label,
-        firstComponent,
-        secondComponent
-    } = props
+const OutputTabs = (props: Props) => {
+    const { tabs } = props
     const classes = useStyles()
     const [tabValue, setTabValue] = useState<number>(0)
 
@@ -41,16 +40,15 @@ const OutputTabs = (props: TabsProps) => {
                     value={tabValue}
                     onChange={handleTabChange}
                 >
-                    <Tab label={label} {...a11yProps(0)} />
-                    <Tab label='STRING' {...a11yProps(1)} />
+                    {tabs.map((tab: Tab, i: number) => { return (
+						<Tab label={tab.label} {...a11yProps(i)} />
+					) } ) }
                 </Tabs>
             </AppBar>
-            <TabPanel value={tabValue} index={0}>
-                {firstComponent}
-            </TabPanel>
-            <TabPanel value={tabValue} index={1}>
-                {secondComponent}
-            </TabPanel>
+
+            {tabs.map((tab: Tab, i: number) => { return (
+				<TabPanel value={tabValue} index={i}>{tab.component}</TabPanel>
+			)})}
         </div>
     )
 }

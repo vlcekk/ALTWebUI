@@ -87,16 +87,18 @@ export const OutputDialog = () => {
 				}
 				{type === 'automaton' &&
 					<OutputTabs
-						label='TABLE'
-						firstComponent={<OutputTable content={content.pretty!}/>}
-						secondComponent={<OutputStrings pretty={content.pretty} plain={content.plain} />}
+						tabs={[
+							{ label: "Automaton", component: (<OutputTable content={content.pretty!}/>)},
+							{ label: "Strings", component: (<OutputStrings pretty={content.pretty} plain={content.plain} />)}
+						]}
 					/>
 				}
 				{type === 'grammar' &&
 					<OutputTabs
-						label='GRAMMAR'
-						firstComponent={<OutputGrammar value={content.pretty!}/>}
-						secondComponent={<OutputStrings pretty={content.pretty} plain={content.plain} />}
+						tabs={[
+							{ label: "Grammar", component: (<OutputGrammar value={content.pretty!}/>)},
+							{ label: "Strings", component: (<OutputStrings pretty={content.pretty} plain={content.plain} />)}
+						]}
 					/>
 				}
 			</DialogContent>
