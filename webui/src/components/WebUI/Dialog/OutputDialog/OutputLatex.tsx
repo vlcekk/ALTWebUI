@@ -30,7 +30,6 @@ const processForKaTeX = (content: string) => {
 
 	const regex = /\\multicolumn\{2\}\{\|c\|\|\}\{([-\\\w]+)\}/g
 	content = content.replaceAll(regex, (_, capture) => " & " + capture)
-	console.log(content)
 	return content
 }
 
