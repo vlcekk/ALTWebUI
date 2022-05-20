@@ -16,11 +16,11 @@ import {
     ArrowRightAlt,
 } from '@material-ui/icons'
 import { parseAutomaton } from 'utils/alt/import/parsers'
-import { createTableRows, getAlphabet, sortAlphabet } from 'interfaces/TableRow'
+import { createTableRows } from 'interfaces/TableRow'
+import { EPSILON_CHAR } from 'interfaces/Automaton'
 
 const DELTA = '\u03B4'
 export const EPSILON = '\u03B5'
-export const EPSILON_CHAR = '#E'
 
 interface OutputTableProps {
     content: string
@@ -49,9 +49,7 @@ export const OutputTable = (props: OutputTableProps) => {
     const classes = useStyles()
 
     const automaton = parseAutomaton(content)
-    const alphabet = Array.from(getAlphabet(automaton.transitions).values())
-        .sort((a, b) => sortAlphabet(a, b))
-    const rows = createTableRows(automaton, alphabet)
+    const rows = createTableRows(automaton)
 
     return (
         <TableContainer component={Paper}>
@@ -62,7 +60,7 @@ export const OutputTable = (props: OutputTableProps) => {
                         <TableCell align="left">
                             <Typography component="span" variant="h6">{DELTA}</Typography>
                         </TableCell>
-                        {alphabet.map((symbol, index) => (
+                        {automaton.alphabet.map((symbol, index) => (
                             <TableCell key={index} align="center">
                                 <Typography component="span" variant="h6">{symbol !== EPSILON_CHAR ? symbol : EPSILON}</Typography>
                             </TableCell>
@@ -70,8 +68,8 @@ export const OutputTable = (props: OutputTableProps) => {
                     </TableRow>
                 </TableHead>
                 <TableBody>
-                    {rows.map((row) => (
-                        <TableRow key={row.id}>
+                    {rows.map((row, rowIndex) => (
+                        <TableRow key={rowIndex}>
                             <TableCell align="center">
                                 <Grid container justifyContent="center" wrap="nowrap" direction="row"
                                       alignItems="center">
@@ -87,10 +85,10 @@ export const OutputTable = (props: OutputTableProps) => {
                                 </Grid>
                             </TableCell>
                             <TableCell align="left">
-                                <Typography component="span" variant="h6">{row.stateName}</Typography>
+                                <Typography component="span" variant="h6">{row.name}</Typography>
                             </TableCell>
                             {row.transitions.map((transition, transitionIndex) =>
-                                    <TableCell key={row.id + transitionIndex} align="center">
+                                    <TableCell key={rowIndex + "|" + transitionIndex} align="center">
                                         <Typography component="span" className={classes.transition}>{transition}</Typography>
                                     </TableCell>
                             )}

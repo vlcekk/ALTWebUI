@@ -8,14 +8,15 @@ import AlgorithmNode, {
 } from 'interfaces/AlgorithmNode'
 import AlgorithmEdge, { isAlgorithmEdge } from './AlgorithmEdge'
 import { isObject } from '../utils/typeGuards'
-import Data, { emptyAutomaton } from 'interfaces/StateData'
-import exportData from 'utils/statemaker/export/txt-fit'
+import { emptyAutomaton } from 'interfaces/Automaton'
+import Data, { toAutomaton } from 'interfaces/StateData'
 import { v4 as uuidv4 } from 'uuid'
 import { NodeOutputs } from 'interfaces/NodeOutputs'
 import GrammarData, { grammarToString } from 'interfaces/GrammarData'
 import { rowToAutomaton, TableAutomaton } from 'interfaces/TableRow'
 import { CustomFunction, customFunctionToString } from 'interfaces/CustomFunction'
 import { Set } from 'immutable'
+import { serializeAutomaton } from 'utils/alt/export/serializers'
 
 export interface AlgorithmGraph {
 	nodes: Map<string, AlgorithmNode>
@@ -142,7 +143,26 @@ export const serialize = (graph: AlgorithmGraph) => {
 	})
 
 	nodesSeq
-		.filter((node) => node.nodeType === 'inputAutomaton' || node.nodeType === 'inputTableAutomaton')
+		.filter((node) => node.nodeType === 'inputTableAutomaton')
+		.forEach((node) => {
+			algorithmNodes = algorithmNodes.set(node.id, {
+				...node,
+				name: 'string::Parse',
+				templateParams: ['automaton::Automaton']
+			})
+
+			const data = rowToAutomaton(node.value as TableAutomaton)
+
+			const inputId = uuidv4()
+			inputs.strings = inputs.strings.set(inputId, {
+				value: serializeAutomaton(data)
+			})
+
+			edges = createEdge(inputId, node.id, edges)
+		})
+
+	nodesSeq
+		.filter((node) => node.nodeType === 'inputAutomaton')
 		.forEach((node) => {
 			algorithmNodes = algorithmNodes.set(node.id, {
 				...node,
@@ -151,16 +171,14 @@ export const serialize = (graph: AlgorithmGraph) => {
 			})
 
 			let data = emptyAutomaton
-			if (node.nodeType === 'inputAutomaton') {
-				if (typeof node.value === 'object')
-					data = node.value as Data
-			} else {
-				data = rowToAutomaton(node.value as TableAutomaton)
+			if (typeof node.value === 'object') {
+				data = toAutomaton(node.value as Data)
+				console.log(data)
 			}
 
 			const inputId = uuidv4()
 			inputs.strings = inputs.strings.set(inputId, {
-				value: exportData(data)
+				value: serializeAutomaton(data)
 			})
 
 			edges = createEdge(inputId, node.id, edges)

@@ -1,5 +1,6 @@
 import { ExportFn } from 'interfaces/Transformations'
 import { classifyAutomaton } from 'interfaces/AutomatonTypes'
+import { toAutomaton } from 'interfaces/StateData'
 
 interface ExportState {
 	initial: boolean
@@ -29,7 +30,7 @@ interface ExportData {
  */
 const exportData: ExportFn = data => {
 	let output: ExportData = {
-		type: classifyAutomaton(data), // Text file identifier
+		type: classifyAutomaton(toAutomaton(data)), // Text file identifier
 		transitionNames: Object.values(data.transitions).reduce(
 			(acc, curr) =>
 				acc.includes(curr.name) ? acc : [...acc, curr.name],

@@ -260,35 +260,35 @@ export const InputAutomatonField = (props: InputAutomatonFieldProps) => {
                         </TableHead>
                         <TableBody>
                             {table.map((row, rowIndex) => (
-                                <TableRow key={row.id}>
-                                    <TableCell key={row.id + "stateTypeCell"} align="center">
-                                        <FormControl key={row.id + "formControl"} fullWidth>
+                                <TableRow key={row.name}>
+                                    <TableCell key={row.name+ "stateTypeCell"} align="center">
+                                        <FormControl key={row.name + "formControl"} fullWidth>
                                             <Select
-                                                key={row.id + "stateTypeSelect"}
+                                                key={row.name + "stateTypeSelect"}
                                                 value={row.type}
                                                 onChange={handleTypeChange(rowIndex)}
                                             >
                                                 {stateTypes.map((type, index) =>
-                                                    <MenuItem key={row.id + type}
+                                                    <MenuItem key={row.name + type}
                                                         value={type}>{stateTypeIcons[index]}</MenuItem>
                                                 )}
                                             </Select>
                                         </FormControl>
                                     </TableCell>
-                                    <TableCell key={row.id + "stateTextCell"} align="left">
+                                    <TableCell key={row.name + "stateTextCell"} align="left">
                                         <TextField
                                             className={classes.cellTextField}
                                             onKeyDown={(e) =>
                                                 handleEnter(e, get1DIndex(rowIndex, width, 0) + 1)
                                             }
                                             inputRef={(el) => (contentRefs.current[get1DIndex(rowIndex, width, 0)] = el)}
-                                            value={row.stateName}
+                                            value={row.name}
                                             onChange={handleNameChange(rowIndex)}
                                             inputProps={{style: {fontSize: 20}}}
                                         />
                                     </TableCell>
                                     {row.transitions.map((transition, transitionIndex) =>
-                                        <TableCell key={row.id + transitionIndex + "cell"} align="center">
+                                        <TableCell key={row.name + transitionIndex + "cell"} align="center">
                                             <TextField
                                                 className={classes.cellTextField}
                                                 onKeyDown={(e) =>

@@ -1,4 +1,4 @@
-import StateData from '../interfaces/StateData'
+import StateData, { toAutomaton } from 'interfaces/StateData'
 import Map from '../interfaces/Map'
 import State from '../interfaces/State'
 import Transition from '../interfaces/Transition'
@@ -107,8 +107,8 @@ test('expect convert data to txt-fit', () => {
 	expect(
 		exportData({
 			...data,
-			initialStates: ['1', 's'],
-			finalStates: ['2', 's'],
+			initialStates: ['1'],
+			finalStates: ['2'],
 			transitions: {
 				...data.transitions,
 				9: transition5,
@@ -119,27 +119,25 @@ test('expect convert data to txt-fit', () => {
 })
 
 test('expect automaton type', () => {
-	expect(classifyAutomaton(data)).toEqual('DFA')
-	expect(classifyAutomaton({ ...data, initialStates: ['1', '2'] })).toEqual(
-		'MISNFA'
-	)
+	expect(classifyAutomaton(toAutomaton(data))).toEqual('DFA')
+	expect(classifyAutomaton(toAutomaton({ ...data, initialStates: ['1', '2'] }))).toEqual('MISNFA')
 	expect(
-		classifyAutomaton({
+		classifyAutomaton(toAutomaton({
 			...data,
 			transitions: {
 				...data.transitions,
 				'9': { startState: '1', endState: '3', id: '9', name: '#E' }
 			}
-		})
+		}))
 	).toEqual('ENFA')
 	expect(
-		classifyAutomaton({
+		classifyAutomaton(toAutomaton({
 			...data,
 			transitions: {
 				...data.transitions,
 				9: transition5,
 				10: transition6
 			}
-		})
+		}))
 	).toEqual('NFA')
 })

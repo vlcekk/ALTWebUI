@@ -1,6 +1,6 @@
 import { Set } from 'immutable'
 import { Row, splitTransitions } from 'interfaces/TableRow'
-import { EPSILON_CHAR } from 'components/WebUI/Dialog/OutputDialog/OutputTable'
+import { EPSILON_CHAR } from 'interfaces/Automaton'
 
 /**
  * Checks if object has p property
@@ -174,7 +174,7 @@ export const validateAutomaton = (symbols: string[], table: Row[]) => {
 	let hasInitial = false
 
 	for (let row of table) {
-		const name = row.stateName.trim()
+		const name = row.name.trim()
 		//check state name
 		if (regex.test(name)) {
 			throw new Error('State name contains a forbidden character')

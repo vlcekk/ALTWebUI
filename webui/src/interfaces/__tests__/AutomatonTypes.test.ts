@@ -1,74 +1,102 @@
-import { classifyAutomaton } from '../AutomatonTypes'
-import StateData from '../StateData'
+import Automaton, { EPSILON_CHAR } from 'interfaces/Automaton'
+import { classifyAutomaton } from 'interfaces/AutomatonTypes'
 
-const DFA: StateData = {
-	states: {
-		1: {
-			id: '1',
-			name: '1',
-			position: { x: 0, y: 0 },
-			size: 0
-		},
-		2: {
-			id: '2',
-			name: '2',
-			position: { x: 0, y: 0 },
-			size: 0
-		}
-	},
-	transitions: {
-		'1': {
-			id: '1',
-			startState: '1',
-			endState: '2',
-			name: 'a'
-		}
-	},
-	initialStates: ['1'],
-	finalStates: ['2']
-}
 
 test('Classify DFA', () => {
-	expect(classifyAutomaton(DFA)).toBe('DFA')
+	const automaton: Omit<Automaton, 'type'> = {
+		states: ['1', '2'],
+		alphabet: ['a'],
+		transitions: [{symbol: 'a', from: '1', to: '2'}],
+		initialStates: ['1'],
+		finalStates: ['2']
+	}
+	expect(classifyAutomaton(automaton)).toBe('DFA')
 })
 
-const NFA: StateData = JSON.parse(JSON.stringify(DFA))
-NFA.transitions = {
-	...NFA.transitions,
-	2: {
-		id: '2',
-		startState: '1',
-		endState: '1',
-		name: 'a'
-	}
-}
 
 test('Classify NFA', () => {
-	expect(classifyAutomaton(NFA)).toBe('NFA')
+	const automaton: Omit<Automaton, 'type'> = {
+		states: ['1', '2'],
+		alphabet: ['a'],
+		transitions: [{symbol: 'a', from: '1', to: '2'}, {symbol: 'a', from: '1', to: '1'}],
+		initialStates: ['1'],
+		finalStates: ['2']
+	}
+	expect(classifyAutomaton(automaton)).toBe('NFA')
 })
-
-const ENFA: StateData = JSON.parse(JSON.stringify(DFA))
-ENFA.transitions['3'] = { id: '3', startState: '1', endState: '2', name: '#E' }
 
 test('Classify ENFA', () => {
-	expect(classifyAutomaton(ENFA)).toBe('ENFA')
-})
+	const automaton: Omit<Automaton, 'type'> = {
+		states: ['1', '2'],
+		alphabet: ['a'],
+		transitions: [
+			{symbol: 'a', from: '1', to: '2'},
+			{symbol: 'a', from: '1', to: '1'},
+			{symbol: EPSILON_CHAR, from: '1', to: '1'}],
+		initialStates: ['1'],
+		finalStates: ['2']
+	}
+	expect(classifyAutomaton(automaton)).toBe('ENFA')
 
-const MISNFA: StateData = JSON.parse(JSON.stringify(NFA))
-MISNFA.initialStates.push('2')
+	const automaton2: Omit<Automaton, 'type'> = {
+		states: ['1', '2'],
+		alphabet: ['a'],
+		transitions: [
+			{symbol: EPSILON_CHAR, from: '1', to: '1'}],
+		initialStates: ['1'],
+		finalStates: ['2']
+	}
+	expect(classifyAutomaton(automaton2)).toBe('ENFA')
+})
 
 test('Classify MISNFA', () => {
-	expect(classifyAutomaton(MISNFA)).toBe('MISNFA')
+	const automaton: Omit<Automaton, 'type'> = {
+		states: ['1', '2'],
+		alphabet: ['a'],
+		transitions: [
+			{symbol: 'a', from: '1', to: '2'},
+			{symbol: 'a', from: '1', to: '1'}
+		],
+		initialStates: ['1', '2'],
+		finalStates: ['2']
+	}
+	expect(classifyAutomaton(automaton)).toBe('MISNFA')
+
+	const automaton2: Omit<Automaton, 'type'> = {
+		states: ['1', '2'],
+		alphabet: ['a'],
+		transitions: [
+			{symbol: 'a', from: '1', to: '2'},
+		],
+		initialStates: ['1', '2'],
+		finalStates: ['2']
+	}
+	expect(classifyAutomaton(automaton2)).toBe('MISNFA')
 })
 
-const MISENFA: StateData = JSON.parse(JSON.stringify(MISNFA))
-MISENFA.transitions[3] = {
-	id: '3',
-	startState: '1',
-	endState: '2',
-	name: '#E'
-}
-
 test('Classify MISENFA', () => {
-	expect(classifyAutomaton(MISENFA)).toBe('MISENFA')
+	const automaton: Omit<Automaton, 'type'> = {
+		states: ['1', '2'],
+		alphabet: ['a'],
+		transitions: [
+			{symbol: 'a', from: '1', to: '2'},
+			{symbol: 'a', from: '1', to: '1'},
+			{symbol: EPSILON_CHAR, from: '1', to: '1'}
+		],
+		initialStates: ['1', '2'],
+		finalStates: ['2']
+	}
+	expect(classifyAutomaton(automaton)).toBe('MISENFA')
+
+	const automaton2: Omit<Automaton, 'type'> = {
+		states: ['1', '2'],
+		alphabet: ['a'],
+		transitions: [
+			{symbol: 'a', from: '1', to: '2'},
+			{symbol: EPSILON_CHAR, from: '2', to: '1'}
+		],
+		initialStates: ['1', '2'],
+		finalStates: ['2']
+	}
+	expect(classifyAutomaton(automaton2)).toBe('MISENFA')
 })

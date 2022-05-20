@@ -7,7 +7,7 @@ import AlgorithmNode, {
 	parsedInputType
 } from 'interfaces/AlgorithmNode'
 import AlgorithmEdge from '../interfaces/AlgorithmEdge'
-import StateData from '../interfaces/StateData'
+import StateData, { toAutomaton } from '../interfaces/StateData'
 import {
 	automanAlibTypeMap,
 	classifyAutomaton
@@ -22,7 +22,7 @@ import { AlibType } from '../interfaces/Algorithms'
 import { updateIncompatibleEdges } from 'utils/errors'
 import { NodeOutputs } from 'interfaces/NodeOutputs'
 import GrammarData, { grammarTypeMap } from 'interfaces/GrammarData'
-import { rowToAutomaton, TableAutomaton } from 'interfaces/TableRow'
+import { TableAutomaton } from 'interfaces/TableRow'
 import { CustomFunction } from 'interfaces/CustomFunction'
 
 export const algorithmDataActions = {
@@ -213,8 +213,7 @@ export const algorithmReducer = (
 				...state,
 				nodes: state.nodes.update(id, emptyNode, (node) => ({
 					...node,
-					resultType:
-						automanAlibTypeMap[classifyAutomaton(automaton)],
+					resultType: automanAlibTypeMap[classifyAutomaton(toAutomaton(automaton))],
 					value: automaton
 				})),
 				outputValues: Map()
@@ -246,7 +245,7 @@ export const algorithmReducer = (
 		}
 		case 'setInputTableAutomaton': {
 			const { id, automaton, castData } = action.payload
-			const nodeResultType = automanAlibTypeMap[classifyAutomaton(rowToAutomaton(automaton))]
+			const nodeResultType = 'abstraction::UnspecifiedType' // automanAlibTypeMap[classifyAutomaton(rowToAutomaton(automaton))] // FIXME
 			//find all edges where this node is start node
 			const edges = Array.from(state.edges.values()).filter((edge) => edge.startNodeId === id)
 			const nodes = state.nodes

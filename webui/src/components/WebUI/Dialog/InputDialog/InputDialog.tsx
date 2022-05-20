@@ -38,7 +38,6 @@ import {
 	StateType,
 	TableAutomaton
 } from 'interfaces/TableRow'
-import { v4 as uuidv4 } from 'uuid'
 
 const { closeInputDialog } = algorithmUIActions
 const {
@@ -104,9 +103,8 @@ const InputDialog = () => {
 	const [automatonTabValue, setAutomatonTabValue] = useSyncState<number>(0)
 	const [symbols, setSymbols] = useSyncState<string[]>([''])
 	const [table, setTable] = useSyncState<Row[]>([{
-		id: uuidv4(),
 		type: '',
-		stateName: '',
+		name: '',
 		transitions: ['']
 	}])
 
@@ -142,9 +140,8 @@ const InputDialog = () => {
 		setAutomatonTabValue(0)
 		setSymbols([''])
 		setTable([{
-			id: uuidv4(),
 			type: '',
-			stateName: '',
+			name: '',
 			transitions: ['']
 		}])
 	}
@@ -402,9 +399,8 @@ const InputDialog = () => {
 	const handleTableRow = () => {
 		const transitions: string[] = symbols().map((symbols) => '')
 		setTable([...table(), {
-			id: uuidv4(),
 			type: '',
-			stateName: '',
+			name: '',
 			transitions: transitions
 		}])
 	}
@@ -440,7 +436,7 @@ const InputDialog = () => {
 
 	const handleNameChange = (index: number, value: string) => {
 		const data = [...table()]
-		data[index].stateName = value
+		data[index].name= value
 		setTable(data)
 	}
 

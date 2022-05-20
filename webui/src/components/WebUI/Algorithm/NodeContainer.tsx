@@ -11,7 +11,7 @@ import AlgorithmNode, {
 	isInputNode,
 	isCustomFunction
 } from 'interfaces/AlgorithmNode'
-import StateData from '../../../interfaces/StateData'
+import StateData, { toStateData } from 'interfaces/StateData'
 import { parseAutomaton } from 'utils/alt/import/parsers'
 import { getNodeLabelText } from 'utils/textSize'
 import useNodeSize from 'hooks/useNodeSize'
@@ -265,7 +265,7 @@ const NodeContainer = (props: Props) => {
 			case 'outputAutomaton': {
 				batch(() => {
 					if (outputValue?.result?.pretty) {
-						dispatch(set(parseAutomaton(outputValue?.result?.pretty)))
+						dispatch(set(toStateData(parseAutomaton(outputValue?.result?.pretty))))
 						dispatch(positionAutomaton())
 						dispatch(setStatemakerOpen(true, false))
 					}
