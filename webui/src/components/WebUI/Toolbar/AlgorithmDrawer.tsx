@@ -2,10 +2,12 @@ import React, { useMemo, useCallback } from 'react'
 import {
 	Drawer,
 	makeStyles,
-	List,
-	ListItem,
-	ListItemText,
 	Divider,
+	Grid,
+	Card,
+	CardActionArea,
+	CardContent,
+	Typography,
 } from '@material-ui/core'
 import { WebUITheme } from '../../../interfaces/Theme'
 import {
@@ -29,6 +31,13 @@ const useStyles = makeStyles<WebUITheme>((theme) => ({
 	},
 	drawerPaper: {
 		width: theme.drawerWidth,
+	},
+	gridRow: {
+		padding:".3em",
+		width: theme.drawerWidth,
+	},
+	inputButtonCard: {
+		minHeight: "100%",
 	},
 }))
 
@@ -125,37 +134,43 @@ export const AlgorithmDrawer = () => {
 		[handleButtonClick]
 	)
 
+	const buttons = [{
+		fields: [
+			{ name: "Input node", desc: "Input a (primitive or complex) value for further processing", handler: handleInputClick },
+			{ name: "Automaton Input", desc: "Draw a finite automaton in interactive application and use as input", handler: handleAutomatonInputClick },
+		],
+	}, {
+		fields: [
+			{ name: "Output node", desc: "Show output as a text, image, table, LaTeX, ...", handler: handleOutputButtonClick },
+			{ name: "Automaton Output", desc: "Visualize finite automata in interactive application.", handler: handleAutomatonOutputClick },
+		],
+	}, {
+		fields: [
+			{ name: "Custom function", desc: "Create a custom reusable function node using aql syntax", handler: handleCustomFunction }
+		],
+	}]
+
 	return (
-		<Drawer
-			className={classes.drawer}
-			classes={drawerClassNames}
-			variant={'persistent'}
-      open={toolbarOpen}
-		>
-			<List>
-				<ListItem button onClick={handleInputClick}>
-					<ListItemText>Input</ListItemText>
-				</ListItem>
-				<ListItem button onClick={handleAutomatonInputClick}>
-					<ListItemText>Automaton Input</ListItemText>
-				</ListItem>
-			</List>
+		<Drawer className={classes.drawer} classes={drawerClassNames} variant={'persistent'} open={toolbarOpen}>
+
+			{buttons.map((category) => (
+				<Grid container spacing={1} className={classes.gridRow}>
+				{category.fields.map((field) => (
+					<Grid item xs>
+						<Card variant="outlined">
+							<CardActionArea onClick={field.handler}>
+								<CardContent className={classes.inputButtonCard}>
+									<Typography variant="subtitle1">{field.name}</Typography>
+									<Typography variant="caption" color="textSecondary">{field.desc}</Typography>
+								</CardContent>
+							</CardActionArea>
+						</Card>
+					</Grid>
+				))}
+				</Grid>
+			))}
+
 			<Divider />
-			<List>
-				<ListItem button onClick={handleOutputButtonClick}>
-					<ListItemText>Output</ListItemText>
-				</ListItem>
-				<ListItem button onClick={handleAutomatonOutputClick}>
-					<ListItemText>Automaton Output</ListItemText>
-				</ListItem>
-			</List>
-			<Divider />
-			<List>
-				<ListItem button onClick={handleCustomFunction}>
-					<ListItemText>Custom Function</ListItemText>
-				</ListItem>
-			</List>
-      			<Divider />
 			<AlgorithmList />
 		</Drawer>
 	)
