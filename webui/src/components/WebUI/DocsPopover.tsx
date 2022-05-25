@@ -47,6 +47,7 @@ export const DocsPopover = (props: DocsPopoverProps) => {
 
     const overloadsParams = overloads?.map((overload, index) =>
         <React.Fragment>
+            <Divider/>
             <List>
                 {overload.params.map((param, paramIndex) => createParam(param, paramIndex + 1))}
                 <Param
@@ -55,7 +56,6 @@ export const DocsPopover = (props: DocsPopoverProps) => {
                 />
                 {overload.docs ? <Doxygen docstring={overload.docs || ''} /> : ''}
             </List>
-            <Divider/>
         </React.Fragment>
     )
 
@@ -78,7 +78,6 @@ export const DocsPopover = (props: DocsPopoverProps) => {
                 <div className={classes.typography}>
                     {nameTitle}
                     {templateParamsTitles}
-                    <Divider/>
                     {overloadsParams}
                 </div>
             </Popover>
