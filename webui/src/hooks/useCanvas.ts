@@ -33,7 +33,7 @@ const useCanvas = (
 	const handleSetMoving = React.useCallback(
 		(e: MouseEvent) => {
 			// Move on middle mouse or left mouse when in move mode
-			if (e.which === 2 || (cursorMode === 'move' && e.which === 1)) {
+			if (e.button === 1 || (cursorMode === 'move' && e.button === 0)) {
 				setMoving(true)
 			}
 		},
