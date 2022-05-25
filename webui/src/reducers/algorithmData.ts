@@ -463,7 +463,7 @@ export const algorithmReducer = (
 			}
 		}
 		case 'clear' : {
-			return initialAlgorithmState
+			return { ...initialAlgorithmState }
 		}
 		default: {
 			return state
