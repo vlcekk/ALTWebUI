@@ -22,6 +22,10 @@ interface DocsPopoverProps {
 const useStyles = makeStyles((theme: Theme) => ({
     typography: {
         padding: theme.spacing(2),
+    },
+    popover: {
+    	maxWidth: "600px",
+    	maxHeight: "600px",
     }
 }))
 
@@ -59,6 +63,7 @@ export const DocsPopover = (props: DocsPopoverProps) => {
         <React.Fragment>
             <Popover
                 id={id}
+                className={classes.popover}
                 open={open}
                 anchorEl={anchorEl}
                 onClose={onClose}
