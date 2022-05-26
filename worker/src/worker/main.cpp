@@ -79,12 +79,14 @@ int main(int argc, char* argv[])
         auto timeout = program.get<long unsigned int>(ARG_TIMEOUT);
         auto evaluator = program.get<std::string>(ARG_EVALUATOR);
 
-        spdlog::set_level(parseLogLevel(program.get<int>(ARG_LOG_LEVEL)));
+        auto logLevel = parseLogLevel(program.get<int>(ARG_LOG_LEVEL));
+        spdlog::set_level(logLevel);
         validateEvaluator(evaluator);
 
         spdlog::info("Connecting to broker {}", brokerURL);
         spdlog::info("Timeout set to {} milliseconds", timeout);
         spdlog::info("Evaluator is: {}", evaluator);
+        spdlog::info("Log level is: {}", spdlog::level::to_string_view(logLevel));
 
         auto evaluateGraphWorker = std::make_unique<MessageProcessor>(brokerURL, "EvaluateGraph", "response", [&timeout, &evaluator](const long& id, const std::string& message) {
             std::string resultJsonText;
