@@ -6,10 +6,10 @@ if [ -z "$ALT_WORKER_TIMEOUT" ]; then
 	ALT_WORKER_TIMEOUT=15000
 fi
 PARAMS=""
-if [ -z "$ALT_WORKER_DEBUG" ]; then
+if [ ! -z "$ALT_WORKER_DEBUG" ]; then
   PARAMS="$PARAMS --log-level 5"
 fi
-if [ -z "$ALT_WORKER_LOG_STDERR" ]; then
+if [ ! -z "$ALT_WORKER_LOG_STDERR" ]; then
   PARAMS="$PARAMS --log-stderr"
 fi
 
