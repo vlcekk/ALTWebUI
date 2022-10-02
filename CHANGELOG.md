@@ -6,6 +6,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2022-10-02
+### Changed
+- Fix a bug where clear canvas button was not working after graph import
+- Fix deprecated MouseEvent code
+- Fix overflowing docs popover
+- Restyle basic input boxes in the left drawer
+- Show current log level when starting worker
+
 ## [0.4.1] - 2022-05-15
 ### Changed
 - Bump [core] version to ref [e38a6578eca11b18a0fbe5802e5d9f110d2c38d8](https://gitlab.fit.cvut.cz/algorithms-library-toolkit/automata-library/commit/e38a6578eca11b18a0fbe5802e5d9f110d2c38d8).
@@ -74,7 +82,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Bump supported [core] version to ref [9808385fd97d465959275fe007acce3c9b11e29d](https://gitlab.fit.cvut.cz/algorithms-library-toolkit/automata-library/commit/9808385fd97d465959275fe007acce3c9b11e29d)
 
 [core]: https://gitlab.fit.cvut.cz/algorithms-library-toolkit/automata-library
-[Unreleased]: https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/compare/v0.4.1...master
+[Unreleased]: https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/compare/v0.5.0...master
+[0.4.1]: https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/compare/v0.4.1...v0.5.0
 [0.4.1]: https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/compare/v0.4.0...v0.4.1
 [0.4.0]: https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/compare/v0.3.0...v0.4.0
 [0.3.0]: https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/compare/v0.2.1...v0.3.0
