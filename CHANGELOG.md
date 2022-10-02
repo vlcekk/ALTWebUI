@@ -6,7 +6,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.4.1] - 2021-05-15
+## [0.4.1] - 2022-05-15
 ### Changed
 - Bump [core] version to ref [e38a6578eca11b18a0fbe5802e5d9f110d2c38d8](https://gitlab.fit.cvut.cz/algorithms-library-toolkit/automata-library/commit/e38a6578eca11b18a0fbe5802e5d9f110d2c38d8).
 - webui: output dialog now offers all output types available (text, graphviz, latex, and specialized formats for grammars and finite automata)
@@ -14,7 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Removed
 - webui: removed dot output dialog in favour of new output dialog
 
-## [0.4.0] - 2021-05-14
+## [0.4.0] - 2022-05-14
 ### Added
 - webui: A custom functions experimental support
 
@@ -27,7 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - webui: We now group algorithm overloads with same number of parameters.
 - webui: We now show the Algorithm docs (not only the overload specific one)
 
-## [0.3.0] - 2021-04-17
+## [0.3.0] - 2022-04-17
 ### Added
 - webui: Add unified input dialog that can be used instead of (raw) Input connected to string::Parse<T> algorithm
 - webui: Add input and output forms for grammars and finite automata
@@ -49,14 +49,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - webui: Fixed a bug where AutomatonOutput failed to open [#48](https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/issues/48)
 
-## [0.2.1] - 2021-02-25
+## [0.2.1] - 2022-02-25
 ### Added
 - server: Enable HTTP responses compression
 
 ### Fixed
 - worker: Fix worker crash when processing empty request
 
-## [0.2.0] - 2021-02-19
+## [0.2.0] - 2022-02-19
 ### Added
 - Reworked to dynamically load definitions from server. This decouples WebUI from [core].
 - WebUI: Show running [core] version as well as WebUI.
