@@ -1,12 +1,13 @@
 import React, { useCallback } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { makeStyles, Paper } from '@material-ui/core'
+import { makeStyles, Paper, IconButton, Tooltip } from '@material-ui/core'
 import {
 	Close as CloseIcon,
 	Undo as UndoIcon,
 	Redo as RedoIcon,
 	Delete as DeleteIcon,
-	HelpOutline as HelpIcon
+	HelpOutline as HelpIcon,
+	BugReport as BugReportIcon
 } from '@material-ui/icons'
 import { CanvasToolbar } from '../../Toolbar/CanvasToolbar'
 import { ReduxState } from '../../../reducers'
@@ -159,6 +160,11 @@ export const AlgorithmCanvasToolbar = () => {
 					onAction={handleToggleHint}
 					selected={showHint}
 				/>
+				<Tooltip title={"Report bug"} placement="right">
+					<IconButton href="https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/issues">
+						<BugReportIcon />
+					</IconButton>
+				</Tooltip>
 			</Paper>
 		</div>
 	)
