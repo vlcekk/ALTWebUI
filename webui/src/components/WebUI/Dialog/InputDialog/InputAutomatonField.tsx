@@ -133,11 +133,13 @@ export const InputAutomatonField = (props: InputAutomatonFieldProps) => {
         //add new line when reaching end of the last line
         if (targetIndex === size) {
              onAddRow()
-             return
+             // return
          }
 
         //move focus to the next field
+        console.log("handleEnter: targetElem=refs.current[", targetIndex, "]")
         const targetElem = contentRefs.current[targetIndex]
+        console.log(targetElem)
         if (targetElem) {
             e.stopPropagation()
             targetElem.focus();
@@ -260,7 +262,7 @@ export const InputAutomatonField = (props: InputAutomatonFieldProps) => {
                         </TableHead>
                         <TableBody>
                             {table.map((row, rowIndex) => (
-                                <TableRow key={row.name}>
+                                <TableRow key={`row-${rowIndex}`}>
                                     <TableCell key={row.name+ "stateTypeCell"} align="center">
                                         <FormControl key={row.name + "formControl"} fullWidth>
                                             <Select
@@ -275,7 +277,7 @@ export const InputAutomatonField = (props: InputAutomatonFieldProps) => {
                                             </Select>
                                         </FormControl>
                                     </TableCell>
-                                    <TableCell key={row.name + "stateTextCell"} align="left">
+                                    <TableCell key={`row-${rowIndex}-name`} align="left">
                                         <TextField
                                             className={classes.cellTextField}
                                             onKeyDown={(e) =>
@@ -288,7 +290,7 @@ export const InputAutomatonField = (props: InputAutomatonFieldProps) => {
                                         />
                                     </TableCell>
                                     {row.transitions.map((transition, transitionIndex) =>
-                                        <TableCell key={row.name + transitionIndex + "cell"} align="center">
+                                        <TableCell key={`row-${rowIndex}-tr-${transitionIndex}`} align="center">
                                             <TextField
                                                 className={classes.cellTextField}
                                                 onKeyDown={(e) =>

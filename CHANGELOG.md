@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 ### Fixed
 - webui: Automaton table input did not allow symbols consisting from digits (https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/-/issues/88)
+- webui: Automaton table input should now correctly change fields on TAB and ENTER keystrokes (https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/-/issues/87)
 
 ## [0.5.1] - 2022-10-03
 ### Added
