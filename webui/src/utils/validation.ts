@@ -161,13 +161,16 @@ export const validateAutomaton = (symbols: string[], table: Row[]) => {
 	const transitionRegex = /[\\/\-()=*`!@#$%^&+?'"<>]/g
 	const regex = /[|\\/\-()=*`!@#$%^&+?'"<>\s]/g
 	const digits = /^[0-9]/g
+	const allDigits = /^[0-9]+$/g
+
 	//check symbols
 	for (let symbol of symbols) {
 		const name = symbol.trim()
 		if (regex.test(name) && name !== EPSILON_CHAR) {
 			throw new Error('Symbol contains a forbidden character')
-		} else if (digits.test(name)) {
-			throw new Error('Symbol starts with a digit')
+		} else if (digits.test(name) && !allDigits.test(name)) {
+			console.log(name, allDigits.test(name))
+			throw new Error('Symbol cannot start with a digit unless the symbol is all digits')
 		}
 	}
 
