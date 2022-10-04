@@ -7,15 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ## [0.5.1] - 2022-10-03
-### Changed
+### Added
 - Add bug report button
 
 ## [0.5.0] - 2022-10-02
-### Changed
 - Fix a bug where clear canvas button was not working after graph import
 - Fix deprecated MouseEvent code
 - Fix overflowing docs popover
+
+### Changed
 - Restyle basic input boxes in the left drawer
+
+### Added
 - Show current log level when starting worker
 
 ## [0.4.1] - 2022-05-15
