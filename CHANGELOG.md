@@ -5,6 +5,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [0.5.2] - 2022-10-04
 ### Fixed
 - webui: Automaton table input did not allow symbols consisting from digits (https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/-/issues/88)
 - webui: Automaton table input should now correctly change fields on TAB and ENTER keystrokes (https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/-/issues/87)
@@ -92,7 +94,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Bump supported [core] version to ref [9808385fd97d465959275fe007acce3c9b11e29d](https://gitlab.fit.cvut.cz/algorithms-library-toolkit/automata-library/commit/9808385fd97d465959275fe007acce3c9b11e29d)
 
 [core]: https://gitlab.fit.cvut.cz/algorithms-library-toolkit/automata-library
-[Unreleased]: https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/compare/v0.5.1...master
+[Unreleased]: https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/compare/v0.5.2...master
+[0.5.2]: https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/compare/v0.5.1...v0.5.2
 [0.5.1]: https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/compare/v0.5.0...v0.5.1
 [0.5.0]: https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/compare/v0.4.1...v0.5.0
 [0.4.1]: https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/compare/v0.4.0...v0.4.1
