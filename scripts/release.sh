@@ -61,9 +61,10 @@ echo "Previewing changes..."
 git diff
 
 if [[ $(prompt_y_n "Commit and push?") == "Yes" ]]; then
+	git add ${FILE_WEBUI_PACKAGE_JSON} ${FILE_WORKER_CMAKELISTS} ${FILE_SERVER_BUILD_GRADLE} ${FILE_CHANGELOG}
 	git commit -m "release version ${NEW_VERSION}"
-	git tag "v${NEW_VERSION}"
 	git push
+	git tag "v${NEW_VERSION}"
 	git push --tags
 else
 	echo "Discarding changes"
