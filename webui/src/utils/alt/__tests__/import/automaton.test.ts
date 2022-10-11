@@ -93,6 +93,29 @@ const MultipleDigitStatesFile = `MISNFA a b c
 3 - - -
 <3150 777|3150 777|3150 3`
 
+const EmptySetStateAutomaton: Automaton = {
+	type: 'DFA',
+	states: ['{}', '{(InitialStateLabel)}', '{D}'],
+	alphabet: ['a', 'b', 'c'],
+	initialStates: ['{(InitialStateLabel)}'],
+	finalStates: ['{(InitialStateLabel)}', '{D}'],
+	transitions: [
+		{symbol: 'a', from: '{}', to: '{}'},
+		{symbol: 'b', from: '{}', to: '{}'},
+		{symbol: 'c', from: '{}', to: '{}'},
+		{symbol: 'a', from: '{(InitialStateLabel)}', to: '{C}'},
+		{symbol: 'b', from: '{(InitialStateLabel)}', to: '{}'},
+		{symbol: 'a', from: '{D}', to: '{D}'},
+		{symbol: 'b', from: '{D}', to: '{D}'},
+		{symbol: 'c', from: '{D}', to: '{}'},
+	]
+}
+
+const EmptySetState = `DFA a b c
+{} {} {} {}
+><{(InitialStateLabel)} {C} {} -
+<{D} {D} {D} {}`
+
 describe('import txt-fit', () => {
 	it('converts DFA', () => {
 		expect(parseAutomaton(file)).toEqual(data)
@@ -112,6 +135,10 @@ describe('import txt-fit', () => {
 
 	it('converts an NFA with states identified by a sequence of numbers', () => {
 		expect(parseAutomaton(MultipleDigitStatesFile)).toEqual(MultipleDigitStates)
+	})
+
+	it('parses a state with empty set', () => {
+		expect(parseAutomaton(EmptySetState)).toEqual(EmptySetStateAutomaton)
 	})
 
 	afterAll(() => jest.resetModules())

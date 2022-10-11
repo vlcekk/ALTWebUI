@@ -52,7 +52,7 @@ outgoing_transition
 	}
 
 comma_delimited_symbol_sequence
-	= _ head:symbol tail:( _ "," _ symbol )* _
+	= _ head:symbol? tail:( _ "," _ symbol )* _
 
 	  {
 		  return tail.reduce(function(result, element) { return result.concat(element[3]); }, [head]);
