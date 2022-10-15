@@ -20,18 +20,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.5.1] - 2022-10-03
 ### Added
-- Add bug report button
+- webui: Add bug report button
 
 ## [0.5.0] - 2022-10-02
-- Fix a bug where clear canvas button was not working after graph import
-- Fix deprecated MouseEvent code
-- Fix overflowing docs popover
+- webui: Fix a bug where clear canvas button was not working after graph import
+- webui: Fix deprecated MouseEvent code
+- webui: Fix overflowing docs popover
 
 ### Changed
-- Restyle basic input boxes in the left drawer
+- webui: Restyle basic input boxes in the left drawer
 
 ### Added
-- Show current log level when starting worker
+- worker: Show current log level when starting worker
 
 ## [0.4.1] - 2022-05-15
 ### Changed
