@@ -30,19 +30,12 @@ import { useSnackbar } from 'notistack'
 import {
 	validateInitialSymbol,
 	validateSymbols,
-	validateAutomatonTable
 } from 'utils/validation'
 import InputAutomatonField from 'components/WebUI/Dialog/InputDialog/Automaton/InputAutomatonField'
-import {
-	Row,
-	StateType,
-	TableAutomaton
-} from 'interfaces/TableRow'
 
 const { closeInputDialog } = algorithmUIActions
 const {
 	setInputGrammar,
-	setInputTableAutomaton,
 	setInputString,
 	setInputNumber: setInputInt,
 	setInputBoolean,
@@ -99,15 +92,6 @@ const InputDialog = () => {
 	const [grammarTabValue, setGrammarTabValue] = useSyncState<number>(0)
 	const [grammarType, setGrammarType] = useSyncState<GrammarType>('RIGHT_RG')
 
-	//automaton state
-	const [automatonTabValue, setAutomatonTabValue] = useSyncState<number>(0)
-	const [symbols, setSymbols] = useSyncState<string[]>([''])
-	const [table, setTable] = useSyncState<Row[]>([{
-		type: '',
-		name: '',
-		transitions: ['']
-	}])
-
 	const dispatch = useDispatch()
 	const classes = useStyles()
 	const dialogClasses = useMemo(
@@ -136,14 +120,6 @@ const InputDialog = () => {
 		setInitialSymbol('')
 		setRuleFields([{ left: '', right: '' }])
 		setGrammarTabValue(0)
-
-		setAutomatonTabValue(0)
-		setSymbols([''])
-		setTable([{
-			type: '',
-			name: '',
-			transitions: ['']
-		}])
 	}
 
 	useLayoutEffect(() => {
@@ -162,14 +138,7 @@ const InputDialog = () => {
 				break
 			case 'inputStringAutomaton':
 				setType('Automaton')
-				setAutomatonTabValue(0)
 				setStringValue(initialValue)
-				break
-			case 'inputTableAutomaton':
-				setType('Automaton')
-				setAutomatonTabValue(1)
-				setSymbols(initialValue.symbols)
-				setTable(initialValue.table)
 				break
 			case 'inputStringGrammar':
 				setType('Grammar')
@@ -239,17 +208,7 @@ const InputDialog = () => {
 						dispatch(setInputBoolean(editedNode.id, boolValue, castData))
 						break
 					case 'Automaton':
-						if (automatonTabValue() === 0) {
-							dispatch(setInputStringToParse(editedNode.id, stringValue, 'inputStringAutomaton', castData))
-						} else {
-							try {
-								validateAutomatonTable(symbols(), table())
-							} catch(e: any) {
-								enqueueSnackbar(e.message, { variant: 'error' })
-								return
-							}
-							dispatch(setInputTableAutomaton(editedNode.id, { symbols: symbols(), table: table() } as TableAutomaton, castData))
-						}
+						dispatch(setInputStringToParse(editedNode.id, stringValue, 'inputStringAutomaton', castData))
 						break
 					case 'Grammar':
 						if (grammarTabValue() === 0) {
@@ -308,9 +267,6 @@ const InputDialog = () => {
 			grammarType,
 			initialSymbol,
 			ruleFields,
-			automatonTabValue,
-			symbols,
-			table
 		]
 	)
 
@@ -389,74 +345,6 @@ const InputDialog = () => {
 	const clearEmptyRules = () => {
 		const values = ruleFields().filter((rule) => rule.left !== '')
 		setRuleFields(values)
-	}
-
-	//AUTOMATON
-	const handleAutomatonTabChange = (newValue: number) => {
-		setAutomatonTabValue(newValue)
-	}
-
-	const handleTableRow = () => {
-		const transitions: string[] = symbols().map((symbols) => '')
-		setTable([...table(), {
-			type: '',
-			name: '',
-			transitions: transitions
-		}])
-	}
-
-	const handleSymbolChange = (index: number, value: string) => {
-		const data = [...symbols()]
-		data[index] = value
-		setSymbols(data)
-	}
-
-	const handleStateTypeChange = (index: number, value: StateType) => {
-		const data = [...table()]
-		data[index].type = value
-		setTable(data)
-	}
-
-	const handleAddColumn = () => {
-		setSymbols([...symbols(), ''])
-		let data = [...table()]
-		data = data.map((row) => {
-			let newRow = row
-			newRow.transitions = [...newRow.transitions, '']
-			return newRow
-		})
-		setTable(data)
-	}
-
-	const handleTransitionChange = (index: number, index2: number, value: string) => {
-		const data = [...table()]
-		data[index].transitions[index2] = value
-		setTable(data)
-	}
-
-	const handleNameChange = (index: number, value: string) => {
-		const data = [...table()]
-		data[index].name= value
-		setTable(data)
-	}
-
-	const handleDeleteRow = (index: number) => {
-		const values = [...table()]
-		values.splice(index, 1)
-		setTable(values)
-	}
-
-	const handleDeleteColumn = (index: number) => {
-		const alphabet = [...symbols()]
-		alphabet.splice(index, 1)
-		setSymbols(alphabet)
-
-		const data = table().map((row) =>  {
-			let newRow = row
-			newRow.transitions.splice(index, 1)
-			return newRow
-		})
-		setTable(data)
 	}
 
 	if (!editedNode) return null
@@ -544,23 +432,9 @@ const InputDialog = () => {
 						onTabChange={handleTabChange}
 					/>
 				)}
-				{type === 'Automaton' &&
-					<InputAutomatonField
-						stringValue={stringValue}
-						symbols={symbols()}
-						table={table()}
-						onTextFieldChange={handleTextFieldChange}
-						tabValue={automatonTabValue()}
-						onTabChange={handleAutomatonTabChange}
-						onAddRow={handleTableRow}
-						onSymbolChange={handleSymbolChange}
-						onStateTypeChange={handleStateTypeChange}
-						onAddColumn={handleAddColumn}
-						onTransitionChange={handleTransitionChange}
-						onStateNameChange={handleNameChange}
-						onDelete={handleDeleteRow}
-						onDeleteColumn={handleDeleteColumn}/>
-				}
+				{type === 'Automaton' && (
+					<InputAutomatonField stringValue={stringValue} onChange={(value: string) => setStringValue(value)} />
+				)}
 				{type !== 'number' && type !== 'boolean' && type !== 'Grammar' && type !== 'Automaton'
 				&& (
 					<TextField

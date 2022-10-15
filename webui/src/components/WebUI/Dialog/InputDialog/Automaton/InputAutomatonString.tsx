@@ -9,7 +9,7 @@ const useStyles = makeStyles({
     },
 })
 
-export function InputAutomatonString({ value, onChange } : { value: string, onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void }) {
+export function InputAutomatonString({ stringValue, updateValue} : { stringValue: string, updateValue: (stringValue: string) => void }) {
     const classes = useStyles()
 
 	return (
@@ -17,8 +17,8 @@ export function InputAutomatonString({ value, onChange } : { value: string, onCh
 			className={classes.textField}
 			variant='filled'
 			multiline
-			value={value}
-			onChange={onChange}
+			value={stringValue}
+			onChange={(event: React.ChangeEvent<HTMLTextAreaElement | HTMLInputElement>) => updateValue(event.target.value)}
 		/>
 	)
 }

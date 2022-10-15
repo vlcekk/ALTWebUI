@@ -143,25 +143,6 @@ export const serialize = (graph: AlgorithmGraph) => {
 	})
 
 	nodesSeq
-		.filter((node) => node.nodeType === 'inputTableAutomaton')
-		.forEach((node) => {
-			algorithmNodes = algorithmNodes.set(node.id, {
-				...node,
-				name: 'string::Parse',
-				templateParams: ['automaton::Automaton']
-			})
-
-			const data = rowToAutomaton(node.value as TableAutomaton)
-
-			const inputId = uuidv4()
-			inputs.strings = inputs.strings.set(inputId, {
-				value: serializeAutomaton(data)
-			})
-
-			edges = createEdge(inputId, node.id, edges)
-		})
-
-	nodesSeq
 		.filter((node) => node.nodeType === 'inputAutomaton')
 		.forEach((node) => {
 			algorithmNodes = algorithmNodes.set(node.id, {

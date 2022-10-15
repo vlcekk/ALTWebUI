@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react'
+import React, { useCallback, useState } from 'react'
 import {
     makeStyles,
     AppBar,
@@ -7,26 +7,8 @@ import {
 } from '@material-ui/core'
 
 import { a11yProps, TabPanel } from 'components/WebUI/Dialog/TabUtils'
-import { Row, StateType } from 'interfaces/TableRow'
 import { InputAutomatonString } from 'components/WebUI/Dialog/InputDialog/Automaton/InputAutomatonString'
 import { InputAutomatonTable } from 'components/WebUI/Dialog/InputDialog/Automaton/InputAutomatonTable'
-
-interface InputAutomatonFieldProps {
-    stringValue: string
-    symbols: string[]
-    table: Row[]
-    onTextFieldChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void
-    tabValue: number
-    onTabChange: (newValue: number) => void
-    onAddRow: () => void
-    onSymbolChange: (index: number, value: string) => void
-    onStateTypeChange: (index: number, value: StateType) => void
-    onAddColumn: () => void
-    onTransitionChange: (index: number, index2: number, value: string) => void
-    onStateNameChange: (index: number, value: string) => void
-    onDelete: (index: number) => void
-    onDeleteColumn: (index: number) => void
-}
 
 const useStyles = makeStyles({
     root: {
@@ -34,33 +16,18 @@ const useStyles = makeStyles({
         padding: '0px 0px 0px 0px',
         width: '1'
     },
-    transition: {
-        fontSize: 18
-    }
 })
 
+interface InputAutomatonFieldProps {
+    stringValue: string
+    onChange: (stringValue: string) => void
+}
 export const InputAutomatonField = (props: InputAutomatonFieldProps) => {
-    const {
-        stringValue,
-        symbols,
-        table,
-        onTextFieldChange,
-        tabValue,
-        onTabChange,
-        onAddRow,
-        onSymbolChange,
-        onStateTypeChange,
-        onAddColumn,
-        onTransitionChange,
-        onStateNameChange,
-        onDelete,
-        onDeleteColumn
-    } = props
+    const [ tabIndex, setTabIndex ] = useState<number>(0)
     const classes = useStyles()
 
-
     const handleTabChange = useCallback((event: React.ChangeEvent<{}>, newValue: number) => {
-        onTabChange(newValue)
+    	setTabIndex(newValue)
     }, [])
 
     return (
@@ -69,29 +36,18 @@ export const InputAutomatonField = (props: InputAutomatonFieldProps) => {
                 <Tabs
                     variant='fullWidth'
                     indicatorColor='secondary'
-                    value={tabValue}
+                    value={tabIndex}
                     onChange={handleTabChange}
                 >
                     <Tab label='String' {...a11yProps(0)} />
                     <Tab label='Table' {...a11yProps(1)} />
                 </Tabs>
             </AppBar>
-            <TabPanel value={tabValue} index={0}>
-            	<InputAutomatonString value={stringValue} onChange={onTextFieldChange} />
+            <TabPanel value={tabIndex} index={0}>
+            	<InputAutomatonString stringValue={props.stringValue} updateValue={props.onChange} />
             </TabPanel>
-            <TabPanel value={tabValue} index={1}>
-            	<InputAutomatonTable
-            		symbols={symbols}
-            		table={table}
-            		onAddRow={onAddRow}
-            		onSymbolChange={onSymbolChange}
-					onStateTypeChange={onStateTypeChange}
-					onAddColumn={onAddColumn}
-					onTransitionChange={onTransitionChange}
-					onStateNameChange={onStateNameChange}
-					onDelete={onDelete}
-					onDeleteColumn={onDeleteColumn}
-				/>
+            <TabPanel value={tabIndex} index={1}>
+            	<InputAutomatonTable stringValue={props.stringValue} updateValue={props.onChange} />
             </TabPanel>
         </div>
     )
