@@ -157,7 +157,7 @@ export const validateSymbols = (symbols: Set<string>) => {
  * @param symbols
  * @param table
  */
-export const validateAutomaton = (symbols: string[], table: Row[]) => {
+export const validateAutomatonTable = (symbols: string[], table: Row[]) => {
 	const transitionRegex = /[\\/\-()=*`!@#$%^&+?'"<>]/g
 	const regex = /[|\\/\-()=*`!@#$%^&+?'"<>\s]/g
 	const digits = /^[0-9]/g
