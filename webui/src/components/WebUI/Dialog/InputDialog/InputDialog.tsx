@@ -32,7 +32,7 @@ import {
 	validateSymbols,
 	validateAutomaton
 } from 'utils/validation'
-import InputAutomatonField from 'components/WebUI/Dialog/InputDialog/InputAutomatonField'
+import InputAutomatonField from 'components/WebUI/Dialog/InputDialog/Automaton/InputAutomatonField'
 import {
 	Row,
 	StateType,
