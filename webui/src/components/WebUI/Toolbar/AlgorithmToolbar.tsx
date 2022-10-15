@@ -2,6 +2,7 @@ import React from 'react'
 import InputDialog from 'components/WebUI/Dialog/InputDialog/InputDialog'
 import StatemakerDialog from '../../Statemaker/StatemakerDialog'
 import { EvaluatingDialog } from '../Dialog/EvaluatingDialog'
+import { ShareDialog } from '../Dialog/ShareDialog'
 import { Fab, makeStyles } from '@material-ui/core'
 import { useEvaluate } from '../../../hooks/useEvaluate'
 import { AlgorithmDrawer } from './AlgorithmDrawer'
@@ -40,6 +41,7 @@ const AlgorithmToolbar = () => {
 			>
 				Evaluate
 			</Fab>
+			<ShareDialog />
 			<InputDialog />
 			<CustomFunctionDialog />
 			<OutputDialog />

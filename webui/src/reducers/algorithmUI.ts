@@ -35,6 +35,12 @@ export interface AlgorithmUIState {
 		editedNodeId: string
 	}
 	showHint: boolean
+	shareDialog: {
+		open: boolean
+		urlHash: string
+		urlShort?: string
+		urlShortError?: string
+	}
 }
 
 export const initialAlgorithmUIState: AlgorithmUIState = {
@@ -76,7 +82,13 @@ export const initialAlgorithmUIState: AlgorithmUIState = {
 		initialValue: emptyCustomFunction,
 		editedNodeId: ''
 	},
-	showHint: true
+	showHint: true,
+	shareDialog: {
+		open: false,
+		urlHash: '',
+		urlShort: undefined,
+		urlShortError: undefined,
+	}
 }
 
 export const algorithmUIActions = {
@@ -113,7 +125,13 @@ export const algorithmUIActions = {
 
 	closeCustomFunctionDialog: () => createAction('closeCustomFunctionDialog'),
 
-	toggleHint: () => createAction('toggleHint')
+	toggleHint: () => createAction('toggleHint'),
+
+	openShareDialog: (urlHash: string) => createAction('openShareDialog', { urlHash }),
+
+	closeShareDialog: () => createAction('closeShareDialog'),
+
+	setShareDialogContent: ({ key, error } : { key?: string, error?: string }) => createAction('setShareDialogContent', { key, error }),
 }
 
 export type AlgorithmUIActions = ActionsUnion<
@@ -234,6 +252,38 @@ export const algorithmUIReducer = (
 			return {
 				...state,
 				showHint: !state.showHint
+			}
+		}
+		case 'openShareDialog': {
+			const { urlHash } = action.payload
+			return {
+				...state,
+				shareDialog: {
+					...state.shareDialog,
+					open: true,
+					urlHash: urlHash,
+					urlShort: undefined,
+				}
+			}
+		}
+		case 'closeShareDialog': {
+			return {
+				...state,
+				shareDialog: {
+					...state.shareDialog,
+					open: false
+				}
+			}
+		}
+		case 'setShareDialogContent': {
+			const { key, error } = action.payload
+			return {
+				...state,
+				shareDialog: {
+					...state.shareDialog,
+					urlShort: key,
+					urlShortError: error,
+				}
 			}
 		}
 		default:

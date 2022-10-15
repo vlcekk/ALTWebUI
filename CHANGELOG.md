@@ -5,6 +5,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## Changed
+ - webui: Share button now also generates short links using our new link shortener service. The JSON is stored on our side.
+
 ## [0.5.3] - 2022-10-11
 ### Fixed
 - webui: Fix a bug where Output node failed for automata with state labelled '{}'
