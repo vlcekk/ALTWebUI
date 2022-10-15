@@ -33,8 +33,6 @@ function getTransitions(state: string, automaton: Automaton) {
     automaton.alphabet.forEach(symbol => {
         // find all transitions for the state and the symbol
         const targetNames = outgoingTransitions.filter(tr => tr.from === state && tr.symbol === symbol).map(tr => tr.to)
-        if (targetNames.length === 0)
-            targetNames.push('-')
         resultTransitions.push(targetNames.join(', '))
     })
 
