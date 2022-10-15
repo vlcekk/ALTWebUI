@@ -9,6 +9,7 @@ import {
 import { a11yProps, TabPanel } from 'components/WebUI/Dialog/TabUtils'
 import { InputAutomatonString } from 'components/WebUI/Dialog/InputDialog/Automaton/InputAutomatonString'
 import { InputAutomatonTable } from 'components/WebUI/Dialog/InputDialog/Automaton/InputAutomatonTable'
+import { parseAutomaton } from 'utils/alt/import/parsers'
 
 const useStyles = makeStyles({
     root: {
@@ -18,13 +19,23 @@ const useStyles = makeStyles({
     },
 })
 
+function checkForParseErrors(stringValue: string) {
+	try {
+		return { automaton: parseAutomaton(stringValue), parseError: undefined }
+	} catch (error: any) {
+		return { automaton: undefined, parseError: error.message }
+	}
+}
+
 interface InputAutomatonFieldProps {
     stringValue: string
     onChange: (stringValue: string) => void
 }
 export const InputAutomatonField = (props: InputAutomatonFieldProps) => {
-    const [ tabIndex, setTabIndex ] = useState<number>(0)
     const classes = useStyles()
+
+    const [ tabIndex, setTabIndex ] = useState<number>(0)
+    const { parseError, automaton } = checkForParseErrors(props.stringValue)
 
     const handleTabChange = useCallback((event: React.ChangeEvent<{}>, newValue: number) => {
     	setTabIndex(newValue)
@@ -44,10 +55,10 @@ export const InputAutomatonField = (props: InputAutomatonFieldProps) => {
                 </Tabs>
             </AppBar>
             <TabPanel value={tabIndex} index={0}>
-            	<InputAutomatonString stringValue={props.stringValue} updateValue={props.onChange} />
+            	<InputAutomatonString stringValue={props.stringValue} updateValue={props.onChange} parseError={parseError} />
             </TabPanel>
             <TabPanel value={tabIndex} index={1}>
-            	<InputAutomatonTable stringValue={props.stringValue} updateValue={props.onChange} />
+            	<InputAutomatonTable updateValue={props.onChange} automaton={automaton} parseError={parseError} />
             </TabPanel>
         </div>
     )

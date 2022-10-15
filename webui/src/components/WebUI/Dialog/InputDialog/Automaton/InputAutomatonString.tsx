@@ -9,7 +9,7 @@ const useStyles = makeStyles({
     },
 })
 
-export function InputAutomatonString({ stringValue, updateValue} : { stringValue: string, updateValue: (stringValue: string) => void }) {
+export function InputAutomatonString({ stringValue, parseError, updateValue} : { stringValue: string, parseError?: string, updateValue: (stringValue: string) => void }) {
     const classes = useStyles()
 
 	return (
@@ -19,6 +19,8 @@ export function InputAutomatonString({ stringValue, updateValue} : { stringValue
 			multiline
 			value={stringValue}
 			onChange={(event: React.ChangeEvent<HTMLTextAreaElement | HTMLInputElement>) => updateValue(event.target.value)}
+			error={parseError !== undefined}
+			helperText={parseError}
 		/>
 	)
 }
