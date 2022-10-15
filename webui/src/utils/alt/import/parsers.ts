@@ -12,6 +12,26 @@ function createParser(peg: string) {
     })
 }
 
+function checkForDuplicates(array: string[]) {
+	let map = new Map<string, number>()
+
+	for (let symb of array) {
+		if (!map.has(symb)) {
+			map.set(symb, 0)
+		}
+		map.set(symb, map.get(symb)! + 1)
+	}
+
+	let res: string[] = []
+	map.forEach((v, k) => {
+		if (v > 1) {
+			res.push(k)
+		}
+	})
+
+	return res
+}
+
 const grammarParser = createParser(pegForGrammar)
 const automatonParser = createParser(pegForAutomaton)
 
@@ -20,7 +40,6 @@ export function parseGrammar(input: string): GrammarData {
 	return { ...res, nonterminals: Set.of(...res.nonterminals), terminals: Set.of(...res.terminals) } // FIXME: Create set in the parser
 }
 
-
 function toStateData(parsedAutomaton: any): Automaton {
 	if (!parsedAutomaton.states.every((state: any) => state.transitions.length === parsedAutomaton.alphabet.length)) {
 		throw Error("Invalid row transitions length")
@@ -28,6 +47,16 @@ function toStateData(parsedAutomaton: any): Automaton {
 
 	if (parsedAutomaton.states.filter((state: any) => state.props === "in" || state.props === "inout").length === 0) {
 		throw Error("No initial state")
+	}
+
+	const duplicateStates = checkForDuplicates(parsedAutomaton.states.map((state: any) => state.name))
+	if (duplicateStates.length > 0) {
+		throw Error(`States ${JSON.stringify(duplicateStates)} are specified multiple times`)
+	}
+
+	const duplicateSymbols = checkForDuplicates(parsedAutomaton.alphabet)
+	if (duplicateSymbols.length > 0) {
+		throw Error(`Symbols ${JSON.stringify(duplicateSymbols)} are specified multiple times`)
 	}
 
 	const transitions = parsedAutomaton.states.reduce((acc: any[], state: any) =>
