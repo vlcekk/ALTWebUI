@@ -30,6 +30,7 @@ function checkForParseErrors(stringValue: string) {
 interface InputAutomatonFieldProps {
     stringValue: string
     onChange: (stringValue: string) => void
+    setDoneButtonState: (enabled: boolean) => void
 }
 export const InputAutomatonField = (props: InputAutomatonFieldProps) => {
     const classes = useStyles()
@@ -58,7 +59,7 @@ export const InputAutomatonField = (props: InputAutomatonFieldProps) => {
             	<InputAutomatonString stringValue={props.stringValue} updateValue={props.onChange} parseError={parseError} />
             </TabPanel>
             <TabPanel value={tabIndex} index={1}>
-            	<InputAutomatonTable updateValue={props.onChange} automaton={automaton} parseError={parseError} />
+            	<InputAutomatonTable updateValue={props.onChange} automaton={automaton} parseError={parseError} setDoneButtonState={props.setDoneButtonState} />
             </TabPanel>
         </div>
     )

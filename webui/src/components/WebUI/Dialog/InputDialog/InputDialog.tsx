@@ -92,6 +92,8 @@ const InputDialog = () => {
 	const [grammarTabValue, setGrammarTabValue] = useSyncState<number>(0)
 	const [grammarType, setGrammarType] = useSyncState<GrammarType>('RIGHT_RG')
 
+	const [doneButtonEnabled, setDoneButtonEnabled] = useState<boolean>(true)
+
 	const dispatch = useDispatch()
 	const classes = useStyles()
 	const dialogClasses = useMemo(
@@ -303,6 +305,7 @@ const InputDialog = () => {
 	const handleTypeChange = useCallback(
 		(e: React.ChangeEvent<{ value: unknown }>) => {
 			setType(e.target.value as typeof type)
+			setDoneButtonEnabled(true)
 		},
 		[type]
 	)
@@ -433,7 +436,7 @@ const InputDialog = () => {
 					/>
 				)}
 				{type === 'Automaton' && (
-					<InputAutomatonField stringValue={stringValue} onChange={(value: string) => setStringValue(value)} />
+					<InputAutomatonField stringValue={stringValue} onChange={(value: string) => setStringValue(value)} setDoneButtonState={(enabled: boolean) => setDoneButtonEnabled(() => enabled)} />
 				)}
 				{type !== 'number' && type !== 'boolean' && type !== 'Grammar' && type !== 'Automaton'
 				&& (
@@ -447,7 +450,7 @@ const InputDialog = () => {
 				)}
 			</DialogContent>
 			<DialogActions>
-				<Button onClick={handleApply} color="primary">
+				<Button onClick={handleApply} color="primary" disabled={!doneButtonEnabled}>
 					Done
 				</Button>
 			</DialogActions>

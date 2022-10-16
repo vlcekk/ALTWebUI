@@ -86,6 +86,7 @@ interface InputAutomatonTableProps {
 	automaton?: Automaton
 	parseError?: string
 	updateValue: (stringValue: string) => void
+	setDoneButtonState: (enabled: boolean) => void
 }
 export function InputAutomatonTable(props: InputAutomatonTableProps) {
 	let { automaton } = props
@@ -103,6 +104,9 @@ export function InputAutomatonTable(props: InputAutomatonTableProps) {
 			const automatonFromTable = rowToAutomaton({ symbols: symbols(), table: table() })
 			const stringAutomaton = serializeAutomaton(automatonFromTable)
 			props.updateValue(stringAutomaton)
+			props.setDoneButtonState(true)
+		} else {
+			props.setDoneButtonState(false)
 		}
 	}
 
