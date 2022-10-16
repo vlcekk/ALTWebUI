@@ -2,6 +2,7 @@
 
 FILE_CHANGELOG="CHANGELOG.md"
 FILE_WEBUI_PACKAGE_JSON="webui/package.json"
+FILE_WEBUI_PACKAGE_LOCK_JSON="webui/package-lock.json"
 FILE_WORKER_CMAKELISTS="worker/CMakeLists.txt"
 FILE_SERVER_BUILD_GRADLE="server/build.gradle.kts"
 
@@ -55,14 +56,14 @@ NEW_VERSION="${1}"
 OLD_VERSION=$(jq < webui/package.json .version | tr -d "\"")
 
 check_branch
-change_versions ${FILE_WEBUI_PACKAGE_JSON} ${FILE_WORKER_CMAKELISTS} ${FILE_SERVER_BUILD_GRADLE}
+change_versions ${FILE_WEBUI_PACKAGE_JSON} ${FILE_WEBUI_PACKAGE_LOCK_JSON} ${FILE_WORKER_CMAKELISTS} ${FILE_SERVER_BUILD_GRADLE}
 change_changelog ${FILE_CHANGELOG}
 
 echo "Previewing changes..."
 git diff
 
 if [[ $(prompt_y_n "Commit and push?") == "Yes" ]]; then
-	git add ${FILE_WEBUI_PACKAGE_JSON} ${FILE_WORKER_CMAKELISTS} ${FILE_SERVER_BUILD_GRADLE} ${FILE_CHANGELOG}
+	git add ${FILE_WEBUI_PACKAGE_JSON} ${FILE_WEBUI_PACKAGE_LOCK_JSON} ${FILE_WORKER_CMAKELISTS} ${FILE_SERVER_BUILD_GRADLE} ${FILE_CHANGELOG}
 	git commit -m "release version ${NEW_VERSION}"
 	git push
 	git tag "v${NEW_VERSION}"
