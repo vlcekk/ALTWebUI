@@ -35,7 +35,7 @@ export const WebUIAboutBox = () => {
 	}
 
 	const hrefs = {
-		"webui": `${gitUrl.webui}/commit/${gitSHA.webui}`,
+		"webui": `${gitUrl.webui}/-/blob/${gitSHA.webui}/CHANGELOG.md`,
 		"core": `${gitUrl.core}`,
 	}
 
