@@ -51,15 +51,15 @@ export const InputAutomatonField = (props: InputAutomatonFieldProps) => {
                     value={tabIndex}
                     onChange={handleTabChange}
                 >
-                    <Tab label='String' {...a11yProps(0)} />
                     <Tab label='Table' {...a11yProps(1)} />
+                    <Tab label='String' {...a11yProps(0)} />
                 </Tabs>
             </AppBar>
             <TabPanel value={tabIndex} index={0}>
-            	<InputAutomatonString stringValue={props.stringValue} updateValue={props.onChange} parseError={parseError} />
+            	<InputAutomatonTable updateValue={props.onChange} automaton={automaton} parseError={parseError} setDoneButtonState={props.setDoneButtonState} />
             </TabPanel>
             <TabPanel value={tabIndex} index={1}>
-            	<InputAutomatonTable updateValue={props.onChange} automaton={automaton} parseError={parseError} setDoneButtonState={props.setDoneButtonState} />
+            	<InputAutomatonString stringValue={props.stringValue} updateValue={props.onChange} parseError={parseError} />
             </TabPanel>
         </div>
     )
