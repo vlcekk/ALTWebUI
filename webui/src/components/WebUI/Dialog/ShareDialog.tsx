@@ -101,7 +101,7 @@ export const ShareDialog = () => {
 	)
 
 	const urlPrefix: string = window.location.protocol + '//' +  window.location.host + window.location.pathname;
-	const linkShort = `${urlPrefix}?importUrl=https://alt.fit.cvut.cz/shortener/get/${urlShort}`
+	const linkShort = `${urlPrefix}?s=${urlShort}`
 	const linkHash = `${urlPrefix}?#${urlHash}`
 
 	return (

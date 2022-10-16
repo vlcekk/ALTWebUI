@@ -21,15 +21,18 @@ export const QueryImporter = memo(() => {
 
 		const urlParams = new URLSearchParams(window.location.search)
 		const importUrl = urlParams.get('importUrl')
+		const importShortUrl = urlParams.get('s')
 		const hash = window.location.hash.substr(1)
 
-		if (importUrl && hash) {
+		if ([importUrl, importShortUrl, hash].reduce((prev, curr) => prev + (curr ? 1 : 0), 0) > 1) {
 			enqueueSnackbar('Error while importing project, cannot import from multiple sources', { variant: 'error' })
 			return
 		}
 
-		if (importUrl) {
-			fetch(importUrl)
+		if (importUrl || importShortUrl) {
+			const url = importUrl ? importUrl : `https://alt.fit.cvut.cz/shortener/get/${importShortUrl}`
+
+			fetch(url)
 			.then((res) => res.text())
 			.then((json) => algorithmGraphFromJSON(json))
 			.then((algorithmGraph) => dispatch(importGraph(algorithmGraph, castData)))
@@ -48,7 +51,6 @@ export const QueryImporter = memo(() => {
 				console.log(err)
 				enqueueSnackbar('Error while importing project', { variant: 'error' })
 			}
-
 		}
       // eslint-disable-next-line
 	}, [castData])
