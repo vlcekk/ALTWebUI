@@ -17,6 +17,7 @@ import { rowToAutomaton, TableAutomaton } from 'interfaces/TableRow'
 import { CustomFunction, customFunctionToString } from 'interfaces/CustomFunction'
 import { Set } from 'immutable'
 import { serializeAutomaton } from 'utils/alt/export/serializers'
+import applyMigrations from 'utils/migrations/migrations'
 
 export interface AlgorithmGraph {
 	nodes: Map<string, AlgorithmNode>
@@ -24,8 +25,11 @@ export interface AlgorithmGraph {
 	outputValues: Map<string, NodeOutputs>
 }
 
+const CURRENT_JSON_VERSION = 1
+
 export const algorithmGraphFromJSON = (jsonString: string): AlgorithmGraph => {
-	const json = JSON.parse(jsonString)
+	const rawJson = JSON.parse(jsonString)
+	const json = applyMigrations(rawJson, CURRENT_JSON_VERSION)
 
 	if (
 		!json.nodes ||
@@ -206,6 +210,7 @@ export const serialize = (graph: AlgorithmGraph) => {
 		})
 
 	return {
+		version: CURRENT_JSON_VERSION,
 		customFunctions: Array.from(customFunctions),
 		graph: {
 			inputs: {
