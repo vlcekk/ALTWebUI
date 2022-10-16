@@ -140,6 +140,8 @@ export function InputAutomatonTableData(props: InputAutomatonTableDataProps) {
         }
     }
 
+	const handleAddRow = () => props.onAddRow()
+
     const handleSymbolChange = (index: number) => (e: React.ChangeEvent<HTMLInputElement>) => {
        props.onSymbolChange(index, e.currentTarget.value)
     }
@@ -255,6 +257,18 @@ export function InputAutomatonTableData(props: InputAutomatonTableDataProps) {
 								</TableCell>
 							</TableRow>
 						))}
+							<TableRow>
+								<TableCell colSpan={symbols().length + 2} />
+								<TableCell align="center">
+									<IconButton
+										color='default'
+										onClick={() => handleAddRow()}
+										aria-label="Add row"
+									>
+										<AddIcon />
+									</IconButton>
+								</TableCell>
+							</TableRow>
 					</TableBody>
 				</Table>
 			</TableContainer>
