@@ -204,7 +204,7 @@ export function InputAutomatonTableData(props: InputAutomatonTableDataProps) {
 						</TableRow>
 					</TableHead>
 					<TableBody>
-						{table().map((row, rowIndex) => (
+						{table().map((row, rowIndex, tableArray) => (
 							<TableRow key={`row-${rowIndex}`}>
 								<TableCell key={row.name+ "stateTypeCell"} align="center">
 									<FormControl key={row.name + "formControl"} fullWidth>
@@ -251,6 +251,8 @@ export function InputAutomatonTableData(props: InputAutomatonTableDataProps) {
 									<IconButton
 										color='default'
 										onClick={handleDelete(rowIndex)}
+										disabled={tableArray.length === 1}
+										aria-label="Delete row"
 									>
 										<RemoveIcon/>
 									</IconButton>
