@@ -47,7 +47,8 @@ function change_changelog {
 }
 
 if [ "$#" -ne 1 ]; then
-	echo "$@"
+	echo "Usage: $0 NEW_VERSION" >&2
+	exit 1
 fi
 
 NEW_VERSION="${1}"
