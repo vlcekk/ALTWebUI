@@ -37,13 +37,20 @@ export const algorithmGraphFromJSON = (jsonString: string): AlgorithmGraph => {
 		!isObject(json.nodes) ||
 		!isObject(json.edges)
 	)
-		throw new Error('Invalid JSON structure')
+		throw new Error('Invalid JSON structure.')
 
-	if (!Object.values(json.nodes).every((node: any) => isAlgorithmNode(node)))
-		throw new Error('Invalid node structure')
-
-	if (!Object.values(json.edges).every((edge: any) => isAlgorithmEdge(edge)))
-		throw new Error('Invalid edge structure')
+	Object.values(json.nodes).forEach((node: any) => {
+		if (!isAlgorithmNode(node)) {
+			console.error(node)
+			throw new Error('Invalid node structure')
+		}
+	})
+	Object.values(json.edges).forEach((edge: any) => {
+		if (!isAlgorithmEdge(edge)) {
+			console.error(edge)
+			throw new Error('Invalid edge structure')
+		}
+	})
 
 	return {
 		nodes: Map<string, AlgorithmNode>(json.nodes),
