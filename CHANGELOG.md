@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  - webui: Automaton table input and automaton string input are now in sync.
  - webui: Improved automaton table input user experience.
  - webui: Table input is now shown first when Automaton input selected (formerly it was the string input).
+ - webui: Try to clarify string vs String input in the app (https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/-/issues/89)
 
 ## [0.6.0] - 2022-10-16
 

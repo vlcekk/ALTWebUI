@@ -19,6 +19,7 @@ import {
 	ListSubheader
 } from '@material-ui/core'
 import CloseIcon from '@material-ui/icons/Close'
+import WarningIcon from '@material-ui/icons/Warning'
 import { ReduxState } from 'reducers'
 import { algorithmUIActions } from 'reducers/algorithmUI'
 import { algorithmDataActions } from 'reducers/algorithmData'
@@ -72,6 +73,21 @@ const useStyles = makeStyles({
 	}
 })
 
+const validateTextAreaForInputType = (inputType: string, content: string) => {
+	switch(inputType) {
+		case 'LinearString':
+			if (!/^"(.*)"$/.test(content)) {
+				return "To obtain LinearString you should encapsulate the string inside quotes. You can ignore this if you know what you are doing."
+			}
+			if (content.length - 2 > 0 && !/\s/.test(content)) {
+				return "Your text contains some characters but no space was found. Are you sure that you separated individual symbols of the string with spaces?"
+			}
+			break;
+		default:
+			return undefined;
+	}
+}
+
 const InputDialog = () => {
 	//dropdown menu types
 	const primitiveInputTypes = ['string', 'number', 'boolean']
@@ -93,6 +109,8 @@ const InputDialog = () => {
 	const [grammarType, setGrammarType] = useSyncState<GrammarType>('RIGHT_RG')
 
 	const [doneButtonEnabled, setDoneButtonEnabled] = useState<boolean>(true)
+
+	const [textAreaError, setTextAreaError] = useState<string>()
 
 	const dispatch = useDispatch()
 	const classes = useStyles()
@@ -278,6 +296,15 @@ const InputDialog = () => {
 		[]
 	)
 
+	const handleTextFieldChangeALTString = useCallback(
+		(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+			setStringValue(e.currentTarget.value)
+			const error = validateTextAreaForInputType('LinearString', e.currentTarget.value)
+			setTextAreaError(() => error)
+		},
+		[]
+	)
+
 	const handleNumberTextFieldChange = useCallback(
 		(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
 			const { value } = e.currentTarget
@@ -370,7 +397,7 @@ const InputDialog = () => {
 			<Divider />
 			<DialogContent className={classes.dialogContent}>
 			<Grid container justifyContent="center" spacing={2}>
-				<Grid item xs={6}>
+				<Grid item xs={4}>
 					<FormControl className={classes.typeSelectFormControl}>
 						<InputLabel id="typeSelectLabel">Type</InputLabel>
 						<Select
@@ -389,7 +416,20 @@ const InputDialog = () => {
 						</Select>
 					</FormControl>
 				</Grid>
-				<Grid item xs={6}>
+				<Grid item xs={8}>
+					{(type as string === 'string') && (
+						<Grid container direction="row" alignItems="center">
+							<Grid item xs={2}>
+								<WarningIcon style={{color: "red"}} />
+							</Grid>
+							<Grid item xs={10}>
+								<Typography variant="caption">
+									This is a raw string. It is usually used only for parsing the text representation of data structures.
+									If you want to use string in algorithms (e.g. automaton run) use <strong><code>String</code></strong> type.
+								</Typography>
+							</Grid>
+						</Grid>
+					)}
 					{parsedInputTypes.includes(type as string) && (
 						<InputFormatLink
 							showTooltip={type === 'Grammar' && grammarTabValue() === 1}
@@ -445,7 +485,9 @@ const InputDialog = () => {
 						variant="filled"
 						multiline
 						value={stringValue}
-						onChange={handleTextFieldChange}
+						onChange={type === 'String' ? handleTextFieldChangeALTString : handleTextFieldChange}
+						error={textAreaError !== undefined}
+						helperText={textAreaError}
 					/>
 				)}
 			</DialogContent>
