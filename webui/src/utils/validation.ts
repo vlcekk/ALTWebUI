@@ -1,6 +1,4 @@
 import { Set } from 'immutable'
-import { Row, splitTransitions } from 'interfaces/TableRow'
-import { EPSILON_CHAR } from 'interfaces/Automaton'
 
 /**
  * Checks if object has p property
@@ -145,11 +143,13 @@ export function isFirstUpper(word: string) {
  * @param symbols
  */
 export const validateSymbols = (symbols: Set<string>) => {
-	if (symbols.some((symbol) => /^\d/.test(symbol)))
+	symbols.forEach(symbol => validateSymbol(symbol))
+}
+export const validateSymbol = (symbol: string) => {
+	if (/^\d/.test(symbol))
 		throw new Error('Do not use digit at the beginning of a symbol')
-	else if (symbols.some((symbol) => /(\(|\)|^\d|{|}|-)/.test(symbol)))
+	if (/(\(|\)|^\d|{|}|-)/.test(symbol))
 		throw new Error('Symbol contains forbidden character')
-	return
 }
 
 /**
@@ -157,55 +157,6 @@ export const validateSymbols = (symbols: Set<string>) => {
  * @param symbols
  * @param table
  */
-export const validateAutomatonTable = (symbols: string[], table: Row[]) => {
-	const transitionRegex = /[\\/\-()=*`!@#$%^&+?'"<>]/g
-	const regex = /[|\\/\-()=*`!@#$%^&+?'"<>\s]/g
-	const digits = /^[0-9]/g
-	const allDigits = /^[0-9]+$/g
-
-	//check symbols
-	for (let symbol of symbols) {
-		const name = symbol.trim()
-		if (regex.test(name) && name !== EPSILON_CHAR) {
-			throw new Error('Symbol contains a forbidden character')
-		} else if (digits.test(name) && !allDigits.test(name)) {
-			console.log(name, allDigits.test(name))
-			throw new Error('Symbol cannot start with a digit unless the symbol is all digits')
-		}
-	}
-
-	let hasInitial = false
-
-	for (let row of table) {
-		const name = row.name.trim()
-		//check state name
-		if (regex.test(name)) {
-			throw new Error('State name contains a forbidden character')
-		}
-		else if (digits.test(name)) {
-			throw new Error('State name starts with a digit')
-		}
-
-		if (row.type === 'in' || row.type === 'inout')
-			hasInitial = true
-
-		//check transitions
-		for (let field of row.transitions) {
-			const states = splitTransitions(field)
-
-			if (states.some((state) => /\s/g.test(state))) {
-				throw new Error('State name in transitions contains a whitespace')
-			} else if (states.some((state) => transitionRegex.test(state))) {
-				throw new Error('State name in transitions contains a forbidden character')
-			} else if (states.some((state) => digits.test(state))) {
-				throw new Error('State name in transitions starts with a digit')
-			}
-		}
-	}
-
-	if (!hasInitial)
-		throw new Error('Missing initial state')
-}
 
 /**
  * Check if initial symbol is present and nonterminal

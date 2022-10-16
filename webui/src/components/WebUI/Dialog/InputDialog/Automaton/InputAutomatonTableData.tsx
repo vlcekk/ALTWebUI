@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import {
     FormControl,
     Grid,
@@ -24,7 +24,7 @@ import {
 
 import AutomatonFormHint from 'components/WebUI/Dialog/OutputDialog/AutomatonFormHint'
 import InfoButton from 'components/WebUI/Dialog/InfoButton'
-import { Row, StateType, stateTypes } from 'interfaces/TableRow'
+import { Row, StateType, stateTypes, TableError } from 'interfaces/TableRow'
 import { get1DIndex } from 'utils/automatonTable'
 
 const DELTA = '\u03B4'
@@ -50,6 +50,7 @@ const useStyles = makeStyles({
 interface InputAutomatonTableDataProps {
 	table: () => Row[]
 	symbols: () => string[]
+	tableErrors: TableError[]
 	onAddRow: () => void
 	onSymbolChange: (index: number, value: string) => void
 	onStateTypeChange: (index: number, value: StateType) => void
@@ -62,7 +63,7 @@ interface InputAutomatonTableDataProps {
 
 export function InputAutomatonTableData(props: InputAutomatonTableDataProps) {
 	const classes = useStyles()
-	const { table, symbols } = props
+	const { table, symbols, tableErrors } = props
 
 	const stateTypeIcons = [
 		<em>None</em>,
@@ -189,6 +190,7 @@ export function InputAutomatonTableData(props: InputAutomatonTableDataProps) {
 										value={symbol}
 										onChange={handleSymbolChange(index)}
 										inputProps={{style: {fontSize: 20}}}
+										error={tableErrors.some(e => e.cellType === 'symbol' && e.cell1DIndex === index)}
 									/>
 								</TableCell>
 							))}
@@ -226,6 +228,7 @@ export function InputAutomatonTableData(props: InputAutomatonTableDataProps) {
 										value={row.name}
 										onChange={handleNameChange(rowIndex)}
 										inputProps={{style: {fontSize: 20}}}
+										error={tableErrors.some(e => e.cellType === 'table' && e.cell1DIndex === get1DIndex(rowIndex, width, 0))}
 									/>
 								</TableCell>
 								{row.transitions.map((transition, transitionIndex) =>
@@ -238,6 +241,7 @@ export function InputAutomatonTableData(props: InputAutomatonTableDataProps) {
 											inputRef={(el) => (contentRefs.current[get1DIndex(rowIndex, width, transitionIndex + 1)] = el)}
 											value={transition}
 											onChange={handleTextChange(rowIndex, transitionIndex)}
+											error={tableErrors.some(e => e.cellType === 'table' && e.cell1DIndex === get1DIndex(rowIndex, width, transitionIndex + 1))}
 										/>
 									</TableCell>
 								)}

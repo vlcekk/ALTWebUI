@@ -21,6 +21,12 @@ export interface TableAutomaton {
     table: Row[]
 }
 
+export interface TableError {
+	text: string
+	cellType: 'table' | 'symbol'
+	cell1DIndex: number
+}
+
 /**
  * Returns array of end states for row on the basis of alphabet symbol's order in the header
  * @param state

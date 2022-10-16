@@ -1,25 +1,96 @@
-import React from 'react'
-import { useSnackbar } from 'notistack'
+import React, { useState } from 'react'
+import { Typography } from '@material-ui/core'
 
 import { InputAutomatonTableData } from 'components/WebUI/Dialog/InputDialog/Automaton/InputAutomatonTableData'
-import { Row, StateType, createTableRows, rowToAutomaton } from 'interfaces/TableRow'
-import Automaton, { emptyAutomaton } from 'interfaces/Automaton'
+import { Row, StateType, createTableRows, rowToAutomaton, splitTransitions, TableError } from 'interfaces/TableRow'
+import Automaton, { emptyAutomaton, EPSILON_CHAR } from 'interfaces/Automaton'
 import { useSyncState } from 'hooks/useSyncState'
+import { get1DIndex } from 'utils/automatonTable'
 import { serializeAutomaton } from 'utils/alt/export/serializers'
-import {Typography} from '@material-ui/core'
+
+const validateAutomatonTable = (symbols: string[], table: Row[]) => {
+	const transitionRegex = /[\\/\-()=*`!@#$%^&+?'"<>]/
+	const regex = /[|\\/\-()=*`!@#$%^&+?'"<>\s]/
+	const digits = /^[0-9]/
+	const allDigits = /^[0-9]+$/
+
+	let errors: TableError[] = []
+
+	const width = table.length > 0
+		? table[0].transitions.length + 1 //for the stateName column
+		: 0
+
+
+	//check symbols
+	symbols.forEach((symbol, index) => {
+		const name = symbol.trim()
+
+		if (name === '') {
+			errors.push({cellType: 'symbol', cell1DIndex: index, text: `Symbol "${name}" is empty string`})
+		}
+
+		if (regex.test(name) && name !== EPSILON_CHAR) {
+			errors.push({cellType: 'symbol', cell1DIndex: index, text: `Symbol "${name}" contains a forbidden character`})
+		}
+
+		if (digits.test(name) && !allDigits.test(name)) {
+			errors.push({cellType: 'symbol', cell1DIndex: index, text: `Symbol "${name}" can not start with a digit unless the symbol is all digits`})
+		}
+
+		if (symbols.some((e, idx) => index != idx && e === symbol)) {
+			errors.push({cellType: 'symbol', cell1DIndex: index, text: `Symbol "${name}" is specified multiple times`})
+		}
+	})
+
+	table.forEach((row, index) => {
+		const name = row.name.trim()
+
+		//check state name
+		if (regex.test(name)) {
+			errors.push({cellType: 'table', cell1DIndex: get1DIndex(index, width, 0), text: `State name "${name}" contains invalid character`})
+		}
+		if (digits.test(name) && !allDigits.test(name)) {
+			errors.push({cellType: 'table', cell1DIndex: get1DIndex(index, width, 0), text: `State name "${name}" can not start with a digit unless the symbol is all digits`})
+		}
+
+		//check transitions
+		row.transitions.forEach((field, fieldIndex) => {
+			const states = splitTransitions(field)
+
+			states.forEach((target) => {
+				if (/\s/g.test(target)) {
+					errors.push({cellType: 'table', cell1DIndex: get1DIndex(index, width, fieldIndex + 1), text: `State name "${target}" in transitions contains a whitespace`})
+				}
+				if (transitionRegex.test(target)) {
+					errors.push({cellType: 'table', cell1DIndex: get1DIndex(index, width, fieldIndex + 1), text: `State name "${target}" in transitions contains a forbidden character`})
+				}
+				if (digits.test(target)) {
+					errors.push({cellType: 'table', cell1DIndex: get1DIndex(index, width, fieldIndex + 1), text: `State name "${target}" can not start with a digit unless the symbol is all digits`})
+				}
+			})
+
+			if (table.some((r, idx) => index != idx && r.name === row.name)) {
+				errors.push({cellType: 'table', cell1DIndex: get1DIndex(index, width, 0), text: `State name "${name}" is specified multiple times`})
+			}
+		})
+	})
+
+	if (!table.some(row => row.type === 'in' || row.type === 'inout')) {
+		errors.push({cellType: 'table', cell1DIndex: get1DIndex(0, width, 0), text: `No initial state`})
+	}
+
+	return errors
+}
 
 interface InputAutomatonTableProps {
 	automaton?: Automaton
 	parseError?: string
 	updateValue: (stringValue: string) => void
 }
-
 export function InputAutomatonTable(props: InputAutomatonTableProps) {
-	const { enqueueSnackbar } = useSnackbar()
 	let { automaton } = props
 
 	if (!automaton) {
-		enqueueSnackbar("Automaton string representation contains errors, can't convert to table", { variant: 'error' })
 		automaton = emptyAutomaton
 	}
 
@@ -28,10 +99,14 @@ export function InputAutomatonTable(props: InputAutomatonTableProps) {
     const [table, setTable] = useSyncState<Row[]>(tableRows.length > 0 ? tableRows : [{type: '', name: '', transitions: symbols().map(() => '')}])
 
 	const changed = () => {
-		const automatonFromTable = rowToAutomaton({ symbols: symbols(), table: table() })
-		const stringAutomaton = serializeAutomaton(automatonFromTable)
-		props.updateValue(stringAutomaton)
+		if (validateAutomatonTable(symbols(), table()).length === 0) {
+			const automatonFromTable = rowToAutomaton({ symbols: symbols(), table: table() })
+			const stringAutomaton = serializeAutomaton(automatonFromTable)
+			props.updateValue(stringAutomaton)
+		}
 	}
+
+	const tableErrors = validateAutomatonTable(symbols(), table())
 
 	const onAddRow = () => {
 		const transitions: string[] = symbols().map((symbols) => '')
@@ -65,6 +140,7 @@ export function InputAutomatonTable(props: InputAutomatonTableProps) {
 			return newRow
 		})
 		setTable(data)
+		changed()
 	}
 
 	const onTransitionChange = (index: number, index2: number, value: string) => {
@@ -102,9 +178,11 @@ export function InputAutomatonTable(props: InputAutomatonTableProps) {
 		changed()
 	}
 
+	const deduplicatedErrorTexts = [...new Set(tableErrors.map(e => e.text))]
+
 	return (
 		<React.Fragment>
-			{ props.parseError && (
+			{ props.parseError && tableErrors.length === 0 && (
 				<>
 				<Typography color='error' variant='caption'>
 					We were trying to fill the table from the string input but it parsed with errors.
@@ -115,9 +193,20 @@ export function InputAutomatonTable(props: InputAutomatonTableProps) {
 				<Typography color='error' display="block" variant='caption'>The error was: {props.parseError}</Typography>
 				</>
 			)}
+			{ tableErrors.length > 0 && (
+				<>
+				<Typography color='error' variant='caption'>The automaton table definitions contains errors. You must fix them before moving elsewhere.</Typography>
+				<ul>
+					{ deduplicatedErrorTexts.map(errorText => (
+						<li><Typography color='error' display="block" variant='caption'>{errorText}</Typography></li>
+					))}
+				</ul>
+				</>
+			)}
 			<InputAutomatonTableData
 				table={table}
 				symbols={symbols}
+				tableErrors={tableErrors}
 				onAddRow={onAddRow}
 				onSymbolChange={onSymbolChange}
 				onStateTypeChange={onStateTypeChange}
