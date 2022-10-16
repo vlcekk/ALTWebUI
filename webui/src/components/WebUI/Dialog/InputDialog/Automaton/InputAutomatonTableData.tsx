@@ -16,8 +16,9 @@ import {
     Typography
 } from '@material-ui/core'
 import {
-	Add as AddIcon,
-	Remove as RemoveIcon,
+	Add as AddRowIcon,
+	Remove as RemoveRowIcon,
+	AddCircle as AddSymbolIcon,
     SyncAlt,
     ArrowRightAlt,
 } from '@material-ui/icons'
@@ -198,7 +199,7 @@ export function InputAutomatonTableData(props: InputAutomatonTableDataProps) {
 							))}
 							<TableCell align="center">
 								<IconButton color='default' onClick={handleAddColumn}>
-									<AddIcon />
+									<AddSymbolIcon />
 								</IconButton>
 							</TableCell>
 						</TableRow>
@@ -254,7 +255,7 @@ export function InputAutomatonTableData(props: InputAutomatonTableDataProps) {
 										disabled={tableArray.length === 1}
 										aria-label="Delete row"
 									>
-										<RemoveIcon/>
+										<RemoveRowIcon/>
 									</IconButton>
 								</TableCell>
 							</TableRow>
@@ -267,7 +268,7 @@ export function InputAutomatonTableData(props: InputAutomatonTableDataProps) {
 										onClick={() => handleAddRow()}
 										aria-label="Add row"
 									>
-										<AddIcon />
+										<AddRowIcon />
 									</IconButton>
 								</TableCell>
 							</TableRow>
