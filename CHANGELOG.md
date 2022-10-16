@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  - webui: Improved automaton table input user experience.
  - webui: Table input is now shown first when Automaton input selected (formerly it was the string input).
  - webui: Try to clarify string vs String input in the app (https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/-/issues/89)
+ - webui: Remember last type of input box. Don't always reset to string. Also, default is now Automaton instead of string.
 
 ## [0.6.0] - 2022-10-16
 

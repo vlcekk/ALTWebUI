@@ -95,7 +95,7 @@ const InputDialog = () => {
 	const inputTypes = [...primitiveInputTypes, parsedInputTypes]
 	type InputType = typeof inputTypes[number]
 	//type of input
-	const [type, setType] = useState<InputType>('string')
+	const [type, setType] = useState<InputType>('Automaton')
 
 	//text field values
 	const [stringValue, setStringValue] = useState<string>('')
@@ -205,7 +205,6 @@ const InputDialog = () => {
 		setStringValue('')
 		setNumberValue('')
 		setBoolValue(false)
-		setType('string')
 
 		clearForms()
 	}, [dispatch])
