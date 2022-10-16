@@ -377,11 +377,11 @@ const InputDialog = () => {
 						>
 							<ListSubheader>Primitive types</ListSubheader>
 								{primitiveInputTypes.map((name) => (
-									<MenuItem value={name}>{name}</MenuItem>
+									<MenuItem key={name} value={name}>{name}</MenuItem>
 								))}
 							<ListSubheader>Parsed types</ListSubheader>
 								{parsedInputTypes.map((name) => (
-									<MenuItem value={name}>{name}</MenuItem>
+									<MenuItem key={name} value={name}>{name}</MenuItem>
 								))}
 						</Select>
 					</FormControl>
