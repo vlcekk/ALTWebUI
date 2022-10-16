@@ -1,4 +1,4 @@
-const throttle = <F extends (...args: any) => any>(
+const throttle = <F extends (...args: any[]) => any>(
 	interval: number,
 	func: F
 ) => {
