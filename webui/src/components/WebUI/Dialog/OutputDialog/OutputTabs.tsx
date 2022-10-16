@@ -41,13 +41,13 @@ const OutputTabs = (props: Props) => {
                     onChange={handleTabChange}
                 >
                     {tabs.map((tab: Tab, i: number) => { return (
-						<Tab label={tab.label} {...a11yProps(i)} />
+						<Tab key={i} label={tab.label} {...a11yProps(i)} />
 					) } ) }
                 </Tabs>
             </AppBar>
 
             {tabs.map((tab: Tab, i: number) => { return (
-				<TabPanel value={tabValue} index={i}>{tab.component}</TabPanel>
+				<TabPanel key={i} value={tabValue} index={i}>{tab.component}</TabPanel>
 			)})}
         </div>
     )
