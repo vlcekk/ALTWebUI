@@ -19,6 +19,7 @@ import {
 	Add as AddRowIcon,
 	Remove as RemoveRowIcon,
 	AddCircle as AddSymbolIcon,
+	RemoveCircle as RemoveSymbolIcon,
     SyncAlt,
     ArrowRightAlt,
 } from '@material-ui/icons'
@@ -142,6 +143,7 @@ export function InputAutomatonTableData(props: InputAutomatonTableDataProps) {
     }
 
 	const handleAddRow = () => props.onAddRow()
+	const handleDeleteColumn = (idx: number) => props.onDeleteColumn(idx)
 
     const handleSymbolChange = (index: number) => (e: React.ChangeEvent<HTMLInputElement>) => {
        props.onSymbolChange(index, e.currentTarget.value)
@@ -178,6 +180,21 @@ export function InputAutomatonTableData(props: InputAutomatonTableDataProps) {
 				<Table className={classes.table} size="small">
 					<TableHead>
 						<TableRow>
+							<TableCell colSpan={2} />
+							{symbols().map((symbol, index) => (
+								<TableCell key={"symbol-ctrl-" + index.toString()} align="center">
+									<IconButton color='default' onClick={() => handleDeleteColumn(index)}>
+										<RemoveSymbolIcon />
+									</IconButton>
+								</TableCell>
+							))}
+							<TableCell align="center">
+								<IconButton color='default' onClick={handleAddColumn}>
+									<AddSymbolIcon />
+								</IconButton>
+							</TableCell>
+						</TableRow>
+						<TableRow>
 							<TableCell/>
 							<TableCell align="left">
 								<Typography component="span" variant="h6">{DELTA}</Typography>
@@ -197,11 +214,7 @@ export function InputAutomatonTableData(props: InputAutomatonTableDataProps) {
 									/>
 								</TableCell>
 							))}
-							<TableCell align="center">
-								<IconButton color='default' onClick={handleAddColumn}>
-									<AddSymbolIcon />
-								</IconButton>
-							</TableCell>
+							<TableCell />
 						</TableRow>
 					</TableHead>
 					<TableBody>
