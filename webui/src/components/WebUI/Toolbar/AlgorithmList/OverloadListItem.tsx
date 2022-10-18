@@ -125,7 +125,7 @@ export const OverloadListItem = (props: OverloadListItemProps) => {
 
 	return (
 		<Paper className={classes.paper} variant="outlined">
-			<ListItem className={classes.root} button onClick={handleClick}>
+			<ListItem dense className={classes.root} button onClick={handleClick}>
 				<ListItemText
 					className={classes.listItemText}
 					disableTypography

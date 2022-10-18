@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  - webui: Try to clarify string vs String input in the app (https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/-/issues/89)
  - webui: Remember last type of input box. Don't always reset to string. Also, default is now Automaton instead of string.
  - webui: Version info of the WebUI in the top right corner now points to CHANGELOG.md of the current version.
+ - webui: Algorithm list is now a bit more compact.
 
 ## [0.6.0] - 2022-10-16
 

@@ -47,7 +47,7 @@ export const AlgorithmCategoryList = (props: AlgorithmCategoryListProps) => {
 
 	return (
 		<div className={classes.indent}>
-			<ListItem button onClick={handleExpand}>
+			<ListItem dense button onClick={handleExpand}>
 				<ExpandMoreIcon
 					className={classes.expandIcon}
 					data-open={open}
@@ -55,7 +55,7 @@ export const AlgorithmCategoryList = (props: AlgorithmCategoryListProps) => {
 				<ListItemText>{algorithmCategory.categoryName}</ListItemText>
 			</ListItem>
 			<Collapse in={open} unmountOnExit>
-				<List className={classes.nestedList}>
+				<List dense className={classes.nestedList}>
 					{algorithmCategory.subcategories
 						.valueSeq()
 						.map((subcategory, index) => (
