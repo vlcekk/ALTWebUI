@@ -33,6 +33,14 @@ function change_versions {
 	done
 }
 
+function change_versions_npm {
+	for file in "$@"; do
+		local TMP=$(mktemp)
+		jq ".version=\"${NEW_VERSION}\"" < "${file}" > ${TMP}
+		mv ${TMP} ${file}
+	done
+}
+
 function check_branch {
 	local CURRENT_BRANCH=$(git rev-parse --abbrev-ref HEAD)
 	if [[ ${CURRENT_BRANCH} != "master" ]]; then
@@ -56,7 +64,8 @@ NEW_VERSION="${1}"
 OLD_VERSION=$(jq < webui/package.json .version | tr -d "\"")
 
 check_branch
-change_versions ${FILE_WEBUI_PACKAGE_JSON} ${FILE_WEBUI_PACKAGE_LOCK_JSON} ${FILE_WORKER_CMAKELISTS} ${FILE_SERVER_BUILD_GRADLE}
+change_versions_npm ${FILE_WEBUI_PACKAGE_JSON} ${FILE_WEBUI_PACKAGE_LOCK_JSON}
+change_versions ${FILE_WORKER_CMAKELISTS} ${FILE_SERVER_BUILD_GRADLE}
 change_changelog ${FILE_CHANGELOG}
 
 echo "Previewing changes..."
