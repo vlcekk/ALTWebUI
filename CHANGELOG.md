@@ -5,6 +5,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+## Fixed
+ - webui: Fix graphviz output error not showing
+
 ## [0.7.0] - 2022-10-18
 ## Added
  - webui: Basic support for JSON migrations. Old JSONs should now be loadable and they should be converted.
