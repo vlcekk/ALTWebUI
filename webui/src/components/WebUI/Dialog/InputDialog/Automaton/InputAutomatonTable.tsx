@@ -64,7 +64,7 @@ const validateAutomatonTable = (symbols: string[], table: Row[]) => {
 				if (transitionRegex.test(target)) {
 					errors.push({cellType: 'table', cell1DIndex: get1DIndex(index, width, fieldIndex + 1), text: `State name "${target}" in transitions contains a forbidden character`})
 				}
-				if (digits.test(target)) {
+				if (digits.test(target) && !allDigits.test(target)) {
 					errors.push({cellType: 'table', cell1DIndex: get1DIndex(index, width, fieldIndex + 1), text: `State name "${target}" can not start with a digit unless the symbol is all digits`})
 				}
 			})
