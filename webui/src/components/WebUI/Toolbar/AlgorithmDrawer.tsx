@@ -137,12 +137,12 @@ export const AlgorithmDrawer = () => {
 	const buttons = [{
 		fields: [
 			{ name: "Input node", desc: "Input a (primitive or complex) value for further processing", handler: handleInputClick },
-			{ name: "Automaton Input", desc: "Draw a finite automaton in interactive application and use as input", handler: handleAutomatonInputClick },
+			{ name: "Automaton Interactive Input", desc: "Draw a finite automaton in interactive application and use as input", handler: handleAutomatonInputClick },
 		],
 	}, {
 		fields: [
 			{ name: "Output node", desc: "Show output as a text, image, table, LaTeX, ...", handler: handleOutputButtonClick },
-			{ name: "Automaton Output", desc: "Visualize finite automata in interactive application.", handler: handleAutomatonOutputClick },
+			{ name: "Automaton Interactive Output", desc: "Visualize finite automata in interactive application.", handler: handleAutomatonOutputClick },
 		],
 	}, {
 		fields: [
