@@ -83,9 +83,9 @@ export const AlgorithmDrawer = () => {
 	const handleInputClick = useCallback(
 		() =>
 			handleButtonClick(
-				'inputString',
-				'string',
-				'std::string',
+				'inputStringAutomaton',
+				'Automaton',
+				automanAlibTypeMap['DFA'],
 				[],
 				''
 			),
