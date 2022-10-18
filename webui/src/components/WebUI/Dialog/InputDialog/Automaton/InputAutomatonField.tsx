@@ -39,7 +39,8 @@ export const InputAutomatonField = (props: InputAutomatonFieldProps) => {
     const { parseError, automaton } = checkForParseErrors(props.stringValue)
 
     const handleTabChange = useCallback((event: React.ChangeEvent<{}>, newValue: number) => {
-    	setTabIndex(newValue)
+		setTabIndex(newValue)
+		props.setDoneButtonState(true)
     }, [])
 
     return (

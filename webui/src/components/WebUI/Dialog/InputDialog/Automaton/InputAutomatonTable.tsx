@@ -111,6 +111,7 @@ export function InputAutomatonTable(props: InputAutomatonTableProps) {
 	}
 
 	const tableErrors = validateAutomatonTable(symbols(), table())
+	changed()
 
 	const onAddRow = () => {
 		const transitions: string[] = symbols().map((symbols) => '')
