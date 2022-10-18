@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 ## Added
  - webui: Basic support for JSON migrations. Old JSONs should now be loadable and they should be converted.
+ - webui: Canvas is now movable with mouse secondary button drag (right button on standard layout).
 
 ## Changed
  - webui: Automaton table input and automaton string input are now in sync.

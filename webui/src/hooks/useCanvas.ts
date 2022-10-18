@@ -32,8 +32,8 @@ const useCanvas = (
 	// Decides when moving is allowed
 	const handleSetMoving = React.useCallback(
 		(e: MouseEvent) => {
-			// Move on middle mouse or left mouse when in move mode
-			if (e.button === 1 || (cursorMode === 'move' && e.button === 0)) {
+			// Move on middle/right mouse or left mouse when in move mode
+			if (e.button === 1 || e.button === 2 || (cursorMode === 'move' && e.button === 0)) {
 				setMoving(true)
 			}
 		},
@@ -55,6 +55,8 @@ const useCanvas = (
 		[setZoom]
 	)
 
+	const handleDisableContextMenu = React.useCallback((e: MouseEvent) => e.preventDefault(), [canvasRef])
+
 	React.useEffect(() => {
 		const canvas = canvasRef.current
 
@@ -63,6 +65,7 @@ const useCanvas = (
 			canvas.addEventListener('mousedown', handleSetMoving)
 			canvas.addEventListener('mouseup', handleUnsetMoving)
 			canvas.addEventListener('wheel', handleWheel)
+			canvas.addEventListener('contextmenu', handleDisableContextMenu)
 		}
 
 		return () => {
@@ -71,6 +74,7 @@ const useCanvas = (
 				canvas.removeEventListener('mousedown', handleSetMoving)
 				canvas.removeEventListener('mouseup', handleUnsetMoving)
 				canvas.removeEventListener('wheel', handleWheel)
+				canvas.removeEventListener('contextmenu', handleDisableContextMenu)
 			}
 		}
 	}, [
