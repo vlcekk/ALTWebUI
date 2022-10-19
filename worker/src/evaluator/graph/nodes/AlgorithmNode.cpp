@@ -1,10 +1,9 @@
-#include <common/AlgorithmCategories.hpp>
-#include <common/EvalHelper.h>
 #include <ext/functional>
 #include <ext/ostream>
 #include <ext/vector>
 #include <global/GlobalData.h>
 #include "AlgorithmNode.hpp"
+#include "utils/alt.hpp"
 
 using namespace std::string_literals;
 
@@ -36,7 +35,7 @@ void AlgorithmNode::evaluate(abstraction::TemporariesHolder& environment)
     ext::ostringstream logStream;
     common::Streams::log = ext::reference_wrapper<ext::ostream>(logStream);
 
-    auto result = abstraction::EvalHelper::evalAlgorithm(environment, algorithmName, templateParams, getParamsVec(), abstraction::AlgorithmCategories::AlgorithmCategory::NONE);
+    auto result = evalAlgorithm(environment, algorithmName, templateParams, getParamsVec());
     passResultToChilds(result);
 
     m_resultType = result->getActualType();
