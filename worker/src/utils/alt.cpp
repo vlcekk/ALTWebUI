@@ -4,6 +4,7 @@
 #include <ext/sstream>
 #include <registry/Registry.h>
 #include "alt.hpp"
+#include "common/TypeQualifiers.hpp"
 
 std::string abstractValueToString(const std::shared_ptr<abstraction::Value>& val)
 {
@@ -17,18 +18,41 @@ std::string abstractValueToString(const std::shared_ptr<abstraction::Value>& val
     return oss.str();
 }
 
-std::shared_ptr<abstraction::Value> evalAlgorithm(abstraction::TemporariesHolder& environment, const std::string& name, const ext::vector<std::string>& templateArgs, const ext::vector<std::shared_ptr<abstraction::Value>>& args)
+std::shared_ptr<abstraction::Value> evalAlgorithm(abstraction::TemporariesHolder& environment, const std::string& name, const ext::vector<std::string>& templateParams, const ext::vector<std::shared_ptr<abstraction::Value>>& args)
 {
-    ext::vector<core::type_details> paramTypes;
-    ext::vector<abstraction::TypeQualifiers::TypeQualifierSet> paramTypeQualifiers;
+    ext::vector<std::shared_ptr<abstraction::Value>> transformedArgs;
+    ext::vector<core::type_details> argTypes;
+    ext::vector<abstraction::TypeQualifiers::TypeQualifierSet> argTypeQualifiers;
 
     for (const std::shared_ptr<abstraction::Value>& param : args) {
-        paramTypes.push_back(param->getActualType());
-        paramTypeQualifiers.push_back(param->getTypeQualifiers());
+        argTypes.push_back(param->getActualType());
+        argTypeQualifiers.push_back(param->getTypeQualifiers());
     }
 
     try {
-        return abstraction::EvalHelper::evalAbstraction(environment, abstraction::Registry::getAlgorithmAbstraction(name, templateArgs, paramTypes, paramTypeQualifiers, abstraction::AlgorithmCategories::AlgorithmCategory::NONE), args);
+        auto abstraction = abstraction::Registry::getAlgorithmAbstraction(name, templateParams, argTypes, argTypeQualifiers, abstraction::AlgorithmCategories::AlgorithmCategory::NONE);
+
+        auto paramsCnt = abstraction->numberOfParams();
+        for (size_t i = 0; i < paramsCnt; ++i) {
+            auto paramType = abstraction->getParamType(i);
+            auto paramQual = abstraction->getParamTypeQualifiers(i);
+
+            auto arg = args[i];
+
+            if (abstraction::TypeQualifiers::isRvalueRef(paramQual) && !abstraction::TypeQualifiers::isRvalueRef(arg->getTypeQualifiers())) {
+                auto typeQuals = arg->getTypeQualifiers() | abstraction::TypeQualifiers::TypeQualifierSet::RREF;
+                abstraction::TypeQualifiers::TypeQualifierSet typeQualifiers = abstraction::TypeQualifiers::TypeQualifierSet::RREF;
+                if (abstraction::TypeQualifiers::isConst(arg->getTypeQualifiers()))
+                    typeQualifiers = typeQualifiers | abstraction::TypeQualifiers::TypeQualifierSet::CONST;
+                arg = std::make_shared<abstraction::ValueReference>(arg, typeQualifiers, true);
+            }
+
+            argTypes.push_back(arg->getActualType());
+            argTypeQualifiers.push_back(arg->getTypeQualifiers());
+            transformedArgs.push_back(arg);
+        }
+
+        return abstraction::EvalHelper::evalAbstraction(environment, std::move(abstraction), transformedArgs);
     } catch (const std::exception& executionException) {
         std::throw_with_nested(std::runtime_error("Evaluation of algorithm " + name + " failed."));
     }
