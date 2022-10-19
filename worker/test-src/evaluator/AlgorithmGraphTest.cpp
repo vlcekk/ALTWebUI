@@ -135,7 +135,7 @@ TEST_CASE("Evaluate graph with multiple outputs")
         std::make_shared<DummyNode>("2", false, true)};
 
     nodesVec[0]->createEdge(nodesVec[1], 0);
-    nodesVec[0]->createEdge(nodesVec[2], 1);
+    nodesVec[0]->createEdge(nodesVec[2], 0);
 
     auto nodes = nodesVecToMap(nodesVec);
     auto result = AlgorithmGraph(nodes).evaluate();
