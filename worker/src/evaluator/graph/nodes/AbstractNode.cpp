@@ -50,7 +50,8 @@ void AbstractNode::createEdge(const std::shared_ptr<AbstractNode>& to, int param
 
 void AbstractNode::passResultToChilds(const std::shared_ptr<abstraction::Value>& result)
 {
+    std::shared_ptr<abstraction::Value> resultCopy = result->clone(abstraction::TypeQualifiers::TypeQualifierSet::NONE, false);
     for (const auto& edge : edges) {
-        edge.getNode()->setParam(result, edge.getParamIndex());
+        edge.getNode()->setParam(resultCopy, edge.getParamIndex());
     }
 }

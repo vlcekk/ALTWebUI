@@ -36,9 +36,8 @@ void AlgorithmNode::evaluate(abstraction::TemporariesHolder& environment)
     common::Streams::log = ext::reference_wrapper<ext::ostream>(logStream);
 
     auto result = evalAlgorithm(environment, algorithmName, templateParams, getParamsVec());
+    m_resultType = result->getActualType(); // result is moved from, later. TODO some resource holder?
     passResultToChilds(result);
-
-    m_resultType = result->getActualType();
 
     if (auto log = logStream.str(); !log.empty()) {
         m_log = log;
