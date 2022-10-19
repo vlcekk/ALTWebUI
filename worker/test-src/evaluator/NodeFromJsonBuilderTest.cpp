@@ -13,16 +13,12 @@
 
 #define EDGE(FROM, TO, TO_PARAMINDEX) expectedMap[std::to_string(FROM)]->createEdge(expectedMap[std::to_string(TO)], TO_PARAMINDEX);
 
-void checkParams(const std::map<int, std::shared_ptr<abstraction::Value>>& a, const std::map<int, std::shared_ptr<abstraction::Value>>& b)
+void checkParams(const std::vector<std::shared_ptr<abstraction::Value>>& a, const std::vector<std::shared_ptr<abstraction::Value>>& b)
 {
     REQUIRE(a.size() == b.size());
-
-    auto aIt = a.begin();
-    auto bIt = b.begin();
-
-    for (; aIt != a.end() && bIt != b.end(); ++aIt, ++bIt) {
-        REQUIRE(aIt->first == bIt->first);
-        REQUIRE(abstractValueToString(aIt->second) == abstractValueToString(bIt->second));
+    for (size_t i = 0; i < a.size(); ++i) {
+        INFO(i);
+        REQUIRE(abstractValueToString(a[i]) == abstractValueToString(b[i]));
     }
 }
 

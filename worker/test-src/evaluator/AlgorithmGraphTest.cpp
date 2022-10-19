@@ -50,12 +50,14 @@ public:
     {
         int res = 1;
 
-        for (const auto& param : params)
-            res += abstractValueToInt(param.second);
+        for (const auto& param : params) {
+            REQUIRE(param != nullptr);
+            res += abstractValueToInt(param);
+        }
 
         std::string strResult = std::to_string(res);
-        passResultToChilds(std::make_shared<abstraction::ValueHolder<std::string>>(std::string(strResult), true));
         result = strResult;
+        passResultToChilds(std::make_shared<abstraction::ValueHolder<std::string>>(std::move(strResult), false));
     }
 
     std::optional<std::string> getResult() override

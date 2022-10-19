@@ -52,7 +52,8 @@ TEST_CASE("AlgorithmNode evaluate")
     node->evaluate(environment);
 
 
-    REQUIRE(abstractValueToString(mockOutputNode->getParams().find(0)->second) == "(NFA states = {0, 1} inputAlphabet = {0, 1} initialState = 0 finalStates = {1} transitions = {((0, 0), 0), ((0, 0), 1), ((0, 1), 1)})\n");
+    REQUIRE(mockOutputNode->getParams()[0]);
+    REQUIRE(abstractValueToString(mockOutputNode->getParams()[0]) == "(NFA states = {0, 1} inputAlphabet = {0, 1} initialState = 0 finalStates = {1} transitions = {((0, 0), 0), ((0, 0), 1), ((0, 1), 1)})\n");
 }
 
 TEST_CASE("AlgorithmNode multiple params evaluate")
@@ -84,5 +85,6 @@ TEST_CASE("AlgorithmNode multiple params evaluate")
     mockOutputNode->evaluate(environment);
 
     REQUIRE(mockOutputNode->getParams().size() == 1);
-    REQUIRE(abstractValueToString(mockOutputNode->getParams().at(0)).starts_with("(LinearString content"));
+    REQUIRE(mockOutputNode->getParams()[0]);
+    REQUIRE(abstractValueToString(mockOutputNode->getParams()[0]).starts_with("(LinearString content"));
 }

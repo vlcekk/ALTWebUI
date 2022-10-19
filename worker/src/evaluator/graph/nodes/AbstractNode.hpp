@@ -54,9 +54,9 @@ public:
     const std::set<Edge>& getEdges() const;
 
     /**
-     * @return Map of received parameters
+     * @return Vector of received parameters
      */
-    const std::map<int, std::shared_ptr<abstraction::Value>>& getParams() const;
+    const std::vector<std::shared_ptr<abstraction::Value>>& getParams() const;
 
     /**
      * Evaluates the node with given parameters and template parameters
@@ -100,11 +100,13 @@ public:
 protected:
     const std::string id;
     std::set<Edge> edges;
-    std::map<int, std::shared_ptr<abstraction::Value>> params;
+    std::vector<std::shared_ptr<abstraction::Value>> params;
     ext::vector<std::string> templateParams;
 
     void setParam(const std::shared_ptr<abstraction::Value>& value, unsigned int index)
     {
+        if (index >= params.size())
+            params.resize(index + 1);
         params[index] = value;
     }
 

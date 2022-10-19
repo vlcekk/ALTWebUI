@@ -38,7 +38,7 @@ const std::set<Edge>& AbstractNode::getEdges() const
     return edges;
 }
 
-const std::map<int, std::shared_ptr<abstraction::Value>>& AbstractNode::getParams() const
+const std::vector<std::shared_ptr<abstraction::Value>>& AbstractNode::getParams() const
 {
     return params;
 }
@@ -50,6 +50,7 @@ void AbstractNode::createEdge(const std::shared_ptr<AbstractNode>& to, int param
 
 void AbstractNode::passResultToChilds(const std::shared_ptr<abstraction::Value>& result)
 {
-    for (const auto& edge : edges)
+    for (const auto& edge : edges) {
         edge.getNode()->setParam(result, edge.getParamIndex());
+    }
 }
