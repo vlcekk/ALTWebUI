@@ -109,7 +109,6 @@ TEST_CASE("Evaluate graph with 1 input and 1 output")
 
 TEST_CASE("Evaluate graph with multiple inputs")
 {
-
     auto nodesVec = std::vector<std::shared_ptr<AbstractNode>> {
         std::make_shared<DummyNode>("0", true, false),
         std::make_shared<DummyNode>("1", true, false),
@@ -127,8 +126,6 @@ TEST_CASE("Evaluate graph with multiple inputs")
 
 TEST_CASE("Evaluate graph with multiple outputs")
 {
-    auto queue = std::make_shared<std::forward_list<std::shared_ptr<AbstractNode>>>();
-
     auto nodesVec = std::vector<std::shared_ptr<AbstractNode>> {
         std::make_shared<DummyNode>("0", true, false),
         std::make_shared<DummyNode>("1", false, true),
