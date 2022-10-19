@@ -36,7 +36,7 @@ function change_versions {
 function change_versions_npm {
 	for file in "$@"; do
 		local TMP=$(mktemp)
-		jq ".version=\"${NEW_VERSION}\"" < "${file}" > ${TMP}
+		jq --tab ".version=\"${NEW_VERSION}\"" < "${file}" > ${TMP}
 		mv ${TMP} ${file}
 	done
 }
