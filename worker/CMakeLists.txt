@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.11)
-project(alt-webui-worker VERSION 0.7.2)
+project(alt-webui-worker VERSION 0.7.3)
 
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/../cmake")
 
