@@ -22,6 +22,7 @@ export const QueryImporter = memo(() => {
 		const urlParams = new URLSearchParams(window.location.search)
 		const importUrl = urlParams.get('importUrl')
 		const importShortUrl = urlParams.get('s')
+		const noStatsFlag = urlParams.get('nostats')
 		const hash = window.location.hash.substr(1)
 
 		if ([importUrl, importShortUrl, hash].reduce((prev, curr) => prev + (curr ? 1 : 0), 0) > 1) {
@@ -30,7 +31,7 @@ export const QueryImporter = memo(() => {
 		}
 
 		if (importUrl || importShortUrl) {
-			const url = importUrl ? importUrl : `https://alt.fit.cvut.cz/shortener/get/${importShortUrl}`
+			const url = importUrl ? importUrl : (`https://alt.fit.cvut.cz/shortener/get/${importShortUrl}` + (noStatsFlag !== undefined ? `?nostats` : ''))
 
 			fetch(url)
 			.then((res) => res.text())
