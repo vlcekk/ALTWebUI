@@ -7,21 +7,6 @@ stages:
 
 image: gitlab.fit.cvut.cz:5000/algorithms-library-toolkit/infrastructure/ci-docker-images/alpine:3.15
 
-.docker: &docker
-  cache: {}  # disable
-  services:
-    - name: gitlab.fit.cvut.cz:5000/algorithms-library-toolkit/infrastructure/ci-docker-images/docker:dind
-      alias: docker
-  variables:
-    DOCKER_DRIVER: overlay2
-    DOCKER_HOST: tcp://docker:2375
-    DOCKER_TLS_CERTDIR: ""
-
-  before_script:
-    - apk add --no-cache docker
-    - docker login -u gitlab-ci-token -p $CI_JOB_TOKEN $CI_REGISTRY
-    - docker info
-
 build:worker:
   stage: build
   image: gitlab.fit.cvut.cz:5000/algorithms-library-toolkit/webui-client/core-snapshot:0.0.0.r1523.ge38a6578e
@@ -85,15 +70,20 @@ test:worker:clang-format:
 # -----------------------------------------------------------------------------
 # build docker images
 
+.images:
+  image: $CI_REGISTRY/ict/images/buildah:v1
+  cache: {}  # disable
+  before_script:
+    - SERVICE="$(echo $CI_JOB_NAME | cut -d':' -f2)"
+    - IMAGE="${CI_REGISTRY_IMAGE}/${SERVICE}"
+    - TAG="ci-$CI_COMMIT_SHORT_SHA"
+
 .docker-build:
-  <<: *docker
+  extends: .images
   stage: docker-build
   script:
-    - SERVICE="$(echo $CI_JOB_NAME | cut -d':' -f2)"
-    - TAG="ci-$CI_COMMIT_SHORT_SHA"
-    - IMAGE="${CI_REGISTRY_IMAGE}/${SERVICE}"
-    - docker build -f $DOCKERFILE $CONTEXT -t "${IMAGE}:${TAG}" --target $TARGET
-    - docker save -o images.tar "${IMAGE}:${TAG}"
+    - buildah build --squash --tag ${IMAGE}:${TAG} --target ${TARGET} -f ${DOCKERFILE} ${CONTEXT}
+    - buildah push ${IMAGE}:$TAG oci-archive:./images.tar
   artifacts:
     paths:
       - images.tar
@@ -126,18 +116,18 @@ docker-build:worker:
 # deploy docker images
 
 .docker-deploy:
-  <<: *docker
+  extends: .images
   stage: docker-deploy
   script:
-    - SERVICE="$(echo $CI_JOB_NAME | cut -d':' -f2)"
-    - OLDTAG="ci-${CI_COMMIT_SHORT_SHA}"
-    - TAG="$(echo $CI_JOB_NAME | cut -d':' -f3)"
-    - RELEASE_TAG="$(echo $CI_COMMIT_TAG | sed 's/^v//')"
-    - IMAGE="${CI_REGISTRY_IMAGE}/${SERVICE}"
-    - docker load -i images.tar
-    - docker tag "${IMAGE}:${OLDTAG}" "${IMAGE}:${TAG}"
-    - docker push "${IMAGE}:${TAG}"
-    - if [ ! -z "${CI_COMMIT_TAG}" ]; then docker tag "${IMAGE}:${OLDTAG}" "${IMAGE}:${RELEASE_TAG}"; docker tag "${IMAGE}:${OLDTAG}" "${IMAGE}:latest"; docker push "${IMAGE}:${RELEASE_TAG}"; docker push "${IMAGE}:latest"; fi
+    - buildah pull oci-archive:./images.tar
+    - buildah tag "${IMAGE}:${OLDTAG}" "${IMAGE}:${NEWTAG}"
+    - buildah push "${IMAGE}:${NEWTAG}"
+    - |
+      if [ ! -z "${CI_COMMIT_TAG}" ]; then
+        buildah tag "${IMAGE}:${OLDTAG}" "${IMAGE}:${RELEASE_TAG}" "${IMAGE}:latest"
+        buildah push "${IMAGE}:${RELEASE_TAG}"
+        buildah push "${IMAGE}:latest"
+      fi
 
 .docker-deploy:latest: &docker-deploy-latest
   only:
