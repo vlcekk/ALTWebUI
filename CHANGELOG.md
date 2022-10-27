@@ -6,23 +6,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 ## [0.7.3] - 2022-10-21
-## Fixed
+### Fixed
 - webui: Shortener's nostats flag should be passed to shortener
 
 ## [0.7.2] - 2022-10-19
-## Fixed
+### Fixed
  - worker: Try to fix Internal error caused by wrong move semantics on ALT objects (https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/-/issues/91)
 
 ## [0.7.1] - 2022-10-18
-## Fixed
+### Fixed
  - webui: Fix graphviz output error not showing
 
 ## [0.7.0] - 2022-10-18
-## Added
+### Added
  - webui: Basic support for JSON migrations. Old JSONs should now be loadable and they should be converted.
  - webui: Canvas is now movable with mouse secondary button drag (right button on standard layout).
 
-## Changed
+### Changed
  - webui: Automaton table input and automaton string input are now in sync.
  - webui: Improved automaton table input user experience.
  - webui: Table input is now shown first when Automaton input selected (formerly it was the string input).
@@ -32,8 +32,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  - webui: Algorithm list is now a bit more compact.
 
 ## [0.6.0] - 2022-10-16
-
-## Changed
+### Changed
  - webui: Share button now also generates short links using our new link shortener service. The JSON is stored on our side.
 
 ## [0.5.3] - 2022-10-11
