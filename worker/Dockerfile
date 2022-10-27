@@ -1,4 +1,4 @@
-ARG BASE_IMAGE=gitlab.fit.cvut.cz:5000/algorithms-library-toolkit/webui-client/core-snapshot:0.0.0.r1523.ge38a6578e
+ARG BASE_IMAGE=gitlab.fit.cvut.cz:5000/algorithms-library-toolkit/webui-client/core-snapshot:0.0.0.r1541.gbd3eddd7c
 
 #-----------------------------------------------------------------------------------------
 
