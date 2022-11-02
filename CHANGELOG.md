@@ -5,6 +5,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+## Changed
+- Bump [core] version to ref [d3684dd430e746dcc8fa8ea7d0795a048f49620a](https://gitlab.fit.cvut.cz/algorithms-library-toolkit/automata-library/commit/d3684dd430e746dcc8fa8ea7d0795a048f49620a). This brings only a fix of AutomataUnionCartesianProduct which produced invalid results for automata with different alphabets.
+
 ## [0.8.0] - 2022-10-27
 ## Changed
 - Bump [core] version to ref [bd3eddd7cf1645d2d54113c5ffa2ecedffd4f0fe](https://gitlab.fit.cvut.cz/algorithms-library-toolkit/automata-library/commit/bd3eddd7cf1645d2d54113c5ffa2ecedffd4f0fe). This brings mainly change in the automaton::determinize::Determinize algorithms which now doesn't create total DFA. There are also some new algorithms and overloads over unranked trees.
