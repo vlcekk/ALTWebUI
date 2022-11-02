@@ -5,6 +5,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+## [0.9.0] - 2022-11-02
 ## Changed
 - Bump [core] version to ref [d3684dd430e746dcc8fa8ea7d0795a048f49620a](https://gitlab.fit.cvut.cz/algorithms-library-toolkit/automata-library/commit/d3684dd430e746dcc8fa8ea7d0795a048f49620a). This brings only a fix of AutomataUnionCartesianProduct which produced invalid results for automata with different alphabets.
 
@@ -134,7 +135,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Bump supported [core] version to ref [9808385fd97d465959275fe007acce3c9b11e29d](https://gitlab.fit.cvut.cz/algorithms-library-toolkit/automata-library/commit/9808385fd97d465959275fe007acce3c9b11e29d)
 
 [core]: https://gitlab.fit.cvut.cz/algorithms-library-toolkit/automata-library
-[Unreleased]: https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/compare/v0.8.0...master
+[Unreleased]: https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/compare/v0.9.0...master
+[0.9.0]: https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/compare/v0.8.0...v0.9.0
 [0.8.0]: https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/compare/v0.7.3...v0.8.0
 [0.7.3]: https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/compare/v0.7.2...v0.7.3
 [0.7.2]: https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/compare/v0.7.1...v0.7.2
