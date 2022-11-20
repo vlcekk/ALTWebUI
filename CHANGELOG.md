@@ -5,6 +5,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+## Fixes:
+- webui: Fix nostats flag detection
+
 ## [0.9.0] - 2022-11-02
 ## Changed
 - Bump [core] version to ref [d3684dd430e746dcc8fa8ea7d0795a048f49620a](https://gitlab.fit.cvut.cz/algorithms-library-toolkit/automata-library/commit/d3684dd430e746dcc8fa8ea7d0795a048f49620a). This brings only a fix of AutomataUnionCartesianProduct which produced invalid results for automata with different alphabets.

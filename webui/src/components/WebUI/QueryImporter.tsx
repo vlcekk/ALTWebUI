@@ -31,7 +31,7 @@ export const QueryImporter = memo(() => {
 		}
 
 		if (importUrl || importShortUrl) {
-			const url = importUrl ? importUrl : (`https://alt.fit.cvut.cz/shortener/get/${importShortUrl}` + (noStatsFlag !== undefined ? `?nostats` : ''))
+			const url = importUrl ? importUrl : (`https://alt.fit.cvut.cz/shortener/get/${importShortUrl}` + (noStatsFlag === null ? `?nostats` : ''))
 
 			fetch(url)
 			.then((res) => res.text())
