@@ -146,9 +146,12 @@ export const validateSymbols = (symbols: Set<string>) => {
 	symbols.forEach(symbol => validateSymbol(symbol))
 }
 export const validateSymbol = (symbol: string) => {
-	if (/^\d/.test(symbol))
-		throw new Error('Do not use digit at the beginning of a symbol')
-	if (/(\(|\)|^\d|{|}|-)/.test(symbol))
+	const digits = /^[0-9]/
+	const allDigits = /^[0-9]+$/
+
+	if (digits.test(symbol) && ! allDigits.test(symbol))
+		throw new Error('Symbol consisting of both digits and characters can not start with a number')
+	if (/(\(|\)|{|}|-)/.test(symbol))
 		throw new Error('Symbol contains forbidden character')
 }
 
