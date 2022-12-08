@@ -77,7 +77,7 @@ export const toAutomaton = (data: Data): Automaton => {
 	const automaton = {
 		states: Object.values(idToName),
 		initialStates: data.initialStates.map((stateId: string) => idToName[stateId]),
-		finalStates: data.initialStates.map((stateId: string) => idToName[stateId]),
+		finalStates: data.finalStates.map((stateId: string) => idToName[stateId]),
 		alphabet: getAlphabetFromTransitions(data.transitions),
 		transitions: Object.values(data.transitions).map(tr => { return {
 			symbol: tr.name,
