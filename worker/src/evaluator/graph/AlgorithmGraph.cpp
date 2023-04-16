@@ -1,6 +1,5 @@
 #include <ast/command/CommandResult.h>
 #include <environment/Environment.h>
-#include <readline/StringLineInterface.h>
 #include "AlgorithmGraph.hpp"
 #include "core/type_details.hpp"
 #include "graph/nodes/AbstractNode.hpp"
@@ -39,7 +38,7 @@ AlgorithmGraph::EvaluatedGraph AlgorithmGraph::evaluate()
     cli::Environment environment;
 
     for (const auto& function : m_functions) {
-        if (auto state = environment.execute(std::make_shared<cli::StringLineInterface>(cli::StringLineInterface(function))); state != cli::CommandResult::OK && state != cli::CommandResult::EOT) {
+        if (auto state = environment.execute(function); state != cli::CommandResult::OK && state != cli::CommandResult::EOT) {
             throw std::invalid_argument("Custom function has invalid format");
         }
     }
