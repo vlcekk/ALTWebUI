@@ -5,6 +5,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+## [0.10.0] - 2024-10-22
 - webui: Add an option to copy the LaTeX output to the clipboard (https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/-/merge_requests/68)
 ## [0.9.3] - 2022-12-08
 ## Fixes
@@ -148,7 +149,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Bump supported [core] version to ref [9808385fd97d465959275fe007acce3c9b11e29d](https://gitlab.fit.cvut.cz/algorithms-library-toolkit/automata-library/commit/9808385fd97d465959275fe007acce3c9b11e29d)
 
 [core]: https://gitlab.fit.cvut.cz/algorithms-library-toolkit/automata-library
-[Unreleased]: https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/compare/v0.9.3...master
+[Unreleased]: https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/compare/v0.10.0...master
+[0.10.0]: https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/compare/v0.9.3...v0.10.0
 [0.9.3]: https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/compare/v0.9.2...v0.9.3
 [0.9.2]: https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/compare/v0.9.1...v0.9.2
 [0.9.1]: https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/compare/v0.9.0...v0.9.1
