@@ -47,6 +47,15 @@ const OutputDot = (props: Props) => {
 		saveAs(blob, 'source.tex')
 	}, [content])
 
+	const handleSourceCopy = useCallback(async () => {
+		try {
+			await navigator.clipboard.writeText(content);
+			enqueueSnackbar("LaTeX source copied to clipboard.", { variant: 'success' })
+		} catch (err) {
+			enqueueSnackbar("Could not copy source to clipboard.", { variant: 'error' })
+		}
+	}, [content])
+
     const onGraphvizRenderError = (errorMsg: string) => {
       console.error("Graphviz render error:", errorMsg)
       enqueueSnackbar("Graphviz image could not be rendered.", { variant: 'error' })
@@ -61,6 +70,7 @@ const OutputDot = (props: Props) => {
 			<Divider />
 			<ButtonGroup className={classes.buttons} variant="text" color="primary" aria-label="text primary button group">
 				<Button color="primary" aria-controls="saveMenu" aria-haspopup="true" onClick={handleSourceDownload}>Download source</Button>
+				<Button color="primary" aria-controls="saveMenu" aria-haspopup="true" onClick={handleSourceCopy}>Copy source</Button>
 			</ButtonGroup>
 		</div>
 	)

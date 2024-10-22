@@ -5,6 +5,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+- webui: Add an option to copy the LaTeX output to the clipboard (https://gitlab.fit.cvut.cz/algorithms-library-toolkit/webui-client/-/merge_requests/68)
 ## [0.9.3] - 2022-12-08
 ## Fixes
 - webui: Fix correct setting of final states in automata from Statemaker inputs.
