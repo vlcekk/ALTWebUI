@@ -71,10 +71,11 @@ build:server:
 
 test:worker:clang-format:
   stage: build
-  image: ${CI_REGISTRY}/algorithms-library-toolkit/infrastructure/ci-docker-images/alt-builder:latest
+  before_script:
+    - apk add git clang19-extra-tools python3
   script:
     - ANCESTOR=$(git merge-base origin/master HEAD) # find nearest common ancestor between HEAD and master
-    - git diff $ANCESTOR..HEAD | tee orig.patch | /usr/share/clang/clang-format-15/clang-format-diff.py -p1 -regex=".*\.(cpp|c|hpp|h)" | sed "s/+++ /+++ b\//    g;s/--- /--- a\//g" > clang-format.patch
+    - git diff $ANCESTOR..HEAD | tee orig.patch | /usr/lib/llvm19/share/clang/clang-format-diff.py -p1 -regex=".*\.(cpp|c|hpp|h)" | sed "s/+++ /+++ b\//    g;s/--- /--- a\//g" > clang-format.patch
     - if [[ -s clang-format.patch ]]; then cat clang-format.patch; echo "Download the patch in the artifact directory"; false; fi     # file exists and has nonzero size - fail
   artifacts:
     when: always
