@@ -21,7 +21,9 @@ const useAlgorithmCanvas = (canvasRef: React.RefObject<SVGSVGElement>) => {
 		[dispatch]
 	)
 
-	const dispatchZoom = useCallback((value: number) => dispatch(zoom(value)), [
+
+	//TODO fix in state canvas
+	const dispatchZoom = useCallback((value: number, to: Position | undefined) => dispatch(zoom(value, to)), [
 		dispatch
 	])
 

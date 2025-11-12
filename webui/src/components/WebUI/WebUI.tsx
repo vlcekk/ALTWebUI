@@ -24,6 +24,7 @@ import { useAlgorithmKeybinds } from '../../hooks/useAlgorithmKeybinds'
 import { QueryImporter } from './QueryImporter'
 import { WebUIAboutBox } from './WebUIAboutBox'
 import { Loading } from 'components/Loading'
+import { HelpDialog } from './Dialog/HelpDialog'
 
 const { setAlgorithmToolbarOpen } = algorithmUIActions
 const { setData } = workerDefinitionsActions
@@ -91,6 +92,7 @@ export const WebUI = () => {
 			tabIndex={0}
 			{...algorithmKeyEventsHandler}
 		>
+			<HelpDialog />
 			<AppBar className={classes.appBar} data-shift={toolbarOpen}>
 				<Toolbar className={classes.toolbar} variant="dense">
 					<Grid container justifyContent="space-between">
