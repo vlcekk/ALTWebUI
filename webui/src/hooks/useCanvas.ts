@@ -4,6 +4,8 @@ import { toPosition, add } from '../interfaces/Position'
 import Position from '../interfaces/Position'
 import { CursorMode } from '../interfaces/Canvas'
 import throttle from '../utils/throttle'
+import { useSelector } from 'react-redux'
+import { ReduxState } from '../reducers'
 
 /**
  * Handles SVG canvas zoom, move and cursor modes
@@ -17,6 +19,9 @@ const useCanvas = (
 	setZoom: (factor: number, to?: Position) => any
 ) => {
 	const [isMoving, setMoving] = React.useState(false)
+
+	const invertZoom = useSelector((state: ReduxState) => state.algorithmUI.invertZoom);
+
 
 	// Handles moving offset
 	const handleSetPosition = React.useCallback(
@@ -48,11 +53,14 @@ const useCanvas = (
 	const handleWheel = React.useCallback(
 		throttle(16.67, (e: WheelEvent) => {
 			const mouse = toPosition(e.clientX, e.clientY)
-			const factor = 0.1 * Math.sign(e.deltaY)
+			console.log("position:", mouse, e.clientX, e.clientY, e.offsetX, e.offsetY);
+			let factor = 0.1 * Math.sign(e.deltaY)
+			
+			if(invertZoom) factor *= -1;
 
 			setZoom(factor, mouse)
 		}),
-		[setZoom]
+		[setZoom, invertZoom]
 	)
 
 	const handleDisableContextMenu = React.useCallback((e: MouseEvent) => e.preventDefault(), [canvasRef])

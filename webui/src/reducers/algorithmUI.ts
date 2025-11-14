@@ -35,6 +35,9 @@ export interface AlgorithmUIState {
 		editedNodeId: string
 	}
 	showHint: boolean
+	//TODO change to required
+	showAdvancedSettings?: boolean
+	invertZoom?: boolean
 	shareDialog: {
 		open: boolean
 		urlHash: string
@@ -83,6 +86,8 @@ export const initialAlgorithmUIState: AlgorithmUIState = {
 		editedNodeId: ''
 	},
 	showHint: true,
+	showAdvancedSettings: false,
+	invertZoom: false,
 	shareDialog: {
 		open: false,
 		urlHash: '',
@@ -126,6 +131,10 @@ export const algorithmUIActions = {
 	closeCustomFunctionDialog: () => createAction('closeCustomFunctionDialog'),
 
 	toggleHint: () => createAction('toggleHint'),
+
+	toggleAdvancedSettings: () => createAction('toggleAdvancedSettings'),
+
+	toggleInvertZoom: () => createAction('toggleinvertZoom'),
 
 	openShareDialog: (urlHash: string) => createAction('openShareDialog', { urlHash }),
 
@@ -254,6 +263,22 @@ export const algorithmUIReducer = (
 				showHint: !state.showHint
 			}
 		}
+		case 'toggleAdvancedSettings': { 
+			return {
+				...state,
+				showAdvancedSettings: !state.showAdvancedSettings
+			}
+
+		}
+		case 'toggleinvertZoom': { 
+			return {
+				...state,
+				invertZoom: !state.invertZoom
+			}
+
+		}
+		
+
 		case 'openShareDialog': {
 			const { urlHash } = action.payload
 			return {

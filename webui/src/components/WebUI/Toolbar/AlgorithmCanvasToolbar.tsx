@@ -23,11 +23,12 @@ import { useAlgorithmExport } from '../../../hooks/useAlgorithmExport'
 import { useAlgorithmImport } from '../../../hooks/useAlgorithmImport'
 import { useAlgorithmDelete } from '../../../hooks/useAlgorithmDelete'
 import { algorithmUIActions } from '../../../reducers/algorithmUI'
+import { AdvancedSettings } from 'components/Toolbar/advanced/AdvancedSettings'
 
 const { toggleGrid, setCursorMode, zoom } = algorithmCanvasActions
 const { clear } = algorithmDataActions
 const { undoAlgorithm, redoAlgorithm } = Actions
-const { toggleHint } = algorithmUIActions
+const { toggleHint, toggleAdvancedSettings } = algorithmUIActions
 
 const useStyles = makeStyles((theme) => ({
 	root: {
@@ -101,6 +102,10 @@ export const AlgorithmCanvasToolbar = () => {
 		dispatch
 	])
 
+	const handleAdvancedSettings = useCallback(() => 
+		dispatch(toggleAdvancedSettings()), [dispatch]
+	)
+
 	const handleShare = useAlgorithmShare()
 	const handleExport = useAlgorithmExport()
 	const handleImport = useAlgorithmImport()
@@ -114,6 +119,7 @@ export const AlgorithmCanvasToolbar = () => {
 
 	return (
 		<div className={classes.root}>
+			<AdvancedSettings />
 			<CanvasToolbar
 				cursorMode={cursorMode}
 				gridOn={gridOn}
@@ -122,6 +128,7 @@ export const AlgorithmCanvasToolbar = () => {
 				onZoomIn={handleZoomIn}
 				onZoomOut={handleZoomOut}
 				onGrid={handleGridToggle}
+				onAdvancedSettings={handleAdvancedSettings}
 			/>
 			<Paper>
 				<ElementButton
