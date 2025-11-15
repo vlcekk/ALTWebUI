@@ -53,7 +53,6 @@ const useCanvas = (
 	const handleWheel = React.useCallback(
 		throttle(16.67, (e: WheelEvent) => {
 			const mouse = toPosition(e.clientX, e.clientY)
-			console.log("position:", mouse, e.clientX, e.clientY, e.offsetX, e.offsetY);
 			let factor = 0.1 * Math.sign(e.deltaY)
 			
 			if(invertZoom) factor *= -1;
