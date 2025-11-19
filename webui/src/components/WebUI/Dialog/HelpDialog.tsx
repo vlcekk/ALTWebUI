@@ -17,7 +17,7 @@ const [open, setOpen] = React.useState(true);
         <Dialog open={open} aria-labelledby="help-dialog-title">
         <DialogTitle id="help-dialog-title">Help</DialogTitle>
         <DialogContent>
-        <p>Vítejte v ALT...</p>
+        <p data-testid="placeholder">Vítejte v ALT...</p>
         </DialogContent>
         <Button onClick={handleClose} color="primary">
 			Close

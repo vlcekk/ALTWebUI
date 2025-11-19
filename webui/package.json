@@ -13,7 +13,7 @@
 		"file-saver": "^2.0.5",
 		"immutable": "^4.0.0",
 		"js-base64": "^3.7.2",
-		"katex": "^0.15.3",
+		"katex": "^0.16.25",
 		"notistack": "^1.0.10",
 		"react": "^17.0.2",
 		"react-dom": "^17.0.2",
@@ -25,25 +25,31 @@
 		"uuid": "^8.3.2"
 	},
 	"overrides": {
-        "nth-check": ">=2.0.1" ,
-		"js-yaml": ">=4.1.1"
-    },
+		"nth-check": ">=2.0.1",
+		"js-yaml": ">=4.1.1",
+		  "resolve-url-loader": {
+    		"postcss": "^8.5.6"
+  		}
+	},
 	"scripts": {
 		"start": "export REACT_APP_GIT_DESCRIBE=$(git describe --dirty --tags --always --match='v*') && export REACT_APP_GIT_HASH=$(git rev-parse HEAD) && react-scripts start",
 		"build": "export REACT_APP_GIT_DESCRIBE=$(git describe --dirty --tags --always --match='v*') && export REACT_APP_GIT_HASH=$(git rev-parse HEAD) && react-scripts build",
 		"doc": "typedoc",
 		"test": "react-scripts test",
 		"test:coverage": "react-scripts test --watchAll --coverage --no-cache",
+		"test:all": "react-scripts test --watchAll",
 		"eject": "react-scripts eject"
 	},
 	"devDependencies": {
 		"@redux-devtools/extension": "^3.2.2",
+		"@testing-library/react": "^12.1.5",
 		"@types/file-saver": "^2.0.5",
 		"@types/jest": "^27.4.0",
 		"@types/react": "^17.0.39",
 		"@types/react-dom": "^17.0.11",
 		"@types/react-redux": "^7.1.22",
 		"@types/uuid": "^8.3.4",
+		"jest": "^27.5.1",
 		"jest-mock-random": "^1.1.1",
 		"peggy": "^1.2.0",
 		"ts-pegjs": "^1.2.2",
