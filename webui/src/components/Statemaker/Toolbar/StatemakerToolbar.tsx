@@ -28,6 +28,7 @@ import positionLayer from 'utils/positioning/layered'
 import { upload } from 'utils/upload'
 import ImportButton from './ImportButton'
 import ExportButton from './ExportButton'
+import { AdvancedSettings } from 'components/Toolbar/advanced/AdvancedSettings'
 
 const { deselect, setCursorMode, zoom, toggleGrid } = stateCanvasActions
 const { setErrors } = Actions
@@ -39,7 +40,8 @@ const {
 	toggleShowHint,
 	setShowExplore,
 	undoStatemaker,
-	redoStatemaker
+	redoStatemaker,
+	toggleAdvancedSettings
 } = Actions
 
 const useStyles = makeStyles((theme: Theme) => ({
@@ -159,6 +161,10 @@ function StatemakerToolbar() {
 		dispatch(redoStatemaker())
 	}, [dispatch])
 
+	const handleAdvancedSettings = React.useCallback(() => {
+		dispatch(toggleAdvancedSettings())
+	}, [dispatch])
+
 	const handleImport = React.useCallback(async () => {
 		const { filename, content } = await upload()
 		const filenameArr = filename.split('.')
@@ -185,6 +191,7 @@ function StatemakerToolbar() {
 				<StateButton variant="final" />
 				<TransitionButton />
 			</Paper>
+			<AdvancedSettings />
 			<CanvasToolbar
 				cursorMode={cursorMode}
 				gridOn={grid}
@@ -193,6 +200,7 @@ function StatemakerToolbar() {
 				onZoomIn={handleZoomIn}
 				onZoomOut={handleZoomOut}
 				onGrid={handleToggleGrid}
+				onAdvancedSettings={handleAdvancedSettings}
 			/>
 			<Paper>
 				<PositionButton />
