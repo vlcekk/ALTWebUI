@@ -8,6 +8,12 @@ export interface AlgorithmParam {
   type: AlibType
 }
 
+export interface AlgorithmParamWithNode {
+  param: AlgorithmParam,
+  nodeId: string,
+  paramIndex: number
+}
+
 export interface Overload {
   params: AlgorithmParam[]
   resultType: AlibType,
@@ -30,8 +36,8 @@ export interface Algorithm {
 }
 
 export interface AlgorithmCategory {
-	categoryName: string
-	subcategories: Map<string, AlgorithmCategory>
-	algorithms: Algorithm[]
-	tags: string[]
+  categoryName: string
+  subcategories: Map<string, AlgorithmCategory>
+  algorithms: Algorithm[]
+  tags: string[]
 }

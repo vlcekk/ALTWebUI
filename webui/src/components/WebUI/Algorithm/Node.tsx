@@ -181,7 +181,7 @@ function Node(props: Props, textRef: React.Ref<SVGTextElement>) {
 			>
 				{text.map(textLines)}
 			</text>
-			{data.nodeType === 'algorithm' && (
+			{(data.nodeType === 'algorithm' || data.nodeType === 'subCanvas') && (
 				<React.Fragment>
 					<SVGButton
 						x={x + width}
@@ -194,8 +194,12 @@ function Node(props: Props, textRef: React.Ref<SVGTextElement>) {
 						anchorEl={anchorEl}
 						name={data.name}
 						templateParams={data.templateParams}
-						overloads={data.overloads!}
-						docs={data.docs!}
+						overloads={
+							data.nodeType === 'algorithm'
+								? data.overloads!
+								: [{ params: data.params, resultType: '' }]
+						}
+						docs={data.docs || ''}
 						onClose={handleClose}
 					/>
 				</React.Fragment>
@@ -219,13 +223,13 @@ function Node(props: Props, textRef: React.Ref<SVGTextElement>) {
 			{hasValue
 				&& !isCustomFunction(data.nodeType) && (
 					<SVGButton
-					className={classes.viewButton}
-					x={data.position.x}
-					y={y}
-					onClick={onView}
-					icon={VisibilityIcon}
-				/>
-			)}
+						className={classes.viewButton}
+						x={data.position.x}
+						y={y}
+						onClick={onView}
+						icon={VisibilityIcon}
+					/>
+				)}
 			{hasOutput && (
 				<ParamNode
 					nodeId={data.id}

@@ -36,6 +36,7 @@ export const AlgorithmListItem = (props: AlgorithmListItemProps) => {
 	const handleClick = useCallback(
 		(overloads: Overload[], docs?: string) =>
 			batch(() => {
+				console.log("data", algorithm.name, algorithm.templateParams, overloads[0].params, overloads[0].resultType, overloads, docs)
 				dispatch(setBuildNode(true))
 				dispatch(
 					updateGhostNode({

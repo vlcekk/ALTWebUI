@@ -27,9 +27,9 @@
 	"overrides": {
 		"nth-check": ">=2.0.1",
 		"js-yaml": ">=4.1.1",
-		  "resolve-url-loader": {
-    		"postcss": "^8.5.6"
-  		}
+		"resolve-url-loader": {
+			"postcss": "^8.5.6"
+		}
 	},
 	"scripts": {
 		"start": "export REACT_APP_GIT_DESCRIBE=$(git describe --dirty --tags --always --match='v*') && export REACT_APP_GIT_HASH=$(git rev-parse HEAD) && react-scripts start",
@@ -53,6 +53,7 @@
 		"jest-mock-random": "^1.1.1",
 		"peggy": "^1.2.0",
 		"ts-pegjs": "^1.2.2",
+		"tsx": "^4.21.0",
 		"typescript": "^4.5.5"
 	},
 	"browserslist": [

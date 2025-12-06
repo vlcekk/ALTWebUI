@@ -19,6 +19,9 @@ import { Set } from 'immutable'
 import { serializeAutomaton } from 'utils/alt/export/serializers'
 import applyMigrations from 'utils/migrations/migrations'
 
+
+import { AlgorithmParam, AlgorithmParamWithNode } from 'interfaces/Algorithms'
+
 export interface AlgorithmGraph {
 	nodes: Map<string, AlgorithmNode>
 	edges: Map<string, AlgorithmEdge>
@@ -134,6 +137,55 @@ const getContentType = (edges: Map<string, AlgorithmEdge>, nodes: Map<string, Al
 	return startNode?.resultType
 }
 
+
+
+//TODO
+export const getFreeParams = (graph: AlgorithmGraph): Map<string, AlgorithmParamWithNode[]> => {
+
+	const { nodes, edges } = graph;
+
+	let connected: Map<string, Set<number>> = Map<string, Set<number>>();
+
+	for (const [, edge] of edges) {
+		const existing = connected.get(edge.endNodeId) ?? Set<number>();
+		connected = connected.set(edge.endNodeId, existing.add(edge.endParamIndex));
+	}
+
+	let result: Map<string, Array<AlgorithmParamWithNode>> = Map<string, Array<AlgorithmParamWithNode>>();
+
+	for (const [key, node] of nodes) {
+		const unconected: AlgorithmParamWithNode[] = node.params
+			.map((x, index) => ({
+				nodeId: x.name,
+				paramIndex: index,
+				param: {
+					name: x.name,
+					type: x.type
+				}
+			}))
+			.filter((_, index) => !connected.get(node.id)?.has(index));
+
+		if (unconected.length > 0) {
+			result = result.set(key, unconected);
+		}
+	}
+
+	return result
+
+}
+
+export const getFreeParamsFormatted = (graph: AlgorithmGraph): AlgorithmParam[] => {
+	let result: AlgorithmParam[] = []
+
+	const freeParams = getFreeParams(graph)
+
+	freeParams.forEach((x) => {
+		result = result.concat(x.map((x) => x.param))
+	})
+
+	return result
+}
+
 export const serialize = (graph: AlgorithmGraph) => {
 	let edges = graph.edges
 
@@ -151,7 +203,7 @@ export const serialize = (graph: AlgorithmGraph) => {
 			if (node.value) {
 				customFunctions = customFunctions.add(customFunctionToString(node.value as CustomFunction))
 			}
-	})
+		})
 
 	nodesSeq
 		.filter((node) => node.nodeType === 'inputAutomaton')
@@ -204,7 +256,7 @@ export const serialize = (graph: AlgorithmGraph) => {
 
 			const inputId = uuidv4()
 			inputs.strings = inputs.strings.set(inputId, {
-					value: node.value
+				value: node.value
 			})
 
 			edges = createEdge(inputId, node.id, edges)
