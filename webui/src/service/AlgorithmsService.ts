@@ -1,5 +1,5 @@
 import { Map } from 'immutable'
-import { AlgorithmGraph, serialize } from 'interfaces/AlgorithmGraph'
+import { AlgorithmGraph, serialize, serialize2 } from 'interfaces/AlgorithmGraph'
 import { EvaluateResponse } from 'interfaces/EvaluateResponse'
 import { EvaluateResponseError } from 'interfaces/EvaluateResponseError'
 import { NodeOutputs } from 'interfaces/NodeOutputs'
@@ -10,7 +10,9 @@ export interface IAlgorithmService {
 
 class AlgorithmService implements IAlgorithmService {
 	evaluate = async (data: AlgorithmGraph): Promise<Map<string, NodeOutputs>> => {
-		const body = serialize(data)
+		const test = serialize2(data)
+		console.log("test", test)
+		const body = serialize2(data)
 		let response: EvaluateResponse
 
 		try {

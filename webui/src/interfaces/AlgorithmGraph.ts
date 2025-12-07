@@ -156,7 +156,7 @@ export const getFreeParams = (graph: AlgorithmGraph): Map<string, AlgorithmParam
 	for (const [key, node] of nodes) {
 		const unconected: AlgorithmParamWithNode[] = node.params
 			.map((x, index) => ({
-				nodeId: x.name,
+				nodeId: key,
 				paramIndex: index,
 				param: {
 					name: x.name,
@@ -281,6 +281,198 @@ export const serialize = (graph: AlgorithmGraph) => {
 			algorithms: algorithmNodes
 				.map(({ name, templateParams }) => ({ name, templateParams }))
 				.toJS(),
+			outputs,
+			pipes: edges
+				.valueSeq()
+				.map((edge) => ({
+					from: edge.startNodeId,
+					to: edge.endNodeId,
+					paramIndex: edge.endParamIndex
+				}))
+				.toArray()
+		}
+	}
+}
+
+export const serialize2 = (graph: AlgorithmGraph) => {
+	let edges = graph.edges
+	const nodesSeq = graph.nodes.toSeq()
+
+	let nodes = graph.nodes
+	const inputs = inputMaps(graph.nodes)
+	let algorithmNodes = nodes.filter((node) => node.nodeType === 'algorithm' || node.nodeType === 'customFunction')
+	const outputs: string[] = []
+	let customFunctions: Set<string> = Set<string>()
+
+	let algorithms = {}
+
+	nodesSeq
+		.filter((node) => node.nodeType === 'subCanvas')
+		.forEach((node) => {
+			const subCanvasId = node.id
+			const subCanvasGraph = node.value as AlgorithmGraph
+			const subCanvasSerialized = serialize(subCanvasGraph)
+			const subOutputNodeId = subCanvasGraph.nodes.find((x) => x.name === "string::transform::StringReverse")
+
+			// Merge inputs
+			const inputTypes: Array<'strings' | 'ints' | 'doubles' | 'bools'> = ['strings', 'ints', 'doubles', 'bools']
+			inputTypes.forEach((inputType) => {
+				const inputValues = subCanvasSerialized.graph.inputs[inputType]
+				if (inputValues && typeof inputValues === 'object') {
+					Object.values(inputValues).forEach((inputValue: any) => {
+						const inputId = uuidv4()
+						inputs[inputType] = inputs[inputType].set(inputId, inputValue)
+					})
+				}
+			})
+
+			// Extract algorithms 
+			algorithms = Object.assign(algorithms, subCanvasSerialized.graph.algorithms)
+
+			// Merge pipes
+			subCanvasSerialized.graph.pipes.forEach((pipe: any) => {
+				const edgeId = uuidv4()
+				edges = edges.set(edgeId, {
+					id: edgeId,
+					startNodeId: pipe.from,
+					endNodeId: pipe.to,
+					endParamIndex: pipe.paramIndex
+				})
+			})
+
+
+			// Map params
+			const freeParams = getFreeParams(subCanvasGraph)
+			let paramIndex = 0
+			const paramRouting: { [paramIndex: number]: { nodeId: string; paramIndex: number } } = {}
+			for (const [nodeId, paramsList] of freeParams) {
+				for (const freeParam of paramsList) {
+					paramRouting[paramIndex] = { nodeId, paramIndex: freeParam.paramIndex }
+					paramIndex++
+				}
+			}
+
+			// Rewire edges
+			edges = edges.map((edge) => {
+				if (edge.endNodeId === subCanvasId) {
+					const route = paramRouting[edge.endParamIndex]
+					if (route) {
+						return {
+							...edge,
+							endNodeId: route.nodeId,
+							endParamIndex: route.paramIndex
+						}
+					}
+				}
+				//TODO predelat tenhle hnusnej hack
+				// -> napojit na outputy aby nebylo prehlcene
+				else if (edge.startNodeId === subCanvasId) {
+					if (subOutputNodeId) {
+						return {
+							...edge,
+							startNodeId: subOutputNodeId.id
+						}
+					}
+				}
+				return edge
+			})
+
+		})
+
+	// Remove edges from/to subCanvas
+	edges = edges.filter((edge) => {
+		const sourceNode = nodes.get(edge.startNodeId)
+		const targetNode = nodes.get(edge.endNodeId)
+		return !(sourceNode?.nodeType === 'subCanvas' || targetNode?.nodeType === 'subCanvas')
+	})
+
+
+	nodesSeq
+		.filter((node) => node.nodeType === 'customFunction')
+		.forEach((node) => {
+			if (node.value) {
+				customFunctions = customFunctions.add(customFunctionToString(node.value as CustomFunction))
+			}
+		})
+
+	nodesSeq
+		.filter((node) => node.nodeType === 'inputAutomaton')
+		.forEach((node) => {
+			algorithmNodes = algorithmNodes.set(node.id, {
+				...node,
+				name: 'string::Parse',
+				templateParams: ['automaton::Automaton']
+			})
+
+			let data = emptyAutomaton
+			if (typeof node.value === 'object') {
+				data = toAutomaton(node.value as Data)
+				console.log(data)
+			}
+
+			const inputId = uuidv4()
+			inputs.strings = inputs.strings.set(inputId, {
+				value: serializeAutomaton(data)
+			})
+
+			edges = createEdge(inputId, node.id, edges)
+		})
+
+	nodesSeq
+		.filter((node) => node.nodeType === 'inputGrammar')
+		.forEach((node) => {
+			algorithmNodes = algorithmNodes.set(node.id, {
+				...node,
+				name: 'string::Parse',
+				templateParams: ['grammar::Grammar']
+			})
+
+			const inputId = uuidv4()
+			inputs.strings = inputs.strings.set(inputId, {
+				value: grammarToString(node.value as GrammarData)
+			})
+
+			edges = createEdge(inputId, node.id, edges)
+		})
+
+	nodesSeq
+		.filter((node) => inputNodeTypesToParse.includes(node.nodeType as InputNodeTypesToParse))
+		.forEach((node) => {
+			algorithmNodes = algorithmNodes.set(node.id, {
+				...node,
+				name: 'string::Parse',
+				templateParams: parsedInputType[node.nodeType as InputNodeTypesToParse].templateParams
+			})
+
+			const inputId = uuidv4()
+			inputs.strings = inputs.strings.set(inputId, {
+				value: node.value
+			})
+
+			edges = createEdge(inputId, node.id, edges)
+		})
+
+	nodesSeq
+		.filter((node) => isOutputNode(node.nodeType))
+		.forEach((node) => {
+			outputs.push(node.id)
+		})
+
+	algorithms = Object.assign(algorithms, algorithmNodes
+		.map(({ name, templateParams }) => ({ name, templateParams }))
+		.toJS())
+
+	return {
+		version: CURRENT_JSON_VERSION,
+		customFunctions: Array.from(customFunctions),
+		graph: {
+			inputs: {
+				bools: inputs.bools.toJS(),
+				ints: inputs.ints.toJS(),
+				doubles: inputs.doubles.toJS(),
+				strings: inputs.strings.toJS()
+			},
+			algorithms: algorithms,
 			outputs,
 			pipes: edges
 				.valueSeq()
