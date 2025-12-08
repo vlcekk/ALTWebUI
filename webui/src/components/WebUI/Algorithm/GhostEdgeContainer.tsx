@@ -5,9 +5,12 @@ import useAlgorithmPosition from '../../../hooks/useAlgorithmPosition'
 import { ReduxState } from '../../../reducers'
 import {
 	outputParamNodePointsCursor,
-	inputParamNodePointsCursor
+	inputParamNodePointsCursor,
+	multipleOutputParamNodePointsCursor,
+	EdgePoints
 } from '../../../utils/positioning'
 import Edge from './Edge'
+
 
 interface GhostEdgeContainerProps {
 	canvasRef: React.RefObject<SVGSVGElement>
@@ -42,10 +45,17 @@ const GhostEdgeContainer = (props: GhostEdgeContainerProps) => {
 	if ((startNode === undefined && endNode === undefined) || !buildEdge) return null
 
 	// Calculate the start and end points of the transition
-	const points =
-		startNode !== undefined
-			? outputParamNodePointsCursor(startNode, position)
-			: inputParamNodePointsCursor(data.endParamIndex, endNode!, position)
+	let points: EdgePoints
+	if (startNode === undefined) {
+		points = inputParamNodePointsCursor(data.endParamIndex, endNode!, position)
+	}
+	else if (startNode.nodeType === "subCanvas") {
+		points = multipleOutputParamNodePointsCursor(data.startNodeIndex!, startNode, position)
+	}
+	else {
+		points = outputParamNodePointsCursor(startNode, position)
+	}
+
 
 	return <Edge data={data} {...points} isGhost={true} />
 }

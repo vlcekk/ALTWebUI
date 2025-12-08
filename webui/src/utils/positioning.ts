@@ -98,7 +98,7 @@ export const edgeOffset = (size: number, angle: number): Position => {
 	return multiplyByX(degrees, actualSize + BORDER_OFFSET)
 }
 
-interface EdgePoints {
+export interface EdgePoints {
 	fromPoint: Position
 	toPoint: Position
 }
@@ -181,6 +181,18 @@ export const outputParamNodePosition = (node: AlgorithmNode): Position =>
 		y: node.position.y
 	})
 
+export const multipleOutputParamNodePosition = (
+	node: AlgorithmNode,
+	paramIndex: number
+): Position => {
+	const y = node.position.y - node.height / 2
+
+	return round({
+		x: node.position.x + node.width / 2,
+		y: y + ((paramIndex + 1) * node.height) / (node.outputParams!.length + 1)
+	})
+}
+
 export const inputParamNodePointsCursor = (
 	paramIndex: number,
 	node: AlgorithmNode,
@@ -190,15 +202,30 @@ export const inputParamNodePointsCursor = (
 	toPoint.x -= paramNodeRadius
 
 	return ({
-	fromPoint: round(cursor),
-	toPoint
-})}
+		fromPoint: round(cursor),
+		toPoint
+	})
+}
 
 export const outputParamNodePointsCursor = (
 	node: AlgorithmNode,
 	cursor: Position
 ): EdgePoints => {
 	const fromPoint = outputParamNodePosition(node)
+	fromPoint.x += paramNodeRadius
+
+	return {
+		fromPoint,
+		toPoint: round(cursor)
+	}
+}
+
+export const multipleOutputParamNodePointsCursor = (
+	paramIndex: number,
+	node: AlgorithmNode,
+	cursor: Position
+): EdgePoints => {
+	const fromPoint = multipleOutputParamNodePosition(node, paramIndex)
 	fromPoint.x += paramNodeRadius
 
 	return {

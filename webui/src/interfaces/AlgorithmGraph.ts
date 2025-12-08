@@ -186,6 +186,28 @@ export const getFreeParamsFormatted = (graph: AlgorithmGraph): AlgorithmParam[] 
 	return result
 }
 
+export const getOutNodes = (graph: AlgorithmGraph): AlgorithmParam[] => {
+	let result: AlgorithmParam[] = []
+	graph.nodes.toSeq()
+		.forEach((node) => {
+			if (node.nodeType === "output") {
+
+				const connectedNode = graph.edges.toSeq().find((edge) => edge.endNodeId === node.id)
+				if (connectedNode) {
+					result.push({
+						//TODO correct name if it makes sense?
+						name: "a",
+						type: graph.nodes.get(connectedNode.startNodeId)!.resultType
+					})
+				}
+
+			}
+		})
+
+
+	return result
+}
+
 export const serialize = (graph: AlgorithmGraph) => {
 	let edges = graph.edges
 

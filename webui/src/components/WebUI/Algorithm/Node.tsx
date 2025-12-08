@@ -8,7 +8,8 @@ import ParamNode from './ParamNodeContainer'
 import {
 	inputParamNodePosition,
 	outputParamNodePosition,
-	lineOffset
+	lineOffset,
+	multipleOutputParamNodePosition
 } from 'utils/positioning'
 import { SVGButton } from '../SVGButton'
 import { getNodeLabel } from 'utils/textSize'
@@ -230,18 +231,37 @@ function Node(props: Props, textRef: React.Ref<SVGTextElement>) {
 						icon={VisibilityIcon}
 					/>
 				)}
-			{hasOutput && (
-				<ParamNode
-					nodeId={data.id}
-					type={data.resultType}
-					{...outputParamNodePosition(data)}
-				/>
-			)}
+			{hasOutput
+				&&
+				(data.nodeType === "subCanvas"
+					?
+					data.outputParams?.map((param, index) => (
+						<ParamNode
+							key={index}
+							nodeId={data.id}
+							paramIndex={index}
+							isOutput={true}
+							{...param}
+							{...multipleOutputParamNodePosition(data, index)}
+						/>
+					))
+					:
+					(
+						<ParamNode
+							nodeId={data.id}
+							type={data.resultType}
+							isOutput={true}
+							paramIndex={0}
+							{...outputParamNodePosition(data)}
+						/>
+					))
+			}
 			{data.params.map((param, index) => (
 				<ParamNode
 					key={index}
 					paramIndex={index}
 					nodeId={data.id}
+					isOutput={false}
 					{...param}
 					{...inputParamNodePosition(data, index)}
 				/>

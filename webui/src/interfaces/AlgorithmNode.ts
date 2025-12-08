@@ -90,6 +90,7 @@ export default interface AlgorithmNode {
 	height: number
 	width: number
 	params: AlgorithmParam[]
+	outputParams?: AlgorithmParam[]
 	templateParams: AlibTemplateType[]
 	resultType: AlibType
 	overloads?: Overload[]
