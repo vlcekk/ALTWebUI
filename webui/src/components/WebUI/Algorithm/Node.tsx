@@ -198,7 +198,7 @@ function Node(props: Props, textRef: React.Ref<SVGTextElement>) {
 						overloads={
 							data.nodeType === 'algorithm'
 								? data.overloads!
-								: [{ params: data.params, resultType: '' }]
+								: [{ params: data.params, resultType: '', multipleResultTypes: data.outputParams }]
 						}
 						docs={data.docs || ''}
 						onClose={handleClose}

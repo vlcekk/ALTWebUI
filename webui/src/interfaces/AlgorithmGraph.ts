@@ -334,7 +334,6 @@ export const serialize2 = (graph: AlgorithmGraph) => {
 			const subCanvasId = node.id
 			const subCanvasGraph = node.value as AlgorithmGraph
 			const subCanvasSerialized = serialize(subCanvasGraph)
-			const subOutputNodeId = subCanvasGraph.nodes.find((x) => x.name === "string::transform::StringReverse")
 
 			// Merge inputs
 			const inputTypes: Array<'strings' | 'ints' | 'doubles' | 'bools'> = ['strings', 'ints', 'doubles', 'bools']
@@ -351,16 +350,25 @@ export const serialize2 = (graph: AlgorithmGraph) => {
 			// Extract algorithms 
 			algorithms = Object.assign(algorithms, subCanvasSerialized.graph.algorithms)
 
-			// Merge pipes
+			let outputs = Set(subCanvasSerialized.graph.outputs)
+			let nodesGoingOut: string[] = []
+
 			subCanvasSerialized.graph.pipes.forEach((pipe: any) => {
-				const edgeId = uuidv4()
-				edges = edges.set(edgeId, {
-					id: edgeId,
-					startNodeId: pipe.from,
-					endNodeId: pipe.to,
-					endParamIndex: pipe.paramIndex
-				})
+				if (outputs.has(pipe.to)) {
+					nodesGoingOut.push(pipe.from)
+				}
+				else {
+					const edgeId = uuidv4()
+					edges = edges.set(edgeId, {
+						id: edgeId,
+						startNodeId: pipe.from,
+						endNodeId: pipe.to,
+						endParamIndex: pipe.paramIndex
+					})
+				}
 			})
+			// Merge pipes
+
 
 
 			// Map params
@@ -386,15 +394,13 @@ export const serialize2 = (graph: AlgorithmGraph) => {
 						}
 					}
 				}
-				//TODO predelat tenhle hnusnej hack
-				// -> napojit na outputy aby nebylo prehlcene
+				//TODO indexovat nějak
 				else if (edge.startNodeId === subCanvasId) {
-					if (subOutputNodeId) {
-						return {
-							...edge,
-							startNodeId: subOutputNodeId.id
-						}
+					return {
+						...edge,
+						startNodeId: nodesGoingOut[edge.startParamIndex!]
 					}
+
 				}
 				return edge
 			})

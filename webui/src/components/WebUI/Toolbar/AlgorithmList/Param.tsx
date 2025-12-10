@@ -6,7 +6,7 @@ import {
 	ListItemIcon,
 	Typography,
 	Tooltip
-	} from '@material-ui/core'
+} from '@material-ui/core'
 import {
 	Filter1Outlined,
 	Filter2Outlined,
@@ -31,37 +31,37 @@ interface ParamProps {
 	order: ParamOrder
 }
 
-function paramOrderToIcon (order: ParamOrder) {
-	switch(order) {
-	case 'return':
-		return (<ArrowRightAltOutlined />)
-	case 1:
-		return (<Filter1Outlined />)
-	case 2:
-		return (<Filter2Outlined />)
-	case 3:
-		return (<Filter3Outlined />)
-	case 4:
-		return (<Filter4Outlined />)
-	case 5:
-		return (<Filter5Outlined />)
-	case 6:
-		return (<Filter6Outlined />)
-	case 7:
-		return (<Filter7Outlined />)
-	case 8:
-		return (<Filter8Outlined />)
-	case 9:
-		return (<Filter9Outlined />)
-	default:
-		return (<Filter9PlusOutlined />)
+function paramOrderToIcon(order: ParamOrder) {
+	switch (order) {
+		case 'return':
+			return (<ArrowRightAltOutlined />)
+		case 1:
+			return (<Filter1Outlined />)
+		case 2:
+			return (<Filter2Outlined />)
+		case 3:
+			return (<Filter3Outlined />)
+		case 4:
+			return (<Filter4Outlined />)
+		case 5:
+			return (<Filter5Outlined />)
+		case 6:
+			return (<Filter6Outlined />)
+		case 7:
+			return (<Filter7Outlined />)
+		case 8:
+			return (<Filter8Outlined />)
+		case 9:
+			return (<Filter9Outlined />)
+		default:
+			return (<Filter9PlusOutlined />)
 	}
 }
 
 const useStyles = makeStyles({
-  item: {
-    padding: 0
-  }
+	item: {
+		padding: 0
+	}
 })
 
 
@@ -95,7 +95,7 @@ export const Param = (props: ParamProps) => {
 				</span>
 			)
 	}
-
+	//TODO nejak zmapovat outputs 
 	return (
 		<ListItem classes={{ root: classes.item }}>
 			<Tooltip title={isNumber(order) ? ("input #" + order) : "return value"} placement="bottom-start">
@@ -106,5 +106,5 @@ export const Param = (props: ParamProps) => {
 				{typeBlock}
 			</div>
 		</ListItem>
-		)
+	)
 }

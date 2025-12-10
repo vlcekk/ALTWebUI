@@ -24,8 +24,8 @@ const useStyles = makeStyles((theme: Theme) => ({
         padding: theme.spacing(2),
     },
     popover: {
-    	maxWidth: "600px",
-    	maxHeight: "600px",
+        maxWidth: "600px",
+        maxHeight: "600px",
     }
 }))
 
@@ -47,13 +47,22 @@ export const DocsPopover = (props: DocsPopoverProps) => {
 
     const overloadsParams = overloads?.map((overload, index) =>
         <React.Fragment>
-            <Divider/>
+            <Divider />
             <List>
                 {overload.params.map((param, paramIndex) => createParam(param, paramIndex + 1))}
-                <Param
-                    type={overload.resultType}
-                    order="return"
-                />
+                {(overload.multipleResultTypes)
+                    ?
+                    overload.multipleResultTypes.map((param) =>
+                        <Param
+                            type={param.type}
+                            order="return"
+                        />)
+                    :
+                    <Param
+                        type={overload.resultType}
+                        order="return"
+                    />}
+
                 {overload.docs ? <Doxygen docstring={overload.docs || ''} /> : ''}
             </List>
         </React.Fragment>

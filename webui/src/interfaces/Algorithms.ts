@@ -17,6 +17,8 @@ export interface AlgorithmParamWithNode {
 export interface Overload {
   params: AlgorithmParam[]
   resultType: AlibType,
+  //TODO redo, but currently want demo and Overload is all over the place
+  multipleResultTypes?: AlgorithmParam[]
   docs?: string
 }
 

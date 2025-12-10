@@ -3,7 +3,7 @@ import { isString, isNumber } from '../utils/typeGuards'
 export default interface AlgorithmEdge {
 	id: string
 	startNodeId: string
-	startNodeIndex?: number
+	startParamIndex?: number
 	endNodeId: string
 	/** Index of end param in the end node */
 	endParamIndex: number

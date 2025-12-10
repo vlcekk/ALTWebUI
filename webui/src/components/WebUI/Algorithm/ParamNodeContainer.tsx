@@ -58,7 +58,7 @@ const ParamNodeContainer = (props: ParamNodeContainerProps) => {
 
 			if (isOutput)
 				return dispatch(
-					updateGhostEdge({ startNodeId: nodeId, startNodeIndex: paramIndex, endNodeId: '' })
+					updateGhostEdge({ startNodeId: nodeId, startParamIndex: paramIndex, endNodeId: '' })
 				)
 
 			edges.forEach((edge) => dispatch(deleteEdge(edge.id)))

@@ -105,7 +105,7 @@ const EdgeContainer = (props: Props) => {
 	//TODO make it universal
 	const fromPoint =
 		startNode.nodeType === "subCanvas"
-			? multipleOutputParamNodePosition(startNode, data.startNodeIndex!) //TODO ad default fro startNodeIndex
+			? multipleOutputParamNodePosition(startNode, data.startParamIndex!) //TODO ad default fro startParamIndex
 			: outputParamNodePosition(startNode);
 
 	const toPoint = inputParamNodePosition(endNode, data.endParamIndex)

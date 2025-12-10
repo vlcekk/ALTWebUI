@@ -50,7 +50,7 @@ const GhostEdgeContainer = (props: GhostEdgeContainerProps) => {
 		points = inputParamNodePointsCursor(data.endParamIndex, endNode!, position)
 	}
 	else if (startNode.nodeType === "subCanvas") {
-		points = multipleOutputParamNodePointsCursor(data.startNodeIndex!, startNode, position)
+		points = multipleOutputParamNodePointsCursor(data.startParamIndex!, startNode, position)
 	}
 	else {
 		points = outputParamNodePointsCursor(startNode, position)
