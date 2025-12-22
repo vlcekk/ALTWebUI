@@ -23,12 +23,16 @@ import { useAlgorithmExport } from '../../../hooks/useAlgorithmExport'
 import { useAlgorithmImport } from '../../../hooks/useAlgorithmImport'
 import { useAlgorithmDelete } from '../../../hooks/useAlgorithmDelete'
 import { algorithmUIActions } from '../../../reducers/algorithmUI'
+import { subCanvasesActions } from '../../../reducers/subCanvases'
+
 import { AdvancedSettings } from 'components/Toolbar/advanced/AdvancedSettings'
 
 const { toggleGrid, setCursorMode, zoom } = algorithmCanvasActions
 const { clear } = algorithmDataActions
 const { undoAlgorithm, redoAlgorithm } = Actions
 const { toggleHint, toggleAdvancedSettings } = algorithmUIActions
+const { addSubCanvas } = subCanvasesActions
+
 
 const useStyles = makeStyles((theme) => ({
 	root: {
@@ -65,7 +69,8 @@ export const AlgorithmCanvasToolbar = () => {
 		elementSelected,
 		pastEmpty,
 		futureEmpty,
-		showHint
+		showHint,
+		algorithmData,
 	} = useSelector((state: ReduxState) => ({
 		cursorMode: state.algorithmCanvas.cursorMode,
 		gridOn: state.algorithmCanvas.gridOn,
@@ -74,7 +79,8 @@ export const AlgorithmCanvasToolbar = () => {
 			state.algorithmCanvas.selectedEdge,
 		pastEmpty: state.algorithmData.past.length === 0,
 		futureEmpty: state.algorithmData.future.length === 0,
-		showHint: state.algorithmUI.showHint
+		showHint: state.algorithmUI.showHint,
+		algorithmData: state.algorithmData.present,
 	}))
 
 	const handleDelete = useAlgorithmDelete()
@@ -102,9 +108,19 @@ export const AlgorithmCanvasToolbar = () => {
 		dispatch
 	])
 
-	const handleAdvancedSettings = useCallback(() => 
+	const handleAdvancedSettings = useCallback(() =>
 		dispatch(toggleAdvancedSettings()), [dispatch]
 	)
+
+	const handleSaveSubcanvas = useCallback(() =>
+		dispatch(
+			addSubCanvas({
+				name: "some subCanvas",
+				desc: "test desc",
+				graph: algorithmData
+			})
+		),
+		[dispatch, algorithmData])
 
 	const handleShare = useAlgorithmShare()
 	const handleExport = useAlgorithmExport()
@@ -129,6 +145,7 @@ export const AlgorithmCanvasToolbar = () => {
 				onZoomOut={handleZoomOut}
 				onGrid={handleGridToggle}
 				onAdvancedSettings={handleAdvancedSettings}
+				saveSubcanvas={handleSaveSubcanvas}
 			/>
 			<Paper>
 				<ElementButton
