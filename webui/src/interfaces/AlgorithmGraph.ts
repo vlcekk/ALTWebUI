@@ -326,7 +326,7 @@ export const serialize2 = (graph: AlgorithmGraph) => {
 	const outputs: string[] = []
 	let customFunctions: Set<string> = Set<string>()
 
-	let algorithms = {}
+	let algorithms: Record<string, any> = {}
 
 	nodesSeq
 		.filter((node) => node.nodeType === 'subCanvas')
@@ -335,54 +335,68 @@ export const serialize2 = (graph: AlgorithmGraph) => {
 			const subCanvasGraph = node.value as AlgorithmGraph
 			const subCanvasSerialized = serialize(subCanvasGraph)
 
-			// Merge inputs
+
+
+			const idMap: { [oldId: string]: string } = {}
+
+
 			const inputTypes: Array<'strings' | 'ints' | 'doubles' | 'bools'> = ['strings', 'ints', 'doubles', 'bools']
 			inputTypes.forEach((inputType) => {
 				const inputValues = subCanvasSerialized.graph.inputs[inputType]
 				if (inputValues && typeof inputValues === 'object') {
-					Object.values(inputValues).forEach((inputValue: any) => {
-						const inputId = uuidv4()
-						inputs[inputType] = inputs[inputType].set(inputId, inputValue)
+					Object.entries(inputValues).forEach(([oldInputId, inputValue]: any) => {
+						const newInputId = uuidv4()
+						inputs[inputType] = inputs[inputType].set(newInputId, inputValue)
+						idMap[oldInputId] = newInputId
 					})
 				}
 			})
 
-			// Extract algorithms 
-			algorithms = Object.assign(algorithms, subCanvasSerialized.graph.algorithms)
+
+			const subAlgorithms = subCanvasSerialized.graph.algorithms || {}
+			Object.keys(subAlgorithms).forEach((oldNodeId) => {
+				const newNodeId = uuidv4()
+				idMap[oldNodeId] = newNodeId
+				algorithms[newNodeId] = subAlgorithms[oldNodeId]
+			})
+
+
 
 			let outputs = Set(subCanvasSerialized.graph.outputs)
 			let nodesGoingOut: string[] = []
 
 			subCanvasSerialized.graph.pipes.forEach((pipe: any) => {
+				const mappedFrom = idMap[pipe.from] ?? pipe.from
 				if (outputs.has(pipe.to)) {
-					nodesGoingOut.push(pipe.from)
+					nodesGoingOut.push(mappedFrom)
 				}
 				else {
+					const mappedTo = idMap[pipe.to] ?? pipe.to
 					const edgeId = uuidv4()
 					edges = edges.set(edgeId, {
 						id: edgeId,
-						startNodeId: pipe.from,
-						endNodeId: pipe.to,
+						startNodeId: mappedFrom,
+						endNodeId: mappedTo,
 						endParamIndex: pipe.paramIndex
 					})
 				}
 			})
-			// Merge pipes
 
 
 
-			// Map params
 			const freeParams = getFreeParams(subCanvasGraph)
 			let paramIndex = 0
 			const paramRouting: { [paramIndex: number]: { nodeId: string; paramIndex: number } } = {}
 			for (const [nodeId, paramsList] of freeParams) {
+				const mappedNodeId = idMap[nodeId] ?? nodeId
 				for (const freeParam of paramsList) {
-					paramRouting[paramIndex] = { nodeId, paramIndex: freeParam.paramIndex }
+					paramRouting[paramIndex] = { nodeId: mappedNodeId, paramIndex: freeParam.paramIndex }
 					paramIndex++
 				}
 			}
 
-			// Rewire edges
+
+
 			edges = edges.map((edge) => {
 				if (edge.endNodeId === subCanvasId) {
 					const route = paramRouting[edge.endParamIndex]
@@ -407,7 +421,7 @@ export const serialize2 = (graph: AlgorithmGraph) => {
 
 		})
 
-	// Remove edges from/to subCanvas
+
 	edges = edges.filter((edge) => {
 		const sourceNode = nodes.get(edge.startNodeId)
 		const targetNode = nodes.get(edge.endNodeId)
