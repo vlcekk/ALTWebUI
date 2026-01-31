@@ -18,19 +18,22 @@ const { undoAlgorithm, redoAlgorithm, setAlgorithmToolbarOpen } = Actions
 export const useAlgorithmKeybinds = () => {
 	const dispatch = useDispatch()
 	const {
-		algorithmToolbarOpen
+		algorithmToolbarOpen,
+		showSaveSubCanvasDialog
 	} = useSelector((state: ReduxState) => ({
-		algorithmToolbarOpen: state.algorithmUI.toolbarOpen
+		algorithmToolbarOpen: state.algorithmUI.toolbarOpen,
+		showSaveSubCanvasDialog: state.algorithmUI.showSaveSubCanvasDialog
 	}))
 
 	const handleDelete = useAlgorithmDelete()
 
 	const evaluate = useEvaluate()
-	 const handleExport = useAlgorithmExport()
-	 const handleImport = useAlgorithmImport()
+	const handleExport = useAlgorithmExport()
+	const handleImport = useAlgorithmImport()
 
 	const onKeyDown = useCallback(
 		(e: React.KeyboardEvent) => {
+			if (showSaveSubCanvasDialog) return
 			e.stopPropagation()
 			e.preventDefault()
 
@@ -59,7 +62,7 @@ export const useAlgorithmKeybinds = () => {
 				case 'l':
 					dispatch(setCursorMode('select'))
 					break
-				case 's': 
+				case 's':
 					if (e.ctrlKey) handleExport()
 					break
 				case 'o':
@@ -68,12 +71,12 @@ export const useAlgorithmKeybinds = () => {
 				case 'x':
 					if (e.ctrlKey) dispatch(clear())
 					break
-				case 'h': 
+				case 'h':
 					dispatch(toggleHint())
 					break
 			}
 		},
-		[dispatch, handleDelete, algorithmToolbarOpen, evaluate, handleImport, handleExport]
+		[dispatch, handleDelete, algorithmToolbarOpen, evaluate, handleImport, handleExport, showSaveSubCanvasDialog]
 	)
 
 	return {

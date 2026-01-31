@@ -18,8 +18,7 @@ interface CanvasToolbarProps {
 	onZoomIn: () => void
 	onZoomOut: () => void
 	onGrid: () => void
-	onAdvancedSettings?: () => void
-	saveSubcanvas?: () => void
+	onAdvancedSettings: () => void
 }
 
 export const CanvasToolbar = (props: CanvasToolbarProps) => {
@@ -31,8 +30,7 @@ export const CanvasToolbar = (props: CanvasToolbarProps) => {
 		onZoomIn,
 		onZoomOut,
 		onGrid,
-		onAdvancedSettings,
-		saveSubcanvas
+		onAdvancedSettings
 	} = props
 
 	return (
@@ -72,11 +70,6 @@ export const CanvasToolbar = (props: CanvasToolbarProps) => {
 				label="Advanced settings"
 				selected={false}
 				onAction={onAdvancedSettings} />
-			<ElementButton
-				Icon={Save}
-				label="Save canvas as subCanvas"
-				selected={false}
-				onAction={saveSubcanvas} />
 		</Paper>
 	)
 }

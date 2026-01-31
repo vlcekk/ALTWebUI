@@ -7,7 +7,8 @@ import {
 	Redo as RedoIcon,
 	Delete as DeleteIcon,
 	HelpOutline as HelpIcon,
-	BugReport as BugReportIcon
+	BugReport as BugReportIcon,
+	Save as SaveIcon
 } from '@material-ui/icons'
 import { CanvasToolbar } from '../../Toolbar/CanvasToolbar'
 import { ReduxState } from '../../../reducers'
@@ -23,15 +24,14 @@ import { useAlgorithmExport } from '../../../hooks/useAlgorithmExport'
 import { useAlgorithmImport } from '../../../hooks/useAlgorithmImport'
 import { useAlgorithmDelete } from '../../../hooks/useAlgorithmDelete'
 import { algorithmUIActions } from '../../../reducers/algorithmUI'
-import { subCanvasesActions } from '../../../reducers/subCanvases'
 
 import { AdvancedSettings } from 'components/Toolbar/advanced/AdvancedSettings'
+import { SaveSubCanvasDialog } from 'components/Toolbar/advanced/SaveSubCanvasDialog'
 
 const { toggleGrid, setCursorMode, zoom } = algorithmCanvasActions
 const { clear } = algorithmDataActions
 const { undoAlgorithm, redoAlgorithm } = Actions
-const { toggleHint, toggleAdvancedSettings } = algorithmUIActions
-const { addSubCanvas } = subCanvasesActions
+const { toggleHint, toggleAdvancedSettings, toggleSaveDialog } = algorithmUIActions
 
 
 const useStyles = makeStyles((theme) => ({
@@ -112,13 +112,9 @@ export const AlgorithmCanvasToolbar = () => {
 		dispatch(toggleAdvancedSettings()), [dispatch]
 	)
 
-	const handleSaveSubcanvas = useCallback(() =>
+	const handleSaveSubcanvasDialog = useCallback(() =>
 		dispatch(
-			addSubCanvas({
-				name: "some subCanvas",
-				desc: "test desc",
-				graph: algorithmData
-			})
+			toggleSaveDialog()
 		),
 		[dispatch, algorithmData])
 
@@ -136,6 +132,7 @@ export const AlgorithmCanvasToolbar = () => {
 	return (
 		<div className={classes.root}>
 			<AdvancedSettings />
+			<SaveSubCanvasDialog />
 			<CanvasToolbar
 				cursorMode={cursorMode}
 				gridOn={gridOn}
@@ -145,9 +142,14 @@ export const AlgorithmCanvasToolbar = () => {
 				onZoomOut={handleZoomOut}
 				onGrid={handleGridToggle}
 				onAdvancedSettings={handleAdvancedSettings}
-				saveSubcanvas={handleSaveSubcanvas}
 			/>
 			<Paper>
+				<ElementButton
+					Icon={SaveIcon}
+					label="Save canvas as subCanvas"
+					selected={false}
+					onAction={handleSaveSubcanvasDialog} />
+
 				<ElementButton
 					Icon={DeleteIcon}
 					label="Delete selected"

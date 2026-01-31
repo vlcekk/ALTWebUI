@@ -35,9 +35,10 @@ export interface AlgorithmUIState {
 		editedNodeId: string
 	}
 	showHint: boolean
-	//TODO change to required
-	showAdvancedSettings?: boolean
-	invertZoom?: boolean
+	showAdvancedSettings: boolean
+	invertZoom: boolean
+
+	showSaveSubCanvasDialog?: boolean
 	shareDialog: {
 		open: boolean
 		urlHash: string
@@ -88,6 +89,7 @@ export const initialAlgorithmUIState: AlgorithmUIState = {
 	showHint: true,
 	showAdvancedSettings: false,
 	invertZoom: false,
+	showSaveSubCanvasDialog: false,
 	shareDialog: {
 		open: false,
 		urlHash: '',
@@ -134,13 +136,15 @@ export const algorithmUIActions = {
 
 	toggleAdvancedSettings: () => createAction('toggleAdvancedSettings'),
 
-	toggleInvertZoom: () => createAction('toggleinvertZoom'),
+	toggleInvertZoom: () => createAction('toggleInvertZoom'),
+
+	toggleSaveDialog: () => createAction('toggleSaveDialog'),
 
 	openShareDialog: (urlHash: string) => createAction('openShareDialog', { urlHash }),
 
 	closeShareDialog: () => createAction('closeShareDialog'),
 
-	setShareDialogContent: ({ key, error } : { key?: string, error?: string }) => createAction('setShareDialogContent', { key, error }),
+	setShareDialogContent: ({ key, error }: { key?: string, error?: string }) => createAction('setShareDialogContent', { key, error }),
 }
 
 export type AlgorithmUIActions = ActionsUnion<
@@ -263,21 +267,27 @@ export const algorithmUIReducer = (
 				showHint: !state.showHint
 			}
 		}
-		case 'toggleAdvancedSettings': { 
+		case 'toggleAdvancedSettings': {
 			return {
 				...state,
 				showAdvancedSettings: !state.showAdvancedSettings
 			}
 
 		}
-		case 'toggleinvertZoom': { 
+		case 'toggleInvertZoom': {
 			return {
 				...state,
 				invertZoom: !state.invertZoom
 			}
 
 		}
-		
+
+		case 'toggleSaveDialog': {
+			return {
+				...state,
+				showSaveSubCanvasDialog: !state.showSaveSubCanvasDialog
+			};
+		}
 
 		case 'openShareDialog': {
 			const { urlHash } = action.payload
