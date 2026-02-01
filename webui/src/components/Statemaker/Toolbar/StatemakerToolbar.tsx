@@ -12,7 +12,7 @@ import SplashIcon from '@material-ui/icons/Explore'
 import { makeStyles } from '@material-ui/styles'
 
 import { Actions, ReduxState } from '../../../reducers'
-import { loadState } from '../../../utils/persist'
+import { loadState } from '../../../utils/persists/statePersist'
 import ElementButton from '../../Toolbar/ElementButton'
 import StateButton from './StateButton'
 import TransitionButton from './TransitionButton'

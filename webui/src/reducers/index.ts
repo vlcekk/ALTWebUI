@@ -53,7 +53,7 @@ import {
 import {
 	SubCanvasesState,
 	initialSubCanvasesState,
-	subCanvasesReducer,
+	localStorageSubCanvasesReducer as subCanvasesReducer,
 	subCanvasesActions,
 } from './subCanvases'
 

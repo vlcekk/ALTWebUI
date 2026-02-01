@@ -25,7 +25,7 @@ import { ReactComponent as StateIcon } from '../../icons/state.svg'
 import { ReactComponent as InitialStateIcon } from '../../icons/state_initial.svg'
 import { ReactComponent as FinalStateIcon } from '../../icons/state_final.svg'
 import { Actions, ReduxState } from '../../reducers'
-import { getExploreValue, toggleExplore } from '../../utils/persist'
+import { getExploreValue, toggleExplore } from '../../utils/persists/statePersist'
 
 const { setShowExplore } = Actions
 

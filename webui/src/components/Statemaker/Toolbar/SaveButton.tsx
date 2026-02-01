@@ -4,7 +4,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import SaveIcon from '@material-ui/icons/Save'
 
 import { ReduxState, Actions } from '../../../reducers'
-import { saveState } from '../../../utils/persist'
+import { saveState } from '../../../utils/persists/statePersist'
 import ElementButton from '../../Toolbar/ElementButton'
 
 const { setConfirmText } = Actions
