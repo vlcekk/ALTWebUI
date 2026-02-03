@@ -31,8 +31,8 @@ export const AdvancedSettings = () => {
     return (
 
         <>
-            <Dialog open={showAdvancedSettings} aria-labelledby="help-dialog-title">
-                <DialogTitle id="help-dialog-title">Help</DialogTitle>
+            <Dialog open={showAdvancedSettings} aria-labelledby="advanced-dialog-title">
+                <DialogTitle id="advanced-dialog-title">Advanced Settings</DialogTitle>
                 <DialogContent>
                     <ToggleSwitch checked={invertZoom} onAction={handleInvertZoom} label="Change zoom direction" />
                 </DialogContent>

@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useCallback } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { ReduxState } from 'reducers';
-import { useCallback } from 'react';
+import { useSnackbar } from 'notistack'
 import { algorithmUIActions } from '../../../reducers/algorithmUI';
 import { subCanvasesActions } from '../../../reducers/subCanvases';
 import { Close as CloseIcon } from '@material-ui/icons';
@@ -36,6 +36,7 @@ export const SaveSubCanvasDialog = () => {
     const [description, setDescription] = useState('')
 
     const dispatch = useDispatch()
+    const { enqueueSnackbar } = useSnackbar()
 
     const {
         algorithmData,
@@ -65,6 +66,7 @@ export const SaveSubCanvasDialog = () => {
         setName('');
         setDescription('');
         dispatch(algorithmUIActions.toggleSaveDialog());
+        enqueueSnackbar('Subcanvas saved', { variant: 'success' });
     },
         [dispatch, algorithmData, name, description])
 

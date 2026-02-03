@@ -34,7 +34,6 @@ export const useEvaluate = () => {
 
 		try {
 			result = await algorithmService.evaluate(algorithmData)
-			console.log(result)
 		} catch (e: any) {
 			if (e instanceof EvaluateResponseError) {
 				enqueueSnackbar(createEvalErrorMessage(e), { variant: 'error' });

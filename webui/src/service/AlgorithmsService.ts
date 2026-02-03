@@ -10,8 +10,6 @@ export interface IAlgorithmService {
 
 class AlgorithmService implements IAlgorithmService {
 	evaluate = async (data: AlgorithmGraph): Promise<Map<string, NodeOutputs>> => {
-		const test = serialize2(data)
-		console.log("test", test)
 		const body = serialize2(data)
 		let response: EvaluateResponse
 
