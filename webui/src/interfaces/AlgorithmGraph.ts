@@ -239,7 +239,6 @@ export const serialize = (graph: AlgorithmGraph) => {
 			let data = emptyAutomaton
 			if (typeof node.value === 'object') {
 				data = toAutomaton(node.value as Data)
-				console.log(data)
 			}
 
 			const inputId = uuidv4()
@@ -333,7 +332,7 @@ export const serialize2 = (graph: AlgorithmGraph) => {
 		.forEach((node) => {
 			const subCanvasId = node.id
 			const subCanvasGraph = node.value as AlgorithmGraph
-			const subCanvasSerialized = serialize(subCanvasGraph)
+			const subCanvasSerialized = serialize2(subCanvasGraph)
 
 
 
@@ -449,7 +448,6 @@ export const serialize2 = (graph: AlgorithmGraph) => {
 			let data = emptyAutomaton
 			if (typeof node.value === 'object') {
 				data = toAutomaton(node.value as Data)
-				console.log(data)
 			}
 
 			const inputId = uuidv4()

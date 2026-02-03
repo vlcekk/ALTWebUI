@@ -22,14 +22,14 @@ import { AlibType } from '../interfaces/Algorithms'
 import { updateIncompatibleEdges } from 'utils/errors'
 import { NodeOutputs } from 'interfaces/NodeOutputs'
 import GrammarData, { grammarTypeMap } from 'interfaces/GrammarData'
-import { TableAutomaton } from 'interfaces/TableRow'
 import { CustomFunction } from 'interfaces/CustomFunction'
+import { objectToGraph } from 'utils/persists/graphPersist'
 
 export const algorithmDataActions = {
 	addNode: (data: PartialProperties<AlgorithmNode, 'id'>) =>
 		createAction('addNode', data),
 
-	addEdge: (data: Omit<AlgorithmEdge, 'id'>, castData: Casts) => createAction('addEdge', { data, castData } ),
+	addEdge: (data: Omit<AlgorithmEdge, 'id'>, castData: Casts) => createAction('addEdge', { data, castData }),
 
 	positionNode: (id: string, position: Position) =>
 		createAction('positionNode', { id, position }),
@@ -103,10 +103,12 @@ export const localStorageAlgorithmReducer = (
 
 		const parsedGraph = JSON.parse(savedGraph)
 
+		const loadedGraph = objectToGraph(parsedGraph)
+
 		const loadedState: AlgorithmGraphState = {
-			nodes: Map(parsedGraph.nodes),
-			edges: Map(parsedGraph.edges),
-			outputValues: Map(parsedGraph.outputValues),
+			nodes: loadedGraph.nodes,
+			edges: loadedGraph.edges,
+			outputValues: loadedGraph.outputValues,
 			cycleEdges: Set(parsedGraph.cycleEdges),
 			incompatibleEdges: Set(parsedGraph.incompatibleEdges),
 			errors: parsedGraph.errors
@@ -435,7 +437,7 @@ export const algorithmReducer = (
 				incompatibleEdges
 			}
 		}
-		case 'clear' : {
+		case 'clear': {
 			return { ...initialAlgorithmState }
 		}
 		default: {

@@ -144,7 +144,7 @@ export const AlgorithmDrawer = () => {
 	const createSubCanvasHandler = useCallback(
 		(subCanvasItem: SubCanvasItem) => {
 			return () => {
-				const subCanvas: AlgorithmGraph = algorithmGraphFromJSON(JSON.stringify(subCanvasItem.graph))
+				const subCanvas: AlgorithmGraph = subCanvasItem.graph
 				const freeParams = getFreeParamsFormatted(subCanvas)
 				const outNodes = getOutNodes(subCanvas)
 

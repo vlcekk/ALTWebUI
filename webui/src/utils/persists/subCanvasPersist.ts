@@ -1,7 +1,6 @@
-import { Map } from 'immutable'
 import SubCanvasItem from 'interfaces/SubCanvasItem'
-import { AlgorithmGraph } from 'interfaces/AlgorithmGraph'
 import { SubCanvasesState } from '../../reducers/subCanvases'
+import { objectToGraph, graphToObject } from './graphPersist'
 
 const STORAGE_KEY = 'webui_subcanvases'
 const VERSION = '1'
@@ -17,16 +16,13 @@ type SerializableSubCanvas = {
     }
 }
 
+
 export function saveSubCanvases(items: SubCanvasItem[]) {
     try {
         const toSave: SerializableSubCanvas[] = items.map((it) => ({
             name: it.name,
             desc: it.desc,
-            graph: {
-                nodes: it.graph.nodes.toJS(),
-                edges: it.graph.edges.toJS(),
-                outputValues: it.graph.outputValues.toJS()
-            }
+            graph: graphToObject(it.graph)
         }))
         localStorage.setItem(STORAGE_KEY, JSON.stringify({ version: VERSION, items: toSave }))
     } catch (e) {
@@ -40,14 +36,11 @@ export function loadSubCanvases(): SubCanvasesState | undefined {
     try {
         const parsed = JSON.parse(raw)
         if (parsed.version !== VERSION) return undefined
+
         return parsed.items.map((s: SerializableSubCanvas) => ({
             name: s.name,
             desc: s.desc,
-            graph: {
-                nodes: Map<string, any>(s.graph.nodes),
-                edges: Map<string, any>(s.graph.edges),
-                outputValues: Map<string, any>(s.graph.outputValues)
-            } as AlgorithmGraph
+            graph: objectToGraph(s.graph)
         }))
     } catch (e) {
         console.error('Failed to load subcanvases', e)
