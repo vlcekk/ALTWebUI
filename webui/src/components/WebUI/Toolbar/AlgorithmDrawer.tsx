@@ -50,6 +50,10 @@ const useStyles = makeStyles<WebUITheme>((theme) => ({
 	},
 	inputButtonCardContent: {
 		minHeight: "100%",
+		wordBreak: "break-word"
+	},
+	gridElement: {
+		minWidth: "50%",
 	}
 }))
 
@@ -218,7 +222,7 @@ export const AlgorithmDrawer = () => {
 			{buttons.map((category) => (
 				<Grid container spacing={1} className={classes.gridRow}>
 					{category.fields.map((field) => (
-						<Grid item xs>
+						<Grid item xs className={classes.gridElement}>
 							<Card variant="outlined" className={classes.inputButtonCard}>
 								<CardActionArea onClick={field.handler}>
 									<CardContent className={classes.inputButtonCardContent}>
