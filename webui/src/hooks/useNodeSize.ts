@@ -6,13 +6,13 @@ import { getNodeHeight, getNodeWidth } from 'utils/textSize'
  * Updates node's width and height based on text size and number of input parameters
  * @param text
  * @param onUpdate
- * @param inputParamsCount
+ * @param maxParamsCount
  * @param runOnInit
  */
 const useNodeSize = (
     text: string,
     onUpdate: (width: number, height: number) => void,
-    inputParamsCount: number,
+    maxParamsCount: number,
     runOnInit = true
 ): React.RefObject<SVGTextElement> => {
     const { current: ref } = React.useRef(React.createRef<SVGTextElement>())
@@ -33,7 +33,7 @@ const useNodeSize = (
 
         setPrevText(text)
 
-        const height = getNodeHeight(text, inputParamsCount)
+        const height = getNodeHeight(text, maxParamsCount)
         const width = getNodeWidth(text)
         onUpdate(width, height)
 
