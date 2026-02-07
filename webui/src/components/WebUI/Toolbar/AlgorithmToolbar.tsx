@@ -9,6 +9,7 @@ import { AlgorithmDrawer } from './AlgorithmDrawer'
 import { WebUITheme } from '../../../interfaces/Theme'
 import { AlgorithmCanvasToolbar } from './AlgorithmCanvasToolbar'
 import { OutputDialog } from 'components/WebUI/Dialog/OutputDialog/OutputDialog'
+import { OutputEditDialog } from 'components/WebUI/Dialog/OutputDialog/OutputEditDialog'
 import { AlgorithmHints } from '../AlgorithmHints'
 import CustomFunctionDialog from 'components/WebUI/Dialog/CustomFunctionDialog'
 
@@ -45,6 +46,7 @@ const AlgorithmToolbar = () => {
 			<InputDialog />
 			<CustomFunctionDialog />
 			<OutputDialog />
+			<OutputEditDialog />
 			<StatemakerDialog />
 			<EvaluatingDialog />
 			<AlgorithmCanvasToolbar />

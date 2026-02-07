@@ -18,6 +18,10 @@ export interface AlgorithmUIState {
 		content: NodeOutputs,
 		nodeType: AlgorithmNodeType,
 	},
+	outputEditDialog: {
+		open: boolean,
+		editedNodeId: string,
+	}
 	/** Open/close evaluating dialog */
 	evaluatingDialogOpen: boolean
 	ghostNode: AlgorithmNode
@@ -55,6 +59,10 @@ export const initialAlgorithmUIState: AlgorithmUIState = {
 		header: '',
 		content: {},
 		nodeType: 'output' as AlgorithmNodeType
+	},
+	outputEditDialog: {
+		open: false,
+		editedNodeId: '',
 	},
 	evaluatingDialogOpen: false,
 	ghostNode: {
@@ -106,6 +114,11 @@ export const algorithmUIActions = {
 	/** Opens/closes output edit dialog */
 	setOutputDialogOpen: (value: boolean) =>
 		createAction('setOutputDialogOpen', value),
+
+	openEditOutputDialog: (editedNodeId: string) =>
+		createAction('openEditOutputDialog', { editedNodeId }),
+	closeEditOutputDialog: () =>
+		createAction('closeEditOutputDialog'),
 
 	/** Opens/closes evaluating dialog */
 	setEvaluatingDialogOpen: (value: boolean) =>
@@ -170,6 +183,26 @@ export const algorithmUIReducer = (
 				outputDialog: {
 					...state.outputDialog,
 					open: action.payload,
+				}
+			}
+		}
+		case 'openEditOutputDialog': {
+			const { editedNodeId } = action.payload
+			return {
+				...state,
+				outputEditDialog: {
+					open: true,
+					editedNodeId,
+				}
+			}
+		}
+		case 'closeEditOutputDialog': {
+			return {
+				...state,
+				outputEditDialog: {
+					...state.outputEditDialog,
+					open: false,
+					editedNodeId: '',
 				}
 			}
 		}

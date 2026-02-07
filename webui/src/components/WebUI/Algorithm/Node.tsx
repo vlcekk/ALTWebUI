@@ -207,7 +207,7 @@ function Node(props: Props, textRef: React.Ref<SVGTextElement>) {
 			)}
 			{showEditButton && (
 				<SVGButton
-					x={data.position.x}
+					x={hasValue ? data.position.x - 20 : data.position.x}
 					y={y}
 					onClick={onEdit}
 					icon={EditIcon}
@@ -225,7 +225,7 @@ function Node(props: Props, textRef: React.Ref<SVGTextElement>) {
 				&& !isCustomFunction(data.nodeType) && (
 					<SVGButton
 						className={classes.viewButton}
-						x={data.position.x}
+						x={showEditButton ? data.position.x + 20 : data.position.x}
 						y={y}
 						onClick={onView}
 						icon={VisibilityIcon}

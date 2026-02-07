@@ -27,6 +27,7 @@ const {
 	set,
 	position: positionAutomaton,
 	openOutputDialog,
+	openEditOutputDialog,
 	openInputDialog,
 	openCustomFunctionDialog,
 	resizeNode,
@@ -253,6 +254,11 @@ const NodeContainer = (props: Props) => {
 						break
 					case "customFunction":
 						dispatch(openCustomFunctionDialog(id, data.value))
+						break
+					case "output":
+						dispatch(openEditOutputDialog(id))
+						break
+
 				}
 			}),
 		[dispatch, id, data.nodeType, data.value]
@@ -313,7 +319,7 @@ const NodeContainer = (props: Props) => {
 			}}
 			isSelected={isSelected}
 			hasTransitionSelected={hasTransitionSelected}
-			showEditButton={isInputNode(data.nodeType) || isCustomFunction(data.nodeType)}
+			showEditButton={isInputNode(data.nodeType) || isCustomFunction(data.nodeType) || data.nodeType === "output"}
 			showCopyButton={isCustomFunction(data.nodeType)}
 			hasValue={!!(outputValue?.result)}
 			hasOutput={!isOutputNode(data.nodeType)}

@@ -195,8 +195,7 @@ export const getOutNodes = (graph: AlgorithmGraph): AlgorithmParam[] => {
 				const connectedNode = graph.edges.toSeq().find((edge) => edge.endNodeId === node.id)
 				if (connectedNode) {
 					result.push({
-						//TODO correct name if it makes sense?
-						name: "a",
+						name: node.name,
 						type: graph.nodes.get(connectedNode.startNodeId)!.resultType
 					})
 				}

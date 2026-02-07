@@ -61,6 +61,9 @@ export const algorithmDataActions = {
 	setOutputValues: (values: Map<string, NodeOutputs>) =>
 		createAction('setOutputValues', values),
 
+	setOutputNodeName: (id: string, name: string) =>
+		createAction('setOutputNodeName', { id, name }),
+
 	deleteNode: (id: string) => createAction('deleteNode', id),
 	deleteEdge: (id: string) => createAction('deleteEdge', id),
 
@@ -367,6 +370,16 @@ export const algorithmReducer = (
 			return {
 				...state,
 				outputValues: action.payload
+			}
+		}
+		case 'setOutputNodeName': {
+			const { id, name } = action.payload
+			return {
+				...state,
+				nodes: state.nodes.update(id, emptyNode, (node) => ({
+					...node,
+					name: name,
+				}))
 			}
 		}
 		case 'deleteNode': {

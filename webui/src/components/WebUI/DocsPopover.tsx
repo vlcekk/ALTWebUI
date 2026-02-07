@@ -54,6 +54,7 @@ export const DocsPopover = (props: DocsPopoverProps) => {
                     ?
                     overload.multipleResultTypes.map((param) =>
                         <Param
+                            name={param.name}
                             type={param.type}
                             order="return"
                         />)
