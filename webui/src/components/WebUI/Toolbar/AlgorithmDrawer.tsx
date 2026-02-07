@@ -77,8 +77,9 @@ export const AlgorithmDrawer = () => {
 			name: string,
 			resultType: AlibType,
 			params: AlgorithmParam[],
+			outputParams: AlgorithmParam[],
 			value?: AlgorithmNodeValue,
-			outputParams?: AlgorithmParam[]
+
 		) =>
 			batch(() => {
 				dispatch(
@@ -106,6 +107,7 @@ export const AlgorithmDrawer = () => {
 				'Automaton',
 				automanAlibTypeMap['DFA'],
 				[],
+				[],
 				''
 			),
 		[handleButtonClick]
@@ -117,6 +119,7 @@ export const AlgorithmDrawer = () => {
 				'inputAutomaton',
 				'Automaton',
 				automanAlibTypeMap['DFA'],
+				[],
 				[]
 			),
 		[handleButtonClick]
@@ -126,7 +129,7 @@ export const AlgorithmDrawer = () => {
 		() =>
 			handleButtonClick('output', 'Output', '', [
 				{ name: 'input', type: 'abstraction::UnspecifiedType' },
-			]),
+			], []),
 		[handleButtonClick]
 	)
 
@@ -143,13 +146,13 @@ export const AlgorithmDrawer = () => {
 						''
 					),
 				},
-			]),
+			], []),
 		[handleButtonClick]
 	)
 
 	const handleCustomFunction = useCallback(
 		() =>
-			handleButtonClick('customFunction', 'Custom Function', '', []),
+			handleButtonClick('customFunction', 'Custom Function', '', [], []),
 		[handleButtonClick]
 	)
 
@@ -165,8 +168,8 @@ export const AlgorithmDrawer = () => {
 					subCanvasItem.name,
 					"",
 					freeParams,
+					outNodes,
 					subCanvas,
-					outNodes
 				)
 			}
 		},

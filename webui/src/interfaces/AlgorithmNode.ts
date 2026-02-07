@@ -82,6 +82,8 @@ export const isOutputNode = (
 
 export type AlgorithmNodeValue = string | number | boolean | StateData | GrammarData | TableAutomaton | CustomFunction | AlgorithmGraph
 
+
+//TODO maybe outputParams mandatory
 export default interface AlgorithmNode {
 	id: string
 	nodeType: AlgorithmNodeType
@@ -90,7 +92,7 @@ export default interface AlgorithmNode {
 	height: number
 	width: number
 	params: AlgorithmParam[]
-	outputParams?: AlgorithmParam[]
+	outputParams: AlgorithmParam[]
 	templateParams: AlibTemplateType[]
 	resultType: AlibType
 	overloads?: Overload[]
@@ -106,6 +108,7 @@ export const emptyNode: AlgorithmNode = {
 	height: 0,
 	width: 0,
 	params: [],
+	outputParams: [],
 	templateParams: [],
 	resultType: ''
 }

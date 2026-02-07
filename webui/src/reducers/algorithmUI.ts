@@ -63,6 +63,7 @@ export const initialAlgorithmUIState: AlgorithmUIState = {
 		width: 0,
 		name: '',
 		params: [],
+		outputParams: [],
 		templateParams: [],
 		position: { x: 0, y: 0 },
 		resultType: '',
