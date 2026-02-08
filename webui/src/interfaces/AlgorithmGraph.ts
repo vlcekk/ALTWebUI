@@ -222,120 +222,13 @@ export const getOutNodes = (graph: AlgorithmGraph): AlgorithmParam[] => {
 	return result
 }
 
-export const serialize = (graph: AlgorithmGraph) => {
-	let edges = graph.edges
-
-	const nodesSeq = graph.nodes.toSeq()
-
-	let nodes = graph.nodes
-	const inputs = inputMaps(graph.nodes)
-	let algorithmNodes = nodes.filter((node) => node.nodeType === 'algorithm' || node.nodeType === 'customFunction')
-	const outputs: string[] = []
-	let customFunctions: Set<string> = Set<string>()
-
-	nodesSeq
-		.filter((node) => node.nodeType === 'customFunction')
-		.forEach((node) => {
-			if (node.value) {
-				customFunctions = customFunctions.add(customFunctionToString(node.value as CustomFunction))
-			}
-		})
-
-	nodesSeq
-		.filter((node) => node.nodeType === 'inputAutomaton')
-		.forEach((node) => {
-			algorithmNodes = algorithmNodes.set(node.id, {
-				...node,
-				name: 'string::Parse',
-				templateParams: ['automaton::Automaton']
-			})
-
-			let data = emptyAutomaton
-			if (typeof node.value === 'object') {
-				data = toAutomaton(node.value as Data)
-			}
-
-			const inputId = uuidv4()
-			inputs.strings = inputs.strings.set(inputId, {
-				value: serializeAutomaton(data)
-			})
-
-			edges = createEdge(inputId, node.id, edges)
-		})
-
-	nodesSeq
-		.filter((node) => node.nodeType === 'inputGrammar')
-		.forEach((node) => {
-			algorithmNodes = algorithmNodes.set(node.id, {
-				...node,
-				name: 'string::Parse',
-				templateParams: ['grammar::Grammar']
-			})
-
-			const inputId = uuidv4()
-			inputs.strings = inputs.strings.set(inputId, {
-				value: grammarToString(node.value as GrammarData)
-			})
-
-			edges = createEdge(inputId, node.id, edges)
-		})
-
-	nodesSeq
-		.filter((node) => inputNodeTypesToParse.includes(node.nodeType as InputNodeTypesToParse))
-		.forEach((node) => {
-			algorithmNodes = algorithmNodes.set(node.id, {
-				...node,
-				name: 'string::Parse',
-				templateParams: parsedInputType[node.nodeType as InputNodeTypesToParse].templateParams
-			})
-
-			const inputId = uuidv4()
-			inputs.strings = inputs.strings.set(inputId, {
-				value: node.value
-			})
-
-			edges = createEdge(inputId, node.id, edges)
-		})
-
-	nodesSeq
-		.filter((node) => isOutputNode(node.nodeType))
-		.forEach((node) => {
-			outputs.push(node.id)
-		})
-
-	return {
-		version: CURRENT_JSON_VERSION,
-		customFunctions: Array.from(customFunctions),
-		graph: {
-			inputs: {
-				bools: inputs.bools.toJS(),
-				ints: inputs.ints.toJS(),
-				doubles: inputs.doubles.toJS(),
-				strings: inputs.strings.toJS()
-			},
-			algorithms: algorithmNodes
-				.map(({ name, templateParams }) => ({ name, templateParams }))
-				.toJS(),
-			outputs,
-			pipes: edges
-				.valueSeq()
-				.map((edge) => ({
-					from: edge.startNodeId,
-					to: edge.endNodeId,
-					paramIndex: edge.endParamIndex
-				}))
-				.toArray()
-		}
-	}
-}
-
 interface outputWithName{
 	id: string,
 	name: string,
 }
 
 
-export const serialize2 = (graph: AlgorithmGraph) => {
+export const serialize = (graph: AlgorithmGraph) => {
 	let edges = graph.edges
 	const nodesSeq = graph.nodes.toSeq()
 
@@ -352,7 +245,7 @@ export const serialize2 = (graph: AlgorithmGraph) => {
 		.forEach((node) => {
 			const subCanvasId = node.id
 			const subCanvasGraph = node.value as AlgorithmGraph
-			const subCanvasSerialized = serialize2(subCanvasGraph)
+			const subCanvasSerialized = serialize(subCanvasGraph)
 
 
 
