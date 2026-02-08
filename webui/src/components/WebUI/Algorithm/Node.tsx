@@ -235,7 +235,7 @@ function Node(props: Props, textRef: React.Ref<SVGTextElement>) {
 				&&
 				(data.nodeType === "subCanvas"
 					?
-					data.outputParams?.map((param, index) => (
+					data.outputParams?.sort((a, b) => (a.name > b.name) ? 1 : -1).map((param, index) => (
 						<ParamNode
 							key={index}
 							nodeId={data.id}

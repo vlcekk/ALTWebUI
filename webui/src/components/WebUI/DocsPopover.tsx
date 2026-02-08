@@ -52,7 +52,7 @@ export const DocsPopover = (props: DocsPopoverProps) => {
                 {overload.params.map((param, paramIndex) => createParam(param, paramIndex + 1))}
                 {(overload.multipleResultTypes)
                     ?
-                    overload.multipleResultTypes.map((param) =>
+                    overload.multipleResultTypes.sort((a, b) => (a.name > b.name) ? 1 : -1).map((param) =>
                         <Param
                             name={param.name}
                             type={param.type}

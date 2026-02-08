@@ -194,15 +194,30 @@ export const getOutNodes = (graph: AlgorithmGraph): AlgorithmParam[] => {
 
 				const connectedNode = graph.edges.toSeq().find((edge) => edge.endNodeId === node.id)
 				if (connectedNode) {
-					result.push({
-						name: node.name,
-						type: graph.nodes.get(connectedNode.startNodeId)!.resultType
-					})
+					const sourceNode = graph.nodes.get(connectedNode.startNodeId)
+					
+					if (sourceNode?.nodeType === "subCanvas") {
+						const nestedGraph = sourceNode.value as AlgorithmGraph
+						const nestedOutNodes = getOutNodes(nestedGraph)
+						const paramIndex = connectedNode.startParamIndex ?? 0
+						if (nestedOutNodes[paramIndex]) {
+							result.push({
+								name: node.name,
+								type: nestedOutNodes[paramIndex].type
+							})
+						}
+					} else {
+						result.push({
+							name: node.name,
+							type: sourceNode!.resultType
+						})
+					}
 				}
 
 			}
 		})
-
+	//TODO force names to be unique or add IDs to params
+	result.sort((a, b) => (a.name > b.name) ? 1 : -1)
 
 	return result
 }
@@ -314,6 +329,12 @@ export const serialize = (graph: AlgorithmGraph) => {
 	}
 }
 
+interface outputWithName{
+	id: string,
+	name: string,
+}
+
+
 export const serialize2 = (graph: AlgorithmGraph) => {
 	let edges = graph.edges
 	const nodesSeq = graph.nodes.toSeq()
@@ -321,7 +342,7 @@ export const serialize2 = (graph: AlgorithmGraph) => {
 	let nodes = graph.nodes
 	const inputs = inputMaps(graph.nodes)
 	let algorithmNodes = nodes.filter((node) => node.nodeType === 'algorithm' || node.nodeType === 'customFunction')
-	const outputs: string[] = []
+	const outputs: outputWithName[] = []
 	let customFunctions: Set<string> = Set<string>()
 
 	let algorithms: Record<string, any> = {}
@@ -360,13 +381,13 @@ export const serialize2 = (graph: AlgorithmGraph) => {
 
 
 
-			let outputs = Set(subCanvasSerialized.graph.outputs)
-			let nodesGoingOut: string[] = []
+			let subOutputs = Set(subCanvasSerialized.graph.outputs)
+			let nodesGoingOut: { [outputNodeId: string]: string } = {}
 
 			subCanvasSerialized.graph.pipes.forEach((pipe: any) => {
 				const mappedFrom = idMap[pipe.from] ?? pipe.from
-				if (outputs.has(pipe.to)) {
-					nodesGoingOut.push(mappedFrom)
+				if (subOutputs.has(pipe.to)) {
+					nodesGoingOut[pipe.to] = mappedFrom
 				}
 				else {
 					const mappedTo = idMap[pipe.to] ?? pipe.to
@@ -406,13 +427,15 @@ export const serialize2 = (graph: AlgorithmGraph) => {
 						}
 					}
 				}
-				//TODO indexovat nějak
 				else if (edge.startNodeId === subCanvasId) {
-					return {
-						...edge,
-						startNodeId: nodesGoingOut[edge.startParamIndex!]
+					const outputNodeId = subCanvasSerialized.graph.outputs[edge.startParamIndex!]
+					const mappedNodeId = nodesGoingOut[outputNodeId]
+					if (mappedNodeId) {
+						return {
+							...edge,
+							startNodeId: mappedNodeId
+						}
 					}
-
 				}
 				return edge
 			})
@@ -494,8 +517,10 @@ export const serialize2 = (graph: AlgorithmGraph) => {
 	nodesSeq
 		.filter((node) => isOutputNode(node.nodeType))
 		.forEach((node) => {
-			outputs.push(node.id)
+			outputs.push({id: node.id, name: node.name})
 		})
+
+	outputs.sort((a, b) => (a.name > b.name) ? 1 : -1)
 
 	algorithms = Object.assign(algorithms, algorithmNodes
 		.map(({ name, templateParams }) => ({ name, templateParams }))
@@ -512,7 +537,7 @@ export const serialize2 = (graph: AlgorithmGraph) => {
 				strings: inputs.strings.toJS()
 			},
 			algorithms: algorithms,
-			outputs,
+			outputs: outputs.map(x => x.id),
 			pipes: edges
 				.valueSeq()
 				.map((edge) => ({
