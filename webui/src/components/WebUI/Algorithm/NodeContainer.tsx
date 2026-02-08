@@ -27,6 +27,7 @@ const {
 	set,
 	position: positionAutomaton,
 	openOutputDialog,
+	openEditOutputDialog,
 	openInputDialog,
 	openCustomFunctionDialog,
 	resizeNode,
@@ -64,6 +65,7 @@ const nodeSelector = (id: string) => (state: ReduxState) => {
 			width: 0,
 			name: '',
 			params: [],
+			outputParams: [],
 			templateParams: [],
 			position: { x: 0, y: 0 },
 			resultType: '',
@@ -252,6 +254,11 @@ const NodeContainer = (props: Props) => {
 						break
 					case "customFunction":
 						dispatch(openCustomFunctionDialog(id, data.value))
+						break
+					case "output":
+						dispatch(openEditOutputDialog(id))
+						break
+
 				}
 			}),
 		[dispatch, id, data.nodeType, data.value]
@@ -281,21 +288,22 @@ const NodeContainer = (props: Props) => {
 	}, [dispatch, data.nodeType, outputValue])
 
 	const handleCopy = React.useCallback(() =>
-			batch(() => {
-				dispatch(
-					updateGhostNode({
-						nodeType: data.nodeType,
-						name: data.name,
-						position: data.position,
-						height: data.height,
-						width: data.width,
-						params: data.params,
-						resultType: data.resultType,
-						value: data.value
-					})
-				)
-				dispatch(setBuildNode(true))
-			}),
+		batch(() => {
+			dispatch(
+				updateGhostNode({
+					nodeType: data.nodeType,
+					name: data.name,
+					position: data.position,
+					height: data.height,
+					width: data.width,
+					params: data.params,
+					outputParams: data.outputParams,
+					resultType: data.resultType,
+					value: data.value
+				})
+			)
+			dispatch(setBuildNode(true))
+		}),
 		[dispatch, data]
 	)
 
@@ -311,7 +319,7 @@ const NodeContainer = (props: Props) => {
 			}}
 			isSelected={isSelected}
 			hasTransitionSelected={hasTransitionSelected}
-			showEditButton={isInputNode(data.nodeType) || isCustomFunction(data.nodeType)}
+			showEditButton={isInputNode(data.nodeType) || isCustomFunction(data.nodeType) || data.nodeType === "output"}
 			showCopyButton={isCustomFunction(data.nodeType)}
 			hasValue={!!(outputValue?.result)}
 			hasOutput={!isOutputNode(data.nodeType)}

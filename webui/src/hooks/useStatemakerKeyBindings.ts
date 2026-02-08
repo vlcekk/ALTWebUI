@@ -1,7 +1,7 @@
 import React, { useCallback } from 'react'
 import { batch, useSelector, useDispatch } from 'react-redux'
 
-import { saveState, loadState } from '../utils/persist'
+import { saveState, loadState } from '../utils/persists/statePersist'
 import { Actions, ReduxState } from '../reducers'
 import { stateCanvasActions } from '../reducers/stateCanvas'
 

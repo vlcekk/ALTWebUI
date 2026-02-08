@@ -6,6 +6,9 @@ import GrammarData from 'interfaces/GrammarData'
 import { TableAutomaton } from 'interfaces/TableRow'
 import { CustomFunction } from 'interfaces/CustomFunction'
 
+import { AlgorithmGraph } from './AlgorithmGraph'
+
+
 interface ParsedInputParameters {
 	name: string
 	templateParams: string[]
@@ -53,6 +56,7 @@ export const outputNodeTypes = [
 export const algorithmNodeTypes = [
 	'algorithm',
 	'customFunction',
+	'subCanvas',
 	...inputNodeTypes,
 	...outputNodeTypes
 ] as const
@@ -76,8 +80,10 @@ export const isOutputNode = (
 ): nodeType is OutputNodeType =>
 	outputNodeTypes.includes(nodeType as OutputNodeType)
 
-export type AlgorithmNodeValue = string | number | boolean | StateData | GrammarData | TableAutomaton | CustomFunction
+export type AlgorithmNodeValue = string | number | boolean | StateData | GrammarData | TableAutomaton | CustomFunction | AlgorithmGraph
 
+
+//TODO maybe outputParams mandatory
 export default interface AlgorithmNode {
 	id: string
 	nodeType: AlgorithmNodeType
@@ -86,6 +92,7 @@ export default interface AlgorithmNode {
 	height: number
 	width: number
 	params: AlgorithmParam[]
+	outputParams: AlgorithmParam[]
 	templateParams: AlibTemplateType[]
 	resultType: AlibType
 	overloads?: Overload[]
@@ -93,14 +100,15 @@ export default interface AlgorithmNode {
 	docs?: string
 }
 
-export const emptyNode : AlgorithmNode = {
+export const emptyNode: AlgorithmNode = {
 	id: '',
 	nodeType: 'algorithm',
 	name: '',
-	position: {x: 0, y: 0},
+	position: { x: 0, y: 0 },
 	height: 0,
 	width: 0,
 	params: [],
+	outputParams: [],
 	templateParams: [],
 	resultType: ''
 }

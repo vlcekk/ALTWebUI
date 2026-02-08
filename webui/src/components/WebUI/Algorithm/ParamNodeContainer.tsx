@@ -14,12 +14,14 @@ export interface ParamNodeContainerProps {
 	y: number
 	name?: string
 	type: AlibType
+	isOutput: boolean
 }
 
-const ParamNodeContainer = (props: ParamNodeContainerProps) => {
-	const { nodeId, paramIndex } = props
 
-	const isOutput = paramIndex === undefined
+//TODO correct index mapping
+const ParamNodeContainer = (props: ParamNodeContainerProps) => {
+	const { nodeId, paramIndex, isOutput } = props
+
 
 	const dispatch = useDispatch()
 	const { edges, ghostEdge, buildEdge, hasError, cursorMode } = useSelector(
@@ -28,8 +30,8 @@ const ParamNodeContainer = (props: ParamNodeContainerProps) => {
 				isOutput
 					? (edge) => edge.startNodeId === nodeId
 					: (edge) =>
-							edge.endNodeId === nodeId &&
-							edge.endParamIndex === paramIndex
+						edge.endNodeId === nodeId &&
+						edge.endParamIndex === paramIndex
 			)
 
 			return {
@@ -46,7 +48,7 @@ const ParamNodeContainer = (props: ParamNodeContainerProps) => {
 		}
 	)
 
-	const { castData } = useSelector((state : ReduxState) => { return { castData: state.workerDefinitions.casts }})
+	const { castData } = useSelector((state: ReduxState) => { return { castData: state.workerDefinitions.casts } })
 
 	const handleMouseDown = useCallback(() => {
 		if (buildEdge || cursorMode === 'move') return
@@ -56,7 +58,7 @@ const ParamNodeContainer = (props: ParamNodeContainerProps) => {
 
 			if (isOutput)
 				return dispatch(
-					updateGhostEdge({ startNodeId: nodeId, endNodeId: '' })
+					updateGhostEdge({ startNodeId: nodeId, startParamIndex: paramIndex, endNodeId: '' })
 				)
 
 			edges.forEach((edge) => dispatch(deleteEdge(edge.id)))

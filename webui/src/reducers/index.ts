@@ -50,6 +50,13 @@ import {
 	workerDefinitionsActions,
 } from './workerDefinitions'
 
+import {
+	SubCanvasesState,
+	initialSubCanvasesState,
+	localStorageSubCanvasesReducer as subCanvasesReducer,
+	subCanvasesActions,
+} from './subCanvases'
+
 export const undoStatemakerActionType = 'undoStatemaker'
 export const redoStatemakerActionType = 'redoStatemaker'
 export const undoAlgorithmActionType = 'undoAlgorithm'
@@ -64,6 +71,7 @@ export const Actions = {
 	...algorithmDataActions,
 	...algorithmUIActions,
 	...workerDefinitionsActions,
+	...subCanvasesActions,
 	undoStatemaker: () => createAction(undoStatemakerActionType),
 	redoStatemaker: () => createAction(redoStatemakerActionType),
 	undoAlgorithm: () => createAction(undoAlgorithmActionType),
@@ -81,6 +89,7 @@ export interface ReduxState {
 	service: ServiceState
 	algorithmUI: AlgorithmUIState
 	workerDefinitions: WorkerDefinitionsState
+	subCanvases: SubCanvasesState
 }
 
 export const initialState: ReduxState = {
@@ -108,6 +117,7 @@ export const initialState: ReduxState = {
 	service: initialServiceState,
 	algorithmUI: initialAlgorithmUIState,
 	workerDefinitions: initialWorkerDefinitionsState,
+	subCanvases: initialSubCanvasesState
 }
 
 /** Main app reducer */
@@ -135,6 +145,7 @@ const reducer = combineReducers<ReduxState>({
 	service: serviceReducer as any,
 	algorithmUI: algorithmUIReducer,
 	workerDefinitions: workerDefinitionsReducer,
+	subCanvases: subCanvasesReducer
 })
 
 export default reducer

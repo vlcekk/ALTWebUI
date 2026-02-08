@@ -8,7 +8,8 @@ import ParamNode from './ParamNodeContainer'
 import {
 	inputParamNodePosition,
 	outputParamNodePosition,
-	lineOffset
+	lineOffset,
+	multipleOutputParamNodePosition
 } from 'utils/positioning'
 import { SVGButton } from '../SVGButton'
 import { getNodeLabel } from 'utils/textSize'
@@ -181,7 +182,7 @@ function Node(props: Props, textRef: React.Ref<SVGTextElement>) {
 			>
 				{text.map(textLines)}
 			</text>
-			{data.nodeType === 'algorithm' && (
+			{(data.nodeType === 'algorithm' || data.nodeType === 'subCanvas') && (
 				<React.Fragment>
 					<SVGButton
 						x={x + width}
@@ -194,15 +195,19 @@ function Node(props: Props, textRef: React.Ref<SVGTextElement>) {
 						anchorEl={anchorEl}
 						name={data.name}
 						templateParams={data.templateParams}
-						overloads={data.overloads!}
-						docs={data.docs!}
+						overloads={
+							data.nodeType === 'algorithm'
+								? data.overloads!
+								: [{ params: data.params, resultType: '', multipleResultTypes: data.outputParams }]
+						}
+						docs={data.docs || ''}
 						onClose={handleClose}
 					/>
 				</React.Fragment>
 			)}
 			{showEditButton && (
 				<SVGButton
-					x={data.position.x}
+					x={hasValue ? data.position.x - 20 : data.position.x}
 					y={y}
 					onClick={onEdit}
 					icon={EditIcon}
@@ -219,25 +224,44 @@ function Node(props: Props, textRef: React.Ref<SVGTextElement>) {
 			{hasValue
 				&& !isCustomFunction(data.nodeType) && (
 					<SVGButton
-					className={classes.viewButton}
-					x={data.position.x}
-					y={y}
-					onClick={onView}
-					icon={VisibilityIcon}
-				/>
-			)}
-			{hasOutput && (
-				<ParamNode
-					nodeId={data.id}
-					type={data.resultType}
-					{...outputParamNodePosition(data)}
-				/>
-			)}
+						className={classes.viewButton}
+						x={showEditButton ? data.position.x + 20 : data.position.x}
+						y={y}
+						onClick={onView}
+						icon={VisibilityIcon}
+					/>
+				)}
+			{hasOutput
+				&&
+				(data.nodeType === "subCanvas"
+					?
+					data.outputParams?.sort((a, b) => (a.name > b.name) ? 1 : -1).map((param, index) => (
+						<ParamNode
+							key={index}
+							nodeId={data.id}
+							paramIndex={index}
+							isOutput={true}
+							{...param}
+							{...multipleOutputParamNodePosition(data, index)}
+						/>
+					))
+					:
+					(
+						<ParamNode
+							nodeId={data.id}
+							type={data.resultType}
+							isOutput={true}
+							paramIndex={0}
+							{...outputParamNodePosition(data)}
+						/>
+					))
+			}
 			{data.params.map((param, index) => (
 				<ParamNode
 					key={index}
 					paramIndex={index}
 					nodeId={data.id}
+					isOutput={false}
 					{...param}
 					{...inputParamNodePosition(data, index)}
 				/>

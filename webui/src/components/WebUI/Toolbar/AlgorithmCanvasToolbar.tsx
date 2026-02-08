@@ -7,7 +7,8 @@ import {
 	Redo as RedoIcon,
 	Delete as DeleteIcon,
 	HelpOutline as HelpIcon,
-	BugReport as BugReportIcon
+	BugReport as BugReportIcon,
+	Save as SaveIcon
 } from '@material-ui/icons'
 import { CanvasToolbar } from '../../Toolbar/CanvasToolbar'
 import { ReduxState } from '../../../reducers'
@@ -23,12 +24,15 @@ import { useAlgorithmExport } from '../../../hooks/useAlgorithmExport'
 import { useAlgorithmImport } from '../../../hooks/useAlgorithmImport'
 import { useAlgorithmDelete } from '../../../hooks/useAlgorithmDelete'
 import { algorithmUIActions } from '../../../reducers/algorithmUI'
+
 import { AdvancedSettings } from 'components/Toolbar/advanced/AdvancedSettings'
+import { SaveSubCanvasDialog } from 'components/Toolbar/advanced/SaveSubCanvasDialog'
 
 const { toggleGrid, setCursorMode, zoom } = algorithmCanvasActions
 const { clear } = algorithmDataActions
 const { undoAlgorithm, redoAlgorithm } = Actions
-const { toggleHint, toggleAdvancedSettings } = algorithmUIActions
+const { toggleHint, toggleAdvancedSettings, toggleSaveDialog } = algorithmUIActions
+
 
 const useStyles = makeStyles((theme) => ({
 	root: {
@@ -65,7 +69,8 @@ export const AlgorithmCanvasToolbar = () => {
 		elementSelected,
 		pastEmpty,
 		futureEmpty,
-		showHint
+		showHint,
+		algorithmData,
 	} = useSelector((state: ReduxState) => ({
 		cursorMode: state.algorithmCanvas.cursorMode,
 		gridOn: state.algorithmCanvas.gridOn,
@@ -74,7 +79,8 @@ export const AlgorithmCanvasToolbar = () => {
 			state.algorithmCanvas.selectedEdge,
 		pastEmpty: state.algorithmData.past.length === 0,
 		futureEmpty: state.algorithmData.future.length === 0,
-		showHint: state.algorithmUI.showHint
+		showHint: state.algorithmUI.showHint,
+		algorithmData: state.algorithmData.present,
 	}))
 
 	const handleDelete = useAlgorithmDelete()
@@ -102,9 +108,15 @@ export const AlgorithmCanvasToolbar = () => {
 		dispatch
 	])
 
-	const handleAdvancedSettings = useCallback(() => 
+	const handleAdvancedSettings = useCallback(() =>
 		dispatch(toggleAdvancedSettings()), [dispatch]
 	)
+
+	const handleSaveSubcanvasDialog = useCallback(() =>
+		dispatch(
+			toggleSaveDialog()
+		),
+		[dispatch, algorithmData])
 
 	const handleShare = useAlgorithmShare()
 	const handleExport = useAlgorithmExport()
@@ -120,6 +132,7 @@ export const AlgorithmCanvasToolbar = () => {
 	return (
 		<div className={classes.root}>
 			<AdvancedSettings />
+			<SaveSubCanvasDialog />
 			<CanvasToolbar
 				cursorMode={cursorMode}
 				gridOn={gridOn}
@@ -131,6 +144,12 @@ export const AlgorithmCanvasToolbar = () => {
 				onAdvancedSettings={handleAdvancedSettings}
 			/>
 			<Paper>
+				<ElementButton
+					Icon={SaveIcon}
+					label="Save canvas as subCanvas"
+					selected={false}
+					onAction={handleSaveSubcanvasDialog} />
+
 				<ElementButton
 					Icon={DeleteIcon}
 					label="Delete selected"

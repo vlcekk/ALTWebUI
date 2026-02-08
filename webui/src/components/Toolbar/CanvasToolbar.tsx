@@ -8,6 +8,7 @@ import GridIcon from '@material-ui/icons/GridOn'
 import SettingsIcon from '@material-ui/icons/Settings'
 import ElementButton from './ElementButton'
 import { CursorMode } from '../../interfaces/Canvas'
+import { Save } from '@material-ui/icons'
 
 interface CanvasToolbarProps {
 	cursorMode: CursorMode
@@ -17,7 +18,7 @@ interface CanvasToolbarProps {
 	onZoomIn: () => void
 	onZoomOut: () => void
 	onGrid: () => void
-	onAdvancedSettings?: () => void
+	onAdvancedSettings: () => void
 }
 
 export const CanvasToolbar = (props: CanvasToolbarProps) => {
@@ -64,11 +65,11 @@ export const CanvasToolbar = (props: CanvasToolbarProps) => {
 				selected={gridSelected}
 				onAction={onGrid}
 			/>
-			<ElementButton 
-			Icon={SettingsIcon}
-			label="Advanced settings"
-			selected={false}
-			onAction={onAdvancedSettings}/>
+			<ElementButton
+				Icon={SettingsIcon}
+				label="Advanced settings"
+				selected={false}
+				onAction={onAdvancedSettings} />
 		</Paper>
 	)
 }

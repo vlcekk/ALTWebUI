@@ -50,7 +50,8 @@ function GhostNodeContainer(props: GhostNodeProps) {
 
 	const text = getNodeLabelText(data.name, data.templateParams)
 
-	const textRef = useNodeSize(text, handleTextChange, data.params.length, true)
+	const maxParamsCount: number = Math.max(data.params.length, (data.outputParams ? data.outputParams.length : 0));
+	const textRef = useNodeSize(text, handleTextChange, maxParamsCount, true)
 
 	// Create new node
 	const handleMouseUp = React.useCallback(() => {
@@ -69,7 +70,8 @@ function GhostNodeContainer(props: GhostNodeProps) {
 					nodeType: data.nodeType,
 					value: data.value,
 					overloads: data.overloads,
-					docs: data.docs
+					docs: data.docs,
+					outputParams: data.outputParams
 				})
 			)
 			dispatch(setBuildNode(false))

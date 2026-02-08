@@ -43,6 +43,7 @@ export const AlgorithmListItem = (props: AlgorithmListItemProps) => {
 						templateParams: algorithm.templateParams,
 						nodeType: 'algorithm',
 						params: overloads[0].params,
+						outputParams: [],
 						resultType: overloads[0].resultType,
 						overloads: overloads,
 						docs: docs

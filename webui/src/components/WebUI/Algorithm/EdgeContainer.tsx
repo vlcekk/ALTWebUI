@@ -5,7 +5,8 @@ import useAlgorithmPosition from '../../../hooks/useAlgorithmPosition'
 import { ReduxState } from '../../../reducers'
 import {
 	outputParamNodePosition,
-	inputParamNodePosition
+	inputParamNodePosition,
+	multipleOutputParamNodePosition
 } from '../../../utils/positioning'
 // import { hasTransitionError } from '../../../utils/errors'
 import Edge from './Edge'
@@ -13,6 +14,7 @@ import { algorithmCanvasActions } from '../../../reducers/algorithmCanvas'
 import { add } from '../../../interfaces/Position'
 import { paramNodeRadius } from './ParamNode'
 import AlgorithmNode, { emptyNode } from '../../../interfaces/AlgorithmNode'
+import Position from '../../../interfaces/Position'
 
 interface Props {
 	id: string
@@ -100,8 +102,11 @@ const EdgeContainer = (props: Props) => {
 		}
 	}
 
-	const fromPoint = outputParamNodePosition(startNode)
-	fromPoint.x += paramNodeRadius
+	//TODO make it universal
+	const fromPoint =
+		startNode.nodeType === "subCanvas"
+			? multipleOutputParamNodePosition(startNode, data.startParamIndex!) //TODO ad default fro startParamIndex
+			: outputParamNodePosition(startNode);
 
 	const toPoint = inputParamNodePosition(endNode, data.endParamIndex)
 	toPoint.x -= paramNodeRadius
