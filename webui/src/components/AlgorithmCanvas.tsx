@@ -9,12 +9,13 @@ import GhostEdge from './WebUI/Algorithm/GhostEdgeContainer'
 import useAlgorithmCanvas from '../hooks/useAlgorithmCanvas'
 import { ReduxState } from '../reducers'
 import { algorithmCanvasActions } from '../reducers/algorithmCanvas'
+import NodeMenu from './WebUI/Algorithm/NodeMenu'
 
-const { setBuildEdge } = algorithmCanvasActions
+const { setBuildEdge, setNodeMenuClosed } = algorithmCanvasActions
 
 const AlgorithmCanvas = () => {
 	const dispatch = useDispatch()
-	const { nodes, edges, showGrid, scale, offset, buildEdge } = useSelector(
+	const { nodes, edges, showGrid, scale, offset, buildEdge, nodeMenu } = useSelector(
 		(state: ReduxState) => ({
 			nodes: state.algorithmData.present.nodes,
 			edges: state.algorithmData.present.edges,
@@ -22,6 +23,7 @@ const AlgorithmCanvas = () => {
 			scale: state.algorithmCanvas.scale,
 			offset: state.algorithmCanvas.offset,
 			buildEdge: state.algorithmCanvas.buildEdge,
+			nodeMenu: state.algorithmCanvas.nodeMenu,
 		})
 	)
 
@@ -33,6 +35,12 @@ const AlgorithmCanvas = () => {
 		if (buildEdge) dispatch(setBuildEdge(false))
 	}, [dispatch, buildEdge])
 
+	const onClick = useCallback(() => {
+		if (nodeMenu.open){
+			dispatch(setNodeMenuClosed())
+		}
+	}, [dispatch, nodeMenu])
+
 	return (
 		<Canvas
 			ref={canvasRef}
@@ -40,6 +48,7 @@ const AlgorithmCanvas = () => {
 			scale={scale}
 			offset={offset}
 			onMouseUp={onMouseUp}
+			onClick={onClick}
 		>
 			{edges
 				.valueSeq()
@@ -47,6 +56,7 @@ const AlgorithmCanvas = () => {
 				.map(({ id }) => (
 					<Edge key={id} id={id} canvasRef={canvasRef} />
 				))}
+
 			<GhostEdge canvasRef={canvasRef} />
 			{nodes
 				.valueSeq()
@@ -55,6 +65,7 @@ const AlgorithmCanvas = () => {
 					<Node key={id} id={id} canvasRef={canvasRef} />
 				))}
 			<GhostNode canvasRef={canvasRef} />
+			<NodeMenu />
 		</Canvas>
 	)
 }

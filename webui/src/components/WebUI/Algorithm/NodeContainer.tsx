@@ -21,6 +21,7 @@ const {
 	positionNode,
 	setBuildNode,
 	setPositioningNode,
+	setNodeMenuOpen,
 	selectNode,
 	setMouseDownOffset,
 	setStatemakerOpen,
@@ -228,6 +229,24 @@ const NodeContainer = (props: Props) => {
 		]
 	)
 
+	// node menu (right click)
+	const handleContextMenu = React.useCallback(
+		(e: React.MouseEvent<SVGGElement>) => {
+			e.preventDefault()
+			e.stopPropagation()
+			dispatch(selectNode(id))
+			dispatch(setPositioningNode(''))
+			const rawPosition = cursorPositionOnCanvas(
+				canvasRef.current!,
+				e.clientX,
+				e.clientY
+			)
+			const menuPosition = normalize(rawPosition, offset, scale)
+			dispatch(setNodeMenuOpen(id, menuPosition))
+		},
+		[dispatch, id, canvasRef, offset, scale]
+	)
+
 	const handleEdit = React.useCallback(
 		() =>
 			batch(() => {
@@ -326,6 +345,7 @@ const NodeContainer = (props: Props) => {
 			onMouseDown={handleMouseDown}
 			onMouseUp={handleMouseUp}
 			onMouseMove={handleMouseMove}
+			onContextMenu={handleContextMenu}
 			onEdit={handleEdit}
 			onCopy={handleCopy}
 			onView={handleView}

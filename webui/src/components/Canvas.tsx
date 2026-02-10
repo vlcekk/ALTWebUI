@@ -17,6 +17,7 @@ interface CanvasProps extends React.HTMLProps<SVGSVGElement> {
 	offset: Position
 	scale: number
 	onMouseUp?: (e: React.MouseEvent<SVGSVGElement>) => any
+	onClick?: (e: React.MouseEvent<SVGSVGElement>) => any
 }
 
 const useStyles = makeStyles({
@@ -52,7 +53,7 @@ const useStyles = makeStyles({
  */
 const Canvas = React.forwardRef<SVGSVGElement, CanvasProps>(
 	(props, ref) => {
-		const { id, showGrid, offset, scale, onMouseUp } = props
+		const { id, showGrid, offset, scale, onMouseUp, onClick } = props
 
 		const classes = useStyles()
 
@@ -66,7 +67,7 @@ const Canvas = React.forwardRef<SVGSVGElement, CanvasProps>(
 		const transform = `scale(${scale}), ${translate}`
 
 		return (
-			<svg id={id} ref={ref} className={classes.root} onMouseUp={onMouseUp}>
+			<svg id={id} ref={ref} className={classes.root} onMouseUp={onMouseUp} onClick={onClick}>
 				<g transform={transform}>
 					<defs className={classes.gridPattern}>
 						<pattern

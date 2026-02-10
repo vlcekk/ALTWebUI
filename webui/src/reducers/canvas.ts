@@ -28,6 +28,12 @@ export const canvasActionsFactory = (canvasId: string) => ({
 	/** Sets id of state being positioned */
 	setPositioningNode: (id: string) =>
 		createCanvasAction(canvasId, 'setPositioningNode', id),
+	/** Sets Node id and position of node menu */
+	setNodeMenuOpen: (id: string, position: Position) =>
+		createCanvasAction(canvasId, 'setNodeMenuOpen', { id, position }),
+	/** Closes node menu */
+	setNodeMenuClosed: () =>
+		createCanvasAction(canvasId, 'setNodeMenuClosed'),
 	/** Sets scale and offset of new zoom factor */
 	zoom: (factor: number, to?: Position) =>
 		createCanvasAction(canvasId, 'zoom', { factor, to }),
@@ -77,6 +83,12 @@ export interface CanvasState {
 	mouseDownOffset: Position
 	/** Toggles grid on/off */
 	gridOn: boolean
+
+	nodeMenu: {
+		open: boolean
+		id: string
+		position: Position
+	}
 }
 
 export const initialState: CanvasState = {
@@ -90,7 +102,12 @@ export const initialState: CanvasState = {
 	buildNode: false,
 	buildEdge: false,
 	mouseDownOffset: { x: 0, y: 0 },
-	gridOn: false
+	gridOn: false,
+	nodeMenu: {
+		open: false,
+		id: '',
+		position: { x: 0, y: 0 }
+	}
 }
 
 export const canvasReducerFactory = (canvasId: string) => {
@@ -122,6 +139,29 @@ export const canvasReducerFactory = (canvasId: string) => {
 					positioningNode: action.payload as string
 				}
 			}
+			case actionType('setNodeMenuOpen'): {
+				const { id, position } = action.payload as { id: string, position: Position }
+				console.log("Opening node menu with id:", id, "at position:", position)
+				return {
+					...state,
+					nodeMenu: {
+						open: true,
+						id,
+						position
+					}
+				}
+			}
+			case actionType('setNodeMenuClosed'): {
+				return {
+					...state,
+					nodeMenu: {
+						id: '',
+						position: { x: 0, y: 0 },
+						open: false
+					}
+				}
+			}
+
 			case actionType('zoom'): {
 				const { factor, to } = action.payload as { factor: number, to: Position }
 				const newScale = state.scale + factor

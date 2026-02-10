@@ -31,6 +31,7 @@ interface Props {
 	onMouseUp?: (e: React.MouseEvent<SVGRectElement, MouseEvent>) => void
 	onMouseDown?: (e: React.MouseEvent<SVGRectElement, MouseEvent>) => void
 	onMouseMove?: (e: React.MouseEvent<SVGRectElement, MouseEvent>) => void
+	onContextMenu?: (e: React.MouseEvent<SVGGElement, MouseEvent>) => void
 	onEdit?: (e: React.MouseEvent<SVGGElement, MouseEvent>) => void
 	onCopy?: (e: React.MouseEvent<SVGGElement, MouseEvent>) => void
 	onView?: (e: React.MouseEvent<SVGGElement, MouseEvent>) => void
@@ -119,6 +120,7 @@ function Node(props: Props, textRef: React.Ref<SVGTextElement>) {
 		onMouseDown,
 		onMouseMove,
 		onMouseUp,
+		onContextMenu,
 		onEdit,
 		onCopy,
 		onView
@@ -167,6 +169,7 @@ function Node(props: Props, textRef: React.Ref<SVGTextElement>) {
 				onMouseUp={onMouseUp}
 				onMouseDown={onMouseDown}
 				onMouseMove={onMouseMove}
+				onContextMenu={onContextMenu}
 				data-error={hasError}
 				data-selected={isSelected}
 				data-transition-selected={hasTransitionSelected}
@@ -284,6 +287,7 @@ export default React.memo(React.forwardRef(Node), (prevProps, nextProps) => {
 	if (prevProps.onMouseDown !== nextProps.onMouseDown) return false
 	if (prevProps.onMouseMove !== nextProps.onMouseMove) return false
 	if (prevProps.onMouseUp !== nextProps.onMouseUp) return false
+	if(prevProps.onContextMenu !== nextProps.onContextMenu) return false
 	if (prevProps.hasTransitionSelected !== nextProps.hasTransitionSelected)
 		return false
 	if (prevProps.onEdit !== nextProps.onEdit) return false
