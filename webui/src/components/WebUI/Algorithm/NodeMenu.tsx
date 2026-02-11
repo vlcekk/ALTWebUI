@@ -1,20 +1,55 @@
 import { Button } from '@material-ui/core'
 import React from 'react'
-import { useSelector, useDispatch } from 'react-redux'
-import { ReduxState } from 'reducers'
+import { batch, useSelector, useDispatch } from 'react-redux'
+import { Actions, ReduxState } from 'reducers'
 import { NodeMenuElement } from './NodeMenuElement'
+import { add, toPosition } from 'interfaces/Position'
 
+
+const { updateGhostNode, setBuildNode } = Actions
 
 export const NodeMenu = () => {
     const dispatch = useDispatch()
 
-    const { nodeMenu } = useSelector((state: ReduxState) => ({
-        nodeMenu: state.algorithmCanvas.nodeMenu
-    }))
+    const { nodeMenu, nodes } = useSelector(
+        (state: ReduxState) => ({
+            nodeMenu: state.algorithmCanvas.nodeMenu,
+            nodes: state.algorithmData.present.nodes
+        })
+    )
 
-    if(!nodeMenu.open) return null
+    const handleCopy = React.useCallback(() => {
+        if (!nodeMenu.id || !nodes.get(nodeMenu.id)) return
+        const node = nodes.get(nodeMenu.id)!
+
+        batch(() => {
+            dispatch(
+                updateGhostNode({
+                    name: node.name,
+                    nodeType: node.nodeType,
+                    params: node.params,
+                    outputParams: node.outputParams,
+                    resultType: node.resultType,
+                    value: node.value,
+                    height: node.height,
+                    width: node.width,
+                    templateParams: node.templateParams,
+                    docs: node.docs,
+                    overloads: node.overloads,
+                })
+            )
+            dispatch(setBuildNode(true))
+        })
+    },
+        [dispatch, nodeMenu.id, nodes]
+    )
+
+    if (!nodeMenu.open) return null
     return (
-        <NodeMenuElement position={nodeMenu.position} />
+        <>
+            <NodeMenuElement position={nodeMenu.position} name="Duplicate" onClick={handleCopy} />
+            <NodeMenuElement position={add(nodeMenu.position, toPosition(0, 40))} name="Delete" onClick={() => { console.log("Delete clicked") }} />
+        </>
     )
 }
 

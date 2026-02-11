@@ -141,7 +141,6 @@ export const canvasReducerFactory = (canvasId: string) => {
 			}
 			case actionType('setNodeMenuOpen'): {
 				const { id, position } = action.payload as { id: string, position: Position }
-				console.log("Opening node menu with id:", id, "at position:", position)
 				return {
 					...state,
 					nodeMenu: {
