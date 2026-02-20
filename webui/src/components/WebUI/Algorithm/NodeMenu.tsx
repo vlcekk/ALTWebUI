@@ -6,7 +6,7 @@ import { NodeMenuElement } from './NodeMenuElement'
 import { add, toPosition } from 'interfaces/Position'
 
 
-const { updateGhostNode, setBuildNode } = Actions
+const { updateGhostNode, setBuildNode, deleteNode } = Actions
 
 export const NodeMenu = () => {
     const dispatch = useDispatch()
@@ -44,11 +44,16 @@ export const NodeMenu = () => {
         [dispatch, nodeMenu.id, nodes]
     )
 
+    const handleDelete = React.useCallback(() => {
+        if (!nodeMenu.id) return
+        dispatch(deleteNode(nodeMenu.id))
+    }, [dispatch, nodeMenu.id])
+
     if (!nodeMenu.open) return null
     return (
         <>
             <NodeMenuElement position={nodeMenu.position} name="Duplicate" onClick={handleCopy} />
-            <NodeMenuElement position={add(nodeMenu.position, toPosition(0, 40))} name="Delete" onClick={() => { console.log("Delete clicked") }} />
+            <NodeMenuElement position={add(nodeMenu.position, toPosition(0, 40))} name="Delete" onClick={handleDelete} />
         </>
     )
 }
