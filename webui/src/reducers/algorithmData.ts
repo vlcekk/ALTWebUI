@@ -24,6 +24,7 @@ import { NodeOutputs } from 'interfaces/NodeOutputs'
 import GrammarData, { grammarTypeMap } from 'interfaces/GrammarData'
 import { CustomFunction } from 'interfaces/CustomFunction'
 import { objectToGraph } from 'utils/persists/graphPersist'
+import { getNodeHeight, getNodeWidth } from 'utils/textSize'
 
 export const algorithmDataActions = {
 	addNode: (data: PartialProperties<AlgorithmNode, 'id'>) =>
@@ -70,7 +71,9 @@ export const algorithmDataActions = {
 	importGraph: (data: Omit<AlgorithmGraph, 'outputValues'>, castData: Casts) =>
 		createAction('importGraph', { data, castData }),
 
-	clear: () => createAction('clear')
+	clear: () => createAction('clear'),
+
+	connectOutputs: (id: string) => createAction('connectOutputs', id)
 }
 
 export type AlgorithmDataActions = ActionsUnion<typeof algorithmDataActions>
@@ -452,6 +455,106 @@ export const algorithmReducer = (
 		}
 		case 'clear': {
 			return { ...initialAlgorithmState }
+		}
+		case 'connectOutputs': {
+			const id = action.payload
+			const node = state.nodes.get(id)
+			if (!node) return state
+
+
+			const outputsCount = (node.outputParams && node.outputParams.length > 0)
+				? node.outputParams.length
+				: (node.resultType ? 1 : 0)
+
+			if (outputsCount === 0) return state
+
+
+			const outgoingEdges = Array.from(state.edges.values()).filter(
+				(edge) => edge.startNodeId === id
+			)
+
+
+			const connectedIndexes = new globalThis.Set<number>()
+			outgoingEdges.forEach((edge) => {
+				const paramIndex = typeof edge.startParamIndex === 'number' ? edge.startParamIndex : 0
+				connectedIndexes.add(paramIndex)
+			})
+
+			const unconnectedIndexes: number[] = []
+			for (let i = 0; i < outputsCount; i++) {
+				if (!connectedIndexes.has(i)) {
+					unconnectedIndexes.push(i)
+				}
+			}
+
+
+			if (unconnectedIndexes.length === 0) return state
+
+
+
+			let newNodes = state.nodes
+			const spacingX = node.width + 120
+			const createdNodeIds: { paramIndex: number; nodeId: string }[] = []
+
+			unconnectedIndexes.forEach((paramIndex) => {
+				const newNodeId = uuid.v4()
+
+
+				const verticalSpacing = 75
+				const yOffset = ((paramIndex + 1) * verticalSpacing) - (((outputsCount) / 2) + 0.5) * verticalSpacing
+
+				const newPos = {
+					x: node.position.x + spacingX,
+					y: node.position.y + yOffset
+				}
+
+
+				const outputType = node.outputParams && node.outputParams[paramIndex]
+					? node.outputParams[paramIndex].type
+					: node.resultType
+				const outputNodeType = outputType && outputType.toLowerCase().includes('automaton')
+					? 'outputAutomaton'
+					: 'output'
+
+				const newOutputNode: AlgorithmNode = {
+					id: newNodeId,
+					nodeType: outputNodeType,
+					name: `${node.name} output ${paramIndex + 1}`,
+					position: newPos,
+					height: getNodeHeight(`${node.name} output ${paramIndex + 1}`, 1),
+					width: getNodeWidth(`${node.name} output ${paramIndex + 1}`),
+					params: [
+						{ name: 'input', type: 'abstraction::UnspecifiedType' },
+					],
+					outputParams: [],
+					templateParams: [],
+					resultType: ''
+				}
+
+				newNodes = newNodes.set(newNodeId, newOutputNode)
+				createdNodeIds.push({ paramIndex, nodeId: newNodeId })
+			})
+
+			let newEdges = state.edges
+
+			createdNodeIds.forEach(({ paramIndex, nodeId }) => {
+				const edgeId = uuid.v4()
+				const newEdge: AlgorithmEdge = {
+					id: edgeId,
+					startNodeId: id,
+					startParamIndex: paramIndex,
+					endNodeId: nodeId,
+					endParamIndex: 0
+				}
+				newEdges = newEdges.set(edgeId, newEdge)
+			})
+
+			return {
+				...state,
+				nodes: newNodes,
+				edges: newEdges,
+				outputValues: Map()
+			}
 		}
 		default: {
 			return state
