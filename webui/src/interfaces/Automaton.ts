@@ -1,11 +1,11 @@
 import { AutomatonType } from 'interfaces/AutomatonTypes'
 
 type State = string
-type Symbol = string
+export type Symbol = string
 
 export const EPSILON_CHAR = "#E"
 type Epsilon = typeof EPSILON_CHAR
-type SymbolOrEpsilon = Symbol | Epsilon
+export type SymbolOrEpsilon = Symbol | Epsilon
 
 export interface AutomatonTransition {
 	symbol: SymbolOrEpsilon
@@ -13,13 +13,16 @@ export interface AutomatonTransition {
 	to: State
 }
 
-export default interface Automaton {
+export interface CoreAutomaton<T extends AutomatonTransition> {
 	type: AutomatonType
 	states: State[]
 	alphabet: Symbol[]
-	transitions: AutomatonTransition[]
 	initialStates: State[]
 	finalStates: State[]
+	transitions: T[]
+}
+
+export default interface Automaton extends CoreAutomaton<AutomatonTransition> {
 }
 
 export const emptyAutomaton: Automaton = {

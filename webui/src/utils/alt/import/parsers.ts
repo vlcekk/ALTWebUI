@@ -4,12 +4,13 @@ import Automaton from 'interfaces/Automaton'
 import GrammarData from 'interfaces/GrammarData'
 import { grammar as pegForGrammar } from 'utils/alt/import/grammars/grammar'
 import { automaton as pegForAutomaton } from 'utils/alt/import/grammars/automaton'
+import PushdownAutomaton from 'interfaces/PushdownAutomaton'
 
 function createParser(peg: string) {
-    return peggy.generate(peg, {
-        grammarSource: peg,
-        output: 'parser',
-    })
+	return peggy.generate(peg, {
+		grammarSource: peg,
+		output: 'parser',
+	})
 }
 
 function checkForDuplicates(array: string[]) {
@@ -36,7 +37,7 @@ const grammarParser = createParser(pegForGrammar)
 const automatonParser = createParser(pegForAutomaton)
 
 export function parseGrammar(input: string): GrammarData {
-    const res = grammarParser.parse(input)
+	const res = grammarParser.parse(input)
 	return { ...res, nonterminals: Set.of(...res.nonterminals), terminals: Set.of(...res.terminals) } // FIXME: Create set in the parser
 }
 
@@ -63,19 +64,19 @@ function toStateData(parsedAutomaton: any): Automaton {
 		[
 			...acc,
 			...state.transitions.reduce((acc: any[], targets: any, idx: number) => [
-									...acc,
-									...targets.map((target: any) => {
-										return {
-											symbol: parsedAutomaton.alphabet[idx],
-											from: state.name,
-											to: target
-										}
-									})], [])
+				...acc,
+				...targets.map((target: any) => {
+					return {
+						symbol: parsedAutomaton.alphabet[idx],
+						from: state.name,
+						to: target
+					}
+				})], [])
 		], [])
 
 	return {
 		type: parsedAutomaton.type,
-		initialStates: parsedAutomaton.states.filter((state: any)=> ["in", "inout"].includes(state.props)).map((state: any) => state.name),
+		initialStates: parsedAutomaton.states.filter((state: any) => ["in", "inout"].includes(state.props)).map((state: any) => state.name),
 		finalStates: parsedAutomaton.states.filter((state: any) => ["out", "inout"].includes(state.props)).map((state: any) => state.name),
 		states: parsedAutomaton.states.map((state: any) => state.name),
 		alphabet: parsedAutomaton.alphabet,
@@ -83,6 +84,6 @@ function toStateData(parsedAutomaton: any): Automaton {
 	}
 }
 
-export function parseAutomaton(input: string): Automaton {
-    return toStateData(automatonParser.parse(input))
+export function parseAutomaton(input: string): Automaton | PushdownAutomaton {
+	return toStateData(automatonParser.parse(input))
 }

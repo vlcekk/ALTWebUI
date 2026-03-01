@@ -1,5 +1,6 @@
 import Automaton, { AutomatonTransition } from 'interfaces/Automaton'
 import { classifyAutomaton } from 'interfaces/AutomatonTypes'
+import PushdownAutomaton from 'interfaces/PushdownAutomaton'
 
 export const stateTypes = ['', 'in', 'out', 'inout'] as const
 export type StateType = typeof stateTypes[number]
@@ -10,7 +11,7 @@ export type StateType = typeof stateTypes[number]
 export interface Row {
     type: StateType
     name: string
-    transitions: string[]
+    transitions: string[][]
 }
 
 /**
@@ -22,27 +23,54 @@ export interface TableAutomaton {
 }
 
 export interface TableError {
-	text: string
-	cellType: 'table' | 'symbol'
-	cell1DIndex: number
+    text: string
+    cellType: 'table' | 'symbol'
+    cell1DIndex: number
 }
+
+
+export function transitionArrayToString(array: string[]): string {
+    if (array.length === 0) {
+        return ''
+    }
+    return array.join(', ')
+}
+
 
 /**
  * Returns array of end states for row on the basis of alphabet symbol's order in the header
  * @param state
  * @param automaton
  */
-function getTransitions(state: string, automaton: Automaton) {
-    let resultTransitions: string[] = []
+function getTransitions(state: string, automaton: Automaton): string[][] {
+    let resultTransitions: string[][] = []
 
-	const outgoingTransitions = automaton.transitions.filter(tr => tr.from == state)
+    const outgoingTransitions = automaton.transitions.filter(tr => tr.from == state)
     automaton.alphabet.forEach(symbol => {
         // find all transitions for the state and the symbol
         const targetNames = outgoingTransitions.filter(tr => tr.from === state && tr.symbol === symbol).map(tr => tr.to)
-        resultTransitions.push(targetNames.join(', '))
+        resultTransitions.push(targetNames)
     })
 
     return resultTransitions
+}
+
+
+function getPushdownTransitions(state: string, automaton: PushdownAutomaton): string[][] {
+
+    let resultTransitions: string[][] = []
+
+    const outgoingTransitions = automaton.transitions.filter(tr => tr.from == state)
+    automaton.alphabet.forEach(symbol => {
+
+        const targetNames = outgoingTransitions.filter(tr => tr.from === state && tr.symbol === symbol).map(tr => `${tr.to} (push: ${tr.push.join(' ')} pop: ${tr.pop.join(' ')})`)
+        resultTransitions.push(targetNames)
+    })
+    return resultTransitions
+}
+
+function isPushdownAutomaton(a: any): a is PushdownAutomaton {
+    return a && Array.isArray((a as PushdownAutomaton).stackAlphabet)
 }
 
 /**
@@ -50,8 +78,11 @@ function getTransitions(state: string, automaton: Automaton) {
  * @param automaton
  * @param alphabet
  */
-export function createTableRows(automaton: Automaton) {
+export function createTableRows(automaton: Automaton | PushdownAutomaton): Row[] {
     let rows: Row[] = []
+
+    const isPushdown = isPushdownAutomaton(automaton)
+
     automaton.states.map((state) => {
         const initial = automaton.initialStates.some((initial) => initial === state)
         const final = automaton.finalStates.some((final) => final === state)
@@ -63,13 +94,23 @@ export function createTableRows(automaton: Automaton) {
         else if (final)
             type = 'out'
 
-        rows.push({
+        if (isPushdown) {
+            rows.push({
                 type: type,
                 name: state,
-                transitions : getTransitions(state, automaton)
+                transitions: getPushdownTransitions(state, automaton as any)
             })
         }
-    )
+        else {
+            rows.push({
+                type: type,
+                name: state,
+                transitions: getTransitions(state, automaton)
+            })
+        }
+
+
+    })
 
     return rows
 }
@@ -82,36 +123,39 @@ export function splitTransitions(states: string): string[] {
 
 
 export function rowToAutomaton(automaton: TableAutomaton): Automaton {
-	let states = automaton.table.map(row => row.name)
-	const initialStates = automaton.table.filter(row => row.type == 'in' || row.type == 'inout').map(row => row.name)
-	const finalStates = automaton.table.filter(row => row.type == 'out' || row.type == 'inout').map(row => row.name)
+    let states = automaton.table.map(row => row.name)
+    const initialStates = automaton.table.filter(row => row.type == 'in' || row.type == 'inout').map(row => row.name)
+    const finalStates = automaton.table.filter(row => row.type == 'out' || row.type == 'inout').map(row => row.name)
 
     const transitions = automaton.table.reduce((acc, row: Row) => {
-		const transitions = row.transitions.reduce((tracc, column, index) => {
-			const singleTransitions = splitTransitions(column)
-			const transitions = singleTransitions.map(target => { return {
-				symbol: automaton.symbols[index],
-				from: row.name,
-				to: target
-			}})
+        const transitions = row.transitions.reduce((tracc, column, index) => {
+            //TODO check if correct format
+            const singleTransitions = column //splitTransitions(column)
+            const transitions = singleTransitions.map(target => {
+                return {
+                    symbol: automaton.symbols[index],
+                    from: row.name,
+                    to: target
+                }
+            })
 
-			transitions.forEach(tr => {
-				if (states.indexOf(tr.to) < 0) {
-					states.push(tr.to)
-				}
-			})
+            transitions.forEach(tr => {
+                if (states.indexOf(tr.to) < 0) {
+                    states.push(tr.to)
+                }
+            })
 
-			return [...tracc, ...transitions]
-		}, [] as AutomatonTransition[])
+            return [...tracc, ...transitions]
+        }, [] as AutomatonTransition[])
 
-		return [
-			...acc,
-			...transitions,
-		]
-	}, [] as AutomatonTransition[])
+        return [
+            ...acc,
+            ...transitions,
+        ]
+    }, [] as AutomatonTransition[])
 
 
-	const automatonWithoutType = {
+    const automatonWithoutType = {
         alphabet: automaton.symbols,
         states: states,
         initialStates: initialStates,
@@ -119,5 +163,5 @@ export function rowToAutomaton(automaton: TableAutomaton): Automaton {
         transitions: transitions,
     }
 
-	return { type: classifyAutomaton(automatonWithoutType), ...automatonWithoutType }
+    return { type: classifyAutomaton(automatonWithoutType), ...automatonWithoutType }
 }

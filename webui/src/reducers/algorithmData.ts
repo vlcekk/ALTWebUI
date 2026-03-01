@@ -457,6 +457,7 @@ export const algorithmReducer = (
 			return { ...initialAlgorithmState }
 		}
 		case 'connectOutputs': {
+			//TODO refactor
 			const id = action.payload
 			const node = state.nodes.get(id)
 			if (!node) return state

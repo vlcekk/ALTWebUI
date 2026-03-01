@@ -263,6 +263,7 @@ const NodeContainer = (props: Props) => {
 					case 'inputDouble':
 					case 'inputBoolean':
 					case 'inputStringAutomaton':
+					case 'inputStringPushdownAutomaton':
 					case 'inputStringGrammar':
 					case 'inputStringObject':
 					case 'inputStringRegexp':

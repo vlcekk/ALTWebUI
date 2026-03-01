@@ -74,7 +74,7 @@ const useStyles = makeStyles({
 })
 
 const validateTextAreaForInputType = (inputType: string, content: string) => {
-	switch(inputType) {
+	switch (inputType) {
 		case 'LinearString':
 			if (!/^"(.*)"$/.test(content)) {
 				return "To obtain LinearString you should encapsulate the string inside quotes. You can ignore this if you know what you are doing."
@@ -91,7 +91,8 @@ const validateTextAreaForInputType = (inputType: string, content: string) => {
 const InputDialog = () => {
 	//dropdown menu types
 	const primitiveInputTypes = ['string', 'number', 'boolean']
-	const parsedInputTypes = ['Automaton', 'Grammar', 'Object', 'RegExp', 'RTE', 'String', 'Tree']
+	//TODO name + label?
+	const parsedInputTypes = ['Automaton', 'PushdownAutomaton', 'Grammar', 'Object', 'RegExp', 'RTE', 'String', 'Tree']
 	const inputTypes = [...primitiveInputTypes, parsedInputTypes]
 	type InputType = typeof inputTypes[number]
 	//type of input
@@ -131,7 +132,7 @@ const InputDialog = () => {
 			)
 		})
 	)
-	const { castData } = useSelector((state : ReduxState) => { return { castData: state.workerDefinitions.casts }})
+	const { castData } = useSelector((state: ReduxState) => { return { castData: state.workerDefinitions.casts } })
 
 	const { enqueueSnackbar } = useSnackbar()
 
@@ -158,6 +159,10 @@ const InputDialog = () => {
 				break
 			case 'inputStringAutomaton':
 				setType('Automaton')
+				setStringValue(initialValue)
+				break
+			case 'inputStringPushdownAutomaton':
+				setType('PushdownAutomaton')
 				setStringValue(initialValue)
 				break
 			case 'inputStringGrammar':
@@ -229,6 +234,9 @@ const InputDialog = () => {
 					case 'Automaton':
 						dispatch(setInputStringToParse(editedNode.id, stringValue, 'inputStringAutomaton', castData))
 						break
+					case 'PushdownAutomaton':
+						dispatch(setInputStringToParse(editedNode.id, stringValue, 'inputStringPushdownAutomaton', castData))
+						break
 					case 'Grammar':
 						if (grammarTabValue() === 0) {
 							dispatch(setInputStringToParse(editedNode.id, stringValue, 'inputStringGrammar', castData))
@@ -236,7 +244,7 @@ const InputDialog = () => {
 						else {
 							try {
 								validateInitialSymbol(initialSymbol())
-							} catch(e: any) {
+							} catch (e: any) {
 								enqueueSnackbar(e.message, { variant: 'error' })
 								return
 							}
@@ -246,7 +254,7 @@ const InputDialog = () => {
 							try {
 								validateSymbols(content.terminals)
 								validateSymbols(content.nonterminals)
-							} catch(e: any) {
+							} catch (e: any) {
 								enqueueSnackbar(e.message, { variant: 'error' })
 								isError = true
 							}
@@ -365,7 +373,7 @@ const InputDialog = () => {
 		setRuleFields(values)
 	}
 
-	const handleDelete =(index: number) => {
+	const handleDelete = (index: number) => {
 		const values = [...ruleFields()]
 		values.splice(index, 1)
 		setRuleFields(values)
@@ -395,47 +403,47 @@ const InputDialog = () => {
 			</DialogTitle>
 			<Divider />
 			<DialogContent className={classes.dialogContent}>
-			<Grid container justifyContent="center" spacing={2}>
-				<Grid item xs={4}>
-					<FormControl className={classes.typeSelectFormControl}>
-						<InputLabel id="typeSelectLabel">Type</InputLabel>
-						<Select
-							labelId="typeSelectLabel"
-							value={type}
-							onChange={handleTypeChange}
-						>
-							<ListSubheader>Primitive types</ListSubheader>
+				<Grid container justifyContent="center" spacing={2}>
+					<Grid item xs={4}>
+						<FormControl className={classes.typeSelectFormControl}>
+							<InputLabel id="typeSelectLabel">Type</InputLabel>
+							<Select
+								labelId="typeSelectLabel"
+								value={type}
+								onChange={handleTypeChange}
+							>
+								<ListSubheader>Primitive types</ListSubheader>
 								{primitiveInputTypes.map((name) => (
 									<MenuItem key={name} value={name}>{name}</MenuItem>
 								))}
-							<ListSubheader>Parsed types</ListSubheader>
+								<ListSubheader>Parsed types</ListSubheader>
 								{parsedInputTypes.map((name) => (
 									<MenuItem key={name} value={name}>{name}</MenuItem>
 								))}
-						</Select>
-					</FormControl>
-				</Grid>
-				<Grid item xs={8}>
-					{(type as string === 'string') && (
-						<Grid container direction="row" alignItems="center">
-							<Grid item xs={2}>
-								<WarningIcon style={{color: "red"}} />
+							</Select>
+						</FormControl>
+					</Grid>
+					<Grid item xs={8}>
+						{(type as string === 'string') && (
+							<Grid container direction="row" alignItems="center">
+								<Grid item xs={2}>
+									<WarningIcon style={{ color: "red" }} />
+								</Grid>
+								<Grid item xs={10}>
+									<Typography variant="caption">
+										This is a raw string. It is usually used only for parsing the text representation of data structures.
+										If you want to use string in algorithms (e.g. automaton run) use <strong><code>String</code></strong> type.
+									</Typography>
+								</Grid>
 							</Grid>
-							<Grid item xs={10}>
-								<Typography variant="caption">
-									This is a raw string. It is usually used only for parsing the text representation of data structures.
-									If you want to use string in algorithms (e.g. automaton run) use <strong><code>String</code></strong> type.
-								</Typography>
-							</Grid>
-						</Grid>
-					)}
-					{parsedInputTypes.includes(type as string) && (
-						<InputFormatLink
-							showTooltip={type === 'Grammar' && grammarTabValue() === 1}
-						/>
-					)}
+						)}
+						{parsedInputTypes.includes(type as string) && (
+							<InputFormatLink
+								showTooltip={type === 'Grammar' && grammarTabValue() === 1}
+							/>
+						)}
+					</Grid>
 				</Grid>
-			</Grid>
 				{type === 'number' && (
 					<TextField
 						className={classes.numberTextField}
@@ -475,20 +483,23 @@ const InputDialog = () => {
 					/>
 				)}
 				{type === 'Automaton' && (
-					<InputAutomatonField stringValue={stringValue} onChange={(value: string) => setStringValue(value)} setDoneButtonState={(enabled: boolean) => setDoneButtonEnabled(() => enabled)} />
+					<InputAutomatonField automatonType='Automaton' stringValue={stringValue} onChange={(value: string) => setStringValue(value)} setDoneButtonState={(enabled: boolean) => setDoneButtonEnabled(() => enabled)} />
 				)}
-				{type !== 'number' && type !== 'boolean' && type !== 'Grammar' && type !== 'Automaton'
-				&& (
-					<TextField
-						className={classes.textField}
-						variant="filled"
-						multiline
-						value={stringValue}
-						onChange={type === 'String' ? handleTextFieldChangeALTString : handleTextFieldChange}
-						error={textAreaError !== undefined}
-						helperText={textAreaError}
-					/>
+				{type === 'PushdownAutomaton' && (
+					<InputAutomatonField automatonType='PushdownAutomaton' stringValue={stringValue} onChange={(value: string) => setStringValue(value)} setDoneButtonState={(enabled: boolean) => setDoneButtonEnabled(() => enabled)} />
 				)}
+				{type !== 'number' && type !== 'boolean' && type !== 'Grammar' && type !== 'Automaton' && type !== 'PushdownAutomaton'
+					&& (
+						<TextField
+							className={classes.textField}
+							variant="filled"
+							multiline
+							value={stringValue}
+							onChange={type === 'String' ? handleTextFieldChangeALTString : handleTextFieldChange}
+							error={textAreaError !== undefined}
+							helperText={textAreaError}
+						/>
+					)}
 			</DialogContent>
 			<DialogActions>
 				<Button onClick={handleApply} color="primary" disabled={!doneButtonEnabled}>

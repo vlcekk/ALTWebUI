@@ -6,7 +6,9 @@ export const automatonTypes = [
 	'NFA',
 	'ENFA',
 	'MISNFA',
-	'MISENFA'
+	'MISENFA',
+	'DPDA',
+	'NPDA'
 ] as const
 export type AutomatonType = typeof automatonTypes[number]
 
@@ -19,7 +21,10 @@ export const automanAlibTypeMap: AutomatonAlibTypeMap = {
 	NFA: 'automaton::NFA<object::Object, object::Object>',
 	ENFA: 'automaton::EpsilonNFA<object::Object, object::Object>',
 	MISNFA: 'automaton::MultiInitialStateNFA<object::Object, object::Object>',
-	MISENFA: 'automaton::MultiInitialStateEpsilonNFA<object::Object, object::Object>'
+	MISENFA: 'automaton::MultiInitialStateEpsilonNFA<object::Object, object::Object>',
+	//TODO test these types
+	DPDA: 'automaton::DPDA<object::Object, object::Object, object::Object>',
+	NPDA: 'automaton::NPDA<object::Object, object::Object, object::Object>',
 } as const
 
 export const classifyAutomaton = (automaton: Omit<Automaton, 'type'>): AutomatonType => {

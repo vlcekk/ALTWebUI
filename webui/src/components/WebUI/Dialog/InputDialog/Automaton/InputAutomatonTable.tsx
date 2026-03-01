@@ -26,19 +26,19 @@ const validateAutomatonTable = (symbols: string[], table: Row[]) => {
 		const name = symbol.trim()
 
 		if (name === '') {
-			errors.push({cellType: 'symbol', cell1DIndex: index, text: `Symbol "${name}" is empty string`})
+			errors.push({ cellType: 'symbol', cell1DIndex: index, text: `Symbol "${name}" is empty string` })
 		}
 
 		if (regex.test(name) && name !== EPSILON_CHAR) {
-			errors.push({cellType: 'symbol', cell1DIndex: index, text: `Symbol "${name}" contains a forbidden character`})
+			errors.push({ cellType: 'symbol', cell1DIndex: index, text: `Symbol "${name}" contains a forbidden character` })
 		}
 
 		if (digits.test(name) && !allDigits.test(name)) {
-			errors.push({cellType: 'symbol', cell1DIndex: index, text: `Symbol "${name}" can not start with a digit unless the symbol is all digits`})
+			errors.push({ cellType: 'symbol', cell1DIndex: index, text: `Symbol "${name}" can not start with a digit unless the symbol is all digits` })
 		}
 
 		if (symbols.some((e, idx) => index != idx && e === symbol)) {
-			errors.push({cellType: 'symbol', cell1DIndex: index, text: `Symbol "${name}" is specified multiple times`})
+			errors.push({ cellType: 'symbol', cell1DIndex: index, text: `Symbol "${name}" is specified multiple times` })
 		}
 	})
 
@@ -47,36 +47,36 @@ const validateAutomatonTable = (symbols: string[], table: Row[]) => {
 
 		//check state name
 		if (regex.test(name)) {
-			errors.push({cellType: 'table', cell1DIndex: get1DIndex(index, width, 0), text: `State name "${name}" contains invalid character`})
+			errors.push({ cellType: 'table', cell1DIndex: get1DIndex(index, width, 0), text: `State name "${name}" contains invalid character` })
 		}
 		if (digits.test(name) && !allDigits.test(name)) {
-			errors.push({cellType: 'table', cell1DIndex: get1DIndex(index, width, 0), text: `State name "${name}" can not start with a digit unless the symbol is all digits`})
+			errors.push({ cellType: 'table', cell1DIndex: get1DIndex(index, width, 0), text: `State name "${name}" can not start with a digit unless the symbol is all digits` })
 		}
 
 		//check transitions
 		row.transitions.forEach((field, fieldIndex) => {
-			const states = splitTransitions(field)
+			const states = field
 
 			states.forEach((target) => {
 				if (/\s/g.test(target)) {
-					errors.push({cellType: 'table', cell1DIndex: get1DIndex(index, width, fieldIndex + 1), text: `State name "${target}" in transitions contains a whitespace`})
+					errors.push({ cellType: 'table', cell1DIndex: get1DIndex(index, width, fieldIndex + 1), text: `State name "${target}" in transitions contains a whitespace` })
 				}
 				if (transitionRegex.test(target)) {
-					errors.push({cellType: 'table', cell1DIndex: get1DIndex(index, width, fieldIndex + 1), text: `State name "${target}" in transitions contains a forbidden character`})
+					errors.push({ cellType: 'table', cell1DIndex: get1DIndex(index, width, fieldIndex + 1), text: `State name "${target}" in transitions contains a forbidden character` })
 				}
 				if (digits.test(target) && !allDigits.test(target)) {
-					errors.push({cellType: 'table', cell1DIndex: get1DIndex(index, width, fieldIndex + 1), text: `State name "${target}" can not start with a digit unless the symbol is all digits`})
+					errors.push({ cellType: 'table', cell1DIndex: get1DIndex(index, width, fieldIndex + 1), text: `State name "${target}" can not start with a digit unless the symbol is all digits` })
 				}
 			})
 
 			if (table.some((r, idx) => index != idx && r.name === row.name)) {
-				errors.push({cellType: 'table', cell1DIndex: get1DIndex(index, width, 0), text: `State name "${name}" is specified multiple times`})
+				errors.push({ cellType: 'table', cell1DIndex: get1DIndex(index, width, 0), text: `State name "${name}" is specified multiple times` })
 			}
 		})
 	})
 
 	if (!table.some(row => row.type === 'in' || row.type === 'inout')) {
-		errors.push({cellType: 'table', cell1DIndex: get1DIndex(0, width, 0), text: `No initial state`})
+		errors.push({ cellType: 'table', cell1DIndex: get1DIndex(0, width, 0), text: `No initial state` })
 	}
 
 	return errors
@@ -95,9 +95,10 @@ export function InputAutomatonTable(props: InputAutomatonTableProps) {
 		automaton = emptyAutomaton
 	}
 
+	//TODO check if this is the correct way
 	const tableRows = createTableRows(automaton)
 	const [symbols, setSymbols] = useSyncState<string[]>(automaton.alphabet)
-    const [table, setTable] = useSyncState<Row[]>(tableRows.length > 0 ? tableRows : [{type: '', name: '', transitions: symbols().map(() => '')}])
+	const [table, setTable] = useSyncState<Row[]>(tableRows.length > 0 ? tableRows : [{ type: '', name: '', transitions: symbols().map(() => []) }]) //TODO 
 
 	const changed = () => {
 		if (validateAutomatonTable(symbols(), table()).length === 0) {
@@ -114,7 +115,7 @@ export function InputAutomatonTable(props: InputAutomatonTableProps) {
 	changed()
 
 	const onAddRow = () => {
-		const transitions: string[] = symbols().map((symbols) => '')
+		const transitions: string[][] = symbols().map((symbols) => [])
 		setTable([...table(), {
 			type: '',
 			name: '',
@@ -141,7 +142,7 @@ export function InputAutomatonTable(props: InputAutomatonTableProps) {
 		let data = [...table()]
 		data = data.map((row) => {
 			let newRow = row
-			newRow.transitions = [...newRow.transitions, '']
+			newRow.transitions = [...newRow.transitions, []]
 			return newRow
 		})
 		setTable(data)
@@ -150,14 +151,14 @@ export function InputAutomatonTable(props: InputAutomatonTableProps) {
 
 	const onTransitionChange = (index: number, index2: number, value: string) => {
 		const data = [...table()]
-		data[index].transitions[index2] = value
+		data[index].transitions[index2] = splitTransitions(value)
 		setTable(data)
 		changed()
 	}
 
 	const onStateNameChange = (index: number, value: string) => {
 		const data = [...table()]
-		data[index].name= value
+		data[index].name = value
 		setTable(data)
 		changed()
 	}
@@ -174,7 +175,7 @@ export function InputAutomatonTable(props: InputAutomatonTableProps) {
 		alphabet.splice(index, 1)
 		setSymbols(alphabet)
 
-		const data = table().map((row) =>  {
+		const data = table().map((row) => {
 			let newRow = row
 			newRow.transitions.splice(index, 1)
 			return newRow
@@ -187,25 +188,25 @@ export function InputAutomatonTable(props: InputAutomatonTableProps) {
 
 	return (
 		<React.Fragment>
-			{ props.parseError && tableErrors.length === 0 && (
+			{props.parseError && tableErrors.length === 0 && (
 				<>
-				<Typography color='error' variant='caption'>
-					We were trying to fill the table from the string input but it parsed with errors.
-				</Typography>
-				<Typography color='error' paragraph variant='caption'>
-					You can either go back to the string input and try to fix that or you can start fresh here.
-				</Typography>
-				<Typography color='error' display="block" variant='caption'>The error was: {props.parseError}</Typography>
+					<Typography color='error' variant='caption'>
+						We were trying to fill the table from the string input but it parsed with errors.
+					</Typography>
+					<Typography color='error' paragraph variant='caption'>
+						You can either go back to the string input and try to fix that or you can start fresh here.
+					</Typography>
+					<Typography color='error' display="block" variant='caption'>The error was: {props.parseError}</Typography>
 				</>
 			)}
-			{ tableErrors.length > 0 && (
+			{tableErrors.length > 0 && (
 				<>
-				<Typography color='error' variant='caption'>The automaton table definitions contains errors. You must fix them before moving elsewhere.</Typography>
-				<ul>
-					{ deduplicatedErrorTexts.map(errorText => (
-						<li><Typography color='error' display="block" variant='caption'>{errorText}</Typography></li>
-					))}
-				</ul>
+					<Typography color='error' variant='caption'>The automaton table definitions contains errors. You must fix them before moving elsewhere.</Typography>
+					<ul>
+						{deduplicatedErrorTexts.map(errorText => (
+							<li><Typography color='error' display="block" variant='caption'>{errorText}</Typography></li>
+						))}
+					</ul>
 				</>
 			)}
 			<InputAutomatonTableData
