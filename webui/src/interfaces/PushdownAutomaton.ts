@@ -7,6 +7,7 @@ export interface PushdownAutomatonTransition extends AutomatonTransition {
 
 export default interface PushdownAutomaton extends CoreAutomaton<PushdownAutomatonTransition> {
     stackAlphabet: Symbol[]
+    stackSymbol?: Symbol
 }
 
 

@@ -1,6 +1,7 @@
 import Automaton, { AutomatonTransition } from 'interfaces/Automaton'
 import { classifyAutomaton } from 'interfaces/AutomatonTypes'
 import PushdownAutomaton from 'interfaces/PushdownAutomaton'
+import { EPSILON_CHAR } from 'interfaces/Automaton'
 
 export const stateTypes = ['', 'in', 'out', 'inout'] as const
 export type StateType = typeof stateTypes[number]
@@ -63,7 +64,14 @@ function getPushdownTransitions(state: string, automaton: PushdownAutomaton): st
     const outgoingTransitions = automaton.transitions.filter(tr => tr.from == state)
     automaton.alphabet.forEach(symbol => {
 
-        const targetNames = outgoingTransitions.filter(tr => tr.from === state && tr.symbol === symbol).map(tr => `${tr.to} (push: ${tr.push.join(' ')} pop: ${tr.pop.join(' ')})`)
+        const targetNames = outgoingTransitions.filter(tr => tr.from === state && tr.symbol === symbol)
+            .map(tr => {
+                const pop = tr.pop?.length ? tr.pop.join('') : EPSILON_CHAR;
+                const push = tr.push?.length ? tr.push.join('') : EPSILON_CHAR;
+
+                return `${tr.to}/${pop}/${push}/`
+            }
+            )
         resultTransitions.push(targetNames)
     })
     return resultTransitions
@@ -122,7 +130,7 @@ export function splitTransitions(states: string): string[] {
 }
 
 
-export function rowToAutomaton(automaton: TableAutomaton): Automaton {
+export function rowToAutomaton(automaton: TableAutomaton, pushdownOptions?: { type?: 'DPDA' | 'NPDA', stackSymbol?: string }): Automaton | PushdownAutomaton {
     let states = automaton.table.map(row => row.name)
     const initialStates = automaton.table.filter(row => row.type == 'in' || row.type == 'inout').map(row => row.name)
     const finalStates = automaton.table.filter(row => row.type == 'out' || row.type == 'inout').map(row => row.name)
@@ -130,8 +138,20 @@ export function rowToAutomaton(automaton: TableAutomaton): Automaton {
     const transitions = automaton.table.reduce((acc, row: Row) => {
         const transitions = row.transitions.reduce((tracc, column, index) => {
             //TODO check if correct format
-            const singleTransitions = column //splitTransitions(column)
+            const singleTransitions = column
             const transitions = singleTransitions.map(target => {
+                // detect pushdown 
+                const pdMatch = /^([^\/]+)\/([^\/]*)\/([^\/]*)\/$/.exec(target)
+                if (pdMatch) {
+                    const [, to, pop, push] = pdMatch
+                    return {
+                        symbol: automaton.symbols[index],
+                        from: row.name,
+                        to,
+                        pop: pop === EPSILON_CHAR ? [] : pop.split(''),
+                        push: push === EPSILON_CHAR ? [] : push.split(''),
+                    } as any
+                }
                 return {
                     symbol: automaton.symbols[index],
                     from: row.name,
@@ -161,6 +181,26 @@ export function rowToAutomaton(automaton: TableAutomaton): Automaton {
         initialStates: initialStates,
         finalStates: finalStates,
         transitions: transitions,
+    }
+
+
+    const hasPushdown = transitions.some(tr => (tr as any).pop !== undefined || (tr as any).push !== undefined)
+    if (hasPushdown) {
+        const stackAlphabet = new Set<string>()
+        transitions.forEach(tr => {
+            const pd = tr as any
+            if (pd.pop) pd.pop.forEach((s: string) => stackAlphabet.add(s))
+            if (pd.push) pd.push.forEach((s: string) => stackAlphabet.add(s))
+        })
+
+        if (pushdownOptions?.stackSymbol) stackAlphabet.add(pushdownOptions.stackSymbol)
+
+        return {
+            type: pushdownOptions?.type || 'DPDA',
+            stackAlphabet: Array.from(stackAlphabet),
+            stackSymbol: pushdownOptions?.stackSymbol,
+            ...automatonWithoutType
+        } as PushdownAutomaton
     }
 
     return { type: classifyAutomaton(automatonWithoutType), ...automatonWithoutType }

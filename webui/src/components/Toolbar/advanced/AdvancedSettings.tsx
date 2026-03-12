@@ -10,11 +10,8 @@ import ToggleSwitch from '../../Toolbar/ToggleSwitch'
 
 export const AdvancedSettings = () => {
     const dispatch = useDispatch()
-    const { showAdvancedSettings } = useSelector((state: ReduxState) => ({
-        showAdvancedSettings: state.algorithmUI.showAdvancedSettings
-    }))
-
-    const { invertZoom } = useSelector((state: ReduxState) => ({
+    const { showAdvancedSettings, invertZoom } = useSelector((state: ReduxState) => ({
+        showAdvancedSettings: state.algorithmUI.showAdvancedSettings,
         invertZoom: state.algorithmUI.invertZoom
     }))
 

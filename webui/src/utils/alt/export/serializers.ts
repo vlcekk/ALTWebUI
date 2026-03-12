@@ -1,9 +1,18 @@
 import Automaton from 'interfaces/Automaton'
+import PushdownAutomaton from 'interfaces/PushdownAutomaton'
+import { EPSILON_CHAR } from 'interfaces/Automaton'
 
-export const serializeAutomaton = (automaton: Automaton): string => {
+export const serializeAutomaton = (automaton: Automaton | PushdownAutomaton): string => {
 	let res: string = ""
 
-	res = res.concat(`${automaton.type} `).concat(automaton.alphabet.join(" ")).concat("\n")
+	if (automaton.type === 'DPDA' || automaton.type === 'NPDA') {
+		const pd = automaton as PushdownAutomaton
+		const stackSym = pd.stackSymbol || pd.stackAlphabet[0] || ''
+		res = res.concat(`${automaton.type}(${stackSym}) `).concat(automaton.alphabet.join(" ")).concat("\n")
+	} else {
+		res = res.concat(`${automaton.type} `).concat(automaton.alphabet.join(" ")).concat("\n")
+	}
+
 	res = res.concat(automaton.states.reduce((acc, state) => {
 		let row: string = ""
 
@@ -18,10 +27,19 @@ export const serializeAutomaton = (automaton: Automaton): string => {
 		row = row.concat(state).concat(" ")
 
 		const cells = automaton.alphabet.reduce((acc, symb) => {
-			const outgoing = automaton.transitions.filter(tr => tr.symbol === symb && tr.from === state).map(tr => tr.to)
+			const outgoing = automaton.transitions.filter(tr => tr.symbol === symb && tr.from === state)
+			const items = outgoing.map(tr => {
+				const pd = tr as any
+				if (pd.pop !== undefined) {
+					const pop = pd.pop.length ? pd.pop.join('') : EPSILON_CHAR
+					const push = pd.push.length ? pd.push.join('') : EPSILON_CHAR
+					return `${pd.to}/${pop}/${push}/`
+				}
+				return pd.to
+			})
 			return [
 				...acc,
-				outgoing.length > 0 ? outgoing.join("|") : "-"
+				items.length > 0 ? items.join("|") : "-"
 			]
 		}, [] as string[])
 

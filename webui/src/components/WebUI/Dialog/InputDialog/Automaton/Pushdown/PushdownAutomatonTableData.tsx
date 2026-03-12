@@ -65,7 +65,8 @@ interface InputAutomatonTableDataProps {
     onSymbolChange: (index: number, value: string) => void
     onStateTypeChange: (index: number, value: StateType) => void
     onAddColumn: () => void
-    onTransitionChange: (index: number, index2: number, value: string) => void
+    //TODO remove
+    //onTransitionChange: (index: number, index2: number, value: string) => void
     onStateNameChange: (index: number, value: string) => void
     onDeleteRow: (index: number) => void
     onDeleteColumn: (index: number) => void
@@ -164,11 +165,6 @@ export function PushdownAutomatonTableData(props: InputAutomatonTableDataProps) 
     const handleAddColumn = () => {
         props.onAddColumn()
     }
-
-    const handleTextChange = (index: number, index2: number) => (e: React.ChangeEvent<HTMLInputElement>) => {
-        props.onTransitionChange(index, index2, e.currentTarget.value)
-    }
-
     const handleNameChange = (index: number) => (e: React.ChangeEvent<HTMLInputElement>) => {
         props.onStateNameChange(index, e.currentTarget.value)
     }
@@ -260,7 +256,11 @@ export function PushdownAutomatonTableData(props: InputAutomatonTableDataProps) 
                                         <div className={classes.transitionCell}>
                                             {
                                                 transitions.map((transition, idx) =>
-                                                    <PushdownTransition key={`row-${rowIndex}-tr-${transitionIndex}-part-${idx}`} transition={transition} />
+                                                    <PushdownTransition
+                                                        key={`row-${rowIndex}-tr-${transitionIndex}-part-${idx}`}
+                                                        transition={transition}
+                                                        index={{ row: rowIndex, column: transitionIndex, nthTransition: idx }}
+                                                    />
                                                 )
                                             }
 

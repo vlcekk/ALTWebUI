@@ -33,6 +33,14 @@ export interface AlgorithmUIState {
 		initialValue: any
 		editedNodeId: string
 	}
+
+	pushdownTransitionDialog: {
+		open: boolean
+		rowIndex: number
+		columnIndex: number
+		nthTransition: number
+	}
+
 	customFunctionDialog: {
 		open: boolean
 		initialValue: CustomFunction
@@ -42,7 +50,7 @@ export interface AlgorithmUIState {
 	showAdvancedSettings: boolean
 	invertZoom: boolean
 
-	showSaveSubCanvasDialog?: boolean
+	showSaveSubCanvasDialog: boolean
 	shareDialog: {
 		open: boolean
 		urlHash: string
@@ -89,6 +97,13 @@ export const initialAlgorithmUIState: AlgorithmUIState = {
 		dataType: '',
 		initialValue: '',
 		editedNodeId: ''
+	},
+	pushdownTransitionDialog: {
+		open: false,
+		//TODO undefined instead of -1?
+		rowIndex: -1,
+		columnIndex: -1,
+		nthTransition: -1
 	},
 	customFunctionDialog: {
 		open: false,
@@ -140,6 +155,12 @@ export const algorithmUIActions = {
 		createAction('openInputDialog', { editedNodeId, dataType, initialValue }),
 
 	closeInputDialog: () => createAction('closeInputDialog'),
+
+	openPushdownTransitionDialog: (rowIndex: number, columnIndex: number, nthTransition: number) =>
+		createAction('openPushdownTransitionDialog', { rowIndex, columnIndex, nthTransition }),
+
+	closePushdownTransitionDialog: () => createAction('closePushdownTransitionDialog'),
+
 
 	openCustomFunctionDialog: (editedNodeId: string, initialValue: any = '') =>
 		createAction('openCustomFunctionDialog', { editedNodeId, initialValue }),
@@ -269,6 +290,28 @@ export const algorithmUIReducer = (
 				}
 			}
 		}
+		case 'openPushdownTransitionDialog': {
+			const { rowIndex, columnIndex, nthTransition } = action.payload
+			return {
+				...state,
+				pushdownTransitionDialog: {
+					open: true,
+					rowIndex,
+					columnIndex,
+					nthTransition
+				}
+			}
+		}
+		case 'closePushdownTransitionDialog': {
+			return {
+				...state,
+				pushdownTransitionDialog: {
+					...state.pushdownTransitionDialog,
+					open: false
+				}
+			}
+		}
+
 		case 'openCustomFunctionDialog': {
 			const { editedNodeId, initialValue } = action.payload
 			return {

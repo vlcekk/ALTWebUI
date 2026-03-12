@@ -1,18 +1,20 @@
-import React, { useState } from 'react'
+import React, { useRef, useState } from 'react'
 import { Typography } from '@material-ui/core'
 
-import { InputAutomatonTableData } from 'components/WebUI/Dialog/InputDialog/Automaton/InputAutomatonTableData'
+
 import { Row, StateType, createTableRows, rowToAutomaton, splitTransitions, TableError } from 'interfaces/TableRow'
-import Automaton, { emptyAutomaton, EPSILON_CHAR } from 'interfaces/Automaton'
+import { EPSILON_CHAR } from 'interfaces/Automaton'
 import { useSyncState } from 'hooks/useSyncState'
 import { get1DIndex } from 'utils/automatonTable'
 import { serializeAutomaton } from 'utils/alt/export/serializers'
 import { PushdownAutomatonTableData } from './PushdownAutomatonTableData'
 import PushdownAutomaton, { emptyPushdownAutomaton } from 'interfaces/PushdownAutomaton'
+import PushdownTransitionDialog from './PushdownTransitionDialog'
 
 const validateAutomatonTable = (symbols: string[], table: Row[]) => {
-    const transitionRegex = /[\\/\-()=*`!@#$%^&+?'"<>]/
-    const regex = /[|\\/\-()=*`!@#$%^&+?'"<>\s]/
+    //TODO fix whitespaces in pop/push
+    const transitionRegex = /[\\\-()=*`!@$%^&+?'"<>]/
+    const regex = /[|\\\-()=*`!@$%^&+?'"<>\s]/
     const digits = /^[0-9]/
     const allDigits = /^[0-9]+$/
 
@@ -101,12 +103,25 @@ export function PushdownAutomatonTable(props: InputAutomatonTableProps) {
     const [symbols, setSymbols] = useSyncState<string[]>(automaton.alphabet)
     const [table, setTable] = useSyncState<Row[]>(tableRows.length > 0 ? tableRows : [{ type: '', name: '', transitions: symbols().map(() => []) }])
 
+
+    const lastStringRef = useRef<string>('')
+
+    const initialOptions = useRef({
+        type: automaton.type as 'DPDA' | 'NPDA' | undefined,
+        stackSymbol: automaton.stackSymbol,
+    });
+
+
     const changed = () => {
         if (validateAutomatonTable(symbols(), table()).length === 0) {
-            const automatonFromTable = rowToAutomaton({ symbols: symbols(), table: table() })
+            const automatonFromTable = rowToAutomaton({ symbols: symbols(), table: table() }, initialOptions.current)
             const stringAutomaton = serializeAutomaton(automatonFromTable)
-            props.updateValue(stringAutomaton)
-            props.setDoneButtonState(true)
+
+            if (stringAutomaton !== lastStringRef.current) {
+                props.updateValue(stringAutomaton)
+                props.setDoneButtonState(true)
+                lastStringRef.current = stringAutomaton
+            }
         } else {
             props.setDoneButtonState(false)
         }
@@ -210,6 +225,7 @@ export function PushdownAutomatonTable(props: InputAutomatonTableProps) {
                     </ul>
                 </>
             )}
+            <PushdownTransitionDialog table={table} symbols={symbols} onTransitionChange={onTransitionChange} />
             <PushdownAutomatonTableData
                 table={table}
                 symbols={symbols}
@@ -218,7 +234,6 @@ export function PushdownAutomatonTable(props: InputAutomatonTableProps) {
                 onSymbolChange={onSymbolChange}
                 onStateTypeChange={onStateTypeChange}
                 onAddColumn={onAddColumn}
-                onTransitionChange={onTransitionChange}
                 onStateNameChange={onStateNameChange}
                 onDeleteRow={onDeleteRow}
                 onDeleteColumn={onDeleteColumn}
