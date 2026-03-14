@@ -15,6 +15,8 @@ interface PushdownTransitionDialogProps {
     onTransitionChange: (row: number, column: number, value: string) => void
 }
 
+//TODO disable save button if toState is empty or contains invalid characters
+
 export default function PushdownTransitionDialog(props: PushdownTransitionDialogProps) {
 
     const dispatch = useDispatch()

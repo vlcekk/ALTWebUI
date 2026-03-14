@@ -14,6 +14,12 @@ interface PushdownTransitionProps {
     }
 }
 
+interface ButtonStyle {
+    textTransform: string;
+    height: string;
+    backgroundColor?: string;
+}
+
 export function PushdownTransition(props: PushdownTransitionProps) {
     const dispatch = useDispatch()
 
@@ -21,12 +27,19 @@ export function PushdownTransition(props: PushdownTransitionProps) {
         dispatch(algorithmUIActions.openPushdownTransitionDialog(props.index.row, props.index.column, props.index.nthTransition))
     }, [dispatch, props.index])
 
+    const style: ButtonStyle = {
+        textTransform: 'none',
+        height: props.transition === "+" && props.index.nthTransition !== 0 ? "1.2em" : "2.5em",
+    }
+    if (props.transition === "+") {
+        style.backgroundColor = "gray"
+    }
 
     return (
         <>
-            <Button onClick={handleClick} variant="contained" color="primary" style={{ textTransform: 'none' }}>
+            <Button onClick={handleClick} variant="contained" color="primary" style={style}>
                 {`${props.transition}`}
-            </Button>
+            </Button >
 
         </>
     )

@@ -264,6 +264,12 @@ export function PushdownAutomatonTableData(props: InputAutomatonTableDataProps) 
                                                 )
                                             }
 
+                                            <PushdownTransition
+                                                key={`row-${rowIndex}-tr-${transitionIndex}-part-${transitions.length}`}
+                                                transition={"+"}
+                                                index={{ row: rowIndex, column: transitionIndex, nthTransition: transitions.length }}
+                                            />
+
                                         </div>
                                     </TableCell>
                                 )}
