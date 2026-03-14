@@ -66,8 +66,8 @@ function getPushdownTransitions(state: string, automaton: PushdownAutomaton): st
 
         const targetNames = outgoingTransitions.filter(tr => tr.from === state && tr.symbol === symbol)
             .map(tr => {
-                const pop = tr.pop?.length ? tr.pop.join('') : EPSILON_CHAR;
-                const push = tr.push?.length ? tr.push.join('') : EPSILON_CHAR;
+                const pop = tr.pop?.length ? tr.pop.join(' ') : EPSILON_CHAR;
+                const push = tr.push?.length ? tr.push.join(' ') : EPSILON_CHAR;
 
                 return `${tr.to}/${pop}/${push}/`
             }
@@ -144,12 +144,17 @@ export function rowToAutomaton(automaton: TableAutomaton, pushdownOptions?: { ty
                 const pdMatch = /^([^\/]+)\/([^\/]*)\/([^\/]*)\/$/.exec(target)
                 if (pdMatch) {
                     const [, to, pop, push] = pdMatch
+                    const parseStackSymbols = (text: string): string[] => {
+                        const cleaned = text.trim()
+                        if (cleaned === '' || cleaned === EPSILON_CHAR) return []
+                        return cleaned.split(/\s+/)
+                    }
                     return {
                         symbol: automaton.symbols[index],
                         from: row.name,
                         to,
-                        pop: pop === EPSILON_CHAR ? [] : pop.split(''),
-                        push: push === EPSILON_CHAR ? [] : push.split(''),
+                        pop: parseStackSymbols(pop),
+                        push: parseStackSymbols(push),
                     } as any
                 }
                 return {

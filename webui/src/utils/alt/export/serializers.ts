@@ -31,8 +31,8 @@ export const serializeAutomaton = (automaton: Automaton | PushdownAutomaton): st
 			const items = outgoing.map(tr => {
 				const pd = tr as any
 				if (pd.pop !== undefined) {
-					const pop = pd.pop.length ? pd.pop.join('') : EPSILON_CHAR
-					const push = pd.push.length ? pd.push.join('') : EPSILON_CHAR
+					const pop = pd.pop.length ? pd.pop.join(' ') : EPSILON_CHAR
+					const push = pd.push.length ? pd.push.join(' ') : EPSILON_CHAR
 					return `${pd.to}/${pop}/${push}/`
 				}
 				return pd.to

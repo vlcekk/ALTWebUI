@@ -58,7 +58,15 @@ transitionItem
 	}
 
 pushpop
-	= "/" pop:symbol_or_epsilon "/" push:symbol_or_epsilon "/" { return { pop: pop, push: push }; }
+	= "/" pop:stack_symbols "/" push:stack_symbols "/" { return { pop: pop, push: push }; }
+
+stack_symbols
+	= _ first:symbol_or_epsilon tail:( _ symbol_or_epsilon )* _ {
+		if (first === '#E') { return []; }
+		const symbols = [first]
+		tail.forEach(function(item) { symbols.push(item[1]); })
+		return symbols;
+	}
 
 comma_delimited_symbol_sequence
 	= _ head:symbol? tail:( _ "," _ symbol )* _

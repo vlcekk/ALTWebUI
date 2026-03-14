@@ -81,8 +81,8 @@ function toStateData(parsedAutomaton: any): Automaton | PushdownAutomaton {
 							symbol: parsedAutomaton.alphabet[idx],
 							from: state.name,
 							to: target.to,
-							pop: target.pop === '#E' ? [] : target.pop.split(''),
-							push: target.push === '#E' ? [] : target.push.split('')
+							pop: target.pop,
+							push: target.push
 						}
 					}
 				})], [])

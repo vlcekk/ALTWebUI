@@ -62,7 +62,7 @@ const validateAutomatonTable = (symbols: string[], table: Row[]) => {
             const states = field
 
             states.forEach((target) => {
-                if (/\s/g.test(target)) {
+                if (/[^\/]*?\s[^\/]*?\/.*\/.*\//g.test(target)) {
                     errors.push({ cellType: 'table', cell1DIndex: get1DIndex(index, width, fieldIndex + 1), text: `State name "${target}" in transitions contains a whitespace` })
                 }
                 if (transitionRegex.test(target)) {
