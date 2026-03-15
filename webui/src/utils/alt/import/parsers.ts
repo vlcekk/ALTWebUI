@@ -104,6 +104,7 @@ function toStateData(parsedAutomaton: any): Automaton | PushdownAutomaton {
 		})
 		if (parsedAutomaton.stackSymbol) stackAlphabet.add(parsedAutomaton.stackSymbol)
 		return {
+			stackSymbol: parsedAutomaton.stackSymbol,
 			type: parsedAutomaton.type,
 			stackAlphabet: Array.from(stackAlphabet),
 			...base

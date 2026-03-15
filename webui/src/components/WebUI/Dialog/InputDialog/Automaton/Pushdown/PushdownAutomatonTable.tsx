@@ -102,19 +102,25 @@ export function PushdownAutomatonTable(props: InputAutomatonTableProps) {
     const tableRows = createTableRows(automaton)
     const [symbols, setSymbols] = useSyncState<string[]>(automaton.alphabet)
     const [table, setTable] = useSyncState<Row[]>(tableRows.length > 0 ? tableRows : [{ type: '', name: '', transitions: symbols().map(() => []) }])
+    const [stackSymbol, setStackSymbol] = useSyncState<string>(automaton.stackSymbol ? automaton.stackSymbol : '')
 
 
     const lastStringRef = useRef<string>('')
 
+
+    //TODO fix 
     const initialOptions = useRef({
         type: automaton.type as 'DPDA' | 'NPDA' | undefined,
-        stackSymbol: automaton.stackSymbol,
     });
 
 
     const changed = () => {
         if (validateAutomatonTable(symbols(), table()).length === 0) {
-            const automatonFromTable = rowToAutomaton({ symbols: symbols(), table: table() }, initialOptions.current)
+            const pushdownOptions = {
+                type: initialOptions.current.type,
+                stackSymbol: stackSymbol(),
+            }
+            const automatonFromTable = rowToAutomaton({ symbols: symbols(), table: table() }, pushdownOptions)
             const stringAutomaton = serializeAutomaton(automatonFromTable)
 
             if (stringAutomaton !== lastStringRef.current) {
@@ -143,6 +149,11 @@ export function PushdownAutomatonTable(props: InputAutomatonTableProps) {
         const data = [...symbols()]
         data[index] = value
         setSymbols(data)
+        changed()
+    }
+
+    const onStackSymbolChange = (value: string) => {
+        setStackSymbol(value)
         changed()
     }
 
@@ -229,6 +240,8 @@ export function PushdownAutomatonTable(props: InputAutomatonTableProps) {
             <PushdownAutomatonTableData
                 table={table}
                 symbols={symbols}
+                stackSymbol={stackSymbol}
+                onStackSymbolChange={onStackSymbolChange}
                 tableErrors={tableErrors}
                 onAddRow={onAddRow}
                 onSymbolChange={onSymbolChange}

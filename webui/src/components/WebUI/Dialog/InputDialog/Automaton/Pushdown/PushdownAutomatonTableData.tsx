@@ -60,9 +60,11 @@ const useStyles = makeStyles({
 interface InputAutomatonTableDataProps {
     table: () => Row[]
     symbols: () => string[]
+    stackSymbol: () => string
     tableErrors: TableError[]
     onAddRow: () => void
     onSymbolChange: (index: number, value: string) => void
+    onStackSymbolChange: (value: string) => void
     onStateTypeChange: (index: number, value: StateType) => void
     onAddColumn: () => void
     //TODO remove
@@ -157,6 +159,9 @@ export function PushdownAutomatonTableData(props: InputAutomatonTableDataProps) 
     const handleSymbolChange = (index: number) => (e: React.ChangeEvent<HTMLInputElement>) => {
         props.onSymbolChange(index, e.currentTarget.value)
     }
+    const handleStackSymbolChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        props.onStackSymbolChange(e.currentTarget.value)
+    }
 
     const handleTypeChange = (index: number) => (e: React.ChangeEvent<{ value: unknown }>) => {
         props.onStateTypeChange(index, e.target.value as StateType)
@@ -184,7 +189,14 @@ export function PushdownAutomatonTableData(props: InputAutomatonTableDataProps) 
                 <Table className={classes.table} size="small">
                     <TableHead>
                         <TableRow>
-                            <TableCell colSpan={2} />
+                            <TableCell >
+                                <p>Initial stack symbol:</p>
+                            </TableCell>
+                            <TableCell >
+                                <TextField
+                                    value={props.stackSymbol()}
+                                    onChange={handleStackSymbolChange} />
+                            </TableCell>
                             {symbols().map((symbol, index) => (
                                 <TableCell key={"symbol-ctrl-" + index.toString()} align="center">
                                     <IconButton color='default' onClick={() => handleDeleteColumn(index)}>
