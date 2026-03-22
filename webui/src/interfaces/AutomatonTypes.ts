@@ -10,7 +10,14 @@ export const automatonTypes = [
 	'DPDA',
 	'NPDA'
 ] as const
+
+export const automatonSuperTypes = [
+	"FA",
+	"PDA"
+] as const
+
 export type AutomatonType = typeof automatonTypes[number]
+export type AutomatonSuperType = typeof automatonSuperTypes[number]
 
 type AutomatonAlibTypeMap = {
 	[key: string]: AlibType

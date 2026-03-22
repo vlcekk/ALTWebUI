@@ -38,7 +38,8 @@
 		"test": "react-scripts test",
 		"test:coverage": "react-scripts test --watchAll --coverage --no-cache",
 		"test:all": "react-scripts test --watchAll",
-		"eject": "react-scripts eject"
+		"eject": "react-scripts eject",
+		"dev:docker": "concurrently -n \"server,worker\" -c \"blue,magenta\" \"docker run --rm --name server -p3001:3001 --network webui gitlab.fit.cvut.cz:5050/algorithms-library-toolkit/webui-client/server:latest\" \"docker run --rm --network webui --name worker --env ALT_WORKER_SERVER='server:61616' gitlab.fit.cvut.cz:5050/algorithms-library-toolkit/webui-client/worker:latest \""
 	},
 	"devDependencies": {
 		"@redux-devtools/extension": "^3.2.2",
@@ -49,6 +50,7 @@
 		"@types/react-dom": "^17.0.11",
 		"@types/react-redux": "^7.1.22",
 		"@types/uuid": "^8.3.4",
+		"concurrently": "^9.2.1",
 		"jest": "^27.5.1",
 		"jest-mock-random": "^1.1.1",
 		"peggy": "^1.2.0",

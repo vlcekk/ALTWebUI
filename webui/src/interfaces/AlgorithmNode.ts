@@ -17,7 +17,7 @@ interface ParsedInputParameters {
 export const parsedInputType: Record<InputNodeTypesToParse, ParsedInputParameters> = {
 	inputStringAutomaton: { name: 'Automaton', templateParams: ['automaton::Automaton'] },
 	//TODO 
-	inputStringPushdownAutomaton: { name: 'PushdownAutomaton', templateParams: ['automaton::PushdownAutomaton'] },
+	inputStringPushdownAutomaton: { name: 'PushdownAutomaton', templateParams: ['automaton::Automaton'] },
 	inputStringGrammar: { name: 'Grammar', templateParams: ['grammar::Grammar'] },
 	inputStringObject: { name: 'Object', templateParams: ['object::Object'] },
 	inputStringRegexp: { name: 'RegExp', templateParams: ['regexp::RegExp'] },

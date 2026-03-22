@@ -1,83 +1,20 @@
-import React, { useState } from 'react'
+import React, { useCallback, useEffect, useMemo } from 'react'
 import { Typography } from '@material-ui/core'
 
 import { InputAutomatonTableData } from 'components/WebUI/Dialog/InputDialog/Automaton/InputAutomatonTableData'
-import { Row, StateType, createTableRows, rowToAutomaton, splitTransitions, TableError } from 'interfaces/TableRow'
-import Automaton, { emptyAutomaton, EPSILON_CHAR } from 'interfaces/Automaton'
+import { Row, createTableRows, rowToAutomaton, TableError } from 'interfaces/TableRow'
+import Automaton, { emptyAutomaton } from 'interfaces/Automaton'
 import { useSyncState } from 'hooks/useSyncState'
-import { get1DIndex } from 'utils/automatonTable'
 import { serializeAutomaton } from 'utils/alt/export/serializers'
+import { validateAutomatonRows, validateAutomatonSymbols } from 'utils/validation'
+import automatonTablePropertiesFactory from 'utils/factories/automatonTableProperitesFactory'
 
 const validateAutomatonTable = (symbols: string[], table: Row[]) => {
-	const transitionRegex = /[\\/\-()=*`!@#$%^&+?'"<>]/
-	const regex = /[|\\/\-()=*`!@#$%^&+?'"<>\s]/
-	const digits = /^[0-9]/
-	const allDigits = /^[0-9]+$/
 
 	let errors: TableError[] = []
 
-	const width = table.length > 0
-		? table[0].transitions.length + 1 //for the stateName column
-		: 0
-
-
-	//check symbols
-	symbols.forEach((symbol, index) => {
-		const name = symbol.trim()
-
-		if (name === '') {
-			errors.push({ cellType: 'symbol', cell1DIndex: index, text: `Symbol "${name}" is empty string` })
-		}
-
-		if (regex.test(name) && name !== EPSILON_CHAR) {
-			errors.push({ cellType: 'symbol', cell1DIndex: index, text: `Symbol "${name}" contains a forbidden character` })
-		}
-
-		if (digits.test(name) && !allDigits.test(name)) {
-			errors.push({ cellType: 'symbol', cell1DIndex: index, text: `Symbol "${name}" can not start with a digit unless the symbol is all digits` })
-		}
-
-		if (symbols.some((e, idx) => index != idx && e === symbol)) {
-			errors.push({ cellType: 'symbol', cell1DIndex: index, text: `Symbol "${name}" is specified multiple times` })
-		}
-	})
-
-	table.forEach((row, index) => {
-		const name = row.name.trim()
-
-		//check state name
-		if (regex.test(name)) {
-			errors.push({ cellType: 'table', cell1DIndex: get1DIndex(index, width, 0), text: `State name "${name}" contains invalid character` })
-		}
-		if (digits.test(name) && !allDigits.test(name)) {
-			errors.push({ cellType: 'table', cell1DIndex: get1DIndex(index, width, 0), text: `State name "${name}" can not start with a digit unless the symbol is all digits` })
-		}
-
-		//check transitions
-		row.transitions.forEach((field, fieldIndex) => {
-			const states = field
-
-			states.forEach((target) => {
-				if (/\s/g.test(target)) {
-					errors.push({ cellType: 'table', cell1DIndex: get1DIndex(index, width, fieldIndex + 1), text: `State name "${target}" in transitions contains a whitespace` })
-				}
-				if (transitionRegex.test(target)) {
-					errors.push({ cellType: 'table', cell1DIndex: get1DIndex(index, width, fieldIndex + 1), text: `State name "${target}" in transitions contains a forbidden character` })
-				}
-				if (digits.test(target) && !allDigits.test(target)) {
-					errors.push({ cellType: 'table', cell1DIndex: get1DIndex(index, width, fieldIndex + 1), text: `State name "${target}" can not start with a digit unless the symbol is all digits` })
-				}
-			})
-
-			if (table.some((r, idx) => index != idx && r.name === row.name)) {
-				errors.push({ cellType: 'table', cell1DIndex: get1DIndex(index, width, 0), text: `State name "${name}" is specified multiple times` })
-			}
-		})
-	})
-
-	if (!table.some(row => row.type === 'in' || row.type === 'inout')) {
-		errors.push({ cellType: 'table', cell1DIndex: get1DIndex(0, width, 0), text: `No initial state` })
-	}
+	validateAutomatonSymbols(symbols, errors, "FA")
+	validateAutomatonRows(table, errors, "FA")
 
 	return errors
 }
@@ -100,7 +37,7 @@ export function InputAutomatonTable(props: InputAutomatonTableProps) {
 	const [symbols, setSymbols] = useSyncState<string[]>(automaton.alphabet)
 	const [table, setTable] = useSyncState<Row[]>(tableRows.length > 0 ? tableRows : [{ type: '', name: '', transitions: symbols().map(() => []) }]) //TODO 
 
-	const changed = () => {
+	const changed = useCallback(() => {
 		if (validateAutomatonTable(symbols(), table()).length === 0) {
 			const automatonFromTable = rowToAutomaton({ symbols: symbols(), table: table() })
 			const stringAutomaton = serializeAutomaton(automatonFromTable)
@@ -109,80 +46,17 @@ export function InputAutomatonTable(props: InputAutomatonTableProps) {
 		} else {
 			props.setDoneButtonState(false)
 		}
-	}
+	}, [symbols, table, props.updateValue, props.setDoneButtonState])
 
 	const tableErrors = validateAutomatonTable(symbols(), table())
-	changed()
 
-	const onAddRow = () => {
-		const transitions: string[][] = symbols().map((symbols) => [])
-		setTable([...table(), {
-			type: '',
-			name: '',
-			transitions: transitions
-		}])
-	}
-
-	const onSymbolChange = (index: number, value: string) => {
-		const data = [...symbols()]
-		data[index] = value
-		setSymbols(data)
+	useEffect(() => {
 		changed()
-	}
+	}, [changed])
 
-	const onStateTypeChange = (index: number, value: StateType) => {
-		const data = [...table()]
-		data[index].type = value
-		setTable(data)
-		changed()
-	}
-
-	const onAddColumn = () => {
-		setSymbols([...symbols(), ''])
-		let data = [...table()]
-		data = data.map((row) => {
-			let newRow = row
-			newRow.transitions = [...newRow.transitions, []]
-			return newRow
-		})
-		setTable(data)
-		changed()
-	}
-
-	const onTransitionChange = (index: number, index2: number, value: string) => {
-		const data = [...table()]
-		data[index].transitions[index2] = splitTransitions(value)
-		setTable(data)
-		changed()
-	}
-
-	const onStateNameChange = (index: number, value: string) => {
-		const data = [...table()]
-		data[index].name = value
-		setTable(data)
-		changed()
-	}
-
-	const onDeleteRow = (index: number) => {
-		const values = [...table()]
-		values.splice(index, 1)
-		setTable(values)
-		changed()
-	}
-
-	const onDeleteColumn = (index: number) => {
-		const alphabet = [...symbols()]
-		alphabet.splice(index, 1)
-		setSymbols(alphabet)
-
-		const data = table().map((row) => {
-			let newRow = row
-			newRow.transitions.splice(index, 1)
-			return newRow
-		})
-		setTable(data)
-		changed()
-	}
+	const tableProperties = useMemo(
+		() => automatonTablePropertiesFactory(changed, symbols, table, setSymbols, setTable),
+		[changed, symbols, table, setSymbols, setTable])
 
 	const deduplicatedErrorTexts = [...new Set(tableErrors.map(e => e.text))]
 
@@ -213,14 +87,7 @@ export function InputAutomatonTable(props: InputAutomatonTableProps) {
 				table={table}
 				symbols={symbols}
 				tableErrors={tableErrors}
-				onAddRow={onAddRow}
-				onSymbolChange={onSymbolChange}
-				onStateTypeChange={onStateTypeChange}
-				onAddColumn={onAddColumn}
-				onTransitionChange={onTransitionChange}
-				onStateNameChange={onStateNameChange}
-				onDeleteRow={onDeleteRow}
-				onDeleteColumn={onDeleteColumn}
+				{...tableProperties}
 			/>
 		</React.Fragment>
 	)

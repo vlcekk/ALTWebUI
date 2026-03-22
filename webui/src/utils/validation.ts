@@ -1,4 +1,8 @@
 import { Set } from 'immutable'
+import { EPSILON_CHAR } from 'interfaces/Automaton'
+import { AutomatonSuperType } from 'interfaces/AutomatonTypes'
+import { Row, TableError } from 'interfaces/TableRow'
+import { get1DIndex } from 'utils/automatonTable'
 
 /**
  * Checks if object has p property
@@ -135,7 +139,7 @@ export const hasEmptyString = (arr: string[], err: string) =>
 
 
 export function isFirstUpper(word: string) {
-	return /^[A-Z]/.test( word)
+	return /^[A-Z]/.test(word)
 }
 
 /**
@@ -149,7 +153,7 @@ export const validateSymbol = (symbol: string) => {
 	const digits = /^[0-9]/
 	const allDigits = /^[0-9]+$/
 
-	if (digits.test(symbol) && ! allDigits.test(symbol))
+	if (digits.test(symbol) && !allDigits.test(symbol))
 		throw new Error('Symbol consisting of both digits and characters can not start with a number')
 	if (/(\(|\)|{|}|-)/.test(symbol))
 		throw new Error('Symbol contains forbidden character')
@@ -171,4 +175,103 @@ export const validateInitialSymbol = (initialSymbol: string) => {
 	} else if (!isFirstUpper(initialSymbol)) {
 		throw new Error('Initial symbol must be nonterminal')
 	}
+}
+
+
+
+const digits = /^[0-9]/
+const allDigits = /^[0-9]+$/
+
+//TODO add JSDoc
+
+export const validateAutomatonSymbols = (symbols: string[], errors: TableError[], tableType: AutomatonSuperType) => {
+
+	let symbolRegex: RegExp
+
+	if (tableType === "PDA") {
+		symbolRegex = /[|\\\-()=*`!@$%^&+?'"<>\s]/
+	} else {
+		symbolRegex = /[|\\/\-()=*`!@#$%^&+?'"<>\s]/
+	}
+	symbols.forEach((symbol, index) => {
+		const name = symbol.trim()
+
+		if (name === '') {
+			errors.push({ cellType: 'symbol', cell1DIndex: index, text: `Symbol "${name}" is empty string` })
+		}
+
+		if (symbolRegex.test(name) && name !== EPSILON_CHAR) {
+			errors.push({ cellType: 'symbol', cell1DIndex: index, text: `Symbol "${name}" contains a forbidden character` })
+		}
+
+		if (digits.test(name) && !allDigits.test(name)) {
+			errors.push({ cellType: 'symbol', cell1DIndex: index, text: `Symbol "${name}" can not start with a digit unless the symbol is all digits` })
+		}
+
+		if (symbols.some((e, idx) => index != idx && e === symbol)) {
+			errors.push({ cellType: 'symbol', cell1DIndex: index, text: `Symbol "${name}" is specified multiple times` })
+		}
+	})
+}
+
+export const validateAutomatonRows = (table: Row[], errors: TableError[], tableType: AutomatonSuperType) => {
+
+
+	let spaceInStateNameRegex: RegExp
+	let transitionRegex: RegExp
+	let stateNameRegex: RegExp
+
+	if (tableType === "PDA") {
+		spaceInStateNameRegex = /[^\/]*?\s[^\/]*?\/.*\/.*\//g
+		// allows # for #E
+		stateNameRegex = /[|\\\-()=*`!@$%^&+?'"<>\s]/
+		transitionRegex = /[\\\-()=*`!@$%^&+?'"<>]/
+	} else {
+		spaceInStateNameRegex = /\s/g
+		stateNameRegex = /[|\\/\-()=*`!@#$%^&+?'"<>\s]/
+		transitionRegex = /[\\/\-()=*`!@#$%^&+?'"<>]/
+	}
+
+	const width = table.length > 0
+		? table[0].transitions.length + 1 //for the stateName column
+		: 0
+
+
+	table.forEach((row, index) => {
+		const name = row.name.trim()
+
+		//check state name
+		if (stateNameRegex.test(name)) {
+			errors.push({ cellType: 'table', cell1DIndex: get1DIndex(index, width, 0), text: `State name "${name}" contains invalid character` })
+		}
+		if (digits.test(name) && !allDigits.test(name)) {
+			errors.push({ cellType: 'table', cell1DIndex: get1DIndex(index, width, 0), text: `State name "${name}" can not start with a digit unless the symbol is all digits` })
+		}
+
+		//check transitions
+		row.transitions.forEach((field, fieldIndex) => {
+			const states = field
+
+			states.forEach((target) => {
+				if (spaceInStateNameRegex.test(target)) {
+					errors.push({ cellType: 'table', cell1DIndex: get1DIndex(index, width, fieldIndex + 1), text: `State name "${target}" in transitions contains a whitespace` })
+				}
+				if (transitionRegex.test(target)) {
+					errors.push({ cellType: 'table', cell1DIndex: get1DIndex(index, width, fieldIndex + 1), text: `State name "${target}" in transitions contains a forbidden character` })
+				}
+				if (digits.test(target) && !allDigits.test(target)) {
+					errors.push({ cellType: 'table', cell1DIndex: get1DIndex(index, width, fieldIndex + 1), text: `State name "${target}" can not start with a digit unless the symbol is all digits` })
+				}
+			})
+
+			if (table.some((r, idx) => index != idx && r.name === row.name)) {
+				errors.push({ cellType: 'table', cell1DIndex: get1DIndex(index, width, 0), text: `State name "${name}" is specified multiple times` })
+			}
+		})
+
+		if (!table.some(row => row.type === 'in' || row.type === 'inout')) {
+			errors.push({ cellType: 'table', cell1DIndex: get1DIndex(0, width, 0), text: `No initial state` })
+		}
+	})
+
 }
